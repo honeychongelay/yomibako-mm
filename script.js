@@ -25,7 +25,7 @@ const APP = {
   SKILL_ORDER: ["kanji", "vocab", "grammar", "reading"],
   SKILL_LABELS: { kanji: "Kanji", vocab: "Vocabulary", grammar: "Grammar", reading: "Reading" },
   SKILL_POSES: { kanji: "write", vocab: "think", grammar: "celebrate", reading: "read" },
-  VIEW_POSES: { home: "wave", skills: "celebrate", shelf: "read", reading: "read", settings: "think" },
+  VIEW_POSES: { home: "wave", skills: "celebrate", shelf: "read", reading: "read", shadowing: "write", settings: "think" },
 
   state: {
     level: "n2",
@@ -55,7 +55,14 @@ const APP = {
     // Grammar Flashcard State
     grammarList: [],
     grammarFcDeck: [],
-    grammarFcCurrentIndex: 0
+    grammarFcCurrentIndex: 0,
+
+    shadow: {
+      videosLoaded: false, videoId: "", title: "", lines: [],
+      translations: {}, trLang: "my", activeIndex: -1,
+      loop: false, speed: 1, player: null, playerReady: false,
+      pollTimer: null, userScrollUntil: 0, openToken: 0, trToken: 0
+    }
   },
 
   STRINGS: {
@@ -89,7 +96,15 @@ const APP = {
       noWordsInUnits: "ရွေးထားတဲ့ Week / Unit တွေမှာ စကားလုံး မရှိပါ။",
       noGrammarLoaded: "Grammar မဖွင့်ရသေးပါ။",
       noSections: "ဒီ Unit မှာ အပိုင်း မရှိပါ။",
-      all: "အားလုံး"
+      all: "အားလုံး",
+      shadowPaste: "YouTube link ထည့်ရန်", shadowOpen: "ဖွင့်ရန်",
+      shadowLoop: "Loop", shadowOff: "ပိတ်",
+      shadowLoading: "ဖွင့်နေပါတယ်…",
+      shadowBadLink: "YouTube link မဟုတ်ပါ။",
+      shadowNoCaptions: "ဒီ video မှာ Japanese subtitle မရှိပါ။",
+      shadowBlocked: "Subtitle ဖွင့်လို့မရသေးပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။",
+      shadowTrLoading: "ဘာသာပြန်နေပါတယ်…",
+      shadowTrFailed: "ဘာသာပြန် မရပါ။ Japanese ပဲ ပြထားပါတယ်။"
     },
     en: {
       home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
@@ -121,7 +136,15 @@ const APP = {
       noWordsInUnits: "No words in the selected Weeks / Units.",
       noGrammarLoaded: "No grammar patterns loaded.",
       noSections: "No sections available in this unit.",
-      all: "All"
+      all: "All",
+      shadowPaste: "Paste a YouTube link", shadowOpen: "Open",
+      shadowLoop: "Loop", shadowOff: "Off",
+      shadowLoading: "Loading…",
+      shadowBadLink: "That is not a YouTube link.",
+      shadowNoCaptions: "This video has no Japanese subtitles.",
+      shadowBlocked: "Subtitles could not be loaded. Please try again later.",
+      shadowTrLoading: "Translating…",
+      shadowTrFailed: "Translation unavailable. Showing Japanese only."
     }
   },
 
@@ -161,6 +184,7 @@ const APP = {
     viewHome: document.getElementById("viewHome"),
     viewSettings: document.getElementById("viewSettings"),
     viewReading: document.getElementById("viewReading"),
+    viewShadowing: document.getElementById("viewShadowing"),
     readingFrame: document.getElementById("readingFrame"),
     viewSkills: document.getElementById("viewSkills"),
     viewContent: document.getElementById("viewContent"),
@@ -374,7 +398,7 @@ const APP = {
     if (this.reducedMotion()) return;
     const el = {
       home: this.dom.viewHome, skills: this.dom.viewSkills, shelf: this.dom.viewShelf,
-      content: this.dom.viewContent, reading: this.dom.viewReading, settings: this.dom.viewSettings
+      content: this.dom.viewContent, reading: this.dom.viewReading, shadowing: this.dom.viewShadowing, settings: this.dom.viewSettings
     }[view];
     if (!el) return;
     el.classList.remove("view-enter");
@@ -385,11 +409,15 @@ const APP = {
   setView(view) {
     this.state.view = view;
     document.body.classList.toggle("is-reading", view === "reading");
+    if (view !== "shadowing") {
+      if (this.dom.viewShadowing) this.dom.viewShadowing.style.display = "none";
+      this.pauseShadowPlayer();
+    }
     const floatBtn = document.getElementById("floatingBackBtn");
     // No floating back in Reading (hub nav is the way back) or flashcard
     // mode (in-page back exists; floating pill overlapped Next).
     if (floatBtn) floatBtn.style.display =
-      (view === "home" || view === "reading" || this.state.activeMode === "flashcard") ? "none" : "inline-flex";
+      (view === "home" || view === "reading" || view === "shadowing" || this.state.activeMode === "flashcard") ? "none" : "inline-flex";
     // Reading swaps the header language toggle for Home/Saved tabs.
     const tabs = document.getElementById("readingTabs");
     const langToggle = document.getElementById("headerLangToggle");
@@ -423,7 +451,8 @@ const APP = {
 
   goBack() {
     this._reactionOverride = "wave";
-    if (this.state.view === "content" && this.state.currentBook) this.openShelfView(this.state.skill);
+    if (this.state.view === "shadowing" && document.getElementById("shadowPlayer").style.display !== "none") this.showShadowList();
+    else if (this.state.view === "content" && this.state.currentBook) this.openShelfView(this.state.skill);
     else if (this.state.view === "content" || this.state.view === "shelf") this.openSkillsView(this.state.level);
     else this.showHomeView();
   },
@@ -505,9 +534,8 @@ const APP = {
         const target = btn.dataset.nav;
         if (target === "study") this.showHomeView();
         else if (target === "reading") this.showReadingView();
+        else if (target === "shadowing") this.showShadowingView();
         else if (target === "settings") this.showSettingsView();
-        // Shadowing is a label only for now (disabled button);
-        // its real feature comes later.
       });
     });
 
@@ -616,6 +644,37 @@ const APP = {
       } else {
         this.nextSection();
       }
+    });
+    const shadowOpenBtn = document.getElementById("shadowOpenBtn");
+    if (shadowOpenBtn) shadowOpenBtn.addEventListener("click", () => this.openShadowFromInput());
+    const shadowUrlInput = document.getElementById("shadowUrlInput");
+    if (shadowUrlInput) shadowUrlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") this.openShadowFromInput();
+    });
+    const shadowBackBtn = document.getElementById("shadowBackBtn");
+    if (shadowBackBtn) shadowBackBtn.addEventListener("click", () => this.showShadowList());
+    const shadowPrevBtn = document.getElementById("shadowPrevBtn");
+    if (shadowPrevBtn) shadowPrevBtn.addEventListener("click", () => this.stepShadowLine(-1));
+    const shadowNextBtn = document.getElementById("shadowNextBtn");
+    if (shadowNextBtn) shadowNextBtn.addEventListener("click", () => this.stepShadowLine(1));
+    const shadowLoopBtn = document.getElementById("shadowLoopBtn");
+    if (shadowLoopBtn) shadowLoopBtn.addEventListener("click", () => {
+      this.state.shadow.loop = !this.state.shadow.loop;
+      shadowLoopBtn.classList.toggle("active", this.state.shadow.loop);
+      shadowLoopBtn.setAttribute("aria-pressed", String(this.state.shadow.loop));
+    });
+    document.querySelectorAll("[data-shadow-speed]").forEach(btn => {
+      btn.addEventListener("click", () => this.setShadowSpeed(Number(btn.dataset.shadowSpeed)));
+    });
+    document.querySelectorAll("[data-shadow-tr]").forEach(btn => {
+      btn.addEventListener("click", () => this.setShadowTranslation(btn.dataset.shadowTr));
+    });
+    ["wheel", "touchmove"].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (this.state.view === "shadowing") {
+          this.state.shadow.userScrollUntil = Date.now() + 4000;
+        }
+      }, { passive: true });
     });
   },
 
@@ -1747,6 +1806,359 @@ const APP = {
     formatted = formatted.replace(/\u0005(\d+)\u0006/g,
       (m, i) => entities[Number(i)]);
     return formatted;
+  },
+
+  /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
+
+  SHADOW_FALLBACK_VIDEOS: [
+    { id: "ISzQgEqcJwI", title: "日本人の話し方４つの特徴 Japanese Listening Practice N3・N2レベル【中級】Ep.680", thumb: "https://i.ytimg.com/vi/ISzQgEqcJwI/hqdefault.jpg" },
+    { id: "_JM8kVLWDLA", title: "Bite Size Japanese", thumb: "https://i.ytimg.com/vi/_JM8kVLWDLA/hqdefault.jpg" }
+  ],
+
+  parseYouTubeId(input) {
+    const text = String(input || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+    const patterns = [
+      /[?&]v=([A-Za-z0-9_-]{11})(?:[&#]|$)/,
+      /youtu\.be\/([A-Za-z0-9_-]{11})(?:[?&#]|$)/,
+      /youtube\.com\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})(?:[?&#]|$)/
+    ];
+    for (const re of patterns) {
+      const m = text.match(re);
+      if (m) return m[1];
+    }
+    return "";
+  },
+
+  showShadowingView() {
+    this.dom.viewHome.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
+    this.dom.viewSkills.style.display = "none";
+    this.dom.viewContent.style.display = "none";
+    if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewShadowing) this.dom.viewShadowing.style.display = "block";
+    this.dom.breadcrumbTrail.style.display = "none";
+    this.setNavActive("shadowing");
+    this.setView("shadowing");
+    if (!this.state.shadow.videosLoaded) this.loadShadowVideos();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  showShadowList() {
+    this.pauseShadowPlayer();
+    document.getElementById("shadowPlayer").style.display = "none";
+    document.getElementById("shadowHome").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  async loadShadowVideos() {
+    const status = document.getElementById("shadowListStatus");
+    status.textContent = this.t("shadowLoading");
+    let videos = null;
+    try {
+      const res = await fetch("/api/videos");
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.videos) && data.videos.length) videos = data.videos;
+      }
+    } catch (e) {}
+    if (!videos) videos = this.SHADOW_FALLBACK_VIDEOS;
+    this.state.shadow.videosLoaded = true;
+    status.textContent = "";
+    const grid = document.getElementById("shadowVideoGrid");
+    grid.innerHTML = "";
+    videos.forEach(video => {
+      const btn = document.createElement("button");
+      btn.className = "shadow-video-card";
+      btn.type = "button";
+      btn.innerHTML =
+        '<span class="shadow-thumb"><img src="' + this.esc(video.thumb) +
+        '" alt="" loading="lazy" /></span>' +
+        '<span class="shadow-video-title">' + this.esc(video.title) + "</span>";
+      btn.addEventListener("click", () => this.openShadowVideo(video.id, video.title));
+      grid.appendChild(btn);
+    });
+  },
+
+  openShadowFromInput() {
+    const input = document.getElementById("shadowUrlInput");
+    const status = document.getElementById("shadowListStatus");
+    const id = this.parseYouTubeId(input.value);
+    if (!id) {
+      status.textContent = this.t("shadowBadLink");
+      input.focus();
+      return;
+    }
+    status.textContent = "";
+    this.openShadowVideo(id, "");
+  },
+
+  async openShadowVideo(videoId, title) {
+    const sh = this.state.shadow;
+    const token = ++sh.openToken;
+    sh.videoId = videoId;
+    sh.title = title || "";
+    sh.lines = [];
+    sh.translations = {};
+    sh.activeIndex = -1;
+    document.getElementById("shadowHome").style.display = "none";
+    document.getElementById("shadowPlayer").style.display = "block";
+    document.getElementById("shadowTitle").textContent = sh.title;
+    document.getElementById("shadowLines").innerHTML = "";
+    const status = document.getElementById("shadowStatus");
+    status.textContent = this.t("shadowLoading");
+    window.scrollTo({ top: 0 });
+    this.loadShadowPlayer(videoId);
+    let data = null, errorCode = "";
+    try {
+      const res = await fetch("/api/captions?v=" + encodeURIComponent(videoId));
+      data = await res.json().catch(() => null);
+      if (!res.ok) errorCode = (data && data.error && data.error.code) || "upstream";
+    } catch (e) { errorCode = "upstream"; }
+    if (token !== sh.openToken) return;
+    if (errorCode || !data || !Array.isArray(data.lines) || !data.lines.length) {
+      status.textContent = this.t(errorCode === "no_captions" || errorCode === "invalid_id"
+        ? "shadowNoCaptions" : "shadowBlocked");
+      return;
+    }
+    if (data.title) {
+      sh.title = data.title;
+      document.getElementById("shadowTitle").textContent = sh.title;
+    }
+    sh.lines = data.lines;
+    status.textContent = "";
+    this.renderShadowLines();
+    this.startShadowPolling();
+    if (sh.trLang !== "off") this.loadShadowTranslation(sh.trLang);
+  },
+
+  renderShadowLines() {
+    const sh = this.state.shadow;
+    const wrap = document.getElementById("shadowLines");
+    wrap.innerHTML = "";
+    const tr = sh.translations[sh.trLang] || [];
+    sh.lines.forEach((line, i) => {
+      const btn = document.createElement("button");
+      btn.className = "shadow-line" + (i === sh.activeIndex ? " active" : "");
+      btn.type = "button";
+      btn.dataset.index = String(i);
+      let html = '<span class="shadow-line-jp">' + this.esc(line.text) + "</span>";
+      if (sh.trLang !== "off") {
+        html += '<span class="shadow-line-tr">' + this.esc(tr[i] || "") + "</span>";
+      }
+      btn.innerHTML = html;
+      btn.addEventListener("click", () => this.seekShadowLine(i, true));
+      wrap.appendChild(btn);
+    });
+  },
+
+  updateShadowTranslationText() {
+    const sh = this.state.shadow;
+    const tr = sh.translations[sh.trLang] || [];
+    document.querySelectorAll("#shadowLines .shadow-line").forEach((el, i) => {
+      const span = el.querySelector(".shadow-line-tr");
+      if (span) span.textContent = tr[i] || "";
+    });
+  },
+
+  setShadowTranslation(lang) {
+    const sh = this.state.shadow;
+    sh.trLang = lang;
+    document.querySelectorAll("[data-shadow-tr]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.shadowTr === lang);
+    });
+    this.renderShadowLines();
+    if (lang !== "off" && sh.lines.length) this.loadShadowTranslation(lang);
+  },
+
+  async loadShadowTranslation(lang) {
+    const sh = this.state.shadow;
+    const token = ++sh.trToken;
+    const cacheKey = "ybmm-shadow-tr-" + sh.videoId + "-" + lang;
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (Array.isArray(cached) && cached.length === sh.lines.length) {
+        sh.translations[lang] = cached;
+        if (sh.trLang === lang) this.updateShadowTranslationText();
+        return;
+      }
+    } catch (e) {}
+    const status = document.getElementById("shadowStatus");
+    status.textContent = this.t("shadowTrLoading");
+    const out = new Array(sh.lines.length).fill("");
+    sh.translations[lang] = out;
+    let failed = false;
+    const CHUNK = 20;
+    for (let start = 0; start < sh.lines.length; start += CHUNK) {
+      if (token !== sh.trToken) return;
+      const slice = sh.lines.slice(start, start + CHUNK);
+      let translated = null;
+      for (let attempt = 0; attempt < 2 && !translated; attempt++) {
+        try {
+          translated = await this.translateShadowChunk(slice.map(l => l.text), lang);
+        } catch (e) {
+          if (attempt === 0) await new Promise(r => setTimeout(r, 700));
+        }
+      }
+      if (!translated) { failed = true; continue; }
+      translated.forEach((text, j) => { out[start + j] = text; });
+      if (sh.trLang === lang) this.updateShadowTranslationText();
+    }
+    if (token !== sh.trToken) return;
+    if (failed) {
+      status.textContent = this.t("shadowTrFailed");
+    } else {
+      status.textContent = "";
+      try { localStorage.setItem(cacheKey, JSON.stringify(out)); } catch (e) {}
+    }
+  },
+
+  // Google Translate GTX endpoint, one request per ~20 lines joined by
+  // newlines. If the reply does not split back into the same number of
+  // lines, fall back to translating that chunk line by line.
+  async translateShadowChunk(texts, lang) {
+    const joined = await this.gtxTranslate(texts.join("\n"), lang);
+    const parts = joined.split("\n");
+    if (parts.length === texts.length) return parts.map(p => p.trim());
+    const out = [];
+    for (const text of texts) out.push((await this.gtxTranslate(text, lang)).trim());
+    return out;
+  },
+
+  async gtxTranslate(text, lang) {
+    const url = "https://translate.googleapis.com/translate_a/single" +
+      "?client=gtx&sl=ja&tl=" + encodeURIComponent(lang) + "&dt=t&q=" +
+      encodeURIComponent(text);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("gtx " + res.status);
+    const data = await res.json();
+    if (!Array.isArray(data) || !Array.isArray(data[0])) throw new Error("gtx shape");
+    return data[0].map(seg => (seg && seg[0]) || "").join("");
+  },
+
+  loadYouTubeApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (this._ytApiPromise) return this._ytApiPromise;
+    this._ytApiPromise = new Promise(resolve => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prev === "function") prev();
+        resolve();
+      };
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    });
+    return this._ytApiPromise;
+  },
+
+  async loadShadowPlayer(videoId) {
+    const sh = this.state.shadow;
+    await this.loadYouTubeApi();
+    if (sh.videoId !== videoId) return;
+    if (sh.player && sh.playerReady) {
+      sh.player.loadVideoById(videoId);
+      sh.player.setPlaybackRate(sh.speed);
+      return;
+    }
+    if (sh.player) return; // still initialising; onReady loads current video
+    sh.player = new window.YT.Player("shadowPlayerMount", {
+      videoId,
+      playerVars: { rel: 0, playsinline: 1, cc_load_policy: 0 },
+      events: {
+        onReady: (e) => {
+          sh.playerReady = true;
+          e.target.setPlaybackRate(sh.speed);
+          if (sh.videoId && sh.videoId !== videoId) e.target.loadVideoById(sh.videoId);
+        }
+      }
+    });
+  },
+
+  pauseShadowPlayer() {
+    const sh = this.state.shadow;
+    if (sh.pollTimer) { clearInterval(sh.pollTimer); sh.pollTimer = null; }
+    try {
+      if (sh.player && sh.playerReady && sh.player.pauseVideo) sh.player.pauseVideo();
+    } catch (e) {}
+  },
+
+  setShadowSpeed(speed) {
+    const sh = this.state.shadow;
+    sh.speed = speed;
+    document.querySelectorAll("[data-shadow-speed]").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.shadowSpeed) === speed);
+    });
+    try {
+      if (sh.player && sh.playerReady) sh.player.setPlaybackRate(speed);
+    } catch (e) {}
+  },
+
+  seekShadowLine(index, play) {
+    const sh = this.state.shadow;
+    if (index < 0 || index >= sh.lines.length) return;
+    sh.activeIndex = index;
+    this.markActiveShadowLine(false);
+    try {
+      if (sh.player && sh.playerReady) {
+        sh.player.seekTo(Math.max(0, sh.lines[index].start), true);
+        if (play) sh.player.playVideo();
+      }
+    } catch (e) {}
+  },
+
+  stepShadowLine(delta) {
+    const sh = this.state.shadow;
+    const next = Math.min(sh.lines.length - 1, Math.max(0, sh.activeIndex + delta));
+    this.seekShadowLine(next, true);
+  },
+
+  markActiveShadowLine(autoScroll) {
+    const sh = this.state.shadow;
+    let activeEl = null;
+    document.querySelectorAll("#shadowLines .shadow-line").forEach((el, i) => {
+      const on = i === sh.activeIndex;
+      el.classList.toggle("active", on);
+      if (on) activeEl = el;
+    });
+    if (autoScroll && activeEl && Date.now() > sh.userScrollUntil &&
+        this.state.view === "shadowing") {
+      activeEl.scrollIntoView({
+        block: "center",
+        behavior: this.reducedMotion() ? "auto" : "smooth"
+      });
+    }
+  },
+
+  startShadowPolling() {
+    const sh = this.state.shadow;
+    if (sh.pollTimer) clearInterval(sh.pollTimer);
+    sh.pollTimer = setInterval(() => {
+      if (this.state.view !== "shadowing" || !sh.player || !sh.playerReady) return;
+      let t = 0, playing = false;
+      try {
+        t = sh.player.getCurrentTime() || 0;
+        playing = sh.player.getPlayerState() === 1;
+      } catch (e) { return; }
+      // Loop the current line.
+      if (sh.loop && playing && sh.activeIndex >= 0) {
+        const line = sh.lines[sh.activeIndex];
+        const end = line.start + (line.dur || 0);
+        if (line.dur && t >= end - 0.05) {
+          try { sh.player.seekTo(line.start, true); } catch (e) {}
+          return;
+        }
+      }
+      let idx = -1;
+      for (let i = 0; i < sh.lines.length; i++) {
+        if (sh.lines[i].start <= t + 0.05) idx = i; else break;
+      }
+      if (idx !== sh.activeIndex) {
+        sh.activeIndex = idx;
+        this.markActiveShadowLine(true);
+      }
+    }, 250);
   },
 
   capitalize(str) {
