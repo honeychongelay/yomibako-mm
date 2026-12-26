@@ -994,3 +994,22 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
   .vocab-table th:nth-child(2){width:22%}
   .vocab-table th:nth-child(3){width:22%}
 }
+
+/* plush level cards (Honey approved sample; layout/size unchanged 2-per-row) */
+.level-card{overflow:visible}
+.n5-card{background:radial-gradient(240px 160px at 92% 0%,rgba(255,205,160,.45),transparent 62%),linear-gradient(140deg,#fef6e0,#fdf0d5)}
+.n4-card{background:radial-gradient(240px 160px at 92% 0%,rgba(255,205,220,.45),transparent 62%),linear-gradient(140deg,#fdeef2,#fce4ec)}
+.n3-card{background:radial-gradient(240px 160px at 92% 0%,rgba(210,200,250,.5),transparent 62%),linear-gradient(140deg,#f1edfc,#e9e4fb)}
+.n2-card{background:radial-gradient(240px 160px at 92% 0%,rgba(255,200,170,.5),transparent 62%),linear-gradient(140deg,#fdf0e9,#fde7e2)}
+.n1-card{background:radial-gradient(320px 180px at 95% 0%,rgba(180,215,250,.5),transparent 62%),linear-gradient(140deg,#eef6fd,#e6f2fb)}
+.n4-card strong{color:#c2507a}
+.level-plush{position:absolute;right:-4px;bottom:-7px;height:94px;width:auto;z-index:2;
+  pointer-events:none;filter:drop-shadow(0 8px 10px rgba(110,85,45,.22));
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.n1-card .level-plush{right:16px;height:106px}
+.level-card.is-ready:hover .level-plush{transform:translateY(-5px) rotate(-3deg)}
+.level-card .level-sub{max-width:15ch}
+.n1-card .level-sub{max-width:none}
+@media(min-width:821px){.level-plush{height:106px}.n1-card .level-plush{height:118px;right:28px}}
+@media(max-width:380px){.level-plush{height:84px}}
+@media(prefers-reduced-motion:reduce){.level-plush{transition:none}.level-card.is-ready:hover .level-plush{transform:none}}
