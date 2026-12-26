@@ -30,6 +30,8 @@ const APP = {
     searchQuery: "",
     lang: "my",
     view: "home",
+    readingTab: "home",
+    pendingReadingTab: null,
     cache: {},
     activeList: [],
 
@@ -52,7 +54,7 @@ const APP = {
 
   STRINGS: {
     my: {
-      home: "ပင်မ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
+      home: "ပင်မ", readingHome: "ပင်မ", saved: "သိမ်းထားတာ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
       chooseLevel: "Level ရွေးရန်", books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
@@ -84,7 +86,7 @@ const APP = {
       all: "အားလုံး"
     },
     en: {
-      home: "Home", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
+      home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
       homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
       chooseLevel: "Choose your level", books: "Books", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
@@ -321,7 +323,31 @@ const APP = {
   setView(view) {
     this.state.view = view;
     const floatBtn = document.getElementById("floatingBackBtn");
-    if (floatBtn) floatBtn.style.display = (view === "home") ? "none" : "inline-flex";
+    // No floating back in Reading: the hub nav is the way back (one app).
+    if (floatBtn) floatBtn.style.display = (view === "home" || view === "reading") ? "none" : "inline-flex";
+    // Reading swaps the header language toggle for Home/Saved tabs.
+    const tabs = document.getElementById("readingTabs");
+    const langToggle = document.getElementById("headerLangToggle");
+    if (tabs) tabs.style.display = (view === "reading") ? "flex" : "none";
+    if (langToggle) langToggle.style.display = (view === "reading") ? "none" : "";
+  },
+
+  setReadingTab(tab) {
+    this.state.readingTab = tab;
+    document.querySelectorAll("[data-reading-tab]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.readingTab === tab);
+    });
+    const frame = this.dom.readingFrame;
+    const win = frame && frame.contentWindow;
+    try {
+      if (win && typeof win.openLibrary === "function" && typeof win.goHome === "function") {
+        if (tab === "saved") win.openLibrary("saved"); else win.goHome();
+        this.state.pendingReadingTab = null;
+        return;
+      }
+    } catch (e) {}
+    // Iframe not loaded yet: apply once it is.
+    this.state.pendingReadingTab = tab;
   },
 
   goBack() {
@@ -443,6 +469,12 @@ const APP = {
     this.dom.trailSkill.addEventListener("click", () => { if (this.state.currentBook) this.openShelfView(this.state.skill); });
     const floatingBackBtn = document.getElementById("floatingBackBtn");
     if (floatingBackBtn) floatingBackBtn.addEventListener("click", () => this.goBack());
+    document.querySelectorAll("[data-reading-tab]").forEach(btn => {
+      btn.addEventListener("click", () => this.setReadingTab(btn.dataset.readingTab));
+    });
+    if (this.dom.readingFrame) this.dom.readingFrame.addEventListener("load", () => {
+      if (this.state.pendingReadingTab) this.setReadingTab(this.state.pendingReadingTab);
+    });
 
     this.dom.searchInput.addEventListener("input", (e) => {
       this.state.searchQuery = e.target.value.trim().toLowerCase();

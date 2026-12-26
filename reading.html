@@ -1246,6 +1246,16 @@
       .reader-banner-art svg { border-radius: 15px; }
     }
   </style>
+  <style>
+    /* Hub embed (YomiBako MM): one app, one header, one nav.
+       Hide the inner brand header (duck + YomiBako) and the inner
+       Home/Saved bottom bar; the hub header provides Home/Saved tabs
+       (calling goHome()/openLibrary('saved')). Stories, covers,
+       reader, audio, popovers and settings are untouched. */
+    .brand-header, #bottom-nav, .header-logo { display: none !important; }
+    .page-shell { padding-bottom: 36px; }
+    @media (min-width: 760px) { .page-shell { padding-bottom: 44px; } }
+  </style>
 </head>
 <body>
 
