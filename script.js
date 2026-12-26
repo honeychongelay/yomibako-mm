@@ -10,9 +10,21 @@ const APP = {
     n5: [], n4: [], n1: []
   },
 
+  // Books by level + skill. Future book = one entry here + its cover file.
+  BOOKS: {
+    n2: {
+      kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg" }],
+      vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg" }]
+    },
+    n3: {
+      kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }]
+    }
+  },
+
   state: {
     level: "n2",
     skill: "kanji",
+    currentBook: null,
     unitIndex: 0,
     sectionIndex: 0,
     searchQuery: "",
@@ -42,7 +54,7 @@ const APP = {
     my: {
       home: "ပင်မ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
-      chooseLevel: "Level ရွေးရန်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
+      chooseLevel: "Level ရွေးရန်", books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
       kanjiDesc: "Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
       vocabDesc: "Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
@@ -74,7 +86,7 @@ const APP = {
     en: {
       home: "Home", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
       homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
-      chooseLevel: "Choose your level", notYet: "Coming soon", ready: "Ready",
+      chooseLevel: "Choose your level", books: "Books", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
       kanjiDesc: "By Week / Unit · mnemonics and example words",
       vocabDesc: "By Unit · meaning tables",
@@ -116,6 +128,14 @@ const APP = {
       .replace(/"/g, "&quot;");
   },
 
+  longClass(value, maxChars) {
+    return (String(value || "").length > maxChars) ? " is-long" : "";
+  },
+
+  booksFor(level, skill) {
+    return (this.BOOKS[level] && this.BOOKS[level][skill]) || [];
+  },
+
   dom: {
     navHomeLogo: document.getElementById("navHomeLogo"),
     breadcrumbTrail: document.getElementById("breadcrumbTrail"),
@@ -123,6 +143,13 @@ const APP = {
     trailLevel: document.getElementById("trailLevel"),
     trailSkill: document.getElementById("trailSkill"),
     trailSkillSep: document.getElementById("trailSkillSep"),
+    trailBook: document.getElementById("trailBook"),
+    trailBookSep: document.getElementById("trailBookSep"),
+    viewShelf: document.getElementById("viewShelf"),
+    shelfLevelBadge: document.getElementById("shelfLevelBadge"),
+    shelfHeading: document.getElementById("shelfHeading"),
+    shelfGrid: document.getElementById("shelfGrid"),
+    shelfBackBtn: document.getElementById("shelfBackBtn"),
     viewHome: document.getElementById("viewHome"),
     viewSettings: document.getElementById("viewSettings"),
     viewSkills: document.getElementById("viewSkills"),
@@ -236,6 +263,7 @@ const APP = {
     if (floatBtn) floatBtn.setAttribute("aria-label", this.t("back"));
     this.updateSkillBadges();
     this.updateContentHeading();
+    if (this.state.view === "shelf") this.renderShelf();
     if (this.state.view === "content") {
       if (this.state.activeMode === "flashcard") this.updateFlashcardCountTag();
       else if (this.state.activeList && this.state.activeList.length) this.renderCurrentSkillView();
@@ -294,7 +322,8 @@ const APP = {
   },
 
   goBack() {
-    if (this.state.view === "content") this.openSkillsView(this.state.level);
+    if (this.state.view === "content" && this.state.currentBook) this.openShelfView(this.state.skill);
+    else if (this.state.view === "content" || this.state.view === "shelf") this.openSkillsView(this.state.level);
     else this.showHomeView();
   },
 
@@ -328,6 +357,7 @@ const APP = {
 
   showSettingsView() {
     this.dom.viewHome.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "block";
@@ -381,7 +411,9 @@ const APP = {
     this.dom.trailHome.addEventListener("click", () => this.showHomeView());
     this.dom.backToHomeBtn.addEventListener("click", () => this.showHomeView());
     this.dom.trailLevel.addEventListener("click", () => this.openSkillsView(this.state.level));
-    this.dom.backToSkillsBtn.addEventListener("click", () => this.openSkillsView(this.state.level));
+    this.dom.backToSkillsBtn.addEventListener("click", () => this.goBack());
+    if (this.dom.shelfBackBtn) this.dom.shelfBackBtn.addEventListener("click", () => this.goBack());
+    this.dom.trailSkill.addEventListener("click", () => { if (this.state.currentBook) this.openShelfView(this.state.skill); });
     const floatingBackBtn = document.getElementById("floatingBackBtn");
     if (floatingBackBtn) floatingBackBtn.addEventListener("click", () => this.goBack());
 
@@ -458,6 +490,7 @@ const APP = {
 
   showHomeView() {
     this.dom.viewHome.style.display = "block";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
@@ -469,6 +502,7 @@ const APP = {
 
   openSkillsView(level) {
     this.state.level = level.toLowerCase();
+    this.state.currentBook = null;
     this.dom.skillLevelBadge.textContent = level.toUpperCase();
     this.dom.trailLevel.textContent = level.toUpperCase();
 
@@ -495,18 +529,68 @@ const APP = {
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "block";
     this.dom.viewContent.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     this.setNavActive("study");
     
     this.dom.breadcrumbTrail.style.display = "flex";
     this.dom.trailSkillSep.style.display = "none";
     this.dom.trailSkill.style.display = "none";
+    this.dom.trailBookSep.style.display = "none";
+    this.dom.trailBook.style.display = "none";
     this.setView("skills");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
-  openContentView(skill) {
+  openShelfView(skill) {
     this.state.skill = skill.toLowerCase();
+    this.state.currentBook = null;
+    this.dom.shelfLevelBadge.textContent = this.state.level.toUpperCase();
+    this.dom.trailLevel.textContent = this.state.level.toUpperCase();
+    this.dom.trailSkillSep.style.display = "inline";
+    this.dom.trailSkill.style.display = "inline";
+    this.dom.trailSkill.textContent = this.capitalize(skill);
+    this.dom.trailSkill.disabled = true;
+    this.dom.trailBookSep.style.display = "none";
+    this.dom.trailBook.style.display = "none";
+    this.dom.breadcrumbTrail.style.display = "flex";
+    this.renderShelf();
+    this.dom.viewHome.style.display = "none";
+    this.dom.viewSkills.style.display = "none";
+    this.dom.viewContent.style.display = "none";
+    if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "block";
+    this.setNavActive("study");
+    this.setView("shelf");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  renderShelf() {
+    const books = this.booksFor(this.state.level, this.state.skill);
+    this.dom.shelfHeading.textContent =
+      this.state.level.toUpperCase() + " " + this.capitalize(this.state.skill) + " · " + this.t("books");
+    this.dom.shelfGrid.innerHTML = "";
+    books.forEach((book, i) => {
+      const btn = document.createElement("button");
+      btn.className = "book-card";
+      btn.type = "button";
+      btn.innerHTML =
+        '<span class="book-cover"><img src="' + this.esc(book.cover) + '" alt="' + this.esc(book.title) + '" loading="lazy" /></span>' +
+        '<span class="book-plank" aria-hidden="true"></span>' +
+        '<span class="book-title">' + this.esc(book.title) + "</span>" +
+        '<span class="book-sub">' + this.esc(book.subtitle) + "</span>";
+      btn.addEventListener("click", () => this.openContentView(this.state.skill, { book: books[i] }));
+      this.dom.shelfGrid.appendChild(btn);
+    });
+  },
+
+  openContentView(skill, opts) {
+    skill = skill.toLowerCase();
+    if (!opts || !opts.book) {
+      if (this.booksFor(this.state.level, skill).length) { this.openShelfView(skill); return; }
+    }
+    this.state.currentBook = (opts && opts.book) || null;
+    this.state.skill = skill;
     this.state.unitIndex = 0;
     this.state.sectionIndex = 0;
     this.state.grammarDayIndex = 0;
@@ -517,10 +601,21 @@ const APP = {
     this.dom.trailSkillSep.style.display = "inline";
     this.dom.trailSkill.style.display = "inline";
     this.dom.trailSkill.textContent = this.capitalize(skill);
+    this.dom.trailSkill.disabled = !this.state.currentBook;
+    if (this.state.currentBook) {
+      this.dom.trailBookSep.style.display = "inline";
+      this.dom.trailBook.style.display = "inline";
+      this.dom.trailBook.textContent = this.state.currentBook.title;
+    } else {
+      this.dom.trailBookSep.style.display = "none";
+      this.dom.trailBook.style.display = "none";
+    }
+    this.dom.breadcrumbTrail.style.display = "flex";
 
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "block";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     this.setNavActive("study");
     this.setView("content");
@@ -1252,8 +1347,8 @@ const APP = {
               <tbody>
                 ${k.vocab.map(v => `
                   <tr>
-                    <td class="kv-kanji">${this.esc(v.kanji || "")}</td>
-                    <td class="kv-kana">${this.esc(v.hiragana || "")}</td>
+                    <td class="kv-kanji${this.longClass(v.kanji, 6)}">${this.esc(v.kanji || "")}</td>
+                    <td class="kv-kana${this.longClass(v.hiragana, 8)}">${this.esc(v.hiragana || "")}</td>
                     <td class="kv-meaning">${this.esc(v.meaning || "")}</td>
                   </tr>
                 `).join("")}
@@ -1317,8 +1412,8 @@ const APP = {
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td class="col-no">${this.esc(item.no || "-")}</td>
-        <td class="col-main">${this.esc(item.kanji || "")}</td>
-        <td class="col-sub">${this.esc(item.hiragana || "")}</td>
+        <td class="col-main${this.longClass(item.kanji, 6)}">${this.esc(item.kanji || "")}</td>
+        <td class="col-sub${this.longClass(item.hiragana, 8)}">${this.esc(item.hiragana || "")}</td>
         <td class="col-meaning">${this.esc(item.meaning_burmese || "")}</td>
       `;
       this.dom.tableBody.appendChild(tr);
