@@ -1,0 +1,227 @@
+{
+  "chapter": 33,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第33課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "逃げます",
+          "hiragana": "にげます",
+          "meaning_burmese": "ထွက်ပြေးသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "触ります",
+          "hiragana": "さわります",
+          "meaning_burmese": "ထိကိုင်သည်"
+        },
+        {
+          "no": 3,
+          "kanji": "諦めます",
+          "hiragana": "あきらめます",
+          "meaning_burmese": "လက်လျှော့သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "投げます",
+          "hiragana": "なげます",
+          "meaning_burmese": "ပစ်ပေါက်သည်"
+        },
+        {
+          "no": 5,
+          "kanji": "守ります",
+          "hiragana": "まもります",
+          "meaning_burmese": "ထိန်းသိမ်းသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "あげます",
+          "hiragana": "あげます",
+          "meaning_burmese": "ပေးသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "さげます",
+          "hiragana": "さげます",
+          "meaning_burmese": "နှိမ့်သည်။ အောက်သို့ချသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "伝えます",
+          "hiragana": "つたえます",
+          "meaning_burmese": "တဆင့်ပြောကြားသည်"
+        },
+        {
+          "no": 9,
+          "kanji": "注意します",
+          "hiragana": "ちゅういします",
+          "meaning_burmese": "သတိပေးသည်"
+        },
+        {
+          "no": 10,
+          "kanji": "外します",
+          "hiragana": "はずします",
+          "meaning_burmese": "ဖြုတ်သည်"
+        },
+        {
+          "no": 11,
+          "kanji": "だめ",
+          "hiragana": "だめ",
+          "meaning_burmese": "မကောင်းသော။ မရသော"
+        },
+        {
+          "no": 12,
+          "kanji": "せき",
+          "hiragana": "せき",
+          "meaning_burmese": "ထိုင်ခုံ"
+        },
+        {
+          "no": 13,
+          "kanji": "ファイト",
+          "hiragana": "ふぁいと",
+          "meaning_burmese": "ကြိုးစားထား-"
+        },
+        {
+          "no": 14,
+          "kanji": "マーク",
+          "hiragana": "まーく",
+          "meaning_burmese": "အမှတ်အသား"
+        },
+        {
+          "no": 15,
+          "kanji": "ボール",
+          "hiragana": "ぼーる",
+          "meaning_burmese": "ဘောလုံး"
+        },
+        {
+          "no": 16,
+          "kanji": "洗濯機",
+          "hiragana": "せんたくき",
+          "meaning_burmese": "အဝတ်လျှော်စက်"
+        },
+        {
+          "no": 17,
+          "kanji": "～機",
+          "hiragana": "～き",
+          "meaning_burmese": "-စက်"
+        },
+        {
+          "no": 18,
+          "kanji": "規則",
+          "hiragana": "きそく",
+          "meaning_burmese": "စည်းမျဉ်း"
+        },
+        {
+          "no": 19,
+          "kanji": "使用禁止",
+          "hiragana": "しようきんし",
+          "meaning_burmese": "အသုံးမပြုရ"
+        },
+        {
+          "no": 20,
+          "kanji": "立ち入り禁止",
+          "hiragana": "たちいりきんし",
+          "meaning_burmese": "မဝင်ရ"
+        },
+        {
+          "no": 21,
+          "kanji": "入り口",
+          "hiragana": "いりぐち",
+          "meaning_burmese": "ဝင်ပေါက်"
+        },
+        {
+          "no": 22,
+          "kanji": "出口",
+          "hiragana": "でぐち",
+          "meaning_burmese": "ထွက်ပေါက်"
+        },
+        {
+          "no": 23,
+          "kanji": "非常口",
+          "hiragana": "ひじょうぐち",
+          "meaning_burmese": "အရေးပေါ်ထွက်ပေါက်"
+        },
+        {
+          "no": 24,
+          "kanji": "無料",
+          "hiragana": "むりょう",
+          "meaning_burmese": "အခမဲ့"
+        },
+        {
+          "no": 25,
+          "kanji": "本日休業",
+          "hiragana": "ほんじつきゅうぎょう",
+          "meaning_burmese": "ယနေ့ ပိတ်သည်"
+        },
+        {
+          "no": 26,
+          "kanji": "営業中",
+          "hiragana": "えいぎょうちゅう",
+          "meaning_burmese": "ဆိုင်ဖွင့်သည်။ အလုပ်ချိန်"
+        },
+        {
+          "no": 27,
+          "kanji": "使用中",
+          "hiragana": "しようちゅう",
+          "meaning_burmese": "အသုံးပြုနေသည်"
+        },
+        {
+          "no": 28,
+          "kanji": "～中",
+          "hiragana": "～ちゅう",
+          "meaning_burmese": "-ပြုလုပ်နေဆဲ"
+        },
+        {
+          "no": 29,
+          "kanji": "どういう",
+          "hiragana": "どういう",
+          "meaning_burmese": "ဘယ်လိုလဲဆိုရင်"
+        },
+        {
+          "no": 30,
+          "kanji": "もう～",
+          "hiragana": "もう～",
+          "meaning_burmese": "တော်ပြီ မ--နိုင်တော့ဘူး"
+        },
+        {
+          "no": 31,
+          "kanji": "あと",
+          "hiragana": "あと",
+          "meaning_burmese": "နောက်"
+        },
+        {
+          "no": 32,
+          "kanji": "駐車違反",
+          "hiragana": "ちゅうしゃいはん",
+          "meaning_burmese": "ရပ်ခွင့်မရှိသော နေရာတွင် ကားရပ်နားခြင်း"
+        },
+        {
+          "no": 33,
+          "kanji": "それやあ",
+          "hiragana": "それやあ",
+          "meaning_burmese": "အဲဒါကတော့"
+        },
+        {
+          "no": 34,
+          "kanji": "以内",
+          "hiragana": "いない",
+          "meaning_burmese": "အတွင်း"
+        },
+        {
+          "no": 35,
+          "kanji": "警察",
+          "hiragana": "けいさつ",
+          "meaning_burmese": "ရဲဌာန"
+        },
+        {
+          "no": 36,
+          "kanji": "罰金",
+          "hiragana": "ばっきん",
+          "meaning_burmese": "ဒဏ်ငွေ"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "chapter": 31,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第31課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "続けます",
+          "hiragana": "つづけます",
+          "meaning_burmese": "ဆက်လက်လုပ်ဆောင်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "見つけます",
+          "hiragana": "みつけます",
+          "meaning_burmese": "တွေ့သည်"
+        },
+        {
+          "no": 3,
+          "kanji": "取ります[休みを]",
+          "hiragana": "とります[やすみを]",
+          "meaning_burmese": "အနားယူသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "受けます[試験を]",
+          "hiragana": "うけます[しけんを]",
+          "meaning_burmese": "စာမေးပွဲဖြေသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "申し込みます",
+          "hiragana": "もうしこみます",
+          "meaning_burmese": "လျှောက်လွှာတင်သည်"
+        },
+        {
+          "no": 6,
+          "kanji": "休憩します",
+          "hiragana": "きゅうけいします",
+          "meaning_burmese": "အနားယူသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "連休",
+          "hiragana": "れんきゅう",
+          "meaning_burmese": "ပိတ်ရက်ရှည်"
+        },
+        {
+          "no": 8,
+          "kanji": "作文",
+          "hiragana": "さくぶん",
+          "meaning_burmese": "စာစီစာကုံး"
+        },
+        {
+          "no": 9,
+          "kanji": "発表",
+          "hiragana": "はっぴょう",
+          "meaning_burmese": "ကြေညာခြင်း၊"
+        },
+        {
+          "no": 10,
+          "kanji": "展覧会",
+          "hiragana": "てんらんかい",
+          "meaning_burmese": "ရှင်းလင်းတင်ပြခြင်း၊ ပြပွဲ"
+        },
+        {
+          "no": 11,
+          "kanji": "結婚式",
+          "hiragana": "けっこんしき",
+          "meaning_burmese": "မင်္ဂလာဆောင်အခမ်းအနား"
+        },
+        {
+          "no": 12,
+          "kanji": "お葬式",
+          "hiragana": "おそうしき",
+          "meaning_burmese": "အသုဘအခမ်းအနား"
+        },
+        {
+          "no": 13,
+          "kanji": "～式",
+          "hiragana": "～しき",
+          "meaning_burmese": "--အခမ်းအနား"
+        },
+        {
+          "no": 14,
+          "kanji": "本社",
+          "hiragana": "ほんしゃ",
+          "meaning_burmese": "ရုံးချုပ်"
+        },
+        {
+          "no": 15,
+          "kanji": "支店",
+          "hiragana": "してん",
+          "meaning_burmese": "ရုံးခွဲ"
+        },
+        {
+          "no": 16,
+          "kanji": "教会",
+          "hiragana": "きょうかい",
+          "meaning_burmese": "ခရစ်ယာန် ဘုရားကျောင်း"
+        },
+        {
+          "no": 17,
+          "kanji": "大学院",
+          "hiragana": "だいがくいん",
+          "meaning_burmese": "မာစတာတန်း၊ ဘွဲ့လွန်တန်း"
+        },
+        {
+          "no": 18,
+          "kanji": "動物園",
+          "hiragana": "どうぶつえん",
+          "meaning_burmese": "တိရစ္ဆာန်ရုံ"
+        },
+        {
+          "no": 19,
+          "kanji": "温泉",
+          "hiragana": "おんせん",
+          "meaning_burmese": "ရေပူစမ်း"
+        },
+        {
+          "no": 20,
+          "kanji": "帰り",
+          "hiragana": "かえり",
+          "meaning_burmese": "အပြန်"
+        },
+        {
+          "no": 21,
+          "kanji": "お子さん",
+          "hiragana": "おこさん",
+          "meaning_burmese": "ကလေး (တပါးသူ၏)"
+        },
+        {
+          "no": 22,
+          "kanji": "～号",
+          "hiragana": "～ごう",
+          "meaning_burmese": "နံပါတ် (မီးရထားတွဲများ၏နံပါတ်တွင် သုံးသည်)"
+        },
+        {
+          "no": 23,
+          "kanji": "～の ほう",
+          "hiragana": "～の ほう",
+          "meaning_burmese": "--ဘက်သို့"
+        },
+        {
+          "no": 24,
+          "kanji": "ずっと",
+          "hiragana": "ずっと",
+          "meaning_burmese": "တောက်လျှောက်"
+        },
+        {
+          "no": 25,
+          "kanji": "バリ",
+          "hiragana": "ばり",
+          "meaning_burmese": "Bali ကျွန်း (အင်ဒိုနီးရှားနိုင်ငံရှိကျွန်း)"
+        },
+        {
+          "no": 26,
+          "kanji": "ピカソ",
+          "hiragana": "ぴかそ",
+          "meaning_burmese": "Picasso (ကမ္ဘာကျော်ပန်းချီဆရာ)"
+        },
+        {
+          "no": 27,
+          "kanji": "のぞみ",
+          "hiragana": "のぞみ",
+          "meaning_burmese": "Nozomi (ကျည်ဆန်ရထား၏အမည်)"
+        },
+        {
+          "no": 28,
+          "kanji": "新神戸",
+          "hiragana": "しんこうべ",
+          "meaning_burmese": "Shinkobe, Hyogoခရိုင်မှ မြို့အမည်"
+        },
+        {
+          "no": 29,
+          "kanji": "残ります",
+          "hiragana": "のこります",
+          "meaning_burmese": "ကျန်ခဲ့တယ်"
+        },
+        {
+          "no": 30,
+          "kanji": "入学試験",
+          "hiragana": "にゅうがくしけん",
+          "meaning_burmese": "ဝင်ခွင့်စာမေးပွဲ"
+        },
+        {
+          "no": 31,
+          "kanji": "月に",
+          "hiragana": "つきに",
+          "meaning_burmese": "တစ်လကို--"
+        },
+        {
+          "no": 32,
+          "kanji": "村",
+          "hiragana": "むら",
+          "meaning_burmese": "ကျေးရွာ"
+        },
+        {
+          "no": 33,
+          "kanji": "卒業します",
+          "hiragana": "そつぎょうします",
+          "meaning_burmese": "ကျောင်းပြီးသည် (ဘွဲ့ရသည်)"
+        },
+        {
+          "no": 34,
+          "kanji": "映画館",
+          "hiragana": "えいがかん",
+          "meaning_burmese": "ရုပ်ရှင်ရုံ"
+        },
+        {
+          "no": 35,
+          "kanji": "嫌 [な]",
+          "hiragana": "いや [な]",
+          "meaning_burmese": "မကြိုက်သော၊ မနှစ်မြို့သော"
+        },
+        {
+          "no": 36,
+          "kanji": "空",
+          "hiragana": "から",
+          "meaning_burmese": "ကောင်းကင်"
+        },
+        {
+          "no": 37,
+          "kanji": "閉じます",
+          "hiragana": "とじます",
+          "meaning_burmese": "ပိတ်သည်"
+        },
+        {
+          "no": 38,
+          "kanji": "都会",
+          "hiragana": "とかい",
+          "meaning_burmese": "မြို့ပြ"
+        },
+        {
+          "no": 39,
+          "kanji": "子どもたち",
+          "hiragana": "こどもたち",
+          "meaning_burmese": "ကလေးများ"
+        },
+        {
+          "no": 40,
+          "kanji": "自由に",
+          "hiragana": "じゆうに",
+          "meaning_burmese": "လွတ်လပ်စွာ"
+        }
+      ]
+    }
+  ]
+}

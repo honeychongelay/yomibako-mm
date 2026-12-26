@@ -1,0 +1,305 @@
+{
+  "chapter": 26,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第26課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "見ます",
+          "hiragana": "みます",
+          "meaning_burmese": "ကြည့်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "診ます",
+          "hiragana": "みます",
+          "meaning_burmese": "ကြည့်သည်(လူနာကိုကြည့်သည်)"
+        },
+        {
+          "no": 3,
+          "kanji": "探します",
+          "hiragana": "さがします",
+          "meaning_burmese": "ရှာဖွေသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "捜します",
+          "hiragana": "さがします",
+          "meaning_burmese": "ရှာဖွေသည်(မှုခင်းနှင့်သက် ဆိုင်သော တရားခံအားရှာဖွေခြင်း၊ ပျောက်ဆုံးပစ္စည်းရှာဖွေခြင်း)"
+        },
+        {
+          "no": 5,
+          "kanji": "遅れます",
+          "hiragana": "おくれます",
+          "meaning_burmese": "နောက်ကျသည် (အချိန်)"
+        },
+        {
+          "no": 6,
+          "kanji": "間に合います",
+          "hiragana": "まにあいます",
+          "meaning_burmese": "အချိန်မီသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "やります",
+          "hiragana": "やります",
+          "meaning_burmese": "လုပ်ကိုင်သည်"
+        },
+        {
+          "no": 8,
+          "kanji": "拾います",
+          "hiragana": "ひろいます",
+          "meaning_burmese": "ကောက်ယူသည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "連絡します",
+          "hiragana": "れんらくします",
+          "meaning_burmese": "ဆက်သွယ်သည်"
+        },
+        {
+          "no": 10,
+          "kanji": "気分がいい",
+          "hiragana": "きぶんがいい",
+          "meaning_burmese": "စိတ်သာယာသော"
+        },
+        {
+          "no": 11,
+          "kanji": "気分が悪い",
+          "hiragana": "きぶんがわるい",
+          "meaning_burmese": "စိတ်မသာယာသော"
+        },
+        {
+          "no": 12,
+          "kanji": "運動会",
+          "hiragana": "うんどうかい",
+          "meaning_burmese": "အားကစားပွဲတော်"
+        },
+        {
+          "no": 13,
+          "kanji": "盆踊り",
+          "hiragana": "ぼんおどり",
+          "meaning_burmese": "Bon ပွဲတော်အက"
+        },
+        {
+          "no": 14,
+          "kanji": "フリーマーケット",
+          "hiragana": "ふりーまーけっと",
+          "meaning_burmese": "free market"
+        },
+        {
+          "no": 15,
+          "kanji": "場所",
+          "hiragana": "ばしょ",
+          "meaning_burmese": "နေရာ"
+        },
+        {
+          "no": 16,
+          "kanji": "ボランティア",
+          "hiragana": "ぼらんてぃあ",
+          "meaning_burmese": "ပရဟိတလုပ်ခြင်း။"
+        },
+        {
+          "no": 17,
+          "kanji": "財布",
+          "hiragana": "さいふ",
+          "meaning_burmese": "ပိုက်ဆံအိတ်"
+        },
+        {
+          "no": 18,
+          "kanji": "ごみ",
+          "hiragana": "ごみ",
+          "meaning_burmese": "အမှိုက်"
+        },
+        {
+          "no": 19,
+          "kanji": "国会議事堂",
+          "hiragana": "こっかいぎじどう",
+          "meaning_burmese": "လွှတ်တော်အဆောက်အဦး"
+        },
+        {
+          "no": 20,
+          "kanji": "平日",
+          "hiragana": "へいじつ",
+          "meaning_burmese": "week day"
+        },
+        {
+          "no": 21,
+          "kanji": "～弁",
+          "hiragana": "～べん",
+          "meaning_burmese": "--ဒေသစကား"
+        },
+        {
+          "no": 22,
+          "kanji": "今度",
+          "hiragana": "こんど",
+          "meaning_burmese": "နောက်တစ်ခေါက်"
+        },
+        {
+          "no": 23,
+          "kanji": "ずいぶん",
+          "hiragana": "ずいぶん",
+          "meaning_burmese": "အတော်အတန်"
+        },
+        {
+          "no": 24,
+          "kanji": "直接",
+          "hiragana": "ちょくせつ",
+          "meaning_burmese": "တိုက်ရိုက်"
+        },
+        {
+          "no": 25,
+          "kanji": "いつでも",
+          "hiragana": "いつでも",
+          "meaning_burmese": "ဘယ်အချိန်ဖြစ်ဖြစ်"
+        },
+        {
+          "no": 26,
+          "kanji": "どこでも",
+          "hiragana": "どこでも",
+          "meaning_burmese": "ဘယ်နေရာဖြစ်ဖြစ်"
+        },
+        {
+          "no": 27,
+          "kanji": "だれでも",
+          "hiragana": "だれでも",
+          "meaning_burmese": "ဘယ်သူဖြစ်ဖြစ်"
+        },
+        {
+          "no": 28,
+          "kanji": "何でも",
+          "hiragana": "なんでも",
+          "meaning_burmese": "ဘာဖြစ်ဖြစ်"
+        },
+        {
+          "no": 29,
+          "kanji": "こんな",
+          "hiragana": "こんな",
+          "meaning_burmese": "ဒါလောက်တောင်"
+        },
+        {
+          "no": 30,
+          "kanji": "そんな",
+          "hiragana": "そんな",
+          "meaning_burmese": "ဒီလောက်တောင်"
+        },
+        {
+          "no": 31,
+          "kanji": "あんな",
+          "hiragana": "あんな",
+          "meaning_burmese": "အဲဒီလောက်တောင်"
+        },
+        {
+          "no": 32,
+          "kanji": "エドヤストア",
+          "hiragana": "えどやすとあ",
+          "meaning_burmese": "Edo စတိုးဆိုင်"
+        },
+        {
+          "no": 33,
+          "kanji": "片付きます",
+          "hiragana": "かたづきます",
+          "meaning_burmese": "သေသပ်စွာသိမ်းဆည်းသည်"
+        },
+        {
+          "no": 34,
+          "kanji": "出します[ごみを～]",
+          "hiragana": "だします[ごみを～]",
+          "meaning_burmese": "အမှိုက်ပစ်သည်။"
+        },
+        {
+          "no": 35,
+          "kanji": "燃える ごみ",
+          "hiragana": "もえる ごみ",
+          "meaning_burmese": "မီးလောင်ကျွမ်းနိုင်သောအမှိုက်"
+        },
+        {
+          "no": 36,
+          "kanji": "置き場",
+          "hiragana": "おきば",
+          "meaning_burmese": "ထားတဲ့နေရာ"
+        },
+        {
+          "no": 37,
+          "kanji": "横",
+          "hiragana": "よこ",
+          "meaning_burmese": "ဘေးမှာ"
+        },
+        {
+          "no": 38,
+          "kanji": "瓶",
+          "hiragana": "びん",
+          "meaning_burmese": "ပုလင်း"
+        },
+        {
+          "no": 39,
+          "kanji": "缶",
+          "hiragana": "かん",
+          "meaning_burmese": "ဗူး"
+        },
+        {
+          "no": 40,
+          "kanji": "ガス",
+          "hiragana": "がす",
+          "meaning_burmese": "Gas"
+        },
+        {
+          "no": 41,
+          "kanji": "～会社",
+          "hiragana": "～かいしゃ",
+          "meaning_burmese": "--ကုမ္ပဏီ"
+        },
+        {
+          "no": 42,
+          "kanji": "宇宙",
+          "hiragana": "うちゅう",
+          "meaning_burmese": "အာကာသ"
+        },
+        {
+          "no": 43,
+          "kanji": "～様",
+          "hiragana": "～さま",
+          "meaning_burmese": "Mr. , Mrs."
+        },
+        {
+          "no": 44,
+          "kanji": "宇宙船",
+          "hiragana": "うちゅうせん",
+          "meaning_burmese": "အာကာသယာဉ်"
+        },
+        {
+          "no": 45,
+          "kanji": "怖い",
+          "hiragana": "こわい",
+          "meaning_burmese": "ကြောက်သော"
+        },
+        {
+          "no": 46,
+          "kanji": "宇宙ステーション",
+          "hiragana": "うちゅうすてーしょん",
+          "meaning_burmese": "အာကာသဌာန"
+        },
+        {
+          "no": 47,
+          "kanji": "違います",
+          "hiragana": "ちがいます",
+          "meaning_burmese": "မတူသော။ မဟုတ်ဘူး"
+        },
+        {
+          "no": 48,
+          "kanji": "宇宙飛行士",
+          "hiragana": "うちゅうひこうし",
+          "meaning_burmese": "အာကာသ ယာဉ်မှူး"
+        },
+        {
+          "no": 49,
+          "kanji": "星出彰彦",
+          "hiragana": "ほしであきひこ",
+          "meaning_burmese": "Mr. Akihiko Hoshide (ဂျပန်လူမျိုးအာကာသယာဉ်မှူး)"
+        }
+      ]
+    }
+  ]
+}

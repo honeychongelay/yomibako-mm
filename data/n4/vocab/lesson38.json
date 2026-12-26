@@ -1,0 +1,203 @@
+{
+  "chapter": 38,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第38課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "育てます",
+          "hiragana": "そだてます",
+          "meaning_burmese": "ပြုစုပျိုးထောင်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "運びます",
+          "hiragana": "はこびます",
+          "meaning_burmese": "သယ်ဆောင်သည်"
+        },
+        {
+          "no": 3,
+          "kanji": "亡くなります",
+          "hiragana": "なくなります",
+          "meaning_burmese": "သေဆုံးသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "入院します",
+          "hiragana": "にゅういんします",
+          "meaning_burmese": "ဆေးရုံတက်သည်"
+        },
+        {
+          "no": 5,
+          "kanji": "退院します",
+          "hiragana": "たいいんします",
+          "meaning_burmese": "ဆေးရုံဆင်းသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "入れます",
+          "hiragana": "いれます",
+          "meaning_burmese": "ထည့်သည်"
+        },
+        {
+          "no": 7,
+          "kanji": "切ります",
+          "hiragana": "きります",
+          "meaning_burmese": "ဖြတ်သည်"
+        },
+        {
+          "no": 8,
+          "kanji": "かけます",
+          "hiragana": "かけます",
+          "meaning_burmese": "သော့ခတ်သည်"
+        },
+        {
+          "no": 9,
+          "kanji": "気持ちがいい",
+          "hiragana": "きもちがいい",
+          "meaning_burmese": "စိတ်ကြည်နူးစရာကောင်းသော"
+        },
+        {
+          "no": 10,
+          "kanji": "気持ちが悪い",
+          "hiragana": "きもちがわるい",
+          "meaning_burmese": "စိတ်မအီမသာဖြစ်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "大きな",
+          "hiragana": "おおきな",
+          "meaning_burmese": "ကြီးမားသော"
+        },
+        {
+          "no": 12,
+          "kanji": "小さな",
+          "hiragana": "ちいさな",
+          "meaning_burmese": "သေးငယ်သော"
+        },
+        {
+          "no": 13,
+          "kanji": "赤ちゃん",
+          "hiragana": "あかちゃん",
+          "meaning_burmese": "ကလေးမွေးကင်းစ"
+        },
+        {
+          "no": 14,
+          "kanji": "小学校",
+          "hiragana": "しょうがっこう",
+          "meaning_burmese": "မူလတန်းကျောင်း"
+        },
+        {
+          "no": 15,
+          "kanji": "中学校",
+          "hiragana": "ちゅうがっこう",
+          "meaning_burmese": "အလယ်တန်းကျောင်း"
+        },
+        {
+          "no": 16,
+          "kanji": "駅前",
+          "hiragana": "えきまえ",
+          "meaning_burmese": "ဘူတာရုံရှေ့"
+        },
+        {
+          "no": 17,
+          "kanji": "海岸",
+          "hiragana": "かいがん",
+          "meaning_burmese": "ပင်လယ်ကမ်းရိုးတန်း"
+        },
+        {
+          "no": 18,
+          "kanji": "うそ",
+          "hiragana": "うそ",
+          "meaning_burmese": "မုသားစကား။ လိမ်လည်ပြောဆိုခြင်း"
+        },
+        {
+          "no": 19,
+          "kanji": "書類",
+          "hiragana": "しょるい",
+          "meaning_burmese": "စာရွက်စာတမ်း"
+        },
+        {
+          "no": 20,
+          "kanji": "電源",
+          "hiragana": "でんげん",
+          "meaning_burmese": "မီးပါဝါ"
+        },
+        {
+          "no": 21,
+          "kanji": "～製",
+          "hiragana": "～せい",
+          "meaning_burmese": "--နိုင်ငံလုပ်"
+        },
+        {
+          "no": 22,
+          "kanji": "日本製",
+          "hiragana": "にほんせい",
+          "meaning_burmese": "ဂျပန်နိုင်ငံလုပ်"
+        },
+        {
+          "no": 23,
+          "kanji": "あ、いけない",
+          "hiragana": "あ、いけない",
+          "meaning_burmese": "ဟာ မဖြစ်တော့ဘူး"
+        },
+        {
+          "no": 24,
+          "kanji": "お先に失礼します",
+          "hiragana": "おさきにしつれいします",
+          "meaning_burmese": "အရင်သွားခွင့်ပြုပါ"
+        },
+        {
+          "no": 25,
+          "kanji": "回覧",
+          "hiragana": "かいらん",
+          "meaning_burmese": "အသိပေးစာစောင်။ (ဝန်ထမ်းများအားလုံးအား အသိပေးသော အကြောင်းအရာများကို ရေးထားသော စာရွက်ဖြစ်ပြီး ကြည့်ပြီးသော သူကမိမိ၏တံဆိပ်တုံးကို နှိပ်ရသော စာရွက် (သို့)စာစောင်"
+        },
+        {
+          "no": 26,
+          "kanji": "研究室",
+          "hiragana": "けんきゅうしつ",
+          "meaning_burmese": "သုတေသနအခန်း။ တက္ကသိုလ်မှ ဆရာ၏အခန်း"
+        },
+        {
+          "no": 27,
+          "kanji": "きちんと",
+          "hiragana": "きちんと",
+          "meaning_burmese": "သေချာစွာ။ ကျကျနန။"
+        },
+        {
+          "no": 28,
+          "kanji": "整理します",
+          "hiragana": "せいりします",
+          "meaning_burmese": "သေသေသပ်သပ်၊ အစီအစဉ်တကျထားရှိသည်။"
+        },
+        {
+          "no": 29,
+          "kanji": "～という本",
+          "hiragana": "～というほん",
+          "meaning_burmese": "--လို့ခေါ်တဲ့စာအုပ်"
+        },
+        {
+          "no": 30,
+          "kanji": "～冊",
+          "hiragana": "～さつ",
+          "meaning_burmese": "--အုပ်"
+        },
+        {
+          "no": 31,
+          "kanji": "はんこ",
+          "hiragana": "はんこ",
+          "meaning_burmese": "တံဆိပ်တုံး"
+        },
+        {
+          "no": 32,
+          "kanji": "押します",
+          "hiragana": "おします",
+          "meaning_burmese": "တံဆိပ်တုံးနှိပ်သည်"
+        }
+      ]
+    }
+  ]
+}

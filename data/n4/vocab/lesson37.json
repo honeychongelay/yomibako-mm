@@ -1,0 +1,239 @@
+{
+  "chapter": 37,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第37課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "ほめます",
+          "hiragana": "ほめます",
+          "meaning_burmese": "ချီးမွမ်းသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "しかります",
+          "hiragana": "しかります",
+          "meaning_burmese": "ဆူပူသည်။ ကြိမ်းမောင်းသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "誘います",
+          "hiragana": "さそいます",
+          "meaning_burmese": "ဖိတ်ခေါ်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "起こします",
+          "hiragana": "おこします",
+          "meaning_burmese": "နိုးသည်။ နိုးထစေသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "招待します",
+          "hiragana": "しょうたいします",
+          "meaning_burmese": "ဖိတ်ကြားသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "頼みます",
+          "hiragana": "たのみます",
+          "meaning_burmese": "တောင်းဆိုသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "注意します",
+          "hiragana": "ちゅういします",
+          "meaning_burmese": "ဂရုပြုသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "取ります",
+          "hiragana": "とります",
+          "meaning_burmese": "ယူသည်"
+        },
+        {
+          "no": 9,
+          "kanji": "踏みます",
+          "hiragana": "ふみます",
+          "meaning_burmese": "နင်းသည်"
+        },
+        {
+          "no": 10,
+          "kanji": "壊します",
+          "hiragana": "こわします",
+          "meaning_burmese": "ဖျက်ဆီးသည်"
+        },
+        {
+          "no": 11,
+          "kanji": "汚します",
+          "hiragana": "よごします",
+          "meaning_burmese": "ညစ်ပေစေသည်"
+        },
+        {
+          "no": 12,
+          "kanji": "行います",
+          "hiragana": "おこないます",
+          "meaning_burmese": "ကျင်းပသည်"
+        },
+        {
+          "no": 13,
+          "kanji": "輸出します",
+          "hiragana": "ゆしゅつします",
+          "meaning_burmese": "နိုင်ငံခြားသို့ပို့သည်"
+        },
+        {
+          "no": 14,
+          "kanji": "輸入します",
+          "hiragana": "ゆにゅうします",
+          "meaning_burmese": "နိုင်ငံခြားမှ သွင်းသည်"
+        },
+        {
+          "no": 15,
+          "kanji": "翻訳します",
+          "hiragana": "ほんやくします",
+          "meaning_burmese": "ဘာသာပြန်သည်"
+        },
+        {
+          "no": 16,
+          "kanji": "発明します",
+          "hiragana": "はつめいします",
+          "meaning_burmese": "တီထွင်သည်"
+        },
+        {
+          "no": 17,
+          "kanji": "発見します",
+          "hiragana": "はっけんします",
+          "meaning_burmese": "တွေ့ရှိသည်"
+        },
+        {
+          "no": 18,
+          "kanji": "設計します",
+          "hiragana": "せっけいします",
+          "meaning_burmese": "ဒီဇိုင်းဆွဲသည်"
+        },
+        {
+          "no": 19,
+          "kanji": "米",
+          "hiragana": "べい",
+          "meaning_burmese": "ဆန်"
+        },
+        {
+          "no": 20,
+          "kanji": "麦",
+          "hiragana": "むぎ",
+          "meaning_burmese": "ဂျုံ"
+        },
+        {
+          "no": 21,
+          "kanji": "石油",
+          "hiragana": "せきゆ",
+          "meaning_burmese": "ရေနံ"
+        },
+        {
+          "no": 22,
+          "kanji": "原料",
+          "hiragana": "げんりょう",
+          "meaning_burmese": "ကုန်ကြမ်း"
+        },
+        {
+          "no": 23,
+          "kanji": "デート",
+          "hiragana": "でーと",
+          "meaning_burmese": "ချစ်သူနှစ်ယောက်တွေ့ဆုံသည်"
+        },
+        {
+          "no": 24,
+          "kanji": "泥棒",
+          "hiragana": "どろぼう",
+          "meaning_burmese": "သူခိုး"
+        },
+        {
+          "no": 25,
+          "kanji": "警官",
+          "hiragana": "けいかん",
+          "meaning_burmese": "ရဲ"
+        },
+        {
+          "no": 26,
+          "kanji": "建築家",
+          "hiragana": "けんちくか",
+          "meaning_burmese": "ဆောက်လုပ်ရေးပညာရှင်"
+        },
+        {
+          "no": 27,
+          "kanji": "科学者",
+          "hiragana": "かがくしゃ",
+          "meaning_burmese": "သိပ္ပံပညာရှင်"
+        },
+        {
+          "no": 28,
+          "kanji": "マンガ",
+          "hiragana": "まんが",
+          "meaning_burmese": "ကာတွန်း"
+        },
+        {
+          "no": 29,
+          "kanji": "世界中",
+          "hiragana": "せかいじゅう",
+          "meaning_burmese": "နိုင်ငံတစ်ဝန်း"
+        },
+        {
+          "no": 30,
+          "kanji": "～中",
+          "hiragana": "～ちゅう",
+          "meaning_burmese": "-တစ်ဝန်း"
+        },
+        {
+          "no": 31,
+          "kanji": "によって",
+          "hiragana": "によって",
+          "meaning_burmese": "-နှင့်လိုက်ပြီး"
+        },
+        {
+          "no": 32,
+          "kanji": "よかったですね",
+          "hiragana": "よかったですね",
+          "meaning_burmese": "ကောင်းလိုက်တာနော်။ တော်သေးတာပေါ့"
+        },
+        {
+          "no": 33,
+          "kanji": "埋め立てます",
+          "hiragana": "うめたてます",
+          "meaning_burmese": "မြေဖို့သည်။ (ပင်လယ်၊ မြစ်၊ ချောင်းများကို မြေဖို့ခြင်း)"
+        },
+        {
+          "no": 34,
+          "kanji": "技術",
+          "hiragana": "ぎじゅつ",
+          "meaning_burmese": "နည်းပညာ"
+        },
+        {
+          "no": 35,
+          "kanji": "土地",
+          "hiragana": "とち",
+          "meaning_burmese": "မြေ။ ခြံ"
+        },
+        {
+          "no": 36,
+          "kanji": "騒音",
+          "hiragana": "そうおん",
+          "meaning_burmese": "ဆူညံသံ"
+        },
+        {
+          "no": 37,
+          "kanji": "利用します",
+          "hiragana": "りようします",
+          "meaning_burmese": "အသုံးပြုသည်"
+        },
+        {
+          "no": 38,
+          "kanji": "アクセス",
+          "hiragana": "あくせす",
+          "meaning_burmese": "လမ်းပန်းဆက်သွယ်ရေး"
+        }
+      ]
+    }
+  ]
+}

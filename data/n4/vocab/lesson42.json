@@ -1,0 +1,227 @@
+{
+  "chapter": 42,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第42課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "包みます",
+          "hiragana": "つつみます",
+          "meaning_burmese": "ထုပ်ပိုးသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "沸かします",
+          "hiragana": "わかします",
+          "meaning_burmese": "ရေနွေးဆူပွက်သည်"
+        },
+        {
+          "no": 3,
+          "kanji": "混ぜます",
+          "hiragana": "まぜます",
+          "meaning_burmese": "ရောနှောသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "計算します",
+          "hiragana": "けいさんします",
+          "meaning_burmese": "တွက်ချက်သည်"
+        },
+        {
+          "no": 5,
+          "kanji": "暑い",
+          "hiragana": "あつい",
+          "meaning_burmese": "ပူသော၊ အိုက်သော"
+        },
+        {
+          "no": 6,
+          "kanji": "薄い",
+          "hiragana": "うすい",
+          "meaning_burmese": "ပါးလွှာသော"
+        },
+        {
+          "no": 7,
+          "kanji": "弁護士",
+          "hiragana": "べんごし",
+          "meaning_burmese": "ရှေ့နေ"
+        },
+        {
+          "no": 8,
+          "kanji": "音楽家",
+          "hiragana": "おんがくか",
+          "meaning_burmese": "ဂီတပညာရှင်"
+        },
+        {
+          "no": 9,
+          "kanji": "子供たち",
+          "hiragana": "こどもたち",
+          "meaning_burmese": "ကလေးတွေ"
+        },
+        {
+          "no": 10,
+          "kanji": "二人",
+          "hiragana": "ふたり",
+          "meaning_burmese": "နှစ်ယောက်"
+        },
+        {
+          "no": 11,
+          "kanji": "教育",
+          "hiragana": "きょういく",
+          "meaning_burmese": "ပညာရေး"
+        },
+        {
+          "no": 12,
+          "kanji": "歴史",
+          "hiragana": "れきし",
+          "meaning_burmese": "သမိုင်း"
+        },
+        {
+          "no": 13,
+          "kanji": "文化",
+          "hiragana": "ぶんか",
+          "meaning_burmese": "ယဉ်ကျေးမှု"
+        },
+        {
+          "no": 14,
+          "kanji": "社会",
+          "hiragana": "しゃかい",
+          "meaning_burmese": "လူဘဝပတ်ဝန်းကျင်"
+        },
+        {
+          "no": 15,
+          "kanji": "法律",
+          "hiragana": "ほうりつ",
+          "meaning_burmese": "ဥပဒေ"
+        },
+        {
+          "no": 16,
+          "kanji": "戦争",
+          "hiragana": "せんそう",
+          "meaning_burmese": "စစ်ပွဲ"
+        },
+        {
+          "no": 17,
+          "kanji": "平和",
+          "hiragana": "へいわ",
+          "meaning_burmese": "ငြိမ်းချမ်းရေး"
+        },
+        {
+          "no": 18,
+          "kanji": "目的",
+          "hiragana": "もくてき",
+          "meaning_burmese": "ရည်ရွယ်ချက်"
+        },
+        {
+          "no": 19,
+          "kanji": "安全",
+          "hiragana": "あんぜん",
+          "meaning_burmese": "စိတ်ချလုံခြုံသော"
+        },
+        {
+          "no": 20,
+          "kanji": "論文",
+          "hiragana": "ろんぶん",
+          "meaning_burmese": "စာတမ်းပြုစုခြင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "関係",
+          "hiragana": "かんけい",
+          "meaning_burmese": "ပတ်သက်မှု"
+        },
+        {
+          "no": 22,
+          "kanji": "ミキサー",
+          "hiragana": "みきさー",
+          "meaning_burmese": "မွှေစက်"
+        },
+        {
+          "no": 23,
+          "kanji": "やかん",
+          "hiragana": "やかん",
+          "meaning_burmese": "ရေနွေးခရား"
+        },
+        {
+          "no": 24,
+          "kanji": "栓抜き",
+          "hiragana": "せんぬき",
+          "meaning_burmese": "ပုလင်းအဖုံးဖွင့်တံ"
+        },
+        {
+          "no": 25,
+          "kanji": "缶切り",
+          "hiragana": "かんきり",
+          "meaning_burmese": "သံဗူးဖောက်တံ"
+        },
+        {
+          "no": 26,
+          "kanji": "缶詰",
+          "hiragana": "かんづめ",
+          "meaning_burmese": "စည်သွတ်ဗူး"
+        },
+        {
+          "no": 27,
+          "kanji": "風呂敷",
+          "hiragana": "ふろしき",
+          "meaning_burmese": "ထမင်းဗူးကို ထုပ်ပိုးသော ပိတ်စ"
+        },
+        {
+          "no": 28,
+          "kanji": "そろばん",
+          "hiragana": "そろばん",
+          "meaning_burmese": "ဂျပန်ပေသီး (ဂဏန်းသင်္ချာတွက်ရာတွင် သုံးသည်)"
+        },
+        {
+          "no": 29,
+          "kanji": "体温計",
+          "hiragana": "たいおんけい",
+          "meaning_burmese": "ကိုယ်အပူချိန်တိုင်း ကိရိယာ"
+        },
+        {
+          "no": 30,
+          "kanji": "材料",
+          "hiragana": "ざいりょう",
+          "meaning_burmese": "ကုန်ကြမ်းပစ္စည်း"
+        },
+        {
+          "no": 31,
+          "kanji": "石",
+          "hiragana": "いし",
+          "meaning_burmese": "ကျောက်"
+        },
+        {
+          "no": 32,
+          "kanji": "ピラミッド",
+          "hiragana": "ぴらみっど",
+          "meaning_burmese": "ပီရမစ်"
+        },
+        {
+          "no": 33,
+          "kanji": "データ",
+          "hiragana": "でーた",
+          "meaning_burmese": "အချက်အလက်များ"
+        },
+        {
+          "no": 34,
+          "kanji": "ファイル",
+          "hiragana": "ふぁいる",
+          "meaning_burmese": "ဖိုင်"
+        },
+        {
+          "no": 35,
+          "kanji": "ある",
+          "hiragana": "ある",
+          "meaning_burmese": "ရှိသည်"
+        },
+        {
+          "no": 36,
+          "kanji": "一生懸命",
+          "hiragana": "いっしょうけんめい",
+          "meaning_burmese": "ကြိုးစားပမ်းစား"
+        }
+      ]
+    }
+  ]
+}

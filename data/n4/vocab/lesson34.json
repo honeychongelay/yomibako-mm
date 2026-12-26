@@ -1,0 +1,233 @@
+{
+  "chapter": 34,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第34課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "磨きます",
+          "hiragana": "みがきます",
+          "meaning_burmese": "ပြောင်လက်လာအောင် ပွတ်တိုက်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "組み立てます",
+          "hiragana": "くみたてます",
+          "meaning_burmese": "တပ်ဆင်သည်"
+        },
+        {
+          "no": 3,
+          "kanji": "降ります",
+          "hiragana": "おります",
+          "meaning_burmese": "ဆင်းသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "気が付きます",
+          "hiragana": "きがつきます",
+          "meaning_burmese": "သတိရသည် (မေ့လျော့နေသော အရာကို)"
+        },
+        {
+          "no": 5,
+          "kanji": "付けます",
+          "hiragana": "つけます",
+          "meaning_burmese": "ကပ်သည်။ အရသာ တစ်ခုခုကို ထည့်သည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "見つかります",
+          "hiragana": "みつかります",
+          "meaning_burmese": "ရှာဖွေတွေ့သည်"
+        },
+        {
+          "no": 7,
+          "kanji": "～します",
+          "hiragana": "～します",
+          "meaning_burmese": "--လုပ်သည်"
+        },
+        {
+          "no": 8,
+          "kanji": "質問します",
+          "hiragana": "しつもんします",
+          "meaning_burmese": "မေးခွန်းမေးသည်"
+        },
+        {
+          "no": 9,
+          "kanji": "細い",
+          "hiragana": "ほそい",
+          "meaning_burmese": "သေးသွယ်သော"
+        },
+        {
+          "no": 10,
+          "kanji": "太い",
+          "hiragana": "ふとい",
+          "meaning_burmese": "တုတ်ခိုင်သော၊ ဝသော"
+        },
+        {
+          "no": 11,
+          "kanji": "盆踊り",
+          "hiragana": "ぼんおどり",
+          "meaning_burmese": "ဂျပန် ဘွန်းအက"
+        },
+        {
+          "no": 12,
+          "kanji": "スポーツクラブ",
+          "hiragana": "すぽーつくらぶ",
+          "meaning_burmese": "အားကစား ကလပ်"
+        },
+        {
+          "no": 13,
+          "kanji": "家具",
+          "hiragana": "かぐ",
+          "meaning_burmese": "အိမ်ထောင် ပရိဘောဂ"
+        },
+        {
+          "no": 14,
+          "kanji": "キー",
+          "hiragana": "きー",
+          "meaning_burmese": "သော့"
+        },
+        {
+          "no": 15,
+          "kanji": "シートベルト",
+          "hiragana": "しーとべると",
+          "meaning_burmese": "ထိုင်ခုံခါးပတ်"
+        },
+        {
+          "no": 16,
+          "kanji": "説明書",
+          "hiragana": "せつめいしょ",
+          "meaning_burmese": "ရှင်းလင်းညွှန်ကြားစာ"
+        },
+        {
+          "no": 17,
+          "kanji": "図",
+          "hiragana": "ず",
+          "meaning_burmese": "ပုံ"
+        },
+        {
+          "no": 18,
+          "kanji": "線",
+          "hiragana": "せん",
+          "meaning_burmese": "မျဉ်းကြောင်း"
+        },
+        {
+          "no": 19,
+          "kanji": "矢印",
+          "hiragana": "やじるし",
+          "meaning_burmese": "မြှား"
+        },
+        {
+          "no": 20,
+          "kanji": "黒",
+          "hiragana": "くろ",
+          "meaning_burmese": "အနက်"
+        },
+        {
+          "no": 21,
+          "kanji": "白",
+          "hiragana": "しろ",
+          "meaning_burmese": "အဖြူ"
+        },
+        {
+          "no": 22,
+          "kanji": "赤",
+          "hiragana": "あか",
+          "meaning_burmese": "အနီ"
+        },
+        {
+          "no": 23,
+          "kanji": "青",
+          "hiragana": "あお",
+          "meaning_burmese": "အပြာ"
+        },
+        {
+          "no": 24,
+          "kanji": "紺",
+          "hiragana": "こん",
+          "meaning_burmese": "နက်ပြာ"
+        },
+        {
+          "no": 25,
+          "kanji": "黄色",
+          "hiragana": "きいろ",
+          "meaning_burmese": "အဝါရောင်"
+        },
+        {
+          "no": 26,
+          "kanji": "茶色",
+          "hiragana": "ちゃいろ",
+          "meaning_burmese": "အညိုရောင်"
+        },
+        {
+          "no": 27,
+          "kanji": "醤油",
+          "hiragana": "しょうゆ",
+          "meaning_burmese": "ဂျပန်ပဲငံပြာရည် shouyu"
+        },
+        {
+          "no": 28,
+          "kanji": "ソース",
+          "hiragana": "そーす",
+          "meaning_burmese": "Sauce"
+        },
+        {
+          "no": 29,
+          "kanji": "～か ～",
+          "hiragana": "～か ～",
+          "meaning_burmese": "-သို့မဟုတ်/ ဒါမှမဟုတ် --"
+        },
+        {
+          "no": 30,
+          "kanji": "夕べ",
+          "hiragana": "ゆうべ",
+          "meaning_burmese": "ညနေခင်း"
+        },
+        {
+          "no": 31,
+          "kanji": "先",
+          "hiragana": "さき",
+          "meaning_burmese": "အရင်"
+        },
+        {
+          "no": 32,
+          "kanji": "茶道",
+          "hiragana": "さどう",
+          "meaning_burmese": "ဂျပန် ရေနွေးထည့် အနုပညာ"
+        },
+        {
+          "no": 33,
+          "kanji": "お茶をたてます",
+          "hiragana": "おちゃをたてます",
+          "meaning_burmese": "ရေနွေးထည့်ရန် ပြင်ဆင်သည်"
+        },
+        {
+          "no": 34,
+          "kanji": "先に",
+          "hiragana": "さきに",
+          "meaning_burmese": "အရင်"
+        },
+        {
+          "no": 35,
+          "kanji": "載せます",
+          "hiragana": "のせます",
+          "meaning_burmese": "တင်သည်"
+        },
+        {
+          "no": 36,
+          "kanji": "これでいいですか",
+          "hiragana": "これでいいですか",
+          "meaning_burmese": "ဒါနဲ့ရလား"
+        },
+        {
+          "no": 37,
+          "kanji": "苦い",
+          "hiragana": "にがい",
+          "meaning_burmese": "ခါးသော"
+        }
+      ]
+    }
+  ]
+}

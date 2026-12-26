@@ -1,0 +1,209 @@
+{
+  "chapter": 44,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第44課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "泣きます",
+          "hiragana": "なきます",
+          "meaning_burmese": "ငိုတယ်"
+        },
+        {
+          "no": 2,
+          "kanji": "笑います",
+          "hiragana": "わらいます",
+          "meaning_burmese": "ရယ်တယ်"
+        },
+        {
+          "no": 3,
+          "kanji": "乾きます",
+          "hiragana": "かわきます",
+          "meaning_burmese": "ခြောက်သွေ့တယ်"
+        },
+        {
+          "no": 4,
+          "kanji": "濡れます",
+          "hiragana": "ぬれます",
+          "meaning_burmese": "ရွှဲစိုတယ်"
+        },
+        {
+          "no": 5,
+          "kanji": "滑ります",
+          "hiragana": "すべります",
+          "meaning_burmese": "ချော်လဲတယ်"
+        },
+        {
+          "no": 6,
+          "kanji": "おきます",
+          "hiragana": "おきます",
+          "meaning_burmese": "ဖြစ်ပေါ်တယ်။ (ယာဉ်တိုက်မှုဖြစ်တယ်)"
+        },
+        {
+          "no": 7,
+          "kanji": "調節します",
+          "hiragana": "ちょうせつします",
+          "meaning_burmese": "ထိန်းညှိတယ်"
+        },
+        {
+          "no": 8,
+          "kanji": "安全",
+          "hiragana": "あんぜん",
+          "meaning_burmese": "စိတ်ချရတယ်"
+        },
+        {
+          "no": 9,
+          "kanji": "丁寧",
+          "hiragana": "ていねい",
+          "meaning_burmese": "သေသပ်သော၊ ညင်သာသော၊ ယဉ်ကျေးသော"
+        },
+        {
+          "no": 10,
+          "kanji": "細かい",
+          "hiragana": "こまかい",
+          "meaning_burmese": "အသေးစိတ်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "濃い",
+          "hiragana": "こい",
+          "meaning_burmese": "အရသာလေးသော"
+        },
+        {
+          "no": 12,
+          "kanji": "薄い",
+          "hiragana": "うすい",
+          "meaning_burmese": "အရသာပေါ့သော"
+        },
+        {
+          "no": 13,
+          "kanji": "空気",
+          "hiragana": "くうき",
+          "meaning_burmese": "လေထု"
+        },
+        {
+          "no": 14,
+          "kanji": "涙",
+          "hiragana": "なみだ",
+          "meaning_burmese": "မျက်ရည်"
+        },
+        {
+          "no": 15,
+          "kanji": "和食",
+          "hiragana": "わしょく",
+          "meaning_burmese": "ဂျပန်အစားအစာ"
+        },
+        {
+          "no": 16,
+          "kanji": "洋食",
+          "hiragana": "ようしょく",
+          "meaning_burmese": "အနောက်တိုင်းအစားအစာ"
+        },
+        {
+          "no": 17,
+          "kanji": "おかず",
+          "hiragana": "おかず",
+          "meaning_burmese": "ဟင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "量",
+          "hiragana": "りょう",
+          "meaning_burmese": "ပမာဏ"
+        },
+        {
+          "no": 19,
+          "kanji": "倍",
+          "hiragana": "ばい",
+          "meaning_burmese": "၂ဆ"
+        },
+        {
+          "no": 20,
+          "kanji": "半分",
+          "hiragana": "はんぶん",
+          "meaning_burmese": "တစ်ဝက်"
+        },
+        {
+          "no": 21,
+          "kanji": "シングル",
+          "hiragana": "しんぐる",
+          "meaning_burmese": "တစ်ယောက်ခန်း"
+        },
+        {
+          "no": 22,
+          "kanji": "ツイン",
+          "hiragana": "ついん",
+          "meaning_burmese": "နှစ်ယောက်ခန်း"
+        },
+        {
+          "no": 23,
+          "kanji": "タンス",
+          "hiragana": "たんす",
+          "meaning_burmese": "အဝတ်ဗီရို"
+        },
+        {
+          "no": 24,
+          "kanji": "洗濯物",
+          "hiragana": "せんたくもの",
+          "meaning_burmese": "လျှော်ရမည့်အဝတ်"
+        },
+        {
+          "no": 25,
+          "kanji": "理由",
+          "hiragana": "りゆう",
+          "meaning_burmese": "အကြောင်းအရာ"
+        },
+        {
+          "no": 26,
+          "kanji": "どうなさいますか",
+          "hiragana": "どうなさいますか",
+          "meaning_burmese": "ဘယ်လိုလုပ်ချင်ပါသလဲ"
+        },
+        {
+          "no": 27,
+          "kanji": "カット",
+          "hiragana": "かっと",
+          "meaning_burmese": "ဆံပင်ညှပ်တယ်"
+        },
+        {
+          "no": 28,
+          "kanji": "シャンプー",
+          "hiragana": "しゃんぷー",
+          "meaning_burmese": "ခေါင်းလျှော်တယ်"
+        },
+        {
+          "no": 29,
+          "kanji": "どういうふうになさいますか",
+          "hiragana": "どういうふうになさいますか",
+          "meaning_burmese": "ဘယ်လိုမျိုးလုပ်ချင်ပါသလဲ"
+        },
+        {
+          "no": 30,
+          "kanji": "ショート",
+          "hiragana": "しょーと",
+          "meaning_burmese": "အတိုညှပ်"
+        },
+        {
+          "no": 31,
+          "kanji": "～みたいにしてください",
+          "hiragana": "～みたいにしてください",
+          "meaning_burmese": "--လိုမျိုးလုပ်ချင်တယ်"
+        },
+        {
+          "no": 32,
+          "kanji": "これでよろしいでしょうか",
+          "hiragana": "これでよろしいでしょうか",
+          "meaning_burmese": "ဒီလိုဆို ရပြီလား"
+        },
+        {
+          "no": 33,
+          "kanji": "どうもお疲れさまでした",
+          "hiragana": "どうもおつかれさまでした",
+          "meaning_burmese": "ကျေးဇူးတင်ပါတယ် ပင်ပန်းသွားပြီနော်"
+        }
+      ]
+    }
+  ]
+}

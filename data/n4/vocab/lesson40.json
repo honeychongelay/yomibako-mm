@@ -1,0 +1,293 @@
+{
+  "chapter": 40,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第40課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "数えます",
+          "hiragana": "かぞえます",
+          "meaning_burmese": "ရေတွက်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "測ります",
+          "hiragana": "はかります",
+          "meaning_burmese": "တိုင်းတာသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "確かめます",
+          "hiragana": "たしかめます",
+          "meaning_burmese": "သေချာစွာစစ်ဆေးသည်"
+        },
+        {
+          "no": 4,
+          "kanji": "合います",
+          "hiragana": "あいます",
+          "meaning_burmese": "ကိုက်ညီသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "出発します",
+          "hiragana": "しゅっぱつします",
+          "meaning_burmese": "ထွက်ခွာသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "到着します",
+          "hiragana": "とうちゃくします",
+          "meaning_burmese": "ဆိုက်ရောက်သည်"
+        },
+        {
+          "no": 7,
+          "kanji": "酔います",
+          "hiragana": "よいます",
+          "meaning_burmese": "မူးဝေသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "危険",
+          "hiragana": "きけん",
+          "meaning_burmese": "အန္တရာယ်ရှိသော"
+        },
+        {
+          "no": 9,
+          "kanji": "必要",
+          "hiragana": "ひつよう",
+          "meaning_burmese": "လိုအပ်သော"
+        },
+        {
+          "no": 10,
+          "kanji": "宇宙",
+          "hiragana": "うちゅう",
+          "meaning_burmese": "အာကာသ"
+        },
+        {
+          "no": 11,
+          "kanji": "地球",
+          "hiragana": "ちきゅう",
+          "meaning_burmese": "ကမ္ဘာမြေ"
+        },
+        {
+          "no": 12,
+          "kanji": "忘年会",
+          "hiragana": "ぼうねんかい",
+          "meaning_burmese": "နှစ်ဟောင်းနှုတ်ဆက်ပွဲ"
+        },
+        {
+          "no": 13,
+          "kanji": "新年会",
+          "hiragana": "しんねんかい",
+          "meaning_burmese": "နှစ်သစ်ပျော်ရွှင်ပွဲ"
+        },
+        {
+          "no": 14,
+          "kanji": "二次会",
+          "hiragana": "にじかい",
+          "meaning_burmese": "ပါတီပွဲရဲ့ နောက်ဆက်တွဲပျော်ရွှင်ပွဲ"
+        },
+        {
+          "no": 15,
+          "kanji": "大会",
+          "hiragana": "たいかい",
+          "meaning_burmese": "ပွဲတော် (အားကစားပွဲတော်)"
+        },
+        {
+          "no": 16,
+          "kanji": "マラソン",
+          "hiragana": "まらそん",
+          "meaning_burmese": "မာရသွန်ပြိုင်ပွဲ"
+        },
+        {
+          "no": 17,
+          "kanji": "コンテスト",
+          "hiragana": "こんてすと",
+          "meaning_burmese": "ပြိုင်ပွဲ"
+        },
+        {
+          "no": 18,
+          "kanji": "表",
+          "hiragana": "ひょう",
+          "meaning_burmese": "အပြင်ဘက်၊ အတည့်ဘက်၊ မျက်နှာစာဘက်"
+        },
+        {
+          "no": 19,
+          "kanji": "裏",
+          "hiragana": "うら",
+          "meaning_burmese": "အတွင်းဘက်၊ ကျောဘက်၊ နောက်ဘက်"
+        },
+        {
+          "no": 20,
+          "kanji": "返事",
+          "hiragana": "へんじ",
+          "meaning_burmese": "အကြောင်းပြန်ခြင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "申し込み",
+          "hiragana": "もうしこみ",
+          "meaning_burmese": "လျှောက်ထားခြင်း"
+        },
+        {
+          "no": 22,
+          "kanji": "本当",
+          "hiragana": "ほんとう",
+          "meaning_burmese": "တကယ်၊ အမှန်"
+        },
+        {
+          "no": 23,
+          "kanji": "間違い",
+          "hiragana": "まちがい",
+          "meaning_burmese": "မှားသော"
+        },
+        {
+          "no": 24,
+          "kanji": "傷",
+          "hiragana": "きず",
+          "meaning_burmese": "အနာ"
+        },
+        {
+          "no": 25,
+          "kanji": "ズボン",
+          "hiragana": "ずぼん",
+          "meaning_burmese": "ဘောင်းဘီ"
+        },
+        {
+          "no": 26,
+          "kanji": "長さ",
+          "hiragana": "ながさ",
+          "meaning_burmese": "အရှည်"
+        },
+        {
+          "no": 27,
+          "kanji": "重さ",
+          "hiragana": "おもさ",
+          "meaning_burmese": "အလေးချိန်"
+        },
+        {
+          "no": 28,
+          "kanji": "高さ",
+          "hiragana": "たかさ",
+          "meaning_burmese": "အမြင့်"
+        },
+        {
+          "no": 29,
+          "kanji": "大きさ",
+          "hiragana": "おおきさ",
+          "meaning_burmese": "အရွယ်အစား (အကြီး)"
+        },
+        {
+          "no": 30,
+          "kanji": "一便",
+          "hiragana": "いちびん",
+          "meaning_burmese": "-လေယာဉ်"
+        },
+        {
+          "no": 31,
+          "kanji": "一号",
+          "hiragana": "いちごう",
+          "meaning_burmese": "-နံပါတ်"
+        },
+        {
+          "no": 32,
+          "kanji": "一個",
+          "hiragana": "いちこ",
+          "meaning_burmese": "-ခု"
+        },
+        {
+          "no": 33,
+          "kanji": "一本",
+          "hiragana": "いちほん",
+          "meaning_burmese": "-ချောင်း"
+        },
+        {
+          "no": 34,
+          "kanji": "一杯",
+          "hiragana": "いちはい",
+          "meaning_burmese": "-ခွက်"
+        },
+        {
+          "no": 35,
+          "kanji": "キログラム",
+          "hiragana": "きろぐらむ",
+          "meaning_burmese": "ကီလိုဂရမ်"
+        },
+        {
+          "no": 36,
+          "kanji": "センチ",
+          "hiragana": "せんち",
+          "meaning_burmese": "စင်တီမီတာ"
+        },
+        {
+          "no": 37,
+          "kanji": "ミリ",
+          "hiragana": "みり",
+          "meaning_burmese": "မီလီမီတာ"
+        },
+        {
+          "no": 38,
+          "kanji": "以上",
+          "hiragana": "いじょう",
+          "meaning_burmese": "အထက်"
+        },
+        {
+          "no": 39,
+          "kanji": "以下",
+          "hiragana": "いか",
+          "meaning_burmese": "အောက်"
+        },
+        {
+          "no": 40,
+          "kanji": "さあ",
+          "hiragana": "さあ",
+          "meaning_burmese": "ဟင်း--"
+        },
+        {
+          "no": 41,
+          "kanji": "どうでしょうか",
+          "hiragana": "どうでしょうか",
+          "meaning_burmese": "ဘယ်လိုလဲ"
+        },
+        {
+          "no": 42,
+          "kanji": "クラス",
+          "hiragana": "くらす",
+          "meaning_burmese": "အတန်း"
+        },
+        {
+          "no": 43,
+          "kanji": "テスト",
+          "hiragana": "てすと",
+          "meaning_burmese": "စာမေးပွဲ"
+        },
+        {
+          "no": 44,
+          "kanji": "成績",
+          "hiragana": "せいせき",
+          "meaning_burmese": "အမှတ်၊ ရမှတ်"
+        },
+        {
+          "no": 45,
+          "kanji": "ところで",
+          "hiragana": "ところで",
+          "meaning_burmese": "စကားမဆက်"
+        },
+        {
+          "no": 46,
+          "kanji": "いらっしゃいます",
+          "hiragana": "いらっしゃいます",
+          "meaning_burmese": "ရှိသည်။ လာသည်"
+        },
+        {
+          "no": 47,
+          "kanji": "様子",
+          "hiragana": "ようす",
+          "meaning_burmese": "အခြေအနေ"
+        }
+      ]
+    }
+  ]
+}

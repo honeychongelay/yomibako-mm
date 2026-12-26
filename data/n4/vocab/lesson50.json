@@ -1,0 +1,227 @@
+{
+  "chapter": 50,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第50課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "まいります",
+          "hiragana": "まいります",
+          "meaning_burmese": "လာတယ် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 2,
+          "kanji": "おります",
+          "hiragana": "おります",
+          "meaning_burmese": "ရှိသည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 3,
+          "kanji": "いただきます",
+          "hiragana": "いただきます",
+          "meaning_burmese": "စားသည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 4,
+          "kanji": "申します",
+          "hiragana": "もうします",
+          "meaning_burmese": "ပြောသည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 5,
+          "kanji": "いたします",
+          "hiragana": "いたします",
+          "meaning_burmese": "လုပ်သည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 6,
+          "kanji": "拝見します",
+          "hiragana": "はいけんします",
+          "meaning_burmese": "ကြည့်သည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 7,
+          "kanji": "存じます",
+          "hiragana": "ぞんじます",
+          "meaning_burmese": "သိသည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 8,
+          "kanji": "伺います",
+          "hiragana": "うかがいます",
+          "meaning_burmese": "မေးသည်/နားထောင်သည်/ ကြားသိသည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 9,
+          "kanji": "お目にかかります",
+          "hiragana": "おめにかかります",
+          "meaning_burmese": "တွေ့သည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 10,
+          "kanji": "ございます",
+          "hiragana": "ございます",
+          "meaning_burmese": "ရှိသည်(အရာဝတ္ထု) (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 11,
+          "kanji": "～でございます",
+          "hiragana": "～でございます",
+          "meaning_burmese": "ဖြစ်သည် (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 12,
+          "kanji": "わたくし",
+          "hiragana": "わたくし",
+          "meaning_burmese": "ကျွန်တော်/ ကျွန်မ (မိမိကိုယ်ကို နှိမ့်ချအသုံး)"
+        },
+        {
+          "no": 13,
+          "kanji": "ガイド",
+          "hiragana": "がいど",
+          "meaning_burmese": "လမ်းညွှန်"
+        },
+        {
+          "no": 14,
+          "kanji": "お宅",
+          "hiragana": "おたく",
+          "meaning_burmese": "အိမ်"
+        },
+        {
+          "no": 15,
+          "kanji": "郊外",
+          "hiragana": "こうがい",
+          "meaning_burmese": "မြို့ပြင်"
+        },
+        {
+          "no": 16,
+          "kanji": "アルバム",
+          "hiragana": "あるばむ",
+          "meaning_burmese": "album"
+        },
+        {
+          "no": 17,
+          "kanji": "再来週",
+          "hiragana": "さらいしゅう",
+          "meaning_burmese": "နောက်တစ်ပတ်ရဲ့ နောက်တစ်ပတ်"
+        },
+        {
+          "no": 18,
+          "kanji": "再来月",
+          "hiragana": "さらいげつ",
+          "meaning_burmese": "နောက်လရဲ့ နောက်လ"
+        },
+        {
+          "no": 19,
+          "kanji": "再来年",
+          "hiragana": "さらいねん",
+          "meaning_burmese": "နောက်နှစ်ရဲ့ နောက်နှစ်"
+        },
+        {
+          "no": 20,
+          "kanji": "半年",
+          "hiragana": "はんとし",
+          "meaning_burmese": "နှစ်ဝက်"
+        },
+        {
+          "no": 21,
+          "kanji": "最初に",
+          "hiragana": "さいしょに",
+          "meaning_burmese": "ပထမဆုံးမှာ"
+        },
+        {
+          "no": 22,
+          "kanji": "最後に",
+          "hiragana": "さいごに",
+          "meaning_burmese": "နောက်ဆုံးမှာ"
+        },
+        {
+          "no": 23,
+          "kanji": "ただいま",
+          "hiragana": "ただいま",
+          "meaning_burmese": "ပြန်ရောက်ပါပြီ"
+        },
+        {
+          "no": 24,
+          "kanji": "緊張します",
+          "hiragana": "きんちょうします",
+          "meaning_burmese": "စိတ်လှုပ်ရှားသည်"
+        },
+        {
+          "no": 25,
+          "kanji": "放送します",
+          "hiragana": "ほうそうします",
+          "meaning_burmese": "အသံလွှင့်သည် (ရေဒီယို)"
+        },
+        {
+          "no": 26,
+          "kanji": "撮ります",
+          "hiragana": "とります",
+          "meaning_burmese": "ဗီဒီယို ရုပ်ရှင် ရိုက်သည်"
+        },
+        {
+          "no": 27,
+          "kanji": "賞金",
+          "hiragana": "しょうきん",
+          "meaning_burmese": "ဆုငွေ"
+        },
+        {
+          "no": 28,
+          "kanji": "自然",
+          "hiragana": "しぜん",
+          "meaning_burmese": "သဘာဝ"
+        },
+        {
+          "no": 29,
+          "kanji": "キリン",
+          "hiragana": "きりん",
+          "meaning_burmese": "သစ်ကုလားအုပ်"
+        },
+        {
+          "no": 30,
+          "kanji": "象",
+          "hiragana": "ぞう",
+          "meaning_burmese": "ဆင်"
+        },
+        {
+          "no": 31,
+          "kanji": "～ころ",
+          "hiragana": "～ころ",
+          "meaning_burmese": "အချိန် (ကလေး ဘဝတုန်းကအချိန်)"
+        },
+        {
+          "no": 32,
+          "kanji": "かないます",
+          "hiragana": "かないます",
+          "meaning_burmese": "ဆုတောင်းပြည့်သည်"
+        },
+        {
+          "no": 33,
+          "kanji": "一言よろしいでしょうか",
+          "hiragana": "ひとことよろしいでしょうか",
+          "meaning_burmese": "တစ်ခွန်းလောက်ပြောပေးပါလား"
+        },
+        {
+          "no": 34,
+          "kanji": "協力します",
+          "hiragana": "きょうりょくします",
+          "meaning_burmese": "ကူညီသည်"
+        },
+        {
+          "no": 35,
+          "kanji": "こころから",
+          "hiragana": "こころから",
+          "meaning_burmese": "နှလုံးသားထဲကနေ"
+        },
+        {
+          "no": 36,
+          "kanji": "感謝します",
+          "hiragana": "かんしゃします",
+          "meaning_burmese": "ကျေးဇူးတင်ပါတယ်"
+        }
+      ]
+    }
+  ]
+}

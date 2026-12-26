@@ -1,0 +1,179 @@
+{
+  "chapter": 43,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第43課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "増えます",
+          "hiragana": "ふえます",
+          "meaning_burmese": "ပွားများသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "減ります",
+          "hiragana": "へります",
+          "meaning_burmese": "လျော့ကျသည်။ နဲလာသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "上がります",
+          "hiragana": "あがります",
+          "meaning_burmese": "တက်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "下がります",
+          "hiragana": "さがります",
+          "meaning_burmese": "ကျသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "切れます",
+          "hiragana": "きれます",
+          "meaning_burmese": "ပြတ်သွားသည် (ကြိုးပြတ်သည်)"
+        },
+        {
+          "no": 6,
+          "kanji": "とれます",
+          "hiragana": "とれます",
+          "meaning_burmese": "ပြတ်ထွက်သည်။ (ကြယ်သီးပြတ်သွားသည်)"
+        },
+        {
+          "no": 7,
+          "kanji": "落ちます",
+          "hiragana": "おちます",
+          "meaning_burmese": "ကျသည်။ ပြုတ်ကျသည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "なくなります",
+          "hiragana": "なくなります",
+          "meaning_burmese": "ကုန်သွားသည်။ (ဓာတ်ဆီကုန်သွားသည်)"
+        },
+        {
+          "no": 9,
+          "kanji": "丈夫",
+          "hiragana": "じょうぶ",
+          "meaning_burmese": "သန်မာသော"
+        },
+        {
+          "no": 10,
+          "kanji": "変",
+          "hiragana": "へん",
+          "meaning_burmese": "တစ်မျိုးဖြစ်သော။ ပုံမှန်မဟုတ်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "幸せ",
+          "hiragana": "しあわせ",
+          "meaning_burmese": "ပျော်ရွှင်သော။ ပျော်ရွှင်မှု"
+        },
+        {
+          "no": 12,
+          "kanji": "うまい",
+          "hiragana": "うまい",
+          "meaning_burmese": "အရသာရှိသော။ တော်သော"
+        },
+        {
+          "no": 13,
+          "kanji": "まずい",
+          "hiragana": "まずい",
+          "meaning_burmese": "အရသာမရှိသော"
+        },
+        {
+          "no": 14,
+          "kanji": "つまらない",
+          "hiragana": "つまらない",
+          "meaning_burmese": "ပျင်းရိဖွယ်ကောင်းသော"
+        },
+        {
+          "no": 15,
+          "kanji": "ガソリン",
+          "hiragana": "がそりん",
+          "meaning_burmese": "ဓာတ်ဆီ"
+        },
+        {
+          "no": 16,
+          "kanji": "火",
+          "hiragana": "か",
+          "meaning_burmese": "မီး (fire)"
+        },
+        {
+          "no": 17,
+          "kanji": "暖房",
+          "hiragana": "だんぼう",
+          "meaning_burmese": "အခန်းတွင်းလေပူပေးစက် heater"
+        },
+        {
+          "no": 18,
+          "kanji": "冷房",
+          "hiragana": "れいぼう",
+          "meaning_burmese": "လေအေးပေးစက်။ အဲယားကွန်း"
+        },
+        {
+          "no": 19,
+          "kanji": "センス",
+          "hiragana": "せんす",
+          "meaning_burmese": "ဝတ်ပုံစားပုံ။ စိတ်ကူးစိတ်သန်း"
+        },
+        {
+          "no": 20,
+          "kanji": "今にも",
+          "hiragana": "いまにも",
+          "meaning_burmese": "အခုချက်ချင်းပင်"
+        },
+        {
+          "no": 21,
+          "kanji": "わあ～",
+          "hiragana": "わあ～",
+          "meaning_burmese": "အို-"
+        },
+        {
+          "no": 22,
+          "kanji": "会員",
+          "hiragana": "かいいん",
+          "meaning_burmese": "အသင်းဝင်"
+        },
+        {
+          "no": 23,
+          "kanji": "適当",
+          "hiragana": "てきとう",
+          "meaning_burmese": "သင့်တော်သလို"
+        },
+        {
+          "no": 24,
+          "kanji": "年齢",
+          "hiragana": "ねんれい",
+          "meaning_burmese": "အသက်အရွယ်"
+        },
+        {
+          "no": 25,
+          "kanji": "収入",
+          "hiragana": "しゅうにゅう",
+          "meaning_burmese": "ဝင်ငွေ"
+        },
+        {
+          "no": 26,
+          "kanji": "ぴったり",
+          "hiragana": "ぴったり",
+          "meaning_burmese": "တထပ်တည်း"
+        },
+        {
+          "no": 27,
+          "kanji": "その上",
+          "hiragana": "そのうえ",
+          "meaning_burmese": "အဲဒီအပြင်"
+        },
+        {
+          "no": 28,
+          "kanji": "～といいます",
+          "hiragana": "～といいます",
+          "meaning_burmese": "-လို့ခေါ်တယ်"
+        }
+      ]
+    }
+  ]
+}

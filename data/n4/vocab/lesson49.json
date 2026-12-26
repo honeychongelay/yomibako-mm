@@ -1,0 +1,179 @@
+{
+  "chapter": 49,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第49課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "務めます",
+          "hiragana": "つとめます",
+          "meaning_burmese": "တာဝန်ထမ်းဆောင်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "休みます",
+          "hiragana": "やすみます",
+          "meaning_burmese": "အနားယူသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "かけます",
+          "hiragana": "かけます",
+          "meaning_burmese": "ခုံတွင်ထိုင်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "過ごします",
+          "hiragana": "すごします",
+          "meaning_burmese": "အချိန်ကုန်လွန်စေသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "寄ります",
+          "hiragana": "よります",
+          "meaning_burmese": "လမ်းကြုံဝင်သည်"
+        },
+        {
+          "no": 6,
+          "kanji": "いらっしゃいます",
+          "hiragana": "いらっしゃいます",
+          "meaning_burmese": "ရှိပါတယ် (လူပုဂ္ဂိုလ်ရှိခြင်း၊ယဉ်ကျေးသော အသုံး)"
+        },
+        {
+          "no": 7,
+          "kanji": "召し上がります",
+          "hiragana": "めしあがります",
+          "meaning_burmese": "စားသည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 8,
+          "kanji": "おっしゃいます",
+          "hiragana": "おっしゃいます",
+          "meaning_burmese": "ပြောသည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 9,
+          "kanji": "なさいます",
+          "hiragana": "なさいます",
+          "meaning_burmese": "လုပ်သည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 10,
+          "kanji": "ご覧になります",
+          "hiragana": "ごらんになります",
+          "meaning_burmese": "ကြည့်သည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 11,
+          "kanji": "ご存知です",
+          "hiragana": "ごぞんじです",
+          "meaning_burmese": "သိသည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 12,
+          "kanji": "挨拶",
+          "hiragana": "あいさつ",
+          "meaning_burmese": "နှုတ်ဆက်စကား"
+        },
+        {
+          "no": 13,
+          "kanji": "灰皿",
+          "hiragana": "はいざら",
+          "meaning_burmese": "ဆေးလိပ်ပြာခွက်"
+        },
+        {
+          "no": 14,
+          "kanji": "旅館",
+          "hiragana": "りょかん",
+          "meaning_burmese": "တည်းခိုခန်း"
+        },
+        {
+          "no": 15,
+          "kanji": "会場",
+          "hiragana": "かいじょう",
+          "meaning_burmese": "ခန်းမ"
+        },
+        {
+          "no": 16,
+          "kanji": "バス停",
+          "hiragana": "ばすてい",
+          "meaning_burmese": "ကားမှတ်တိုင်"
+        },
+        {
+          "no": 17,
+          "kanji": "貿易",
+          "hiragana": "ぼうえき",
+          "meaning_burmese": "စီးပွားရေး Trading"
+        },
+        {
+          "no": 18,
+          "kanji": "～様",
+          "hiragana": "～さま",
+          "meaning_burmese": "Mr / Mrs"
+        },
+        {
+          "no": 19,
+          "kanji": "帰りに",
+          "hiragana": "かえりに",
+          "meaning_burmese": "အပြန်မှာ"
+        },
+        {
+          "no": 20,
+          "kanji": "たまに",
+          "hiragana": "たまに",
+          "meaning_burmese": "တခါတလေ"
+        },
+        {
+          "no": 21,
+          "kanji": "ちっとも",
+          "hiragana": "ちっとも",
+          "meaning_burmese": "အနည်းငယ်မျှ"
+        },
+        {
+          "no": 22,
+          "kanji": "遠慮なく",
+          "hiragana": "えんりょなく",
+          "meaning_burmese": "အားမနာပါနဲ့"
+        },
+        {
+          "no": 23,
+          "kanji": "～年",
+          "hiragana": "～ねん",
+          "meaning_burmese": "-အတန်း (လေးတန်း)"
+        },
+        {
+          "no": 24,
+          "kanji": "～組",
+          "hiragana": "～くみ",
+          "meaning_burmese": "-အခန်း (လေးတန်း Aအခန်း)"
+        },
+        {
+          "no": 25,
+          "kanji": "では",
+          "hiragana": "では",
+          "meaning_burmese": "ကဲဒါဆို"
+        },
+        {
+          "no": 26,
+          "kanji": "出します",
+          "hiragana": "だします",
+          "meaning_burmese": "(အဖျား)တက်သည်"
+        },
+        {
+          "no": 27,
+          "kanji": "よろしくお伝えください",
+          "hiragana": "よろしくおつたえください",
+          "meaning_burmese": "ခင်မင်ပါတယ်လို့ ပြောပေးပါ"
+        },
+        {
+          "no": 28,
+          "kanji": "失礼いたします",
+          "hiragana": "しつれいいたします",
+          "meaning_burmese": "ခွင့်ပြုပါအုံး"
+        }
+      ]
+    }
+  ]
+}

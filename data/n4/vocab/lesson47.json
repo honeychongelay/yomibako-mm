@@ -1,0 +1,185 @@
+{
+  "chapter": 47,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第47課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "集まります",
+          "hiragana": "あつまります",
+          "meaning_burmese": "စုဝေးသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "別れます",
+          "hiragana": "わかれます",
+          "meaning_burmese": "ခွဲခွာသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "長生きします",
+          "hiragana": "ながいきします",
+          "meaning_burmese": "အသက်ရှည်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "音がします",
+          "hiragana": "おとがします",
+          "meaning_burmese": "အသံကြားရသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "味がします",
+          "hiragana": "あじがします",
+          "meaning_burmese": "အရသာ ရသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "においがします",
+          "hiragana": "においがします",
+          "meaning_burmese": "အနံ့ရသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "さします（傘）",
+          "hiragana": "さします（かさ）",
+          "meaning_burmese": "ထီးဆောင်းသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "ひどい",
+          "hiragana": "ひどい",
+          "meaning_burmese": "ရက်စက်သော"
+        },
+        {
+          "no": 9,
+          "kanji": "怖い",
+          "hiragana": "こわい",
+          "meaning_burmese": "ကြောက်သော"
+        },
+        {
+          "no": 10,
+          "kanji": "天気予報",
+          "hiragana": "てんきよほう",
+          "meaning_burmese": "မိုးလေဝသ သတင်း"
+        },
+        {
+          "no": 11,
+          "kanji": "発表",
+          "hiragana": "はっぴょう",
+          "meaning_burmese": "presentation လုပ်သည်"
+        },
+        {
+          "no": 12,
+          "kanji": "実験",
+          "hiragana": "じっけん",
+          "meaning_burmese": "လက်တွေ့လုပ်သည်"
+        },
+        {
+          "no": 13,
+          "kanji": "人口",
+          "hiragana": "じんこう",
+          "meaning_burmese": "လူဦးရေ"
+        },
+        {
+          "no": 14,
+          "kanji": "におい",
+          "hiragana": "におい",
+          "meaning_burmese": "အနံ့"
+        },
+        {
+          "no": 15,
+          "kanji": "化学",
+          "hiragana": "かがく",
+          "meaning_burmese": "ဓါတုဗေဒ"
+        },
+        {
+          "no": 16,
+          "kanji": "医学",
+          "hiragana": "いがく",
+          "meaning_burmese": "ဆေးဝါးပညာ"
+        },
+        {
+          "no": 17,
+          "kanji": "文学",
+          "hiragana": "ぶんがく",
+          "meaning_burmese": "ဝိဇ္ဇာတွဲ ပညာ"
+        },
+        {
+          "no": 18,
+          "kanji": "パトカー",
+          "hiragana": "ぱとかー",
+          "meaning_burmese": "ရဲကား"
+        },
+        {
+          "no": 19,
+          "kanji": "救急車",
+          "hiragana": "きゅうきゅうしゃ",
+          "meaning_burmese": "လူနာတင်ယာဉ်"
+        },
+        {
+          "no": 20,
+          "kanji": "賛成",
+          "hiragana": "さんせい",
+          "meaning_burmese": "ထောက်ခံသည်"
+        },
+        {
+          "no": 21,
+          "kanji": "反対",
+          "hiragana": "はんたい",
+          "meaning_burmese": "ဆန့်ကျင်သည်"
+        },
+        {
+          "no": 22,
+          "kanji": "男性",
+          "hiragana": "だんせい",
+          "meaning_burmese": "အမျိုးသား"
+        },
+        {
+          "no": 23,
+          "kanji": "女性",
+          "hiragana": "じょせい",
+          "meaning_burmese": "အမျိုးသမီး"
+        },
+        {
+          "no": 24,
+          "kanji": "どうも",
+          "hiragana": "どうも",
+          "meaning_burmese": "-ထင်ရတယ် (အတွေးအထင်ဖြင့် ပြောသော အခါတွင်သုံးသည်)"
+        },
+        {
+          "no": 25,
+          "kanji": "～によると",
+          "hiragana": "～によると",
+          "meaning_burmese": "-အရဆိုရင်"
+        },
+        {
+          "no": 26,
+          "kanji": "恋人",
+          "hiragana": "こいびと",
+          "meaning_burmese": "ချစ်သူ"
+        },
+        {
+          "no": 27,
+          "kanji": "婚約します",
+          "hiragana": "こんやくします",
+          "meaning_burmese": "စေ့စပ်သည်"
+        },
+        {
+          "no": 28,
+          "kanji": "相手",
+          "hiragana": "あいて",
+          "meaning_burmese": "တဖက်သူ (စေ့စပ်ထားသော တဖက်သူ)"
+        },
+        {
+          "no": 29,
+          "kanji": "知り合います",
+          "hiragana": "しりあいます",
+          "meaning_burmese": "သိကျွမ်းသည်"
+        }
+      ]
+    }
+  ]
+}

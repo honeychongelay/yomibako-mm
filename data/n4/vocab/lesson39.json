@@ -1,0 +1,233 @@
+{
+  "chapter": 39,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第39課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "答えます",
+          "hiragana": "こたえます",
+          "meaning_burmese": "ဖြေသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "倒れます",
+          "hiragana": "たおれます",
+          "meaning_burmese": "လဲကျသည်။ ပြိုကျသည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "焼けます",
+          "hiragana": "やけます",
+          "meaning_burmese": "လောင်ကျွမ်းသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "通ります",
+          "hiragana": "とおります",
+          "meaning_burmese": "ဖြတ်သန်းသွားသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "死にます",
+          "hiragana": "しにます",
+          "meaning_burmese": "သေသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "びっくりします",
+          "hiragana": "びっくりします",
+          "meaning_burmese": "ထိတ်လန့်သည်။ အလန့်တကြားဖြစ်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "がっかりします",
+          "hiragana": "がっかりします",
+          "meaning_burmese": "စိတ်ပျက်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "安心します",
+          "hiragana": "あんしんします",
+          "meaning_burmese": "စိတ်အေးသည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "遅刻します",
+          "hiragana": "ちこくします",
+          "meaning_burmese": "နောက်ကျသည်"
+        },
+        {
+          "no": 10,
+          "kanji": "早退します",
+          "hiragana": "そうたいします",
+          "meaning_burmese": "အရင်စော၍ပြန်သည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "ケンカします",
+          "hiragana": "けんかします",
+          "meaning_burmese": "ရန်ဖြစ်သည်"
+        },
+        {
+          "no": 12,
+          "kanji": "離婚します",
+          "hiragana": "りこんします",
+          "meaning_burmese": "လင်မယားကွဲသည်"
+        },
+        {
+          "no": 13,
+          "kanji": "複雑",
+          "hiragana": "ふくざつ",
+          "meaning_burmese": "ရှုပ်ထွေးသော"
+        },
+        {
+          "no": 14,
+          "kanji": "邪魔",
+          "hiragana": "じゃま",
+          "meaning_burmese": "အနှောက်အယှက်ဖြစ်သော"
+        },
+        {
+          "no": 15,
+          "kanji": "汚い",
+          "hiragana": "きたない",
+          "meaning_burmese": "ညစ်ပတ်သော"
+        },
+        {
+          "no": 16,
+          "kanji": "うれしい",
+          "hiragana": "うれしい",
+          "meaning_burmese": "ဝမ်းသာသော"
+        },
+        {
+          "no": 17,
+          "kanji": "悲しい",
+          "hiragana": "かなしい",
+          "meaning_burmese": "ဝမ်းနည်းသော"
+        },
+        {
+          "no": 18,
+          "kanji": "恥ずかしい",
+          "hiragana": "はずかしい",
+          "meaning_burmese": "ရှက်သော"
+        },
+        {
+          "no": 19,
+          "kanji": "地震",
+          "hiragana": "じしん",
+          "meaning_burmese": "ငလျင်"
+        },
+        {
+          "no": 20,
+          "kanji": "台風",
+          "hiragana": "たいふう",
+          "meaning_burmese": "မုန်တိုင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "家事",
+          "hiragana": "かじ",
+          "meaning_burmese": "အိမ်မှုကိစ္စ"
+        },
+        {
+          "no": 22,
+          "kanji": "事故",
+          "hiragana": "じこ",
+          "meaning_burmese": "ယာဉ်တိုက်မှု"
+        },
+        {
+          "no": 23,
+          "kanji": "お見合い",
+          "hiragana": "おみあい",
+          "meaning_burmese": "အိမ်ထောင်ပြုရန် ရည်ရွယ်ချက်ဖြင့် နှစ်ဘက် တွေ့ဆုံခြင်း"
+        },
+        {
+          "no": 24,
+          "kanji": "電話代",
+          "hiragana": "でんわだい",
+          "meaning_burmese": "တယ်လီဖုန်းခေါ်ဆိုခ"
+        },
+        {
+          "no": 25,
+          "kanji": "～代",
+          "hiragana": "～だい",
+          "meaning_burmese": "-အဖိုးအခ"
+        },
+        {
+          "no": 26,
+          "kanji": "フロント",
+          "hiragana": "ふろんと",
+          "meaning_burmese": "ဟိုတယ်ဧည့်ကြိုကောင်တာ"
+        },
+        {
+          "no": 27,
+          "kanji": "～号室",
+          "hiragana": "～ごうしつ",
+          "meaning_burmese": "--အခန်း"
+        },
+        {
+          "no": 28,
+          "kanji": "汗",
+          "hiragana": "あせ",
+          "meaning_burmese": "ချွေး"
+        },
+        {
+          "no": 29,
+          "kanji": "タオル",
+          "hiragana": "たおる",
+          "meaning_burmese": "တာဝါ၊ မျက်နှာသုပ်ပဝါ"
+        },
+        {
+          "no": 30,
+          "kanji": "石鹸",
+          "hiragana": "せっけん",
+          "meaning_burmese": "ဆပ်ပြာ"
+        },
+        {
+          "no": 31,
+          "kanji": "大勢",
+          "hiragana": "おおぜい",
+          "meaning_burmese": "လူအများကြီး"
+        },
+        {
+          "no": 32,
+          "kanji": "お疲れさまでした",
+          "hiragana": "おつかれさまでした",
+          "meaning_burmese": "ပင်ပန်းသွားပြီနော်"
+        },
+        {
+          "no": 33,
+          "kanji": "伺います",
+          "hiragana": "うかがいます",
+          "meaning_burmese": "မေးသည်၊ နားထောင်သည် (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 34,
+          "kanji": "途中で",
+          "hiragana": "とちゅうで",
+          "meaning_burmese": "လာနေတုန်းလမ်းမှာ"
+        },
+        {
+          "no": 35,
+          "kanji": "トラック",
+          "hiragana": "とらっく",
+          "meaning_burmese": "ကုန်တင်ကား"
+        },
+        {
+          "no": 36,
+          "kanji": "ぶつかります",
+          "hiragana": "ぶつかります",
+          "meaning_burmese": "တိုက်သည်"
+        },
+        {
+          "no": 37,
+          "kanji": "並びます",
+          "hiragana": "ならびます",
+          "meaning_burmese": "တန်းစီသည်"
+        }
+      ]
+    }
+  ]
+}

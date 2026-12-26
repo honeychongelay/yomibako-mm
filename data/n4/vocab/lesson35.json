@@ -1,0 +1,245 @@
+{
+  "chapter": 35,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第35課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "咲きます",
+          "hiragana": "さきます",
+          "meaning_burmese": "ပန်းပွင့်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "変わります",
+          "hiragana": "かわります",
+          "meaning_burmese": "ပြောင်းလဲသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "困ります",
+          "hiragana": "こまります",
+          "meaning_burmese": "ဒုက္ခရောက်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "つけます",
+          "hiragana": "つけます",
+          "meaning_burmese": "မီးဖွင့်သည်။ အဲယားကွန်းဖွင့်သည်။ တီဗီဖွင့်သည်"
+        },
+        {
+          "no": 5,
+          "kanji": "拾います",
+          "hiragana": "ひろいます",
+          "meaning_burmese": "ကောက်ယူသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "かかります",
+          "hiragana": "かかります",
+          "meaning_burmese": "အချိန်ကြာသည်။ ဖုန်းလာသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "楽",
+          "hiragana": "らく",
+          "meaning_burmese": "သက်သာသော （な Adj)"
+        },
+        {
+          "no": 8,
+          "kanji": "正しい",
+          "hiragana": "ただしい",
+          "meaning_burmese": "မှန်ကန်သော"
+        },
+        {
+          "no": 9,
+          "kanji": "珍しい",
+          "hiragana": "めずらしい",
+          "meaning_burmese": "ထူးဆန်းသော"
+        },
+        {
+          "no": 10,
+          "kanji": "～方",
+          "hiragana": "～かた",
+          "meaning_burmese": "ပုဂ္ဂိုလ်"
+        },
+        {
+          "no": 11,
+          "kanji": "向こう",
+          "hiragana": "むこう",
+          "meaning_burmese": "ဟိုဘက်"
+        },
+        {
+          "no": 12,
+          "kanji": "島",
+          "hiragana": "しま",
+          "meaning_burmese": "ကျွန်း"
+        },
+        {
+          "no": 13,
+          "kanji": "村",
+          "hiragana": "むら",
+          "meaning_burmese": "ရွာ"
+        },
+        {
+          "no": 14,
+          "kanji": "港",
+          "hiragana": "みなと",
+          "meaning_burmese": "ပင်လယ်ဝါ၊ ဆိပ်ကမ်း"
+        },
+        {
+          "no": 15,
+          "kanji": "近所",
+          "hiragana": "きんじょ",
+          "meaning_burmese": "အိမ်နီးနားခြင်း"
+        },
+        {
+          "no": 16,
+          "kanji": "屋上",
+          "hiragana": "おくじょう",
+          "meaning_burmese": "အဆောက်အဦး၏အမိုးပေါ်"
+        },
+        {
+          "no": 17,
+          "kanji": "海外",
+          "hiragana": "かいがい",
+          "meaning_burmese": "ပင်လယ်ရပ်ခြား၊ နိုင်ငံခြား"
+        },
+        {
+          "no": 18,
+          "kanji": "山登り",
+          "hiragana": "やまのぼり",
+          "meaning_burmese": "တောင်တက်ခြင်း"
+        },
+        {
+          "no": 19,
+          "kanji": "ハイキング",
+          "hiragana": "はいきんぐ",
+          "meaning_burmese": "တောင်တက် လမ်းလျှောက်ခြင်း"
+        },
+        {
+          "no": 20,
+          "kanji": "機会",
+          "hiragana": "きかい",
+          "meaning_burmese": "အခွင့်အခါ၊ အခွင့်အရေး"
+        },
+        {
+          "no": 21,
+          "kanji": "許可",
+          "hiragana": "きょか",
+          "meaning_burmese": "ခွင့်ပြုချက်"
+        },
+        {
+          "no": 22,
+          "kanji": "丸",
+          "hiragana": "まる",
+          "meaning_burmese": "အဝိုင်း"
+        },
+        {
+          "no": 23,
+          "kanji": "操作",
+          "hiragana": "そうさ",
+          "meaning_burmese": "ကိုင်တွယ်ပုံ"
+        },
+        {
+          "no": 24,
+          "kanji": "方法",
+          "hiragana": "ほうほう",
+          "meaning_burmese": "နည်းလမ်း"
+        },
+        {
+          "no": 25,
+          "kanji": "設備",
+          "hiragana": "せつび",
+          "meaning_burmese": "အဆောက်အအုံရဲ့"
+        },
+        {
+          "no": 26,
+          "kanji": "カーテン",
+          "hiragana": "かーてん",
+          "meaning_burmese": "အပြင်အဆင်လိုက်ကာ"
+        },
+        {
+          "no": 27,
+          "kanji": "ひも",
+          "hiragana": "ひも",
+          "meaning_burmese": "ကြိုး"
+        },
+        {
+          "no": 28,
+          "kanji": "ふた",
+          "hiragana": "ふた",
+          "meaning_burmese": "အဖုံး"
+        },
+        {
+          "no": 29,
+          "kanji": "葉",
+          "hiragana": "は",
+          "meaning_burmese": "သစ်ရွက်"
+        },
+        {
+          "no": 30,
+          "kanji": "曲",
+          "hiragana": "きょく",
+          "meaning_burmese": "သီချင်း"
+        },
+        {
+          "no": 31,
+          "kanji": "楽しみ",
+          "hiragana": "たのしみ",
+          "meaning_burmese": "ပျော်ရွှင်စွာဖြင့်"
+        },
+        {
+          "no": 32,
+          "kanji": "もっと",
+          "hiragana": "もっと",
+          "meaning_burmese": "ပိုပြီး"
+        },
+        {
+          "no": 33,
+          "kanji": "始めに",
+          "hiragana": "はじめに",
+          "meaning_burmese": "ပထမဆုံး"
+        },
+        {
+          "no": 34,
+          "kanji": "これで終わります",
+          "hiragana": "これでおわります",
+          "meaning_burmese": "ဒီမှာတင်ပြီးဆုံးပါပြီ"
+        },
+        {
+          "no": 35,
+          "kanji": "それなら",
+          "hiragana": "それなら",
+          "meaning_burmese": "ဒါဆိုရင်"
+        },
+        {
+          "no": 36,
+          "kanji": "夜行バス",
+          "hiragana": "やこうばす",
+          "meaning_burmese": "ညကား"
+        },
+        {
+          "no": 37,
+          "kanji": "旅行社",
+          "hiragana": "りょこうしゃ",
+          "meaning_burmese": "ခရီးသွားကုမ္ပဏီ"
+        },
+        {
+          "no": 38,
+          "kanji": "詳しい",
+          "hiragana": "くわしい",
+          "meaning_burmese": "အသေးစိတ်သော"
+        },
+        {
+          "no": 39,
+          "kanji": "スキー場",
+          "hiragana": "すきーじょう",
+          "meaning_burmese": "စကိတ်ကွင်း"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "chapter": 41,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第41課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "いただきます",
+          "hiragana": "いただきます",
+          "meaning_burmese": "လက်ခံသည်။ ယူသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "くださいます",
+          "hiragana": "くださいます",
+          "meaning_burmese": "သူများ(ကိုယ်ထက်ကြီးမြတ် သူ)က ကိုယ့်ကိုပေးသည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "やります",
+          "hiragana": "やります",
+          "meaning_burmese": "ကိုယ်က သူများ (ကိုယ်ထက် ငယ်ရွယ်သူ/ နိမ့်ကျသူ) ကိုပေးသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "呼びます",
+          "hiragana": "よびます",
+          "meaning_burmese": "ခေါ်သည်"
+        },
+        {
+          "no": 5,
+          "kanji": "取り替えます",
+          "hiragana": "とりかえます",
+          "meaning_burmese": "လဲလှယ်သည်"
+        },
+        {
+          "no": 6,
+          "kanji": "親切にします",
+          "hiragana": "しんせつにします",
+          "meaning_burmese": "ကြင်နာယုယသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "かわいい",
+          "hiragana": "かわいい",
+          "meaning_burmese": "ချစ်စရာကောင်းသော"
+        },
+        {
+          "no": 8,
+          "kanji": "お祝い",
+          "hiragana": "おいわい",
+          "meaning_burmese": "ဂုဏ်ပြုခြင်း"
+        },
+        {
+          "no": 9,
+          "kanji": "お年玉",
+          "hiragana": "おねんたま",
+          "meaning_burmese": "နှစ်သစ်ကူးလက်ဆောင်"
+        },
+        {
+          "no": 10,
+          "kanji": "お見舞い",
+          "hiragana": "おみまい",
+          "meaning_burmese": "လူနာမေးသွားခြင်း"
+        },
+        {
+          "no": 11,
+          "kanji": "興味",
+          "hiragana": "きょうみ",
+          "meaning_burmese": "စိတ်ပါဝင်စားခြင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "情報",
+          "hiragana": "じょうほう",
+          "meaning_burmese": "သတင်းအချက်အလက်"
+        },
+        {
+          "no": 13,
+          "kanji": "文法",
+          "hiragana": "ぶんぽう",
+          "meaning_burmese": "သဒ္ဒါ"
+        },
+        {
+          "no": 14,
+          "kanji": "発音",
+          "hiragana": "はつおん",
+          "meaning_burmese": "အသံထွက်"
+        },
+        {
+          "no": 15,
+          "kanji": "猿",
+          "hiragana": "さる",
+          "meaning_burmese": "မျောက်"
+        },
+        {
+          "no": 16,
+          "kanji": "エサ",
+          "hiragana": "えさ",
+          "meaning_burmese": "တိရစ္ဆာန် အစာ"
+        },
+        {
+          "no": 17,
+          "kanji": "おもちゃ",
+          "hiragana": "おもちゃ",
+          "meaning_burmese": "အရုပ်"
+        },
+        {
+          "no": 18,
+          "kanji": "絵本",
+          "hiragana": "えほん",
+          "meaning_burmese": "အရုပ်များပါသောစာအုပ်"
+        },
+        {
+          "no": 19,
+          "kanji": "絵葉書",
+          "hiragana": "えはがき",
+          "meaning_burmese": "ပုံဆွဲထားသော ပို့ကဒ်"
+        },
+        {
+          "no": 20,
+          "kanji": "ドライバー",
+          "hiragana": "どらいばー",
+          "meaning_burmese": "ဝက်အူလှည့်"
+        },
+        {
+          "no": 21,
+          "kanji": "ハンカチ",
+          "hiragana": "はんかち",
+          "meaning_burmese": "လက်ကိုင်ပုဝါ"
+        },
+        {
+          "no": 22,
+          "kanji": "靴下",
+          "hiragana": "くつした",
+          "meaning_burmese": "ခြေအိတ်"
+        },
+        {
+          "no": 23,
+          "kanji": "手袋",
+          "hiragana": "てぶくろ",
+          "meaning_burmese": "လက်အိတ်"
+        },
+        {
+          "no": 24,
+          "kanji": "指輪",
+          "hiragana": "ゆびわ",
+          "meaning_burmese": "လက်စွပ်"
+        },
+        {
+          "no": 25,
+          "kanji": "バック",
+          "hiragana": "ばっく",
+          "meaning_burmese": "အိတ်"
+        },
+        {
+          "no": 26,
+          "kanji": "祖父",
+          "hiragana": "そふ",
+          "meaning_burmese": "အဖိုး"
+        },
+        {
+          "no": 27,
+          "kanji": "祖母",
+          "hiragana": "そぼ",
+          "meaning_burmese": "အဖွား"
+        },
+        {
+          "no": 28,
+          "kanji": "孫",
+          "hiragana": "まご",
+          "meaning_burmese": "မြေး"
+        },
+        {
+          "no": 29,
+          "kanji": "叔父",
+          "hiragana": "おじ",
+          "meaning_burmese": "ဦးလေး"
+        },
+        {
+          "no": 30,
+          "kanji": "おじさん",
+          "hiragana": "おじさん",
+          "meaning_burmese": "ဦးလေး"
+        },
+        {
+          "no": 31,
+          "kanji": "叔母",
+          "hiragana": "おば",
+          "meaning_burmese": "ဒေါ်လေး"
+        },
+        {
+          "no": 32,
+          "kanji": "おばさん",
+          "hiragana": "おばさん",
+          "meaning_burmese": "ဒေါ်လေး"
+        },
+        {
+          "no": 33,
+          "kanji": "おととし",
+          "hiragana": "おととし",
+          "meaning_burmese": "တနှစ်က"
+        },
+        {
+          "no": 34,
+          "kanji": "はあ",
+          "hiragana": "はあ",
+          "meaning_burmese": "ဪ--"
+        },
+        {
+          "no": 35,
+          "kanji": "申し訳ありません",
+          "hiragana": "もうしわけありません",
+          "meaning_burmese": "တောင်းပန်ပါတယ်"
+        },
+        {
+          "no": 36,
+          "kanji": "預かります",
+          "hiragana": "あずかります",
+          "meaning_burmese": "ယူထားပေးပါမယ်။ လက်ခံထားပေးပါမယ်"
+        },
+        {
+          "no": 37,
+          "kanji": "先日",
+          "hiragana": "せんじつ",
+          "meaning_burmese": "အရင်ရက်တုန်းက"
+        },
+        {
+          "no": 38,
+          "kanji": "助かります",
+          "hiragana": "たすかります",
+          "meaning_burmese": "အကူအညီရသည်။"
+        }
+      ]
+    }
+  ]
+}

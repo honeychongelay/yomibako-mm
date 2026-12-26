@@ -1,0 +1,275 @@
+{
+  "chapter": 27,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第27課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "飼います",
+          "hiragana": "かいます",
+          "meaning_burmese": "တိရစ္ဆာန်မွေးမြူသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "走ります[道を～]",
+          "hiragana": "はしります[みちを～]",
+          "meaning_burmese": "ပြေးသည်(လမ်းမကို)။"
+        },
+        {
+          "no": 3,
+          "kanji": "見えます[山が～]",
+          "hiragana": "みえます[やまが～]",
+          "meaning_burmese": "မြင်သည် (တောင်ကို)"
+        },
+        {
+          "no": 4,
+          "kanji": "聞こえます[音が]",
+          "hiragana": "きこえます[おとが]",
+          "meaning_burmese": "ကြားသည် (အသံကို)"
+        },
+        {
+          "no": 5,
+          "kanji": "できます[道が～]",
+          "hiragana": "できます[みちが～]",
+          "meaning_burmese": "အသစ်ဖြစ်လာသည်(လမ်း)။"
+        },
+        {
+          "no": 6,
+          "kanji": "開きます[教室を～]",
+          "hiragana": "ひらきます[きょうしつを～]",
+          "meaning_burmese": "သင်တန်းတစ်ခုကို တည်ထောင်သည်။ ဖွင့်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "心配 [な]",
+          "hiragana": "しんぱい [な]",
+          "meaning_burmese": "စိုးရိမ်သော"
+        },
+        {
+          "no": 8,
+          "kanji": "ペット",
+          "hiragana": "ぺっと",
+          "meaning_burmese": "အိမ်မွေးတိရစ္ဆာန်"
+        },
+        {
+          "no": 9,
+          "kanji": "鳥",
+          "hiragana": "とり",
+          "meaning_burmese": "ငှက်၊ ကြက်"
+        },
+        {
+          "no": 10,
+          "kanji": "声",
+          "hiragana": "こえ",
+          "meaning_burmese": "အသံ"
+        },
+        {
+          "no": 11,
+          "kanji": "波",
+          "hiragana": "なみ",
+          "meaning_burmese": "လှိုင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "花火",
+          "hiragana": "はなび",
+          "meaning_burmese": "မီးပန်း"
+        },
+        {
+          "no": 13,
+          "kanji": "道具",
+          "hiragana": "どうぐ",
+          "meaning_burmese": "ပစ္စည်းကိရိယာ"
+        },
+        {
+          "no": 14,
+          "kanji": "クリーニング",
+          "hiragana": "くりーにんぐ",
+          "meaning_burmese": "အဝတ်လျှော်ဆိုင်"
+        },
+        {
+          "no": 15,
+          "kanji": "家",
+          "hiragana": "いえ",
+          "meaning_burmese": "အိမ်"
+        },
+        {
+          "no": 16,
+          "kanji": "マンション",
+          "hiragana": "まんしょん",
+          "meaning_burmese": "အဆင့်မြင့်တိုက်ခန်း၊ condominium"
+        },
+        {
+          "no": 17,
+          "kanji": "キッチン",
+          "hiragana": "きっちん",
+          "meaning_burmese": "မီးဖိုချောင်"
+        },
+        {
+          "no": 18,
+          "kanji": "～教室",
+          "hiragana": "～きょうしつ",
+          "meaning_burmese": "--စာသင်ခန်း"
+        },
+        {
+          "no": 19,
+          "kanji": "パーティールーム",
+          "hiragana": "ぱーてぃーるーむ",
+          "meaning_burmese": "ပါတီအခန်း"
+        },
+        {
+          "no": 20,
+          "kanji": "方",
+          "hiragana": "かた",
+          "meaning_burmese": "ပုဂ္ဂိုလ်"
+        },
+        {
+          "no": 21,
+          "kanji": "～後",
+          "hiragana": "～ご",
+          "meaning_burmese": "--နောက်"
+        },
+        {
+          "no": 22,
+          "kanji": "～しか",
+          "hiragana": "～しか",
+          "meaning_burmese": "--တည်း၊ --ဘဲ"
+        },
+        {
+          "no": 23,
+          "kanji": "ほかの",
+          "hiragana": "ほかの",
+          "meaning_burmese": "အခြားဟာ"
+        },
+        {
+          "no": 24,
+          "kanji": "はっきり",
+          "hiragana": "はっきり",
+          "meaning_burmese": "သေသေချာချာ"
+        },
+        {
+          "no": 25,
+          "kanji": "家具",
+          "hiragana": "かぐ",
+          "meaning_burmese": "အိမ်ထောင်ပရိဘောဂ"
+        },
+        {
+          "no": 26,
+          "kanji": "本棚",
+          "hiragana": "ほんだな",
+          "meaning_burmese": "စာအုပ်စင်"
+        },
+        {
+          "no": 27,
+          "kanji": "いつか",
+          "hiragana": "いつか",
+          "meaning_burmese": "တနေ့နေ့တော့"
+        },
+        {
+          "no": 28,
+          "kanji": "建てます",
+          "hiragana": "たてます",
+          "meaning_burmese": "အဆောက်အဦးဆောက်သည်"
+        },
+        {
+          "no": 29,
+          "kanji": "すばらしい",
+          "hiragana": "すばらしい",
+          "meaning_burmese": "တော်သော၊လက်ရာမြောင် မြောက်သော"
+        },
+        {
+          "no": 30,
+          "kanji": "子どもたち",
+          "hiragana": "こどもたち",
+          "meaning_burmese": "ကလေးများ"
+        },
+        {
+          "no": 31,
+          "kanji": "大好き[な]",
+          "hiragana": "だいすき[な]",
+          "meaning_burmese": "အလွန်ကြိုက်သော"
+        },
+        {
+          "no": 32,
+          "kanji": "主人公",
+          "hiragana": "しゅじんこう",
+          "meaning_burmese": "အဓိကဇာတ်ဆောင်"
+        },
+        {
+          "no": 33,
+          "kanji": "形",
+          "hiragana": "かたち",
+          "meaning_burmese": "ပုံသဏ္ဌာန်"
+        },
+        {
+          "no": 34,
+          "kanji": "不思議 [な]",
+          "hiragana": "ふしぎ [な]",
+          "meaning_burmese": "ထူးဆန်းအံ့သြသော"
+        },
+        {
+          "no": 35,
+          "kanji": "ポケット",
+          "hiragana": "ぽけっと",
+          "meaning_burmese": "အိတ်"
+        },
+        {
+          "no": 36,
+          "kanji": "例えば",
+          "hiragana": "たとえば",
+          "meaning_burmese": "ဥပမာ"
+        },
+        {
+          "no": 37,
+          "kanji": "付けます",
+          "hiragana": "つけます",
+          "meaning_burmese": "တွဲပေးသည်။ ကပ်သည်။"
+        },
+        {
+          "no": 38,
+          "kanji": "自由に",
+          "hiragana": "じゆうに",
+          "meaning_burmese": "လွတ်လပ်စွာ"
+        },
+        {
+          "no": 39,
+          "kanji": "空",
+          "hiragana": "から",
+          "meaning_burmese": "ကောင်းကင်"
+        },
+        {
+          "no": 40,
+          "kanji": "飛びます",
+          "hiragana": "とびます",
+          "meaning_burmese": "ပျံသည်"
+        },
+        {
+          "no": 41,
+          "kanji": "昔",
+          "hiragana": "むかし",
+          "meaning_burmese": "ဟိုးအရင်တုန်းက၊ ရှေးရှေးတုန်းက"
+        },
+        {
+          "no": 42,
+          "kanji": "自分",
+          "hiragana": "じぶん",
+          "meaning_burmese": "ကိုယ်ကိုတိုင်"
+        },
+        {
+          "no": 43,
+          "kanji": "将来",
+          "hiragana": "しょうらい",
+          "meaning_burmese": "အနာဂတ်"
+        },
+        {
+          "no": 44,
+          "kanji": "ドラえもん",
+          "hiragana": "どらえもん",
+          "meaning_burmese": "Doraemon ကာတွန်းဇာတ်ကောင်"
+        }
+      ]
+    }
+  ]
+}

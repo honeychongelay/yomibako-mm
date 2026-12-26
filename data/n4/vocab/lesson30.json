@@ -1,0 +1,299 @@
+{
+  "chapter": 30,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第30課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "はります",
+          "hiragana": "はります",
+          "meaning_burmese": "ကပ်သည်(နံရံတွင် ပိုစတာကို ကပ်သည်)"
+        },
+        {
+          "no": 2,
+          "kanji": "かけます",
+          "hiragana": "かけます",
+          "meaning_burmese": "ချိတ်သည်(နံရံတွင် ပန်းချီကိုချိတ်သည်)"
+        },
+        {
+          "no": 3,
+          "kanji": "飾ります",
+          "hiragana": "かざります",
+          "meaning_burmese": "အလှဆင်သည်"
+        },
+        {
+          "no": 4,
+          "kanji": "並べます",
+          "hiragana": "ならべます",
+          "meaning_burmese": "စီသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "植えます",
+          "hiragana": "うえます",
+          "meaning_burmese": "စိုက်ပျိုးသည်"
+        },
+        {
+          "no": 6,
+          "kanji": "戻します",
+          "hiragana": "もどします",
+          "meaning_burmese": "ပြန်ထားသည်"
+        },
+        {
+          "no": 7,
+          "kanji": "まとめます",
+          "hiragana": "まとめます",
+          "meaning_burmese": "စုပေါင်းသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "しまいます",
+          "hiragana": "しまいます",
+          "meaning_burmese": "သိမ်းဆည်းသည်"
+        },
+        {
+          "no": 9,
+          "kanji": "決めます",
+          "hiragana": "きめます",
+          "meaning_burmese": "ဆုံးဖြတ်သည်"
+        },
+        {
+          "no": 10,
+          "kanji": "予習します",
+          "hiragana": "よしゅうします",
+          "meaning_burmese": "ကြိုတင်လေ့ကျင့်သည်"
+        },
+        {
+          "no": 11,
+          "kanji": "復習します",
+          "hiragana": "ふくしゅうします",
+          "meaning_burmese": "ပြန်လှန်လေ့ကျင့်သည်"
+        },
+        {
+          "no": 12,
+          "kanji": "そのままにします",
+          "hiragana": "そのままにします",
+          "meaning_burmese": "အဲဒီအတိုင်းလုပ်မယ်"
+        },
+        {
+          "no": 13,
+          "kanji": "授業",
+          "hiragana": "じゅぎょう",
+          "meaning_burmese": "Lesson, class"
+        },
+        {
+          "no": 14,
+          "kanji": "講義",
+          "hiragana": "こうぎ",
+          "meaning_burmese": "Lecture"
+        },
+        {
+          "no": 15,
+          "kanji": "ミーティング",
+          "hiragana": "みーてぃんぐ",
+          "meaning_burmese": "အစည်းအဝေး"
+        },
+        {
+          "no": 16,
+          "kanji": "予定",
+          "hiragana": "よてい",
+          "meaning_burmese": "အစီအစဉ်"
+        },
+        {
+          "no": 17,
+          "kanji": "お知らせ",
+          "hiragana": "おしらせ",
+          "meaning_burmese": "အကြောင်းကြားခြင်း။ ကြော်ငြာ"
+        },
+        {
+          "no": 18,
+          "kanji": "ガイドブック",
+          "hiragana": "がいどぶっく",
+          "meaning_burmese": "လမ်းညွှန်စာအုပ်"
+        },
+        {
+          "no": 19,
+          "kanji": "カレンダー",
+          "hiragana": "かれんだー",
+          "meaning_burmese": "ပြက္ခဒိန်"
+        },
+        {
+          "no": 20,
+          "kanji": "ポスター",
+          "hiragana": "ぽすたー",
+          "meaning_burmese": "ပိုစတာ"
+        },
+        {
+          "no": 21,
+          "kanji": "予定表",
+          "hiragana": "よていひょう",
+          "meaning_burmese": "အချိန်ဇယား/ schedule"
+        },
+        {
+          "no": 22,
+          "kanji": "ごみ箱",
+          "hiragana": "ごみばこ",
+          "meaning_burmese": "အမှိုက်ပုံး"
+        },
+        {
+          "no": 23,
+          "kanji": "人形",
+          "hiragana": "にんぎょう",
+          "meaning_burmese": "အရုပ်"
+        },
+        {
+          "no": 24,
+          "kanji": "花瓶",
+          "hiragana": "かびん",
+          "meaning_burmese": "ပန်းအိုး"
+        },
+        {
+          "no": 25,
+          "kanji": "鏡",
+          "hiragana": "かがみ",
+          "meaning_burmese": "မှန်"
+        },
+        {
+          "no": 26,
+          "kanji": "引き出し",
+          "hiragana": "ひきだし",
+          "meaning_burmese": "အံဆွဲ"
+        },
+        {
+          "no": 27,
+          "kanji": "玄関",
+          "hiragana": "げんかん",
+          "meaning_burmese": "မျက်နှာစာဝင်ပေါက်။ တံခါးမကြီး"
+        },
+        {
+          "no": 28,
+          "kanji": "廊下",
+          "hiragana": "ろうか",
+          "meaning_burmese": "လျှောက်လမ်း။ ကော်ရစ်ဒါ"
+        },
+        {
+          "no": 29,
+          "kanji": "壁",
+          "hiragana": "かべ",
+          "meaning_burmese": "နံရံ"
+        },
+        {
+          "no": 30,
+          "kanji": "池",
+          "hiragana": "いけ",
+          "meaning_burmese": "ရေအိုင်။ ရေကန်"
+        },
+        {
+          "no": 31,
+          "kanji": "もとのところ",
+          "hiragana": "もとのところ",
+          "meaning_burmese": "အရင်နေရာ"
+        },
+        {
+          "no": 32,
+          "kanji": "周り",
+          "hiragana": "まわり",
+          "meaning_burmese": "အနီးအနား"
+        },
+        {
+          "no": 33,
+          "kanji": "真ん中",
+          "hiragana": "まんなか",
+          "meaning_burmese": "အလယ်"
+        },
+        {
+          "no": 34,
+          "kanji": "隅",
+          "hiragana": "すみ",
+          "meaning_burmese": "ဘေးစွန်း။ ထောင့်စွန်း"
+        },
+        {
+          "no": 35,
+          "kanji": "まだ",
+          "hiragana": "まだ",
+          "meaning_burmese": "မ--သေးဘူး/ --နေတုန်းဘဲ"
+        },
+        {
+          "no": 36,
+          "kanji": "リュック",
+          "hiragana": "りゅっく",
+          "meaning_burmese": "ကျောပိုးအိတ်"
+        },
+        {
+          "no": 37,
+          "kanji": "非常袋",
+          "hiragana": "ひじょうたい",
+          "meaning_burmese": "အရေးပေါ်ချိန်တွင်သုံးသော အိတ်"
+        },
+        {
+          "no": 38,
+          "kanji": "非常時",
+          "hiragana": "ひじょうじ",
+          "meaning_burmese": "အရေးပေါ်အချိန်"
+        },
+        {
+          "no": 39,
+          "kanji": "生活します",
+          "hiragana": "せいかつします",
+          "meaning_burmese": "နေထိုင်သည်"
+        },
+        {
+          "no": 40,
+          "kanji": "懐中電灯",
+          "hiragana": "かいちゅうでんとう",
+          "meaning_burmese": "ဓာတ်မီး"
+        },
+        {
+          "no": 41,
+          "kanji": "～とか、～とか",
+          "hiragana": "～とか、～とか",
+          "meaning_burmese": "--နှင့်စသဖြင့်"
+        },
+        {
+          "no": 42,
+          "kanji": "丸い",
+          "hiragana": "まるい",
+          "meaning_burmese": "လုံးဝိုင်းသော"
+        },
+        {
+          "no": 43,
+          "kanji": "ある～",
+          "hiragana": "ある～",
+          "meaning_burmese": "တစ်ခု-- (တစ်ခုသောအဆောက်အဦးတွင်)"
+        },
+        {
+          "no": 44,
+          "kanji": "夢を見ます",
+          "hiragana": "ゆめをみます",
+          "meaning_burmese": "အိမ်မက်မက်သည်"
+        },
+        {
+          "no": 45,
+          "kanji": "うれしい",
+          "hiragana": "うれしい",
+          "meaning_burmese": "ဝမ်းသာသည်"
+        },
+        {
+          "no": 46,
+          "kanji": "嫌 [な]",
+          "hiragana": "いや [な]",
+          "meaning_burmese": "မကြိုက်သော၊ မနှစ်မြို့သော"
+        },
+        {
+          "no": 47,
+          "kanji": "すると",
+          "hiragana": "すると",
+          "meaning_burmese": "လုပ်ရင်၊ ပြီးနောက်"
+        },
+        {
+          "no": 48,
+          "kanji": "目が覚めます",
+          "hiragana": "めがさめます",
+          "meaning_burmese": "မျက်လုံးပွင့်လာသည်။ နိုးသည်"
+        }
+      ]
+    }
+  ]
+}
