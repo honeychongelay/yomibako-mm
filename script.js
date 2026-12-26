@@ -284,12 +284,6 @@ const APP = {
     const readySkills = this.AVAILABLE_SKILLS[this.state.level] || [];
     document.querySelectorAll(".skill-card").forEach(card => {
       const skillName = card.dataset.skill;
-      const poseImg = card.querySelector(".skill-mascot");
-      if (poseImg) {
-        poseImg.src = readySkills.includes(skillName)
-          ? (poseImg.dataset.pose || poseImg.src)
-          : "mascot-sleep.png";
-      }
       const badge = card.querySelector(".skill-badge-tag");
       if (!badge) return;
       if (!readySkills.includes(skillName)) {

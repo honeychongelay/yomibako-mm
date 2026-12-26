@@ -803,3 +803,63 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
 
 .level-pill{padding:4px 9px}
 .level-top{gap:6px}
+
+/* ---------- 3D object cards + watercolor (Honey approved 2026-12-26) ----------
+   Watercolor mesh bg, big 3D object overflowing top-right, text fills
+   bottom-left (no empty middle), no new text. Overflow stays inside the
+   14px page padding / 14px grid gap, so no horizontal scroll. */
+.cards-grid.level-grid,.skills-grid{gap:22px 14px;margin-top:20px}
+.level-card{overflow:visible;min-height:150px;padding:15px 15px 14px}
+.level-card strong{margin-top:auto;font-size:40px}
+.level-sub{max-width:15ch}
+.n1-card{min-height:140px}
+.n1-card .level-sub{max-width:none}
+.skill-card{min-height:156px;padding:15px 15px 14px}
+.skill-desc{max-width:17ch}
+.card-obj{position:absolute;top:-20px;right:-9px;width:98px;height:auto;z-index:2;
+  pointer-events:none;filter:drop-shadow(0 9px 11px rgba(90,70,40,.28));
+  transition:transform .22s ease}
+.n1-card .card-obj{width:138px;top:-24px;right:6px}
+.skill-obj{width:94px}
+.level-card.is-ready:hover .card-obj,.skill-card.is-ready:hover .card-obj{
+  transform:translateY(-6px) rotate(-3deg)}
+.level-card.is-disabled .card-obj,.skill-card.is-disabled .card-obj{
+  filter:saturate(.55) drop-shadow(0 7px 9px rgba(90,70,40,.20));opacity:.88}
+/* richer watercolor so cards are not plain */
+.n5-card{background:radial-gradient(230px 150px at 95% -5%,rgba(255,170,110,.85),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(255,226,150,.95),transparent 60%),linear-gradient(140deg,#fde9bd,#fbd9a8)}
+.n4-card{background:radial-gradient(230px 150px at 95% -5%,rgba(120,210,170,.8),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(165,225,240,.9),transparent 60%),linear-gradient(140deg,#d3efdb,#bfe8d2)}
+.n3-card{background:radial-gradient(230px 150px at 95% -5%,rgba(175,155,250,.85),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(250,190,225,.9),transparent 60%),linear-gradient(140deg,#e2d9fb,#d5c8f7)}
+.n2-card{background:radial-gradient(230px 150px at 95% -5%,rgba(252,165,140,.9),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(254,205,150,.95),transparent 60%),linear-gradient(140deg,#fddfd6,#fbcdbd)}
+.n1-card{background:radial-gradient(340px 170px at 98% -5%,rgba(125,185,250,.8),transparent 62%),radial-gradient(300px 190px at 0% 115%,rgba(175,155,250,.7),transparent 60%),linear-gradient(140deg,#d9ebfb,#c4def8)}
+.skill-card.kanji-card{background:radial-gradient(230px 160px at 95% -5%,rgba(175,155,250,.85),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(250,190,225,.85),transparent 60%),linear-gradient(140deg,#e2d9fb,#d5c8f7)}
+.skill-card.vocab-card{background:radial-gradient(230px 160px at 95% -5%,rgba(252,165,140,.9),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(254,205,150,.95),transparent 60%),linear-gradient(140deg,#fddfd6,#fbcdbd)}
+.skill-card.grammar-card{background:radial-gradient(230px 160px at 95% -5%,rgba(120,210,170,.8),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(165,225,240,.9),transparent 60%),linear-gradient(140deg,#d3efdb,#bfe8d2)}
+.skill-card.reading-card{background:radial-gradient(230px 160px at 95% -5%,rgba(255,200,110,.9),transparent 62%),radial-gradient(210px 170px at 0% 115%,rgba(255,226,150,.95),transparent 60%),linear-gradient(140deg,#fde9bd,#fbd9a8)}
+@media(min-width:821px){
+  .level-card{min-height:168px}
+  .card-obj{width:118px;top:-24px;right:-10px}
+  .n1-card .card-obj{width:150px}
+  .skill-obj{width:112px}
+}
+@media(max-width:380px){
+  .card-obj{width:88px}
+  .skill-obj{width:84px}
+  .n1-card .card-obj{width:122px}
+  .level-card strong{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-obj{transition:none}
+  .level-card.is-ready:hover .card-obj,.skill-card.is-ready:hover .card-obj{transform:none}
+}
+
+/* iPad: sidebar brand fits, no sidebar mascot card */
+.sidebar .brand{max-width:100%;min-width:0;overflow:hidden}
+.sidebar .brand-titles{min-width:0}
+@media(min-width:821px) and (max-width:1100px){
+  .sidebar{width:188px;flex-basis:188px;padding:16px 12px}
+  .sidebar .brand{gap:7px}
+  .sidebar .brand-mark{width:36px;height:36px;flex-basis:36px}
+  .sidebar .brand-mark img{width:36px;height:36px}
+  .sidebar .brand-titles .wordmark{font-size:17px}
+  .shell{gap:14px;padding:14px}
+}
