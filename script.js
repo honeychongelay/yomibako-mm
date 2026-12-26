@@ -5,9 +5,10 @@
 
 const APP = {
   AVAILABLE_SKILLS: {
+    n5: ["vocab"], n4: ["vocab"],
     n3: ["kanji", "vocab", "grammar"],
     n2: ["vocab", "kanji", "grammar"],
-    n5: [], n4: [], n1: []
+    n1: []
   },
 
   // Books by level + skill. Future book = one entry here + its cover file.
@@ -15,6 +16,12 @@ const APP = {
     n2: {
       kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg" }],
       vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg" }]
+    },
+    n5: {
+      vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }]
+    },
+    n4: {
+      vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }]
     },
     n3: {
       kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }],
@@ -319,7 +326,9 @@ const APP = {
       } else if (skillName === "grammar") {
         badge.textContent = this.t("byDay") + " · " + this.t("flashcards");
       } else if (skillName === "vocab") {
-        badge.textContent = (this.state.level === "n3") ? "Week 1–6 · Day 1–6" : "Unit 1–12";
+        badge.textContent = (this.state.level === "n3") ? "Week 1–6 · Day 1–6"
+          : (this.state.level === "n5") ? "Lesson 1–25"
+          : (this.state.level === "n4") ? "Lesson 26–50" : "Unit 1–12";
       } else {
         badge.textContent = this.t("ready");
       }
@@ -340,6 +349,8 @@ const APP = {
       this.dom.contentHeading.textContent = sec
         ? (level === "n3"
           ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+          : (level === "n5" || level === "n4")
+          ? `${level.toUpperCase()} Vocabulary · Lesson ${this.lessonNo(level, unitIndex)} • ${sec.title || ""}`
           : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
         : `${level.toUpperCase()} Vocabulary`;
     }
@@ -1434,10 +1445,13 @@ const APP = {
     }
 
     // 3. VOCABULARY
+    const isMinna = (level === "n5" || level === "n4");
+    const lessonPadded = String(this.lessonNo(level, unitIndex)).padStart(2, "0");
     const numPadded = String(unitIndex + 1).padStart(2, "0");
     const numRaw = String(unitIndex + 1);
 
     const candidatePaths = [
+      ...(isMinna ? [`data/${level}/${skill}/lesson${lessonPadded}.json`] : []),
       `data/${level}/${skill}/week${numPadded}.json`,
       `data/${level}/${skill}/chapter${numPadded}.json`,
       `data/${level}/${skill}/chapter${numRaw}.json`,
@@ -1451,6 +1465,9 @@ const APP = {
       this.dom.unitsStrip.style.display = "block";
     } else if (level === "n3" && skill === "vocab") {
       this.renderUnitsTrack(6, true);
+      this.dom.unitsStrip.style.display = "block";
+    } else if (isMinna && skill === "vocab") {
+      this.renderUnitsTrack(25, false, i => `Lesson ${this.lessonNo(level, i)}`);
       this.dom.unitsStrip.style.display = "block";
     } else {
       this.dom.unitsStrip.style.display = "none";
@@ -1489,12 +1506,14 @@ const APP = {
       }));
   },
 
-  renderUnitsTrack(total, isWeek = false) {
+  lessonNo(level, unitIndex) { return (level === "n4" ? 26 : 1) + unitIndex; },
+
+  renderUnitsTrack(total, isWeek = false, labelFn = null) {
     this.dom.unitsTrack.innerHTML = "";
     for (let i = 0; i < total; i++) {
       const btn = document.createElement("button");
       btn.className = `unit-tag ${i === this.state.unitIndex ? "active" : ""}`;
-      btn.textContent = isWeek ? `Week ${i + 1}` : `Unit ${i + 1}`;
+      btn.textContent = labelFn ? labelFn(i) : (isWeek ? `Week ${i + 1}` : `Unit ${i + 1}`);
       btn.addEventListener("click", () => {
         this.state.unitIndex = i;
         this.state.sectionIndex = 0;
@@ -1511,7 +1530,7 @@ const APP = {
     }
 
     this.dom.sectionsTrack.innerHTML = "";
-    this.dom.sectionsStrip.style.display = "block";
+    this.dom.sectionsStrip.style.display = chapterData.sections.length > 1 ? "block" : "none";
 
     chapterData.sections.forEach((sec, idx) => {
       const btn = document.createElement("button");
@@ -1541,6 +1560,8 @@ const APP = {
     this.dom.contentHeading.textContent = sec
       ? (level === "n3"
         ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+        : (level === "n5" || level === "n4")
+        ? `${level.toUpperCase()} Vocabulary · Lesson ${this.lessonNo(level, unitIndex)} • ${sec.title || ""}`
         : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
       : `${level.toUpperCase()} Vocabulary · ဝေါဟာရ`;
 
@@ -1699,14 +1720,21 @@ const APP = {
 
   updateStepper(total) {
     this.dom.stepperFooter.style.display = "flex";
-    this.dom.stepIndicator.textContent = `Section ${this.state.sectionIndex + 1} / ${total}`;
+    const isMinna = (this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab";
+    this.dom.stepIndicator.textContent = isMinna
+      ? `Lesson ${this.lessonNo(this.state.level, this.state.unitIndex)} / ${this.state.level === "n4" ? 50 : 25}`
+      : `Section ${this.state.sectionIndex + 1} / ${total}`;
     this.dom.prevSectionBtn.textContent = "← " + this.t("previous");
     this.dom.nextSectionBtn.textContent = this.t("next") + " →";
-    this.dom.prevSectionBtn.disabled = this.state.sectionIndex === 0;
-    this.dom.nextSectionBtn.disabled = this.state.sectionIndex === total - 1;
+    this.dom.prevSectionBtn.disabled = isMinna ? this.state.unitIndex === 0 : this.state.sectionIndex === 0;
+    this.dom.nextSectionBtn.disabled = isMinna ? this.state.unitIndex === 24 : this.state.sectionIndex === total - 1;
   },
 
   prevSection() {
+    if ((this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab") {
+      if (this.state.unitIndex > 0) { this.state.unitIndex--; this.state.sectionIndex = 0; this.loadData(); }
+      return;
+    }
     if (this.state.sectionIndex > 0) {
       this.state.sectionIndex--;
       this.updateSectionHighlight();
@@ -1715,6 +1743,10 @@ const APP = {
   },
 
   nextSection() {
+    if ((this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab") {
+      if (this.state.unitIndex < 24) { this.state.unitIndex++; this.state.sectionIndex = 0; this.loadData(); }
+      return;
+    }
     const { level, skill, unitIndex } = this.state;
     const cacheKey = `${level}_${skill}_${unitIndex}`;
     const chapterData = this.state.cache[cacheKey];
