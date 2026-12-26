@@ -1013,3 +1013,5 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
 @media(min-width:821px){.level-plush{height:106px}.n1-card .level-plush{height:118px;right:28px}}
 @media(max-width:380px){.level-plush{height:84px}}
 @media(prefers-reduced-motion:reduce){.level-plush{transition:none}.level-card.is-ready:hover .level-plush{transform:none}}
+
+.hero-deco{display:none}
