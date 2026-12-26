@@ -19,10 +19,10 @@
       <span class="brand-titles"><strong>YomiBako MM</strong><small>読み箱</small></span>
     </button>
     <nav class="side-nav" aria-label="Main">
-      <button class="nav-item active" data-nav="home" type="button"><span class="nav-ic">⌂</span><span data-i18n="home">ပင်မ</span></button>
-      <button class="nav-item" data-nav="study" type="button"><span class="nav-ic">▤</span><span data-i18n="study">လေ့လာရန်</span></button>
-      <button class="nav-item" data-nav="cards" type="button"><span class="nav-ic">▦</span><span data-i18n="flashcards">ကတ်</span></button>
-      <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic">⚙</span><span data-i18n="settings">ဆက်တင်</span></button>
+      <button class="nav-item active" data-nav="study" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="study">လေ့လာရန်</span></button>
+      <button class="nav-item is-disabled" data-nav="reading" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="nav-text"><span data-i18n="reading">ဖတ်ရန်</span><small data-i18n="notYet">မရှိသေးပါ</small></span></button>
+      <button class="nav-item is-disabled" data-nav="shadowing" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 8v8"/><path d="M20 10v4"/></svg></span><span class="nav-text"><span data-i18n="shadowing">Shadowing</span><small><span data-i18n="shadowingSub">အသံထွက်လေ့ကျင့်ရန်</span> · <span data-i18n="notYet">မရှိသေးပါ</span></small></span></button>
+      <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span><span data-i18n="settings">ဆက်တင်</span></button>
     </nav>
     <div class="side-mascot">
       <img src="mascot-read.png" alt="Sprout mascot reading a book" loading="lazy" />
@@ -36,7 +36,7 @@
         <span class="brand-titles"><strong>YomiBako MM</strong><small>読み箱</small></span>
       </button>
       <nav class="breadcrumb-trail" id="breadcrumbTrail" style="display:none;" aria-label="Breadcrumb">
-        <button class="trail-btn" id="trailHome" type="button" data-i18n="home">ပင်မ</button>
+        <button class="trail-btn" id="trailHome" type="button" data-i18n="study">လေ့လာရန်</button>
         <span class="trail-sep">/</span>
         <button class="trail-btn" id="trailLevel" type="button">N2</button>
         <span class="trail-sep" id="trailSkillSep">/</span>
@@ -232,10 +232,10 @@
 <button class="floating-back" id="floatingBackBtn" type="button" style="display:none;" aria-label="Back">‹ <span data-i18n="back">ပြန်သွားရန်</span></button>
 
 <nav class="bottom-nav" aria-label="Main">
-  <button class="nav-item active" data-nav="home" type="button"><span class="nav-ic">⌂</span><span data-i18n="home">ပင်မ</span></button>
-  <button class="nav-item" data-nav="study" type="button"><span class="nav-ic">▤</span><span data-i18n="study">လေ့လာရန်</span></button>
-  <button class="nav-item" data-nav="cards" type="button"><span class="nav-ic">▦</span><span data-i18n="flashcards">ကတ်</span></button>
-  <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic">⚙</span><span data-i18n="settings">ဆက်တင်</span></button>
+  <button class="nav-item active" data-nav="study" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="study">လေ့လာရန်</span></button>
+  <button class="nav-item is-disabled" data-nav="reading" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="nav-text"><span data-i18n="reading">ဖတ်ရန်</span><small data-i18n="notYet">မရှိသေးပါ</small></span></button>
+  <button class="nav-item is-disabled" data-nav="shadowing" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 8v8"/><path d="M20 10v4"/></svg></span><span class="nav-text"><span data-i18n="shadowing">Shadowing</span><small data-i18n="notYet">မရှိသေးပါ</small></span></button>
+  <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span><span data-i18n="settings">ဆက်တင်</span></button>
 </nav>
 <script src="script.js"></script>
 </body>

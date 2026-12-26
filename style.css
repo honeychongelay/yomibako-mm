@@ -37,6 +37,10 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(29,111,209,.45);
 .nav-item .nav-ic{font-size:17px;width:20px;text-align:center}
 .nav-item:hover{background:#f2f7fb}
 .nav-item.active{background:#e6f2fb;color:var(--blue)}
+.nav-item .nav-text{display:block;line-height:1.25}
+.nav-item.is-disabled,.nav-item:disabled{background:#edf1f4;color:#a7b6c2;cursor:not-allowed}
+.nav-item.is-disabled:hover,.nav-item:disabled:hover{background:#edf1f4}
+.nav-item.is-disabled small,.nav-item:disabled small{color:#b3c0cb}
 .side-mascot{margin-top:18px;background:#f4f9e8;border:1px solid #e2efc9;border-radius:18px;padding:12px;text-align:center}
 .side-mascot img{width:104px;max-width:100%;height:auto}
 
@@ -286,7 +290,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(29,111,209,.45);
   .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
     border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom));
     box-shadow:0 -6px 20px rgba(30,60,90,.08)}
-  .bottom-nav .nav-item{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:11px;text-align:center;min-height:54px}
+  .bottom-nav .nav-item{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:7px 2px;font-size:11px;text-align:center;min-height:54px}
   .bottom-nav .nav-item small{font-size:10px}
   .bottom-nav .nav-ic{font-size:18px}
 }
@@ -308,3 +312,102 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(29,111,209,.45);
 .notice-banner.has-mascot{display:flex;align-items:center;gap:14px}
 .notice-mascot{width:58px;height:auto;flex:0 0 auto;display:block}
 @media(max-width:640px){.skills-mascot{width:46px}.fc-mascot{width:44px}.notice-mascot{width:48px}}
+
+/* ---------- overflow root-cause fix + pastel polish (Honey feedback) ----------
+   Root cause: no global box-sizing, so width:100% + padding elements
+   (search input, skill cards, stacked table cells) overflowed the viewport,
+   and the mobile header (brand + breadcrumb + language toggle) was wider
+   than 390px. Fixed at the source below; overflow-x guard is only a belt. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+.shell,.main-col,.app-main,.step-view,.content-header-card{min-width:0;max-width:100%}
+:root{--bg:#fdf6ec;--line:#f0e2cd;--shadow:0 8px 24px rgba(150,110,50,.10)}
+body{background:linear-gradient(180deg,#fdf8ef,#fdf3e3)}
+.app-header,.sidebar,.side-card,.content-header-card,.table-card,.settings-card,
+.fc-unit-selector-card{border-color:#f0e2cd}
+.home-top{background:linear-gradient(120deg,#e7f4d8,#fdf3d7);border-color:#e6ecc9}
+.home-top p{color:#5d6b4a}
+.lang-toggle{background:#f3ead9}
+.mode-toggle-wrap{background:#f3ead9}
+.search-box input{background:#fffdf8;border-color:#eadfc8;min-width:0}
+.clear-btn{background:#f3ead9}
+.back-btn,.trail-btn,.card-action{color:var(--green-dark)}
+.badge-level{background:#e9e4fb;color:#4c3a8f}
+.side-btn,.fc-start-btn,.fc-flip-btn{background:#6da544}
+.side-btn:hover,.fc-start-btn:hover,.fc-flip-btn:hover{background:#5b8c3a}
+.fc-chk-label input{accent-color:#6da544}
+.mini{background:#eef6df;color:var(--green-dark)}
+.level-card.is-disabled,.skill-card.is-disabled{background:#f4efe6;color:#b3a893}
+.level-card.is-disabled .level-pill{background:#eae2d2;color:#a2947a}
+.skill-card.is-disabled .skill-icon-circle{background:#ddd2bd}
+.skill-card.is-disabled .skill-desc{color:#b3a893}
+.nav-item.is-disabled,.nav-item:disabled{background:#f4efe6;color:#b3a893}
+.nav-item.is-disabled:hover,.nav-item:disabled:hover{background:#f4efe6}
+.nav-item.is-disabled small,.nav-item:disabled small{color:#c2b59c}
+.nav-item:hover{background:#f7f1e2}
+.nav-item.active{background:#e9f5d8;color:#3f6212}
+.nav-item .nav-ic{display:grid;place-items:center;width:22px;height:22px;flex:0 0 auto}
+.nav-item .nav-ic svg{width:21px;height:21px;display:block}
+.bottom-nav .nav-ic svg{width:22px;height:22px}
+.bottom-nav{border-top-color:#f0e2cd}
+.floating-back{background:#6da544;padding:10px 17px;min-height:44px;font-size:13.5px;
+  box-shadow:0 8px 20px rgba(90,140,60,.38)}
+.floating-back:hover{background:#5b8c3a}
+
+/* header fits mobile: brand + language toggle only, no breadcrumb crowding */
+.app-header{min-width:0}
+.brand{min-width:0}
+.breadcrumb-trail{min-width:0}
+@media(max-width:820px){
+  .breadcrumb-trail{display:none!important}
+  .app-header{gap:8px;padding:10px 12px}
+  .brand-mobile{flex:1 1 auto;overflow:hidden}
+  .brand-titles strong{font-size:15px}
+  .lang-btn{padding:6px 10px}
+}
+
+/* Day/Unit/Week pills: smaller, pastel, scroll inside their strip only */
+.units-strip,.sections-strip{max-width:100%;overflow:hidden}
+.units-track,.sections-track{max-width:100%;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.unit-tag,.sec-tag{padding:8px 14px;min-height:40px;font-size:12.5px;
+  background:#fffdf8;border-color:#eadfc8;color:#7a6a4f}
+.unit-tag.active,.sec-tag.active{background:#dff0c8;border-color:#b7d98a;color:#3f6212}
+
+/* rotating pastel accents for kanji + grammar cards */
+.accent-0{--accent:#b7a6ea;--accent-bg:#f1ecfd;--accent-ink:#4c3a8f}
+.accent-1{--accent:#f2a9b8;--accent-bg:#fdeef1;--accent-ink:#9c3550}
+.accent-2{--accent:#8fd0ae;--accent-bg:#e9f7ee;--accent-ink:#256b45}
+.accent-3{--accent:#ecc86a;--accent-bg:#fdf3d7;--accent-ink:#7a5b12}
+.kanji-master-card,.grammar-item-card{border-color:#f0e2cd;
+  border-left:6px solid var(--accent,#b7a6ea)}
+.grammar-card-header{flex-direction:column;align-items:flex-start;gap:10px}
+.grammar-index-badge{background:var(--accent-bg,#e9f7ee);color:var(--accent-ink,#256b45);
+  border-radius:999px;padding:5px 11px}
+.grammar-pattern-title{font-size:22px;font-weight:800}
+.grammar-meaning-badge{background:var(--accent-bg,#e9f7ee);color:var(--accent-ink,#256b45);
+  align-self:flex-start}
+.grammar-example-box{background:#fffaf0;border-color:#f3e5c3}
+.kanji-glyph{background:var(--accent-bg,#f1ecfd);border-radius:18px;
+  padding:8px 20px 12px;color:#2b2438}
+.kanji-num-badge{color:var(--accent-ink,#4c3a8f)}
+.kanji-meaning-table{border-color:#eee3f2}
+.kanji-meaning-table th{width:96px;background:#fbf9ff;border-right:1px solid #f0e9fa;
+  color:var(--accent-ink,#4c3a8f)}
+.kanji-meaning-table th,.kanji-meaning-table td{border-bottom-color:#f4eef9}
+.kanji-mnemonic-box{background:#fffaf0;border-color:#f3e5c3}
+.kanji-vocab-table-wrap{max-width:100%}
+.kv-kanji{background:var(--accent-bg,#f1ecfd);color:var(--accent-ink,#4c3a8f);
+  border-radius:9px;padding:3px 10px}
+.kanji-sub-table td{border-bottom-color:#f6efe0}
+@media(max-width:640px){
+  .kanji-glyph{padding:6px 16px 10px}
+  .kanji-meaning-table th{width:82px}
+  .kanji-sub-table tr{background:#fffaf0;border:1px solid #f3e5c3;border-radius:14px;
+    padding:11px 13px;margin-bottom:8px}
+  .kanji-sub-table tr:last-child{margin-bottom:0}
+  .grammar-pattern-title{font-size:20px}
+  .kanji-master-card,.grammar-item-card{padding:17px}
+}

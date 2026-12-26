@@ -40,7 +40,7 @@ const APP = {
 
   STRINGS: {
     my: {
-      home: "ပင်မ", study: "လေ့လာရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
+      home: "ပင်မ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
       chooseLevel: "Level ရွေးရန်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
@@ -72,7 +72,7 @@ const APP = {
       all: "အားလုံး"
     },
     en: {
-      home: "Home", study: "Study", flashcards: "Flashcards", settings: "Settings",
+      home: "Home", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
       homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
       chooseLevel: "Choose your level", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
@@ -347,15 +347,12 @@ const APP = {
 
     document.querySelectorAll("[data-nav]").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (btn.disabled) return;
         const target = btn.dataset.nav;
-        if (target === "home") this.showHomeView();
-        else if (target === "study") this.openSkillsView(this.state.level);
+        if (target === "study") this.showHomeView();
         else if (target === "settings") this.showSettingsView();
-        else if (target === "cards") {
-          this.state.level = "n2";
-          this.openContentView("kanji");
-          this.switchMode("flashcard");
-        }
+        // Reading and Shadowing are labels only for now (disabled buttons);
+        // their real features come later.
       });
     });
 
@@ -465,7 +462,7 @@ const APP = {
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     this.dom.breadcrumbTrail.style.display = "none";
-    this.setNavActive("home");
+    this.setNavActive("study");
     this.setView("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
@@ -1220,7 +1217,7 @@ const APP = {
 
       list.forEach((k, idx) => {
         const card = document.createElement("div");
-        card.className = "kanji-master-card";
+        card.className = "kanji-master-card accent-" + (idx % 4);
         const onReading = (k.readings && k.readings.on) ? k.readings.on : "—";
         const kunReading = (k.readings && k.readings.kun) ? k.readings.kun : "—";
 
@@ -1285,9 +1282,9 @@ const APP = {
         this.dom.countTag.textContent = this.state.lang === "en" ? `All ${list.length} patterns` : `Grammar အားလုံး ${list.length} ခု`;
       }
 
-      displayGrammar.forEach(item => {
+      displayGrammar.forEach((item, idx) => {
         const card = document.createElement("div");
-        card.className = "grammar-item-card";
+        card.className = "grammar-item-card accent-" + (idx % 4);
         card.innerHTML = `
           <div class="grammar-card-header">
             <div class="grammar-pattern-wrap">
