@@ -1,0 +1,1247 @@
+{
+  "chapter": 2,
+  "sections": [
+    {
+      "section": 1,
+      "title": "一日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "さきおととい",
+          "hiragana": "さきおととい",
+          "meaning_burmese": "လွန်ခဲ့သောသုံးရက်က"
+        },
+        {
+          "no": 2,
+          "kanji": "一昨日",
+          "hiragana": "いっさくじつ",
+          "meaning_burmese": "တမြန်နေ့"
+        },
+        {
+          "no": 3,
+          "kanji": "昨日",
+          "hiragana": "さくじつ",
+          "meaning_burmese": "မနေ့က"
+        },
+        {
+          "no": 4,
+          "kanji": "あす",
+          "hiragana": "あす",
+          "meaning_burmese": "မနက်ဖြန်"
+        },
+        {
+          "no": 5,
+          "kanji": "あさって",
+          "hiragana": "あさって",
+          "meaning_burmese": "သဘက်ခါ"
+        },
+        {
+          "no": 6,
+          "kanji": "しあさった",
+          "hiragana": "しあさった",
+          "meaning_burmese": "ဖိန်းနွဲ့ခါ"
+        },
+        {
+          "no": 7,
+          "kanji": "元日・元旦",
+          "hiragana": "がんじつ・がんたん",
+          "meaning_burmese": "နှစ်ဆန်းတစ်ရက်နေ့"
+        },
+        {
+          "no": 8,
+          "kanji": "上旬・初旬",
+          "hiragana": "じょうじゅん・しょじゅん",
+          "meaning_burmese": "လဆန်း(၁-၁၀ရက်)"
+        },
+        {
+          "no": 9,
+          "kanji": "中旬",
+          "hiragana": "ちゅうじゅん",
+          "meaning_burmese": "လလယ်(၁၁-၂၀ရက်)"
+        },
+        {
+          "no": 10,
+          "kanji": "下旬",
+          "hiragana": "げじゅん",
+          "meaning_burmese": "လကုန်(၂၁-၃၁ရက်)"
+        },
+        {
+          "no": 11,
+          "kanji": "月末",
+          "hiragana": "げつまつ",
+          "meaning_burmese": "လကုန်ရက်"
+        },
+        {
+          "no": 12,
+          "kanji": "平日",
+          "hiragana": "へいじつ",
+          "meaning_burmese": "ပုံမှန်ရက်၊ကြားရက်"
+        },
+        {
+          "no": 13,
+          "kanji": "祝日・祭日",
+          "hiragana": "しゅくじつ・さいじつ",
+          "meaning_burmese": "အစိုးရရုံးပိတ်ရက်"
+        },
+        {
+          "no": 14,
+          "kanji": "昨年",
+          "hiragana": "さくねん",
+          "meaning_burmese": "မနှစ်က"
+        },
+        {
+          "no": 15,
+          "kanji": "一昨年",
+          "hiragana": "いっさくねん",
+          "meaning_burmese": "တနှစ်က"
+        },
+        {
+          "no": 16,
+          "kanji": "再来年",
+          "hiragana": "さらいねん",
+          "meaning_burmese": "နောက်တစ်နှစ်ပြီးလာမဲ့နှစ်"
+        },
+        {
+          "no": 17,
+          "kanji": "先々月",
+          "hiragana": "せんせんげつ",
+          "meaning_burmese": "ပြီးခဲ့တဲ့လရဲ့ရှေ့တစ်လ"
+        },
+        {
+          "no": 18,
+          "kanji": "先々週",
+          "hiragana": "せんせんしゅう",
+          "meaning_burmese": "ပြီးခဲ့တဲ့အပတ်ရဲ့ရှေ့တစ်ပတ်"
+        },
+        {
+          "no": 19,
+          "kanji": "再来月",
+          "hiragana": "さらいげつ",
+          "meaning_burmese": "နောက်တစ်လပြီးလာမဲ့လ"
+        },
+        {
+          "no": 20,
+          "kanji": "再来週",
+          "hiragana": "さらいしゅう",
+          "meaning_burmese": "နောက်တစ်ပတ်ပြီးလာမဲ့အပတ်"
+        },
+        {
+          "no": 21,
+          "kanji": "先日",
+          "hiragana": "せんじつ",
+          "meaning_burmese": "ဟိုနေ့က"
+        },
+        {
+          "no": 22,
+          "kanji": "年末年始",
+          "hiragana": "ねんまつねんし",
+          "meaning_burmese": "နှစ်ကုန်ရက်၊နှစ်စနှစ်ဆုံး"
+        },
+        {
+          "no": 23,
+          "kanji": "暮れ",
+          "hiragana": "くれ",
+          "meaning_burmese": "နှစ်ကုန်ဆုံးသည့်ညနေပိုင်းနေဝင်ချိန်"
+        },
+        {
+          "no": 24,
+          "kanji": "休暇を取る",
+          "hiragana": "きゅうかをとる",
+          "meaning_burmese": "လစာရခွင့် ယူသည်"
+        },
+        {
+          "no": 25,
+          "kanji": "予定",
+          "hiragana": "よてい",
+          "meaning_burmese": "အစီအစဉ်"
+        },
+        {
+          "no": 26,
+          "kanji": "日にち",
+          "hiragana": "ひにち",
+          "meaning_burmese": "နေ့စွဲ"
+        },
+        {
+          "no": 27,
+          "kanji": "日程",
+          "hiragana": "にってい",
+          "meaning_burmese": "နေ့စဉ်မှတ်တမ်း"
+        },
+        {
+          "no": 28,
+          "kanji": "スケジュール",
+          "hiragana": "すけじゅーる",
+          "meaning_burmese": "အချိန်ဇယား"
+        },
+        {
+          "no": 29,
+          "kanji": "調整する",
+          "hiragana": "ちょうせいする",
+          "meaning_burmese": "ညှိသည်ကိုကိုက်ညီအောင်လုပ်သည်"
+        },
+        {
+          "no": 30,
+          "kanji": "変更する",
+          "hiragana": "へんこうする",
+          "meaning_burmese": "အပြောင်းအလဲလုပ်သည်"
+        },
+        {
+          "no": 31,
+          "kanji": "ずらす",
+          "hiragana": "ずらす",
+          "meaning_burmese": "နဲနဲရွှေ့သည်"
+        },
+        {
+          "no": 32,
+          "kanji": "取り消す・キャンセル",
+          "hiragana": "とりけす・きゃんせる",
+          "meaning_burmese": "ဖျက်သိမ်းသည်"
+        },
+        {
+          "no": 33,
+          "kanji": "つめる",
+          "hiragana": "つめる",
+          "meaning_burmese": "ထုပ်ပိုးသည်"
+        },
+        {
+          "no": 34,
+          "kanji": "海外旅行",
+          "hiragana": "かいがいりょこう",
+          "meaning_burmese": "ပြည်ပခရီး"
+        },
+        {
+          "no": 35,
+          "kanji": "国内旅行",
+          "hiragana": "こくないりょこう",
+          "meaning_burmese": "ပြည်တွင်းခရီး"
+        },
+        {
+          "no": 36,
+          "kanji": "二泊三日",
+          "hiragana": "にはくみっか",
+          "meaning_burmese": "၂ညအိပ် ၃ရက်"
+        },
+        {
+          "no": 37,
+          "kanji": "旅館",
+          "hiragana": "りょかん",
+          "meaning_burmese": "ဂျပန်ပုံစံတည်းခိုဆောင်"
+        },
+        {
+          "no": 38,
+          "kanji": "宿泊",
+          "hiragana": "しゅくはく",
+          "meaning_burmese": "တည်းခိုခြင်း"
+        },
+        {
+          "no": 39,
+          "kanji": "日帰り",
+          "hiragana": "ひがえり",
+          "meaning_burmese": "နေ့ချင်းပြန်"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "title": "二日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "上る・上がる",
+          "hiragana": "のぼる・あがる",
+          "meaning_burmese": "တက်သည်"
+        },
+        {
+          "no": 2,
+          "kanji": "下る・下りる",
+          "hiragana": "くだる・おりる",
+          "meaning_burmese": "ဆင်းသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "階段",
+          "hiragana": "かいだん",
+          "meaning_burmese": "လှေကား"
+        },
+        {
+          "no": 4,
+          "kanji": "上り",
+          "hiragana": "のぼり",
+          "meaning_burmese": "အတက်"
+        },
+        {
+          "no": 5,
+          "kanji": "下り",
+          "hiragana": "くだり",
+          "meaning_burmese": "အဆင်း"
+        },
+        {
+          "no": 6,
+          "kanji": "下り電車",
+          "hiragana": "くだりでんしゃ",
+          "meaning_burmese": "အဆုန်ရထား(အဆင်း)"
+        },
+        {
+          "no": 7,
+          "kanji": "上り電車",
+          "hiragana": "のぼりでんしゃ",
+          "meaning_burmese": "အဆန်ရထား(အတက်)"
+        },
+        {
+          "no": 8,
+          "kanji": "列車の時刻",
+          "hiragana": "れっしゃのじこく",
+          "meaning_burmese": "ရထားအချိန်ဇယား"
+        },
+        {
+          "no": 9,
+          "kanji": "時刻表",
+          "hiragana": "じこくひょう",
+          "meaning_burmese": "အချိန်ဇယား"
+        },
+        {
+          "no": 10,
+          "kanji": "東京発横浜行き",
+          "hiragana": "とうきょうはつよこはまいき",
+          "meaning_burmese": "တိုကျိုမှစထွက်ပြီး ယိုကိုဟားမားဘက်သို့။"
+        },
+        {
+          "no": 11,
+          "kanji": "私鉄",
+          "hiragana": "してつ",
+          "meaning_burmese": "ပုဂ္ဂလိကမီးရထားလိုင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "新幹線",
+          "hiragana": "しんかんせん",
+          "meaning_burmese": "ကျည်ဆံအမြန်ရထား"
+        },
+        {
+          "no": 13,
+          "kanji": "座席を指定する",
+          "hiragana": "ざせきをしていする",
+          "meaning_burmese": "ထိုင်ခုံနေရာကိုညွှန်ပြသည်"
+        },
+        {
+          "no": 14,
+          "kanji": "指定席",
+          "hiragana": "していせき",
+          "meaning_burmese": "သတ်မှတ်ထားသည့်ခုံ"
+        },
+        {
+          "no": 15,
+          "kanji": "自由席",
+          "hiragana": "じゆうせき",
+          "meaning_burmese": "မည်သူမဆိုထိုင်လို့ရသောနေရာ"
+        },
+        {
+          "no": 16,
+          "kanji": "窓側",
+          "hiragana": "まどがわ",
+          "meaning_burmese": "ပြတင်းပေါက်ဘက်အခြမ်း"
+        },
+        {
+          "no": 17,
+          "kanji": "通路側",
+          "hiragana": "つうろがわ",
+          "meaning_burmese": "လျှောက်လမ်းဘက်အခြမ်း"
+        },
+        {
+          "no": 18,
+          "kanji": "乗車券",
+          "hiragana": "じょうしゃけん",
+          "meaning_burmese": "ကား၊ရထား စီးနင်းသည့်လက်မှတ်"
+        },
+        {
+          "no": 19,
+          "kanji": "片道切符",
+          "hiragana": "かたみちきっぷ",
+          "meaning_burmese": "တစ်ကြောင်းစာလက်မှတ်"
+        },
+        {
+          "no": 20,
+          "kanji": "往復切符",
+          "hiragana": "おうふくきっぷ",
+          "meaning_burmese": "အသွားအပြန်လက်မှတ်"
+        },
+        {
+          "no": 21,
+          "kanji": "特急券",
+          "hiragana": "とっきゅうけん",
+          "meaning_burmese": "အထူးအမြန်ရထားလက်မှတ်"
+        },
+        {
+          "no": 22,
+          "kanji": "特急両金",
+          "hiragana": "とっきゅうりょうきん",
+          "meaning_burmese": "အထူးအမြန်ရထားခ"
+        },
+        {
+          "no": 23,
+          "kanji": "回数券",
+          "hiragana": "かいすうけん",
+          "meaning_burmese": "အတွဲလိုက်လက်မှတ်"
+        },
+        {
+          "no": 24,
+          "kanji": "定期券",
+          "hiragana": "ていきけん",
+          "meaning_burmese": "လပေးလက်မှတ်"
+        },
+        {
+          "no": 25,
+          "kanji": "改札口",
+          "hiragana": "かいさつぐち",
+          "meaning_burmese": "လက်မှတ်စစ်သည့်အပေါက်"
+        },
+        {
+          "no": 26,
+          "kanji": "払い戻す",
+          "hiragana": "はらいもどす",
+          "meaning_burmese": "လက်မှတ်ပြန်ပေးသည်"
+        },
+        {
+          "no": 27,
+          "kanji": "払い戻し",
+          "hiragana": "はらいもどし",
+          "meaning_burmese": "ငွေပြန်အမ်းခြင်း"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "title": "三日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "プラットホーム",
+          "hiragana": "ぷらっとほーむ",
+          "meaning_burmese": "လူသွားစင်္ကြံ၊ပလက်ဖောင်း"
+        },
+        {
+          "no": 2,
+          "kanji": "混雑している",
+          "hiragana": "こんざつしている",
+          "meaning_burmese": "ရှုပ်ထွေး၊ပြည့်ကျပ်နေသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "白線",
+          "hiragana": "はくせん",
+          "meaning_burmese": "အဖြူရောင်မျဉ်း၊လိုင်း"
+        },
+        {
+          "no": 4,
+          "kanji": "黄色い線",
+          "hiragana": "きいろいせん",
+          "meaning_burmese": "အဝါရောင်မျဉ်းလိုင်း"
+        },
+        {
+          "no": 5,
+          "kanji": "内側に下がる",
+          "hiragana": "うちがわにさがる",
+          "meaning_burmese": "အတွင်းဘက်သို့ဆင်းသည်၊ဆုတ်သည်"
+        },
+        {
+          "no": 6,
+          "kanji": "外側",
+          "hiragana": "そとがわ",
+          "meaning_burmese": "အပြင်ဘက်"
+        },
+        {
+          "no": 7,
+          "kanji": "乗車する",
+          "hiragana": "じょうしゃする",
+          "meaning_burmese": "စီးနင်းသည်"
+        },
+        {
+          "no": 8,
+          "kanji": "下車する",
+          "hiragana": "げしゃする",
+          "meaning_burmese": "ရထား၊ကားပေါ်မှဆင်းသည်"
+        },
+        {
+          "no": 9,
+          "kanji": "発車する",
+          "hiragana": "はっしゃする",
+          "meaning_burmese": "ရထား၊ကား စတင်ထွက်ခွာသည်"
+        },
+        {
+          "no": 10,
+          "kanji": "がらがら",
+          "hiragana": "がらがら",
+          "meaning_burmese": "ချောင်ချောင်ချိချိ"
+        },
+        {
+          "no": 11,
+          "kanji": "通勤する",
+          "hiragana": "つうきんする",
+          "meaning_burmese": "အသွားအပြန်လုပ်သည်၊အလုပ်သွားသည်"
+        },
+        {
+          "no": 12,
+          "kanji": "ゆれる",
+          "hiragana": "ゆれる",
+          "meaning_burmese": "လှုပ်ရမ်းသည်"
+        },
+        {
+          "no": 13,
+          "kanji": "始発",
+          "hiragana": "しはつ",
+          "meaning_burmese": "ပထမဆုံးထွက်သည့်ရထား"
+        },
+        {
+          "no": 14,
+          "kanji": "終電",
+          "hiragana": "しゅうでん",
+          "meaning_burmese": "နောက်ဆုံးရထား"
+        },
+        {
+          "no": 15,
+          "kanji": "始発駅",
+          "hiragana": "しはつえき",
+          "meaning_burmese": "ဂိတ်စဘူတာ"
+        },
+        {
+          "no": 16,
+          "kanji": "終点",
+          "hiragana": "しゅうてん",
+          "meaning_burmese": "ဂိတ်ဆုံး"
+        },
+        {
+          "no": 17,
+          "kanji": "急行から各駅電車",
+          "hiragana": "きゅうこうからかくえきでんしゃ",
+          "meaning_burmese": "အမြန်မှရိုးရိုးရထားသို့ပြောင်းခြင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "乗り換える",
+          "hiragana": "のりかえる",
+          "meaning_burmese": "ပြောင်းစီးသည်"
+        },
+        {
+          "no": 19,
+          "kanji": "乗り換え",
+          "hiragana": "のりかえ",
+          "meaning_burmese": "ပြောင်းစီးခြင်း"
+        },
+        {
+          "no": 20,
+          "kanji": "乗り遅れる",
+          "hiragana": "のりおくれる",
+          "meaning_burmese": "ရထားလွတ်သွားသည်"
+        },
+        {
+          "no": 21,
+          "kanji": "乗り過ごす",
+          "hiragana": "のりすごす",
+          "meaning_burmese": "မှတ်တိုင်ကျော်ဆင်းသည်"
+        },
+        {
+          "no": 22,
+          "kanji": "乗り越す",
+          "hiragana": "のりこす",
+          "meaning_burmese": "မှတ်တိုင်ကျော်သွားသည်"
+        },
+        {
+          "no": 23,
+          "kanji": "乗り越し",
+          "hiragana": "のりこし",
+          "meaning_burmese": "မှတ်တိုင်ကျော်ခြင်း"
+        },
+        {
+          "no": 24,
+          "kanji": "運転を精算する",
+          "hiragana": "うんてんをせいさんする",
+          "meaning_burmese": "ရထားခတွက်ချက်သည်၊ရှင်းသည်"
+        },
+        {
+          "no": 25,
+          "kanji": "車掌",
+          "hiragana": "しゃしょう",
+          "meaning_burmese": "လက်မှတ်စစ်၊ရထားဝန်ထမ်း"
+        },
+        {
+          "no": 26,
+          "kanji": "車内アナウンス",
+          "hiragana": "しゃないあなうんす",
+          "meaning_burmese": "ရထားတွင်းကြေညာအသိပေးခြင်း"
+        },
+        {
+          "no": 27,
+          "kanji": "使用を控える",
+          "hiragana": "しようをひかえる",
+          "meaning_burmese": "အသုံးပြုခြင်းပြောင်းလဲရှောင်ကျဉ်ခြင်း"
+        },
+        {
+          "no": 28,
+          "kanji": "お年寄り（老人）",
+          "hiragana": "おとしより（ろうじん）",
+          "meaning_burmese": "အသက်အရွယ်ကြီးသူ"
+        },
+        {
+          "no": 29,
+          "kanji": "席をゆずる",
+          "hiragana": "せきをゆずる",
+          "meaning_burmese": "နေရာပေးသည်"
+        },
+        {
+          "no": 30,
+          "kanji": "優先席",
+          "hiragana": "ゆうせんせき",
+          "meaning_burmese": "ဦးစားပေးထိုင်ခုံ"
+        },
+        {
+          "no": 31,
+          "kanji": "体の不自由な人",
+          "hiragana": "からだのふじゆうなひと",
+          "meaning_burmese": "ကိုယ်လက်မသန်စွမ်းသူ"
+        },
+        {
+          "no": 32,
+          "kanji": "ちかんにあう",
+          "hiragana": "ちかんにあう",
+          "meaning_burmese": "လက်ဆော့၊လက်သရမ်းသူနှင့်တွေ့သည်။"
+        },
+        {
+          "no": 33,
+          "kanji": "駅の売店",
+          "hiragana": "えきのばいてん",
+          "meaning_burmese": "ဘူတာအရောင်းဆိုင်"
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "title": "四日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "フロントガラス",
+          "hiragana": "ふろんとがらす",
+          "meaning_burmese": "ကားရှေ့မှန်"
+        },
+        {
+          "no": 2,
+          "kanji": "ワイバー",
+          "hiragana": "わいばー",
+          "meaning_burmese": "ရေသုတ်တံ"
+        },
+        {
+          "no": 3,
+          "kanji": "ボンネット",
+          "hiragana": "ぼんねっと",
+          "meaning_burmese": "ကားစက်ခေါင်းအဖုံး"
+        },
+        {
+          "no": 4,
+          "kanji": "ライト",
+          "hiragana": "らいと",
+          "meaning_burmese": "ကားရှေ့မီး၊ကားမီး"
+        },
+        {
+          "no": 5,
+          "kanji": "サイドミラー",
+          "hiragana": "さいどみらー",
+          "meaning_burmese": "ဘေးကြည့်မှန်"
+        },
+        {
+          "no": 6,
+          "kanji": "タイヤ",
+          "hiragana": "たいや",
+          "meaning_burmese": "ကားတာယာ"
+        },
+        {
+          "no": 7,
+          "kanji": "トランク",
+          "hiragana": "とらんく",
+          "meaning_burmese": "ကားနောက်ဖုံး"
+        },
+        {
+          "no": 8,
+          "kanji": "バックミラー",
+          "hiragana": "ばっくみらー",
+          "meaning_burmese": "နောက်ကြည့်မှန်"
+        },
+        {
+          "no": 9,
+          "kanji": "運転席",
+          "hiragana": "うんてんせき",
+          "meaning_burmese": "ယာဉ်မောင်းထိုင်ခုံ"
+        },
+        {
+          "no": 10,
+          "kanji": "助手席",
+          "hiragana": "じょしゅせき",
+          "meaning_burmese": "စပယ်ယာထိုင်ခုံ၊ဘေးခုံ"
+        },
+        {
+          "no": 11,
+          "kanji": "カーナビ",
+          "hiragana": "かーなび",
+          "meaning_burmese": "ကားလမ်းညွှန်စက်"
+        },
+        {
+          "no": 12,
+          "kanji": "ハンドル",
+          "hiragana": "はんどる",
+          "meaning_burmese": "ကားစီယာတိုင်"
+        },
+        {
+          "no": 13,
+          "kanji": "キー",
+          "hiragana": "きー",
+          "meaning_burmese": "ကားသော့"
+        },
+        {
+          "no": 14,
+          "kanji": "運転免許証",
+          "hiragana": "うんてんめんきょしょう",
+          "meaning_burmese": "ကားမောင်းလိုင်စင်"
+        },
+        {
+          "no": 15,
+          "kanji": "ドライブをする",
+          "hiragana": "どらいぶをする",
+          "meaning_burmese": "ကားမောင်းသည်"
+        },
+        {
+          "no": 16,
+          "kanji": "レンタカーを借りる",
+          "hiragana": "れんたかーをかりる",
+          "meaning_burmese": "ကားငှားသုံးသည်"
+        },
+        {
+          "no": 17,
+          "kanji": "荷物を積む",
+          "hiragana": "にもつをつむ",
+          "meaning_burmese": "ပစ္စည်းထည့်သည်။"
+        },
+        {
+          "no": 18,
+          "kanji": "人を乗せる",
+          "hiragana": "ひとをのせる",
+          "meaning_burmese": "လူတင်စီးသည်"
+        },
+        {
+          "no": 19,
+          "kanji": "シートベルトをしめる",
+          "hiragana": "しーとべるとをしめる",
+          "meaning_burmese": "ထိုင်ခုံခါးပတ်ပတ်သည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "エンジンをかける",
+          "hiragana": "えんじんをかける",
+          "meaning_burmese": "အင်ဂျင်စက်နှိုးသည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "確認する",
+          "hiragana": "かくにんする",
+          "meaning_burmese": "စစ်ဆေးသည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "にぎる",
+          "hiragana": "にぎる",
+          "meaning_burmese": "ဆုပ်ကိုင်သည်။"
+        },
+        {
+          "no": 23,
+          "kanji": "アクセスをふむ",
+          "hiragana": "あくせすをふむ",
+          "meaning_burmese": "လိဗာနင်းသည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "ブレーキをかける",
+          "hiragana": "ぶれーきをかける",
+          "meaning_burmese": "ဘရိတ်နင်း၊အုပ်သည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "急ブレーキ",
+          "hiragana": "きゅうぶれーき",
+          "meaning_burmese": "ရုတ်တရက်ဘရိတ်နင်းခြင်း"
+        },
+        {
+          "no": 26,
+          "kanji": "ライトをつける",
+          "hiragana": "らいとをつける",
+          "meaning_burmese": "ကားမီးထွန်းသည်။"
+        },
+        {
+          "no": 27,
+          "kanji": "ワイバーを動かす",
+          "hiragana": "わいばーをうごかす",
+          "meaning_burmese": "ရေသုတ်တံဖွင့်သည်။"
+        },
+        {
+          "no": 28,
+          "kanji": "ガソリンスタンドに寄る",
+          "hiragana": "がそりんすたんどによる",
+          "meaning_burmese": "ဓာတ်ဆီဆိုင်သို့ဝင်သည်။"
+        },
+        {
+          "no": 29,
+          "kanji": "高速道路に乗る",
+          "hiragana": "こうそくどうろにのる",
+          "meaning_burmese": "အဝေးပြေးလမ်းမှစီးနင်း၊မောင်းသည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "ハンクする",
+          "hiragana": "はんくする",
+          "meaning_burmese": "ဘီးပေါက်သည်။"
+        }
+      ]
+    },
+    {
+      "section": 5,
+      "title": "五日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "通行止め",
+          "hiragana": "つうこうどめ",
+          "meaning_burmese": "သွားလာခွင့်တားမြစ်ထားသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "信号",
+          "hiragana": "しんごう",
+          "meaning_burmese": "မီးပွိုင့်"
+        },
+        {
+          "no": 3,
+          "kanji": "工事中",
+          "hiragana": "こうじちゅう",
+          "meaning_burmese": "ဆောက်လုပ်နေဆဲ"
+        },
+        {
+          "no": 4,
+          "kanji": "踏切",
+          "hiragana": "ふみきり",
+          "meaning_burmese": "ရထားလာလျှင်ပိတ်သည့်မောင်းတံ"
+        },
+        {
+          "no": 5,
+          "kanji": "横断歩道",
+          "hiragana": "おうだんほどう",
+          "meaning_burmese": "လူကူးမျဉ်းကျား"
+        },
+        {
+          "no": 6,
+          "kanji": "バス停",
+          "hiragana": "ばすてい",
+          "meaning_burmese": "ဘတ်စ်ကားမှတ်တိုင်"
+        },
+        {
+          "no": 7,
+          "kanji": "停留所",
+          "hiragana": "ていりゅうじょ",
+          "meaning_burmese": "ဘတ်စ်ကားမှတ်တိုင်"
+        },
+        {
+          "no": 8,
+          "kanji": "線路",
+          "hiragana": "せんろ",
+          "meaning_burmese": "မီးရထားလမ်း"
+        },
+        {
+          "no": 9,
+          "kanji": "四つ角",
+          "hiragana": "よつかど",
+          "meaning_burmese": "လမ်းလေးခွလမ်းဆုံ"
+        },
+        {
+          "no": 10,
+          "kanji": "交差点",
+          "hiragana": "こうさてん",
+          "meaning_burmese": "လမ်းဆုံ"
+        },
+        {
+          "no": 11,
+          "kanji": "一方通行",
+          "hiragana": "いっぽうつうこう",
+          "meaning_burmese": "တစ်လမ်းမောင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "渋滞",
+          "hiragana": "じゅうたい",
+          "meaning_burmese": "လမ်းပိတ်လမ်းကျပ်ခြင်း"
+        },
+        {
+          "no": 13,
+          "kanji": "すいてる",
+          "hiragana": "すいてる",
+          "meaning_burmese": "လမ်းရှင်း၊လမ်းချောင်သည်။"
+        },
+        {
+          "no": 14,
+          "kanji": "道路が混んでいる",
+          "hiragana": "どうろがこんでいる",
+          "meaning_burmese": "လမ်းပိတ်နေသည်၊လမ်းကျပ်နေသည်။"
+        },
+        {
+          "no": 15,
+          "kanji": "道路が渋滞している",
+          "hiragana": "どうろがじゅうたいしている",
+          "meaning_burmese": "လမ်းပိတ်နေသည်၊လမ်းကျပ်နေသည်။"
+        },
+        {
+          "no": 16,
+          "kanji": "周り道をする",
+          "hiragana": "まわりみちをする",
+          "meaning_burmese": "ပတ်လမ်း၊လမ်းလွှဲ"
+        },
+        {
+          "no": 17,
+          "kanji": "遠回りをする",
+          "hiragana": "とおまわりをする",
+          "meaning_burmese": "ပတ်လမ်း၊လမ်းလွှဲ"
+        },
+        {
+          "no": 18,
+          "kanji": "近道をする",
+          "hiragana": "ちかみちをする",
+          "meaning_burmese": "ဖြတ်လမ်း"
+        },
+        {
+          "no": 19,
+          "kanji": "突き当り",
+          "hiragana": "つきあたり",
+          "meaning_burmese": "လမ်းဆုံးလမ်းဦးတိုက်"
+        },
+        {
+          "no": 20,
+          "kanji": "バスが停車する",
+          "hiragana": "ばすがていしゃする",
+          "meaning_burmese": "ဘတ်စ်ကားရပ်သည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "線路を超える",
+          "hiragana": "せんろをこえる",
+          "meaning_burmese": "ရထားလမ်းကိုဖြတ်ကူးသည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "トラックを追い越す",
+          "hiragana": "とらっくをおいこす",
+          "meaning_burmese": "ကုန်တင်ကားကိုကျော်တက်သည်။"
+        },
+        {
+          "no": 23,
+          "kanji": "時速100キロで走る",
+          "hiragana": "じそく100きろではしる",
+          "meaning_burmese": "တစ်နာရီကီလို၁၀၀ဖြင့်မောင်းသည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "スピード違反で捕まる",
+          "hiragana": "すぴーどいはんでつかまる",
+          "meaning_burmese": "ကားအရှိန်ကျော်မောင်းမှုဖြင့်အဖမ်းခံရသည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "駐車違反をする",
+          "hiragana": "ちゅうしゃいはんをする",
+          "meaning_burmese": "ယာဉ်မရပ်ရနေရာကိုချိုးဖောက်သည်။"
+        },
+        {
+          "no": 26,
+          "kanji": "無視する",
+          "hiragana": "むしする",
+          "meaning_burmese": "လျစ်လျူရှုသည်။"
+        },
+        {
+          "no": 27,
+          "kanji": "信号無視",
+          "hiragana": "しんごうむし",
+          "meaning_burmese": "မီးပွိုင့်အားလျစ်လျူရှုခြင်း"
+        },
+        {
+          "no": 28,
+          "kanji": "車をぶつける",
+          "hiragana": "くるまをぶつける",
+          "meaning_burmese": "ကားကိုဝင်တိုက်သည်။"
+        },
+        {
+          "no": 29,
+          "kanji": "車がぶつかる",
+          "hiragana": "くるまがぶつかる",
+          "meaning_burmese": "ကားတိုက်ခံရသည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "猫をひく",
+          "hiragana": "ねこをひく",
+          "meaning_burmese": "ကြောင်ကိုဝင်တိုက်သည်။"
+        },
+        {
+          "no": 31,
+          "kanji": "猫が車にひかれる",
+          "hiragana": "ねこがくるまにひかれる",
+          "meaning_burmese": "ကြောင်ကကားဖြင့်အတိုက်ခံရသည်။"
+        },
+        {
+          "no": 32,
+          "kanji": "事故にあう",
+          "hiragana": "じこにあう",
+          "meaning_burmese": "ယာဉ်တိုက်မှုဖြစ်သည်။"
+        },
+        {
+          "no": 33,
+          "kanji": "車に気を付ける",
+          "hiragana": "くるまにきをつける",
+          "meaning_burmese": "ကားကိုသတိထားသည်။"
+        },
+        {
+          "no": 34,
+          "kanji": "ななめに横断する",
+          "hiragana": "ななめにおうだんする",
+          "meaning_burmese": "လမ်းကန့်လန့်ဖြတ်ကူးသည်။"
+        },
+        {
+          "no": 35,
+          "kanji": "道路を横切る",
+          "hiragana": "どうろをよこぎる",
+          "meaning_burmese": "လမ်းမကြီးကိုဖြတ်ကူးသည်။"
+        }
+      ]
+    },
+    {
+      "section": 6,
+      "title": "六日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "通帳",
+          "hiragana": "つうちょう",
+          "meaning_burmese": "ဘဏ်စာအုပ်"
+        },
+        {
+          "no": 2,
+          "kanji": "キャッシュカード",
+          "hiragana": "きゃっしゅかーど",
+          "meaning_burmese": "ဘဏ်ကဒ်"
+        },
+        {
+          "no": 3,
+          "kanji": "はんこ・印鑑",
+          "hiragana": "はんこ・いんかん",
+          "meaning_burmese": "တံဆိပ်တုံး"
+        },
+        {
+          "no": 4,
+          "kanji": "サイン",
+          "hiragana": "さいん",
+          "meaning_burmese": "လက်မှတ်"
+        },
+        {
+          "no": 5,
+          "kanji": "千円札",
+          "hiragana": "せんえんさつ",
+          "meaning_burmese": "တစ်ထောင်တန်ငွေစက္ကူ။"
+        },
+        {
+          "no": 6,
+          "kanji": "紙幣・お札",
+          "hiragana": "しへい・おさつ",
+          "meaning_burmese": "ငွေစက္ကူ။"
+        },
+        {
+          "no": 7,
+          "kanji": "百円玉",
+          "hiragana": "ひゃくえんだま",
+          "meaning_burmese": "တစ်ရာတန်အကြွေစေ့"
+        },
+        {
+          "no": 8,
+          "kanji": "硬貨",
+          "hiragana": "こうか",
+          "meaning_burmese": "ငွေအကြွေစေ့"
+        },
+        {
+          "no": 9,
+          "kanji": "お金を貯める",
+          "hiragana": "おかねをためる",
+          "meaning_burmese": "ပိုက်ဆံစုသည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "お金を貯金する",
+          "hiragana": "おかねをちょきんする",
+          "meaning_burmese": "ပိုက်ဆံစုသည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "預金する",
+          "hiragana": "よきんする",
+          "meaning_burmese": "ပိုက်ဆံထည့်သည်၊အပ်သည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "お金を預ける",
+          "hiragana": "おかねをあずける",
+          "meaning_burmese": "ပိုက်ဆံထည့်သည်၊အပ်သည်။"
+        },
+        {
+          "no": 13,
+          "kanji": "給料",
+          "hiragana": "きゅうりょう",
+          "meaning_burmese": "လစာ"
+        },
+        {
+          "no": 14,
+          "kanji": "引き出す・下ろす",
+          "hiragana": "ひきだす・おろす",
+          "meaning_burmese": "ထုတ်သည်။"
+        },
+        {
+          "no": 15,
+          "kanji": "通帳記入をする",
+          "hiragana": "つうちょうきにゅうをする",
+          "meaning_burmese": "ဘဏ်စာအုပ်စာရင်းသွင်းသည်။"
+        },
+        {
+          "no": 16,
+          "kanji": "通帳に記入する",
+          "hiragana": "つうちょうにきにゅうする",
+          "meaning_burmese": "ဘဏ်စာအုပ်စာရင်းသွင်းသည်။"
+        },
+        {
+          "no": 17,
+          "kanji": "暗証番号",
+          "hiragana": "あんしょうばんごう",
+          "meaning_burmese": "လျှို့ဝှက်နံပါတ်"
+        },
+        {
+          "no": 18,
+          "kanji": "銀行に本店",
+          "hiragana": "ぎんこうにほんてん",
+          "meaning_burmese": "ဘဏ်ရုံးချုပ်"
+        },
+        {
+          "no": 19,
+          "kanji": "銀行の支店",
+          "hiragana": "ぎんこうのしてん",
+          "meaning_burmese": "ဘဏ်ရုံးခွဲ"
+        },
+        {
+          "no": 20,
+          "kanji": "口座を開く",
+          "hiragana": "こうざをひらく",
+          "meaning_burmese": "ဘဏ်စာရင်းဖွင့်သည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "家賃を振り込む",
+          "hiragana": "やちんをふりこむ",
+          "meaning_burmese": "အိမ်လခငွေသွင်း(လွှဲ)သည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "振り込み",
+          "hiragana": "ふりこみ",
+          "meaning_burmese": "ငွေသွင်း(လွှဲ)ခြင်း"
+        },
+        {
+          "no": 23,
+          "kanji": "公共料金を支払う",
+          "hiragana": "こうきょうりょうきんをしはらう",
+          "meaning_burmese": "စည်ပင်ငွေပေးချေသည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "支払い",
+          "hiragana": "しはらい",
+          "meaning_burmese": "ငွေပေးချေခြင်း။"
+        },
+        {
+          "no": 25,
+          "kanji": "電気代",
+          "hiragana": "でんきだい",
+          "meaning_burmese": "လျှပ်စစ်ဖိုး"
+        },
+        {
+          "no": 26,
+          "kanji": "水道代",
+          "hiragana": "すいどうだい",
+          "meaning_burmese": "ရေဖိုး"
+        },
+        {
+          "no": 27,
+          "kanji": "ガス代",
+          "hiragana": "がすだい",
+          "meaning_burmese": "ဂတ်စ်ဖိုး"
+        },
+        {
+          "no": 28,
+          "kanji": "商品の代金",
+          "hiragana": "しょうひんのだいきん",
+          "meaning_burmese": "ကုန်ပစ္စည်း၏တန်ဖိုး"
+        },
+        {
+          "no": 29,
+          "kanji": "窓口で両替をする",
+          "hiragana": "まどぐちでりょうがえをする",
+          "meaning_burmese": "ကောင်တာ၌ငွေလဲလှယ်သည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "送金する",
+          "hiragana": "そうきんする",
+          "meaning_burmese": "ငွေပို့သည်။"
+        },
+        {
+          "no": 31,
+          "kanji": "仕送りする",
+          "hiragana": "しおくりする",
+          "meaning_burmese": "ထောက်ပံ့ငွေပေးပို့ခြင်း"
+        },
+        {
+          "no": 32,
+          "kanji": "手数料がかかる",
+          "hiragana": "てすうりょうがかかる",
+          "meaning_burmese": "လုပ်ဆောင်ခဝန်ဆောင်ခ ကုန်ကျသည်။"
+        },
+        {
+          "no": 33,
+          "kanji": "あて名",
+          "hiragana": "あてな",
+          "meaning_burmese": "လိပ်စာလက်ခံမည့်သူလိပ်စာ"
+        },
+        {
+          "no": 34,
+          "kanji": "差出人名",
+          "hiragana": "さしだしにんめい",
+          "meaning_burmese": "ပေးပို့သူ"
+        },
+        {
+          "no": 35,
+          "kanji": "速達で出す",
+          "hiragana": "そくたつでだす",
+          "meaning_burmese": "အမြန်ချောပို့ဖြင့်ပို့သည်။"
+        },
+        {
+          "no": 36,
+          "kanji": "小包",
+          "hiragana": "こづつみ",
+          "meaning_burmese": "ပါဆယ်ထုပ်"
+        },
+        {
+          "no": 37,
+          "kanji": "送料がかかる",
+          "hiragana": "そうりょうがかかる",
+          "meaning_burmese": "ပို့ခကုန်ကျသည်။"
+        }
+      ]
+    }
+  ]
+}

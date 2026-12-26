@@ -1,0 +1,1121 @@
+{
+  "chapter": 4,
+  "sections": [
+    {
+      "section": 1,
+      "title": "一日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "科目・教科",
+          "hiragana": "かもく・きょうか",
+          "meaning_burmese": "ဘာသာရပ်/သင်ရိုး"
+        },
+        {
+          "no": 2,
+          "kanji": "得意な",
+          "hiragana": "とくいな",
+          "meaning_burmese": "ကျွမ်းကျင်သော"
+        },
+        {
+          "no": 3,
+          "kanji": "苦手な",
+          "hiragana": "にがてな",
+          "meaning_burmese": "မကျွမ်းကျင်သော"
+        },
+        {
+          "no": 4,
+          "kanji": "国語",
+          "hiragana": "こくご",
+          "meaning_burmese": "မိခင်ဘာသာစကား"
+        },
+        {
+          "no": 5,
+          "kanji": "算数",
+          "hiragana": "さんすう",
+          "meaning_burmese": "သင်္ချာ"
+        },
+        {
+          "no": 6,
+          "kanji": "理科",
+          "hiragana": "りか",
+          "meaning_burmese": "သိပ္ပံဘာသာ"
+        },
+        {
+          "no": 7,
+          "kanji": "社会",
+          "hiragana": "しゃかい",
+          "meaning_burmese": "လူမှုရေးဘာသာ"
+        },
+        {
+          "no": 8,
+          "kanji": "体育",
+          "hiragana": "たいいく",
+          "meaning_burmese": "အားကစားဘာသာ"
+        },
+        {
+          "no": 9,
+          "kanji": "入学する",
+          "hiragana": "にゅうがくする",
+          "meaning_burmese": "ကျောင်းဝင်သည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "私立高校",
+          "hiragana": "しりつこうこう",
+          "meaning_burmese": "ပုဂ္ဂလိကအထက်တန်းကျောင်း"
+        },
+        {
+          "no": 11,
+          "kanji": "公立高校",
+          "hiragana": "こうりつこうこう",
+          "meaning_burmese": "အစိုးရအထက်တန်းကျောင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "国立大学",
+          "hiragana": "こくりつだいがく",
+          "meaning_burmese": "နိုင်ငံပိုင်တက္ကသိုလ်"
+        },
+        {
+          "no": 13,
+          "kanji": "昼休み",
+          "hiragana": "ひるやすみ",
+          "meaning_burmese": "နေ့လည်နားချိန်"
+        },
+        {
+          "no": 14,
+          "kanji": "お弁当",
+          "hiragana": "おべんとう",
+          "meaning_burmese": "ထမင်းဘူး"
+        },
+        {
+          "no": 15,
+          "kanji": "給食",
+          "hiragana": "きゅうしょく",
+          "meaning_burmese": "ကျောင်းမှကျွေးသောအစားအစာ"
+        },
+        {
+          "no": 16,
+          "kanji": "時間割",
+          "hiragana": "じかんわり",
+          "meaning_burmese": "အချိန်ဇယား"
+        },
+        {
+          "no": 17,
+          "kanji": "入学式",
+          "hiragana": "にゅうがくしき",
+          "meaning_burmese": "ကျောင်းဝင်ခွင့်ပွဲ"
+        },
+        {
+          "no": 18,
+          "kanji": "卒業式",
+          "hiragana": "そつぎょうしき",
+          "meaning_burmese": "ကျောင်းဆင်းပွဲ"
+        },
+        {
+          "no": 19,
+          "kanji": "出席する",
+          "hiragana": "しゅっせきする",
+          "meaning_burmese": "တက်ရောက်သည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "欠席する",
+          "hiragana": "けっせきする",
+          "meaning_burmese": "ပျက်ကွက်သည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "バスで通学する",
+          "hiragana": "ばすでつうがくする",
+          "meaning_burmese": "ဘတ်စ်ဖြင့်အသွားအပြန်လုပ်သည်(ကျောင်း)"
+        },
+        {
+          "no": 22,
+          "kanji": "通勤する",
+          "hiragana": "つうきんする",
+          "meaning_burmese": "ရုံးဆင်းရုံးတက်လုပ်သည်။"
+        },
+        {
+          "no": 23,
+          "kanji": "学期",
+          "hiragana": "がっき",
+          "meaning_burmese": "ပညာသင်နှစ်"
+        },
+        {
+          "no": 24,
+          "kanji": "今学期",
+          "hiragana": "こんがっき",
+          "meaning_burmese": "လက်ရှိပညာသင်နှစ်"
+        },
+        {
+          "no": 25,
+          "kanji": "前期",
+          "hiragana": "ぜんき",
+          "meaning_burmese": "ပထမပိုင်းပညာသင်နှစ်"
+        },
+        {
+          "no": 26,
+          "kanji": "後期",
+          "hiragana": "こうき",
+          "meaning_burmese": "ဒုတိယပိုင်းပညာသင်နှစ်"
+        },
+        {
+          "no": 27,
+          "kanji": "同じ学年",
+          "hiragana": "おなじがくねん",
+          "meaning_burmese": "ပညာသင်နှစ်တူခြင်း"
+        },
+        {
+          "no": 28,
+          "kanji": "自習する",
+          "hiragana": "じしゅうする",
+          "meaning_burmese": "ကိုယ်တိုင်လေ့လာသည်။"
+        },
+        {
+          "no": 29,
+          "kanji": "えんぴつをけずる",
+          "hiragana": "えんぴつをけずる",
+          "meaning_burmese": "ခဲတံချွန်သည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "物差し・定規",
+          "hiragana": "ものさし・じょうぎ",
+          "meaning_burmese": "ပေတံ"
+        },
+        {
+          "no": 31,
+          "kanji": "合計を出す",
+          "hiragana": "ごうけいをだす",
+          "meaning_burmese": "စာရင်းအားလုံးပေါင်းသည်။"
+        },
+        {
+          "no": 32,
+          "kanji": "足す・足し算",
+          "hiragana": "たす・たしざん",
+          "meaning_burmese": "ပေါင်းသည်/ပေါင်းခြင်း"
+        },
+        {
+          "no": 33,
+          "kanji": "引く・引き算",
+          "hiragana": "ひく・ひきざん",
+          "meaning_burmese": "နှုတ်သည်/နှုတ်ခြင်း"
+        },
+        {
+          "no": 34,
+          "kanji": "かける・かけ算",
+          "hiragana": "かける・かけざん",
+          "meaning_burmese": "မြှောက်သည်/မြှောက်ခြင်း"
+        },
+        {
+          "no": 35,
+          "kanji": "割る・割り算",
+          "hiragana": "わる・わりざん",
+          "meaning_burmese": "စားသည်/စားခြင်း"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "title": "二日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "学部",
+          "hiragana": "がくぶ",
+          "meaning_burmese": "ဘာသာရပ်ဌာန"
+        },
+        {
+          "no": 2,
+          "kanji": "受験",
+          "hiragana": "じゅけん",
+          "meaning_burmese": "စာမေးပွဲ၊စာစစ်ခြင်း"
+        },
+        {
+          "no": 3,
+          "kanji": "文学部",
+          "hiragana": "ぶんがくぶ",
+          "meaning_burmese": "စာပေဘာသာဌာန"
+        },
+        {
+          "no": 4,
+          "kanji": "経済学部",
+          "hiragana": "けいざいがくぶ",
+          "meaning_burmese": "စီးပွားရေးဘာသာဌာန"
+        },
+        {
+          "no": 5,
+          "kanji": "法学部",
+          "hiragana": "ほうがくぶ",
+          "meaning_burmese": "ဥပဒေဘာသာဌာန"
+        },
+        {
+          "no": 6,
+          "kanji": "医学部",
+          "hiragana": "いがくぶ",
+          "meaning_burmese": "ဆေးပညာဌာန"
+        },
+        {
+          "no": 7,
+          "kanji": "ゼミをとる",
+          "hiragana": "ぜみをとる",
+          "meaning_burmese": "ဆွေးနွေးပွဲလုပ်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "単位をとる",
+          "hiragana": "たんいをとる",
+          "meaning_burmese": "အမှတ်ရအောင်လုပ်သည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "学科",
+          "hiragana": "がっか",
+          "meaning_burmese": "ဘာသာရပ်"
+        },
+        {
+          "no": 10,
+          "kanji": "専攻する",
+          "hiragana": "せんこうする",
+          "meaning_burmese": "အဓိကဘာသာယူသည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "経済学",
+          "hiragana": "けいざいがく",
+          "meaning_burmese": "စီးပွားရေးဘာသာ"
+        },
+        {
+          "no": 12,
+          "kanji": "政治学",
+          "hiragana": "せいじがく",
+          "meaning_burmese": "နိုင်ငံရေးဘာသာ"
+        },
+        {
+          "no": 13,
+          "kanji": "心理学",
+          "hiragana": "しんりがく",
+          "meaning_burmese": "စိတ္တဗေဒဘာသာ"
+        },
+        {
+          "no": 14,
+          "kanji": "言語学",
+          "hiragana": "げんごがく",
+          "meaning_burmese": "ဘာသာဗေဒဘာသာ"
+        },
+        {
+          "no": 15,
+          "kanji": "物理学",
+          "hiragana": "ぶつりがく",
+          "meaning_burmese": "ရူပဗေဒဘာသာ"
+        },
+        {
+          "no": 16,
+          "kanji": "講義",
+          "hiragana": "こうぎ",
+          "meaning_burmese": "သင်ကြားပို့ချချက်"
+        },
+        {
+          "no": 17,
+          "kanji": "補習",
+          "hiragana": "ほしゅう",
+          "meaning_burmese": "အချိန်ပိုလေ့လာခြင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "補講",
+          "hiragana": "ほこう",
+          "meaning_burmese": "အချိန်ပိုသင်တန်း"
+        },
+        {
+          "no": 19,
+          "kanji": "進学を希望する",
+          "hiragana": "しんがくをきぼうする",
+          "meaning_burmese": "ကျောင်းဆက်တက်ဖို့ဆန္ဒရှိသည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "合格発表",
+          "hiragana": "ごうかくはっぴょう",
+          "meaning_burmese": "အောင်စာရင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "合格・受かる",
+          "hiragana": "ごうかく・うかる",
+          "meaning_burmese": "စာမေးပွဲအောင်မြင်ခြင်း"
+        },
+        {
+          "no": 22,
+          "kanji": "不合格になる・落ちる",
+          "hiragana": "ふごうかくになる・おちる",
+          "meaning_burmese": "စာမေးပွဲကျရှုံးခြင်း"
+        },
+        {
+          "no": 23,
+          "kanji": "授業料・学費を払う",
+          "hiragana": "じゅぎょうりょう・がくひをはらう",
+          "meaning_burmese": "သင်တန်းကြေး၊ကျောင်းလခပေးချေသည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "奨学金をもらう",
+          "hiragana": "しょうがくきんをもらう",
+          "meaning_burmese": "ပညာသင်ဆုငွေရရှိသည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "大学教授",
+          "hiragana": "だいがくきょうじゅ",
+          "meaning_burmese": "တက္ကသိုလ်ပါမောက္ခ"
+        },
+        {
+          "no": 26,
+          "kanji": "学者",
+          "hiragana": "がくしゃ",
+          "meaning_burmese": "ပညာရှင်"
+        },
+        {
+          "no": 27,
+          "kanji": "講義に間に合う",
+          "hiragana": "こうぎにまにあう",
+          "meaning_burmese": "သင်ကြားပို့ချချိန်ကိုမီသည်။"
+        },
+        {
+          "no": 28,
+          "kanji": "講義に遅れる",
+          "hiragana": "こうぎにおくれる",
+          "meaning_burmese": "သင်ကြားပို့ချချိန်ကိုနောက်ကျသည်။"
+        },
+        {
+          "no": 29,
+          "kanji": "講義に遅刻する",
+          "hiragana": "こうぎにちこくする",
+          "meaning_burmese": "သင်ကြားပို့ချချိန်ကိုနောက်ကျသည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "成績がいい",
+          "hiragana": "せいせきがいい",
+          "meaning_burmese": "အမှတ်ကောင်းသည်။"
+        },
+        {
+          "no": 31,
+          "kanji": "成績が悪い",
+          "hiragana": "せいせきがわるい",
+          "meaning_burmese": "အမှတ်မကောင်းဘူး။"
+        },
+        {
+          "no": 32,
+          "kanji": "授業中に居眠り",
+          "hiragana": "じゅぎょうちゅうにいねむり",
+          "meaning_burmese": "စာသင်ချိန်မှာအိပ်ငိုက်ခြင်း"
+        },
+        {
+          "no": 33,
+          "kanji": "授業をサボる",
+          "hiragana": "じゅぎょうをさぼる",
+          "meaning_burmese": "စာသင်ချိန်ကိုပျက်ကွက်/ပြေးသည်။"
+        },
+        {
+          "no": 34,
+          "kanji": "単位を落とす",
+          "hiragana": "たんいをおとす",
+          "meaning_burmese": "အမှတ်ကျသည်။"
+        },
+        {
+          "no": 35,
+          "kanji": "単位をとる",
+          "hiragana": "たんいをとる",
+          "meaning_burmese": "အမှတ်ယူသည်။"
+        },
+        {
+          "no": 36,
+          "kanji": "休学する",
+          "hiragana": "きゅうがくする",
+          "meaning_burmese": "ကျောင်းနားသည်။"
+        },
+        {
+          "no": 37,
+          "kanji": "留学する",
+          "hiragana": "りゅうがくする",
+          "meaning_burmese": "ပညာတော်သင်သွားသည်။"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "title": "三日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "記入する",
+          "hiragana": "きにゅうする",
+          "meaning_burmese": "ရေးသွင်းသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "見直す・見直し",
+          "hiragana": "みなおす・みなおし",
+          "meaning_burmese": "ပြန်စစ်/ကြည့်သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "間違う・間違える",
+          "hiragana": "まちがう・まちがえる",
+          "meaning_burmese": "မှားယွင်းသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "書き直す",
+          "hiragana": "かきなおす",
+          "meaning_burmese": "ပြန်ပြင်ရေးသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "まとめる",
+          "hiragana": "まとめる",
+          "meaning_burmese": "စုစည်းသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "仕上げる",
+          "hiragana": "しあげる",
+          "meaning_burmese": "အဆုံးသတ်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "提出する",
+          "hiragana": "ていしゅつする",
+          "meaning_burmese": "တင်သွင်းသည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "担当の先生",
+          "hiragana": "たんとうのせんせい",
+          "meaning_burmese": "တာဝန်ခံဆရာ"
+        },
+        {
+          "no": 9,
+          "kanji": "先生に教わる",
+          "hiragana": "せんせいにおそわる",
+          "meaning_burmese": "ဆရာထံမှသင်ယူသည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "何度もくり返す",
+          "hiragana": "なんどもくりかえす",
+          "meaning_burmese": "ထပ်ခါထပ်ခါလုပ်သည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "くり返し",
+          "hiragana": "くりかえし",
+          "meaning_burmese": "အထပ်ထပ်လုပ်ခြင်း။"
+        },
+        {
+          "no": 12,
+          "kanji": "暗記する",
+          "hiragana": "あんきする",
+          "meaning_burmese": "အလွတ်ကျက်သည်။"
+        },
+        {
+          "no": 13,
+          "kanji": "試験で問われる",
+          "hiragana": "しけんでとわれる",
+          "meaning_burmese": "စားမေးပွဲမှာမေးသည်။"
+        },
+        {
+          "no": 14,
+          "kanji": "問い",
+          "hiragana": "とい",
+          "meaning_burmese": "မေးခွန်း"
+        },
+        {
+          "no": 15,
+          "kanji": "落ち着いて考える",
+          "hiragana": "おちついてかんがえる",
+          "meaning_burmese": "တည်တည်ငြိမ်ငြိမ်ဖြင့်စဉ်းစားသည်။"
+        },
+        {
+          "no": 16,
+          "kanji": "聞き直す",
+          "hiragana": "ききなおす",
+          "meaning_burmese": "ပြန်နားထောင်သည်။"
+        },
+        {
+          "no": 17,
+          "kanji": "言い直す",
+          "hiragana": "いいなおす",
+          "meaning_burmese": "ပြန်ပြင်ပြောသည်။"
+        },
+        {
+          "no": 18,
+          "kanji": "聞き取る・聞き取り",
+          "hiragana": "ききとる・ききとり",
+          "meaning_burmese": "လိုက်နားထောင်သည်။နားလည်သည်။"
+        },
+        {
+          "no": 19,
+          "kanji": "書き取る・書き取り",
+          "hiragana": "かきとる・かきとり",
+          "meaning_burmese": "လိုက်မှတ်သည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "ついている",
+          "hiragana": "ついている",
+          "meaning_burmese": "ကံကောင်းသည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "ついていない",
+          "hiragana": "ついていない",
+          "meaning_burmese": "ကံမကောင်းဘူး"
+        },
+        {
+          "no": 22,
+          "kanji": "試験が済む",
+          "hiragana": "しけんがすむ",
+          "meaning_burmese": "စာမေးပွဲပြီးသည်။"
+        },
+        {
+          "no": 23,
+          "kanji": "試験の結果",
+          "hiragana": "しけんのけっか",
+          "meaning_burmese": "စာမေးပွဲရလဒ်"
+        },
+        {
+          "no": 24,
+          "kanji": "カンニングする",
+          "hiragana": "かんにんぐする",
+          "meaning_burmese": "စာခိုး/ကူးချသည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "レポートの下書き",
+          "hiragana": "れぽーとのしたがき",
+          "meaning_burmese": "အစီရင်ခံစာအကြမ်းရေးသည်။"
+        },
+        {
+          "no": 26,
+          "kanji": "清書する",
+          "hiragana": "せいしょする",
+          "meaning_burmese": "အချောရေးသည်။"
+        },
+        {
+          "no": 27,
+          "kanji": "提出期限を守る",
+          "hiragana": "ていしゅつきげんをまもる",
+          "meaning_burmese": "တင်သွင်းရန်သတ်မှတ်ချက်ကိုလိုက်နာသည်။"
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "title": "四日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "バイト・アルバイト",
+          "hiragana": "ばいと・あるばいと",
+          "meaning_burmese": "အချိန်ပိုင်းအလုပ်လုပ်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "工場でパート",
+          "hiragana": "こうじょうでぱーと",
+          "meaning_burmese": "စက်ရုံမှာအချိန်ပိုင်းလုပ်ခြင်း"
+        },
+        {
+          "no": 3,
+          "kanji": "店員",
+          "hiragana": "てんいん",
+          "meaning_burmese": "ဆိုင်ဝန်ထမ်း"
+        },
+        {
+          "no": 4,
+          "kanji": "英会話講師",
+          "hiragana": "えいかいわこうし",
+          "meaning_burmese": "အင်္ဂလိပ်စကားပြောဆရာ"
+        },
+        {
+          "no": 5,
+          "kanji": "翻訳の仕事",
+          "hiragana": "ほんやくのしごと",
+          "meaning_burmese": "ဘာသာပြန်အလုပ်"
+        },
+        {
+          "no": 6,
+          "kanji": "翻訳する",
+          "hiragana": "ほんやくする",
+          "meaning_burmese": "ဘာသာပြန်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "通訳の仕事",
+          "hiragana": "つうやくのしごと",
+          "meaning_burmese": "စကားပြန်အလုပ်"
+        },
+        {
+          "no": 8,
+          "kanji": "通訳する",
+          "hiragana": "つうやくする",
+          "meaning_burmese": "စကားပြန်သည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "事務の手伝い",
+          "hiragana": "じむのてつだい",
+          "meaning_burmese": "ရုံးအကူ"
+        },
+        {
+          "no": 10,
+          "kanji": "ホームヘルパー",
+          "hiragana": "ほーむへるぱー",
+          "meaning_burmese": "အိမ်အကူ"
+        },
+        {
+          "no": 11,
+          "kanji": "仕事を探す",
+          "hiragana": "しごとをさがす",
+          "meaning_burmese": "အလုပ်ရှာသည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "履歴書",
+          "hiragana": "りれきしょ",
+          "meaning_burmese": "ကိုယ်ရေးရာဇဝင်"
+        },
+        {
+          "no": 13,
+          "kanji": "面接",
+          "hiragana": "めんせつ",
+          "meaning_burmese": "အင်တာဗျူး"
+        },
+        {
+          "no": 14,
+          "kanji": "従業員",
+          "hiragana": "じゅうぎょういん",
+          "meaning_burmese": "ဝန်ထမ်း"
+        },
+        {
+          "no": 15,
+          "kanji": "給料",
+          "hiragana": "きゅうりょう",
+          "meaning_burmese": "လစာ"
+        },
+        {
+          "no": 16,
+          "kanji": "時給",
+          "hiragana": "じきゅう",
+          "meaning_burmese": "တစ်နာရီလုပ်ခ"
+        },
+        {
+          "no": 17,
+          "kanji": "ボーナス",
+          "hiragana": "ぼーなす",
+          "meaning_burmese": "ဆုကြေးငွေ"
+        },
+        {
+          "no": 18,
+          "kanji": "交通費が出る",
+          "hiragana": "こうつうひがでる",
+          "meaning_burmese": "လမ်းစရိတ်ထုတ်ပေးသည်။"
+        },
+        {
+          "no": 19,
+          "kanji": "勤務時間",
+          "hiragana": "きんむじかん",
+          "meaning_burmese": "အလုပ်လုပ်ချိန်"
+        },
+        {
+          "no": 20,
+          "kanji": "やとう",
+          "hiragana": "やとう",
+          "meaning_burmese": "အလုပ်ရသည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "やとわれる",
+          "hiragana": "やとわれる",
+          "meaning_burmese": "အလုပ်ခံအပ်ခြင်းခံရသည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "きつい・つらい",
+          "hiragana": "きつい・つらい",
+          "meaning_burmese": "ပင်ပန်းသော"
+        },
+        {
+          "no": 23,
+          "kanji": "お金をかせぐ",
+          "hiragana": "おかねをかせぐ",
+          "meaning_burmese": "ပိုက်ဆံရှာသည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "お金をもうける",
+          "hiragana": "おかねをもうける",
+          "meaning_burmese": "အမြတ်ယူသည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "お金がもうかる",
+          "hiragana": "おかねがもうかる",
+          "meaning_burmese": "အမြတ်ရသည်။"
+        },
+        {
+          "no": 26,
+          "kanji": "仕事を済ます・済ませる",
+          "hiragana": "しごとをすます・すませる",
+          "meaning_burmese": "အလုပ်ကိုအဆုံးသတ်သည်။"
+        },
+        {
+          "no": 27,
+          "kanji": "仕事をなまける",
+          "hiragana": "しごとをなまける",
+          "meaning_burmese": "အလုပ်ကိုအချောင်ခိုသည်။"
+        },
+        {
+          "no": 28,
+          "kanji": "なまけ者",
+          "hiragana": "なまけもの",
+          "meaning_burmese": "လူပျင်း"
+        },
+        {
+          "no": 29,
+          "kanji": "働き者",
+          "hiragana": "はたらきもの",
+          "meaning_burmese": "အလုပ်ကြိုးစားသည်။"
+        },
+        {
+          "no": 30,
+          "kanji": "首になる・やめさせられる",
+          "hiragana": "くびになる・やめさせられる",
+          "meaning_burmese": "အလုပ်ပြုတ်သည်။"
+        }
+      ]
+    },
+    {
+      "section": 5,
+      "title": "五日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "ノートパソコン",
+          "hiragana": "のーとぱそこん",
+          "meaning_burmese": "Laptop ကွန်ပျူတာ"
+        },
+        {
+          "no": 2,
+          "kanji": "キーボード",
+          "hiragana": "きーぼーど",
+          "meaning_burmese": "keyboard"
+        },
+        {
+          "no": 3,
+          "kanji": "デスクトップ（パソコン）",
+          "hiragana": "ですくとっぷ（ぱそこん）",
+          "meaning_burmese": "Desktop ပါတဲ့ကွန်ပျူတာ"
+        },
+        {
+          "no": 4,
+          "kanji": "マウス",
+          "hiragana": "まうす",
+          "meaning_burmese": "mouse"
+        },
+        {
+          "no": 5,
+          "kanji": "パソコンをさわる",
+          "hiragana": "ぱそこんをさわる",
+          "meaning_burmese": "ကွန်ပျူတာသုံးသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "初心者",
+          "hiragana": "しょしんしゃ",
+          "meaning_burmese": "သင်ခါစသူ"
+        },
+        {
+          "no": 7,
+          "kanji": "入門講座を受ける",
+          "hiragana": "にゅうもんこうざをうける",
+          "meaning_burmese": "အခြေခံသင်တန်းကိုတက်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "パソコンに慣れる",
+          "hiragana": "ぱそこんになれる",
+          "meaning_burmese": "ကွန်ပျူတာကျွမ်းကျင်သည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "新製品",
+          "hiragana": "しんせいひん",
+          "meaning_burmese": "ကုန်ပစ္စည်းသစ်"
+        },
+        {
+          "no": 10,
+          "kanji": "新品",
+          "hiragana": "しんぴん",
+          "meaning_burmese": "ပစ္စည်းသစ်"
+        },
+        {
+          "no": 11,
+          "kanji": "中古",
+          "hiragana": "ちゅうこ",
+          "meaning_burmese": "တစ်ပတ်ရစ်၊ပစ္စည်းအဟောင်း"
+        },
+        {
+          "no": 12,
+          "kanji": "画面を見る",
+          "hiragana": "がめんをみる",
+          "meaning_burmese": "မျက်နှာပြင်၊ဖန်သားပြင်ကိုကြည့်သည်။"
+        },
+        {
+          "no": 13,
+          "kanji": "ソフトウェア",
+          "hiragana": "そふとうぇあ",
+          "meaning_burmese": "software"
+        },
+        {
+          "no": 14,
+          "kanji": "インストールする",
+          "hiragana": "いんすとーるする",
+          "meaning_burmese": "Installလုပ်သည်။"
+        },
+        {
+          "no": 15,
+          "kanji": "スタートボタン",
+          "hiragana": "すたーとぼたん",
+          "meaning_burmese": "စတင်သည့်ခလုတ်"
+        },
+        {
+          "no": 16,
+          "kanji": "クリックする",
+          "hiragana": "くりっくする",
+          "meaning_burmese": "နှိပ်သည်။"
+        },
+        {
+          "no": 17,
+          "kanji": "ファイルを開く",
+          "hiragana": "ふぁいるをひらく",
+          "meaning_burmese": "ဖိုင်ဖွင့်သည်။"
+        },
+        {
+          "no": 18,
+          "kanji": "ファイルを閉じる",
+          "hiragana": "ふぁいるをとじる",
+          "meaning_burmese": "ဖိုင်ပိတ်သည်။"
+        },
+        {
+          "no": 19,
+          "kanji": "年賀状を作る",
+          "hiragana": "ねんがじょうをつくる",
+          "meaning_burmese": "နှစ်ကူးသဝဏ်လွှာပြုလုပ်သည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "インターネットにつなぐ",
+          "hiragana": "いんたーねっとにつなぐ",
+          "meaning_burmese": "အင်တာနက်ချိတ်ဆက်သည်။"
+        },
+        {
+          "no": 21,
+          "kanji": "世界中とつながる",
+          "hiragana": "せかいじゅうとつながる",
+          "meaning_burmese": "တစ်ကမ္ဘာလုံးချိတ်ဆက်သည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "情報を得る",
+          "hiragana": "じょうほうをえる",
+          "meaning_burmese": "သတင်းအချက်အလက်တွေရရှိသည်။"
+        },
+        {
+          "no": 23,
+          "kanji": "オークションに参加する",
+          "hiragana": "おーくしょんにさんかする",
+          "meaning_burmese": "လေလံတင်ပွဲ၌ပါဝင်သည်။"
+        },
+        {
+          "no": 24,
+          "kanji": "品物を出す",
+          "hiragana": "しなものをだす",
+          "meaning_burmese": "ကုန်ပစ္စည်းတင်သွင်းသည်။"
+        },
+        {
+          "no": 25,
+          "kanji": "出品する",
+          "hiragana": "しゅっぴんする",
+          "meaning_burmese": "ကုန်တင်သွင်းသည်။"
+        },
+        {
+          "no": 26,
+          "kanji": "ホームページを作る",
+          "hiragana": "ほーむぺーじをつくる",
+          "meaning_burmese": "Homepage ပြုလုပ်သည်။"
+        },
+        {
+          "no": 27,
+          "kanji": "ウエブサイト",
+          "hiragana": "うえぶさいと",
+          "meaning_burmese": "website"
+        },
+        {
+          "no": 28,
+          "kanji": "ブログを始める",
+          "hiragana": "ぶろぐをはじめる",
+          "meaning_burmese": "Blog စသုံးသည်။"
+        }
+      ]
+    },
+    {
+      "section": 6,
+      "title": "六日目",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "受信する",
+          "hiragana": "じゅしんする",
+          "meaning_burmese": "Email/fax ဝင်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "送信する",
+          "hiragana": "そうしんする",
+          "meaning_burmese": "Email/fax ပို့သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "返信する",
+          "hiragana": "へんしんする",
+          "meaning_burmese": "ပြန်စာပို့သည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "転送する",
+          "hiragana": "てんそうする",
+          "meaning_burmese": "တဆင့်ထပ်ပို့သည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "新規作成する",
+          "hiragana": "しんきさくせいする",
+          "meaning_burmese": "စာအသစ်ရေးသည်၊စီမံကိန်းဆွဲသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "まとめて送る",
+          "hiragana": "まとめておくる",
+          "meaning_burmese": "တစုတစည်းထဲပို့သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "整理する",
+          "hiragana": "せいりする",
+          "meaning_burmese": "နေရာတကျပြုလုပ်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "チェックする",
+          "hiragana": "ちぇっくする",
+          "meaning_burmese": "စစ်ဆေးသည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "入力する",
+          "hiragana": "にゅうりょくする",
+          "meaning_burmese": "အချက်အလက်သွင်းသည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "ローマ字で入力する",
+          "hiragana": "ろーまじでにゅうりょくする",
+          "meaning_burmese": "အင်္ဂလိပ်စာလုံးဖြင့်ရေးသွင်းသည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "漢字に変換する",
+          "hiragana": "かんじにへんかんする",
+          "meaning_burmese": "ခန်းဂျိ/တရုတ်စာဖြင့်ပြောင်းလဲသည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "挿入する",
+          "hiragana": "そうにゅうする",
+          "meaning_burmese": "စာလုံးထည့်သွင်းသည်။"
+        },
+        {
+          "no": 13,
+          "kanji": "削除する",
+          "hiragana": "さくじょする",
+          "meaning_burmese": "ဖျက်သည်။"
+        },
+        {
+          "no": 14,
+          "kanji": "あて先",
+          "hiragana": "あてさき",
+          "meaning_burmese": "လိပ်စာရှင်"
+        },
+        {
+          "no": 15,
+          "kanji": "差出人",
+          "hiragana": "さしだしにん",
+          "meaning_burmese": "ပေးပို့သူ"
+        },
+        {
+          "no": 16,
+          "kanji": "件名",
+          "hiragana": "けんめい",
+          "meaning_burmese": "အကြောင်းအရာ"
+        },
+        {
+          "no": 17,
+          "kanji": "メールのやり取りをする",
+          "hiragana": "めーるのやりとりをする",
+          "meaning_burmese": "Email အပေးအယူလုပ်သည်။"
+        },
+        {
+          "no": 18,
+          "kanji": "写真を添付する",
+          "hiragana": "しゃしんをてんぷする",
+          "meaning_burmese": "ဓာတ်ပုံပူးတွဲပေးပို့သည်။"
+        },
+        {
+          "no": 19,
+          "kanji": "改行する",
+          "hiragana": "かいぎょうする",
+          "meaning_burmese": "စာပိုဒ်ခွဲသည်၊လိုင်းခြားသည်။"
+        },
+        {
+          "no": 20,
+          "kanji": "送信者のメールアドレス",
+          "hiragana": "そうしんしゃのめーるあどれす",
+          "meaning_burmese": "ပေးပို့သူရဲ့ Email လိပ်စာ"
+        },
+        {
+          "no": 21,
+          "kanji": "アドレスを登録する",
+          "hiragana": "あどれすをとうろくする",
+          "meaning_burmese": "လိပ်စာကိုသိမ်းသည်။"
+        },
+        {
+          "no": 22,
+          "kanji": "アドレス帳",
+          "hiragana": "あどれすちょう",
+          "meaning_burmese": "လိပ်စာဖိုင်၊စာအုပ်"
+        },
+        {
+          "no": 23,
+          "kanji": "送信が完了する",
+          "hiragana": "そうしんがかんりょうする",
+          "meaning_burmese": "Email ပို့ခြင်းပြီးဆုံးသည်။"
+        }
+      ]
+    }
+  ]
+}
