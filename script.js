@@ -15,7 +15,10 @@ const APP = {
   BOOKS: {
     n2: {
       grammar: [{ title: "N2 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n2.jpg", count: 180 }],
-      kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 }],
+      kanji: [
+        { id: "kanji-master", title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 },
+        { id: "soumatome", title: "日本語総まとめ N2 漢字", subtitle: "Kanji · N2", cover: "cover-soumatome-n2-kanji.jpg", count: 664 }
+      ],
       vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 }]
     },
     n1: {
@@ -195,6 +198,20 @@ const APP = {
     return (this.BOOKS[level] && this.BOOKS[level][skill]) || [];
   },
 
+  // Kanji books organised by Week (Soumatome) vs Unit (Kanji Master).
+  kanjiIsWeek() {
+    return this.state.level === "n3" ||
+      (this.state.level === "n2" && this.state.currentBook && this.state.currentBook.id === "soumatome");
+  },
+  kanjiTotal() {
+    if (this.state.level === "n3") return 6;
+    if (this.kanjiIsWeek()) return 8;
+    return this.state.level === "n2" ? 18 : 10;
+  },
+  kanjiWeekFile() {
+    return this.state.level === "n3" ? "data/n3/kanji.json" : "data/n2/kanji-soumatome.json";
+  },
+
   skillLabel(skill) {
     const table = this.SKILL_LABELS[this.state.lang] || this.SKILL_LABELS.my;
     return table[skill] || this.capitalize(skill || "");
@@ -209,7 +226,7 @@ const APP = {
   scopeKind() {
     const { level, skill } = this.state;
     if (skill === "grammar") return "allGrammar";
-    if (skill === "kanji") return level === "n3" ? "week" : "unit";
+    if (skill === "kanji") return this.kanjiIsWeek() ? "week" : "unit";
     if (level === "n3") return "day";
     if (level === "n5" || level === "n4") return "lesson";
     return "section";
@@ -449,8 +466,7 @@ const APP = {
     if (skill === "grammar") {
       if (this.state.grammarList.length) this.renderGrammarDaysTrack();
     } else if (skill === "kanji") {
-      const total = level === "n3" ? 6 : 18;
-      this.renderUnitsTrack(total, level === "n3");
+      this.renderUnitsTrack(this.kanjiTotal(), this.kanjiIsWeek());
     } else if (skill === "vocab") {
       if (level === "n2") this.renderUnitsTrack(12, false);
       else if (level === "n3") this.renderUnitsTrack(6, true);
@@ -465,7 +481,7 @@ const APP = {
     if (this.dom.fcUnitsCheckboxes) {
       this.dom.fcUnitsCheckboxes.querySelectorAll(".fc-chk-label").forEach(label => {
         const input = label.querySelector("input");
-        if (input) label.lastChild.textContent = " " + this.partLabel(level === "n3" ? "week" : "unit", input.value) + "\n      ";
+        if (input) label.lastChild.textContent = " " + this.partLabel(this.kanjiIsWeek() ? "week" : "unit", input.value) + "\n      ";
       });
     }
     if (this.dom.grammarFcRangesCheckboxes) {
@@ -488,6 +504,8 @@ const APP = {
       } else if (skillName === "kanji") {
         badge.textContent = (this.state.level === "n3")
           ? this.t("week") + " 1–6 · " + this.t("cards")
+          : this.state.level === "n2"
+          ? this.t("unit") + " 1–18 · " + this.t("week") + " 1–8 · " + this.t("cards")
           : this.t("unit") + " 1–18 · " + this.t("cards");
       } else if (skillName === "grammar") {
         badge.textContent = this.t("byDay") + " · " + this.t("cards");
@@ -507,7 +525,7 @@ const APP = {
     if (skill === "grammar") {
       this.dom.contentHeading.textContent = level.toUpperCase() + " " + this.skillLabel("grammar");
     } else if (skill === "kanji") {
-      const label = this.partLabel(level === "n3" ? "week" : "unit", unitIndex + 1);
+      const label = this.partLabel(this.kanjiIsWeek() ? "week" : "unit", unitIndex + 1);
       this.dom.contentHeading.textContent = level.toUpperCase() + " " + this.skillLabel("kanji") + " — " + label;
     } else if (skill === "vocab") {
       const chapterData = this.state.cache[level + "_" + skill + "_" + unitIndex];
@@ -1014,7 +1032,7 @@ const APP = {
     }
 
     if (this.state.skill === "kanji") {
-      const totalUnits = (this.state.level === "n3") ? 6 : (this.state.level === "n2" ? 18 : 10);
+      const totalUnits = this.kanjiTotal();
       this.initKanjiCheckboxes(totalUnits);
     }
 
@@ -1312,7 +1330,7 @@ const APP = {
   // ==========================================
   initKanjiCheckboxes(totalUnits) {
     this.dom.fcUnitsCheckboxes.innerHTML = "";
-    const isWeek = (this.state.level === "n3");
+    const isWeek = this.kanjiIsWeek();
 
     for (let i = 1; i <= totalUnits; i++) {
       const label = document.createElement("label");
@@ -1338,15 +1356,16 @@ const APP = {
     this.showNotice(this.t("preparingCards"));
     const deck = [];
 
-    // N3 Single JSON Flashcards
-    if (this.state.level === "n3") {
-      let n3KanjiFull = this.state.cache["n3_kanji_full"];
+    // Week-book Single JSON Flashcards (N3 Soumatome / N2 Soumatome)
+    if (this.kanjiIsWeek()) {
+      const weekCacheKey = this.state.level + "_kanji_week_full";
+      let n3KanjiFull = this.state.cache[weekCacheKey];
       if (!n3KanjiFull) {
         try {
-          const res = await fetch(`data/n3/kanji.json`);
+          const res = await fetch(this.kanjiWeekFile());
           if (res.ok) {
             n3KanjiFull = await res.json();
-            this.state.cache["n3_kanji_full"] = n3KanjiFull;
+            this.state.cache[weekCacheKey] = n3KanjiFull;
           }
         } catch (e) {}
       }
@@ -1558,18 +1577,19 @@ const APP = {
       this.dom.sectionsStrip.style.display = "none";
       this.dom.stepperFooter.style.display = "none";
 
-      if (level === "n3") {
-        this.renderUnitsTrack(6, true);
+      if (this.kanjiIsWeek()) {
+        this.renderUnitsTrack(this.kanjiTotal(), true);
         this.dom.unitsStrip.style.display = (this.state.activeMode === "list") ? "block" : "none";
         this.updateContentHeading();
 
-        let n3KanjiFull = this.state.cache["n3_kanji_full"];
+        const weekCacheKey = level + "_kanji_week_full";
+        let n3KanjiFull = this.state.cache[weekCacheKey];
         if (!n3KanjiFull) {
           try {
-            const res = await fetch(`data/n3/kanji.json`);
+            const res = await fetch(this.kanjiWeekFile());
             if (res.ok) {
               n3KanjiFull = await res.json();
-              this.state.cache["n3_kanji_full"] = n3KanjiFull;
+              this.state.cache[weekCacheKey] = n3KanjiFull;
             }
           } catch (e) {}
         }
@@ -1585,7 +1605,7 @@ const APP = {
           }
         }
 
-        this.showNotice(`【N3 - Kanji】Week ${unitIndex + 1} data not found in data/n3/kanji.json`);
+        this.showNotice(`【${level.toUpperCase()} - Kanji】Week ${unitIndex + 1} data not found.`);
         this.clearContentDisplay();
         return;
       }
@@ -1797,10 +1817,10 @@ const APP = {
     // 1. KANJI MASTER CARDS
     if (this.state.skill === "kanji") {
       if (!this.state.searchQuery) {
-        const scope = this.partLabel(this.state.level === "n3" ? "week" : "unit", this.state.unitIndex + 1);
+        const scope = this.partLabel(this.kanjiIsWeek() ? "week" : "unit", this.state.unitIndex + 1);
         this.dom.countTag.textContent = this.state.lang === "en"
           ? `This ${scope}: ${list.length} kanji`
-          : `ဒီ ${this.state.level === "n3" ? "Week" : "Unit"}: Kanji ${list.length} လုံး`;
+          : `ဒီ ${this.kanjiIsWeek() ? "Week" : "Unit"}: Kanji ${list.length} လုံး`;
       }
       this.dom.kanjiContainer.style.display = "flex";
       this.dom.kanjiContainer.innerHTML = "";
