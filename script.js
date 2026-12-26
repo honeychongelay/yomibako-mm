@@ -152,6 +152,8 @@ const APP = {
     shelfBackBtn: document.getElementById("shelfBackBtn"),
     viewHome: document.getElementById("viewHome"),
     viewSettings: document.getElementById("viewSettings"),
+    viewReading: document.getElementById("viewReading"),
+    readingFrame: document.getElementById("readingFrame"),
     viewSkills: document.getElementById("viewSkills"),
     viewContent: document.getElementById("viewContent"),
     skillLevelBadge: document.getElementById("skillLevelBadge"),
@@ -264,6 +266,7 @@ const APP = {
     this.updateSkillBadges();
     this.updateContentHeading();
     if (this.state.view === "shelf") this.renderShelf();
+    if (this.state.view === "reading") this.dom.trailLevel.textContent = this.t("reading");
     if (this.state.view === "content") {
       if (this.state.activeMode === "flashcard") this.updateFlashcardCountTag();
       else if (this.state.activeList && this.state.activeList.length) this.renderCurrentSkillView();
@@ -360,10 +363,33 @@ const APP = {
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "block";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("settings");
     this.setView("settings");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  showReadingView() {
+    this.dom.viewHome.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
+    this.dom.viewSkills.style.display = "none";
+    this.dom.viewContent.style.display = "none";
+    if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "block";
+    // Lazy-load the 2.3MB reading file only on first open.
+    const frame = this.dom.readingFrame;
+    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+    this.dom.breadcrumbTrail.style.display = "flex";
+    this.dom.trailLevel.textContent = this.t("reading");
+    this.dom.trailLevel.disabled = true;
+    this.dom.trailSkillSep.style.display = "none";
+    this.dom.trailSkill.style.display = "none";
+    this.dom.trailBookSep.style.display = "none";
+    this.dom.trailBook.style.display = "none";
+    this.setNavActive("reading");
+    this.setView("reading");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -380,9 +406,10 @@ const APP = {
         if (btn.disabled) return;
         const target = btn.dataset.nav;
         if (target === "study") this.showHomeView();
+        else if (target === "reading") this.showReadingView();
         else if (target === "settings") this.showSettingsView();
-        // Reading and Shadowing are labels only for now (disabled buttons);
-        // their real features come later.
+        // Shadowing is a label only for now (disabled button);
+        // its real feature comes later.
       });
     });
 
@@ -410,7 +437,7 @@ const APP = {
     this.dom.navHomeLogo.addEventListener("click", () => this.showHomeView());
     this.dom.trailHome.addEventListener("click", () => this.showHomeView());
     this.dom.backToHomeBtn.addEventListener("click", () => this.showHomeView());
-    this.dom.trailLevel.addEventListener("click", () => this.openSkillsView(this.state.level));
+    this.dom.trailLevel.addEventListener("click", () => { if (this.state.view !== "reading") this.openSkillsView(this.state.level); });
     this.dom.backToSkillsBtn.addEventListener("click", () => this.goBack());
     if (this.dom.shelfBackBtn) this.dom.shelfBackBtn.addEventListener("click", () => this.goBack());
     this.dom.trailSkill.addEventListener("click", () => { if (this.state.currentBook) this.openShelfView(this.state.skill); });
@@ -494,6 +521,7 @@ const APP = {
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("study");
     this.setView("home");
@@ -505,6 +533,7 @@ const APP = {
     this.state.currentBook = null;
     this.dom.skillLevelBadge.textContent = level.toUpperCase();
     this.dom.trailLevel.textContent = level.toUpperCase();
+    this.dom.trailLevel.disabled = false;
 
     const readySkills = this.AVAILABLE_SKILLS[this.state.level] || [];
 
@@ -531,6 +560,7 @@ const APP = {
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
     this.setNavActive("study");
     
     this.dom.breadcrumbTrail.style.display = "flex";
@@ -559,6 +589,7 @@ const APP = {
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "block";
     this.setNavActive("study");
     this.setView("shelf");
@@ -617,6 +648,7 @@ const APP = {
     this.dom.viewContent.style.display = "block";
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
     this.setNavActive("study");
     this.setView("content");
 

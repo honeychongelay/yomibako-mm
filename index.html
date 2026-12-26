@@ -20,7 +20,7 @@
     </button>
     <nav class="side-nav" aria-label="Main">
       <button class="nav-item active" data-nav="study" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="study">လေ့လာရန်</span></button>
-      <button class="nav-item is-disabled" data-nav="reading" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="reading">ဖတ်ရန်</span></button>
+      <button class="nav-item" data-nav="reading" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="reading">ဖတ်ရန်</span></button>
       <button class="nav-item is-disabled" data-nav="shadowing" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 8v8"/><path d="M20 10v4"/></svg></span><span class="nav-text"><span data-i18n="shadowing">Shadowing</span><small data-i18n="shadowingSub">အသံထွက်လေ့ကျင့်ရန်</small></span></button>
       <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span><span data-i18n="settings">ဆက်တင်</span></button>
     </nav>
@@ -202,6 +202,10 @@
         </footer>
       </section>
 
+      <section class="step-view reading-view" id="viewReading" style="display:none;">
+        <iframe id="readingFrame" class="reading-frame" data-src="reading.html" title="YomiBako Reading" loading="lazy"></iframe>
+      </section>
+
       <section class="step-view" id="viewSettings" style="display:none;">
         <div class="step-header"><div class="step-heading"><div><h3 data-i18n="settings">ဆက်တင်</h3></div></div></div>
         <div class="settings-card">
@@ -249,7 +253,7 @@
 
 <nav class="bottom-nav" aria-label="Main">
   <button class="nav-item active" data-nav="study" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="study">လေ့လာရန်</span></button>
-  <button class="nav-item is-disabled" data-nav="reading" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="reading">ဖတ်ရန်</span></button>
+  <button class="nav-item" data-nav="reading" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="reading">ဖတ်ရန်</span></button>
   <button class="nav-item is-disabled" data-nav="shadowing" type="button" disabled aria-disabled="true"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 8v8"/><path d="M20 10v4"/></svg></span><span data-i18n="shadowing">Shadowing</span></button>
   <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span><span data-i18n="settings">ဆက်တင်</span></button>
 </nav>

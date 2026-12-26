@@ -448,3 +448,11 @@ body{background:linear-gradient(180deg,#fdf8ef,#fdf3e3)}
   .book-title{font-size:13.5px}
   .shelf-mascot{width:46px}
 }
+
+/* ---------- Reading feature (YomiBako iframe) ---------- */
+.reading-view{min-width:0;max-width:100%}
+.reading-frame{display:block;width:100%;max-width:100%;height:calc(100dvh - 150px);min-height:480px;
+  border:1px solid #f0e2cd;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+@media(max-width:820px){
+  .reading-frame{height:calc(100dvh - 205px);min-height:420px;border-radius:16px}
+}
