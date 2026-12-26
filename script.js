@@ -8,14 +8,18 @@ const APP = {
     n5: ["vocab"], n4: ["vocab"],
     n3: ["kanji", "vocab", "grammar"],
     n2: ["vocab", "kanji", "grammar"],
-    n1: []
+    n1: ["grammar"]
   },
 
   // Books by level + skill. Future book = one entry here + its cover file.
   BOOKS: {
     n2: {
+      grammar: [{ title: "N2 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n2.jpg" }],
       kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg" }],
       vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg" }]
+    },
+    n1: {
+      grammar: [{ title: "N1 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n1.jpg" }]
     },
     n5: {
       vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }]
@@ -24,6 +28,7 @@ const APP = {
       vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }]
     },
     n3: {
+      grammar: [{ title: "N3 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n3.jpg" }],
       kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }],
       vocab: [{ title: "日本語総まとめ N3 語彙", subtitle: "Vocabulary · N3", cover: "cover-soumatome-n3-vocab.jpg" }]
     }
@@ -1502,7 +1507,10 @@ const APP = {
         pattern: item["Grammar"] || item["Grammar Pattern"] || item.pattern || "",
         meaning_burmese: item["မြန်မာဘာသာပြန်"] || item["Myanmar Meaning"] || item.meaning_burmese || "",
         example_jp: item["Example Sentence (Japanese)"] || item["Example (Japanese)"] || item.example_jp || "",
-        example_burmese: item["ဥပမာ စာကြောင်း (Burmese)"] || item["Example (Myanmar)"] || item.example_burmese || ""
+        example_burmese: item["ဥပမာ စာကြောင်း (Burmese)"] || item["Example (Myanmar)"] || item.example_burmese || "",
+        usage: item.usage || "",
+        explanation_burmese: item.explanation_burmese || "",
+        extra_examples: Array.isArray(item.extra_examples) ? item.extra_examples : []
       }));
   },
 
@@ -1686,11 +1694,18 @@ const APP = {
             <span class="grammar-meaning-badge">${this.esc(item.meaning_burmese || "")}</span>
           </div>
 
+          ${item.usage ? `<div class="grammar-usage-box">${this.esc(item.usage).replace(/\n/g, "<br>")}</div>` : ""}
+          ${item.explanation_burmese ? `<p class="grammar-explanation">${this.esc(item.explanation_burmese)}</p>` : ""}
           ${(item.example_jp || item.example_burmese) ? `
           <div class="grammar-example-box">
             ${item.example_jp ? `<p class="ex-jp-text">${this.esc(item.example_jp)}</p>` : ""}
             ${item.example_burmese ? `<p class="ex-mm-text">${this.esc(item.example_burmese)}</p>` : ""}
           </div>` : ""}
+          ${(item.extra_examples || []).map(ex => `
+          <div class="grammar-example-box">
+            ${ex.jp ? `<p class="ex-jp-text">${this.esc(ex.jp)}</p>` : ""}
+            ${ex.mm ? `<p class="ex-mm-text">${this.esc(ex.mm)}</p>` : ""}
+          </div>`).join("")}
         `;
         this.dom.grammarContainer.appendChild(card);
       });

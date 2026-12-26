@@ -947,3 +947,5 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
 .shadow-line{scroll-margin-top:340px}
 @media(min-width:700px){.shadow-line{scroll-margin-top:520px}}
 @media(max-width:420px){.shadow-line{scroll-margin-top:360px}}
+.grammar-usage-box{margin-top:12px;background:#eef6e4;border:1px solid #d8ecc4;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.8;white-space:pre-line}
+.grammar-explanation{margin:12px 2px 0;font-size:14.5px;line-height:1.9;color:var(--ink)}
