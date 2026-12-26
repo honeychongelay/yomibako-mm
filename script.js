@@ -645,12 +645,15 @@ const APP = {
       const skillName = card.dataset.skill;
       const badge = card.querySelector(".skill-badge-tag");
 
+      const mascot = card.querySelector(".skill-mascot");
       if (readySkills.includes(skillName)) {
+        if (mascot && mascot.dataset.pose) mascot.src = mascot.dataset.pose;
         card.classList.remove("is-disabled");
         card.classList.add("is-ready");
         card.disabled = false;
         card.removeAttribute("aria-disabled");
       } else {
+        if (mascot) mascot.src = "mascot-sleep.png";
         card.classList.add("is-disabled");
         card.classList.remove("is-ready");
         card.disabled = true;
