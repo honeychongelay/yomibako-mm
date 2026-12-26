@@ -1205,7 +1205,7 @@ const APP = {
     }
 
     if (list.length === 0) {
-      this.showNotice(this.t("noResults"));
+      this.showNotice(this.t("noResults"), "mascot-think.png");
       return;
     }
     this.hideNotice();
@@ -1364,8 +1364,22 @@ const APP = {
     });
   },
 
-  showNotice(msg) {
-    this.dom.noticeBanner.textContent = msg;
+  showNotice(msg, pose) {
+    if (pose) {
+      this.dom.noticeBanner.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = pose;
+      img.alt = "Sprout mascot thinking";
+      img.className = "notice-mascot";
+      img.loading = "lazy";
+      const span = document.createElement("span");
+      span.textContent = msg;
+      this.dom.noticeBanner.append(img, span);
+      this.dom.noticeBanner.classList.add("has-mascot");
+    } else {
+      this.dom.noticeBanner.classList.remove("has-mascot");
+      this.dom.noticeBanner.textContent = msg;
+    }
     this.dom.noticeBanner.style.display = "block";
   },
 

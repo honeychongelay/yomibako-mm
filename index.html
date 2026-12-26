@@ -25,7 +25,7 @@
       <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic">⚙</span><span data-i18n="settings">ဆက်တင်</span></button>
     </nav>
     <div class="side-mascot">
-      <img src="mascot.png" alt="Sprout mascot" />
+      <img src="mascot-read.png" alt="Sprout mascot reading a book" loading="lazy" />
     </div>
   </aside>
 
@@ -51,7 +51,7 @@
     <main class="app-main">
       <section class="step-view" id="viewHome">
         <div class="home-top">
-          <img src="mascot.png" alt="Green sprout mascot" class="home-top-mascot" />
+          <img src="mascot-wave.png" alt="Sprout mascot waving" class="home-top-mascot" />
           <div class="home-top-text">
             <h2>YomiBako MM</h2>
             <p data-i18n="homeLine">Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်</p>
@@ -85,12 +85,13 @@
       </section>
 
       <section class="step-view" id="viewSkills" style="display:none;">
-        <div class="step-header">
+        <div class="step-header skills-header">
           <button class="back-btn" id="backToHomeBtn" type="button">‹ <span data-i18n="levels">Level များ</span></button>
           <div class="step-heading">
             <span class="badge-level" id="skillLevelBadge">N3</span>
             <div><h3 data-i18n="chooseSection">လေ့လာရန် ရွေးပါ</h3></div>
           </div>
+          <img src="mascot-sleep.png" alt="Sprout mascot sleeping" class="skills-mascot" loading="lazy" />
         </div>
         <div class="skills-grid">
           <button class="skill-card kanji-card" data-skill="kanji" type="button">
@@ -141,7 +142,7 @@
         <div class="grammar-cards-grid" id="grammarContainer" style="display:none;"></div>
         <div class="flashcard-workspace" id="grammarFlashcardContainer" style="display:none;">
           <div class="fc-unit-selector-card">
-            <div class="fc-unit-header"><h4 data-i18n="grammarDaySelect">လေ့ကျင့်မည့် Grammar Day ရွေးပါ</h4>
+            <div class="fc-unit-header"><img src="mascot-celebrate.png" alt="Sprout mascot celebrating" class="fc-mascot" loading="lazy" /><h4 data-i18n="grammarDaySelect">လေ့ကျင့်မည့် Grammar Day ရွေးပါ</h4>
               <div class="fc-unit-actions">
                 <button class="fc-action-btn" id="grammarFcSelectAllBtn" type="button"><span data-i18n="selectAll">အကုန်ရွေးရန်</span></button>
                 <button class="fc-action-btn" id="grammarFcClearAllBtn" type="button"><span data-i18n="clear">ရှင်းရန်</span></button>
@@ -161,7 +162,7 @@
         <div class="kanji-cards-grid" id="kanjiContainer" style="display:none;"></div>
         <div class="flashcard-workspace" id="flashcardContainer" style="display:none;">
           <div class="fc-unit-selector-card">
-            <div class="fc-unit-header"><h4 data-i18n="weekUnitSelect">လေ့ကျင့်မည့် Week / Unit ရွေးပါ</h4>
+            <div class="fc-unit-header"><img src="mascot-celebrate.png" alt="Sprout mascot celebrating" class="fc-mascot" loading="lazy" /><h4 data-i18n="weekUnitSelect">လေ့ကျင့်မည့် Week / Unit ရွေးပါ</h4>
               <div class="fc-unit-actions">
                 <button class="fc-action-btn" id="fcSelectAllBtn" type="button"><span data-i18n="selectAll">အကုန်ရွေးရန်</span></button>
                 <button class="fc-action-btn" id="fcClearAllBtn" type="button"><span data-i18n="clear">ရှင်းရန်</span></button>
@@ -188,7 +189,7 @@
       <section class="step-view" id="viewSettings" style="display:none;">
         <div class="step-header"><div class="step-heading"><div><h3 data-i18n="settings">ဆက်တင်</h3></div></div></div>
         <div class="settings-card">
-          <div class="settings-mascot"><img src="mascot.png" alt="Green sprout mascot" /></div>
+          <div class="settings-mascot"><img src="mascot-think.png" alt="Sprout mascot thinking" loading="lazy" /></div>
           <div>
             <h4 data-i18n="language">ဘာသာစကား</h4>
             <p data-i18n="languageDesc">UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။</p>
@@ -210,6 +211,7 @@
       <button class="side-btn" id="todayGrammarBtn" type="button"><span data-i18n="studyGrammar">Grammar လေ့လာရန်</span> ›</button>
     </div>
     <div class="side-card tip-card">
+      <img src="mascot-write.png" alt="Sprout mascot writing in a notebook" class="tip-mascot" loading="lazy" />
       <small data-i18n="mnemonic">မှတ်နည်း</small>
       <strong class="jp" id="tipKanji"></strong>
       <p id="tipMnemonic"></p>
