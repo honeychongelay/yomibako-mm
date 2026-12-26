@@ -69,7 +69,7 @@ const APP = {
       grammarDesc: "Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
       readingDesc: "စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်",
       back: "ပြန်သွားရန်", list: "စာရင်း",
-      searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်", word: "စကားလုံး",
+      searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်", word: "စကားလုံး", hiragana: "Hiragana",
       grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
       weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
       selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
@@ -101,7 +101,7 @@ const APP = {
       grammarDesc: "By Day · explanations and examples",
       readingDesc: "Read passages and answer questions",
       back: "Back", list: "List",
-      searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning", word: "Word",
+      searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning", word: "Word", hiragana: "Hiragana",
       grammarDaySelect: "Choose Grammar Days to practise",
       weekUnitSelect: "Choose Weeks / Units to practise",
       selectAll: "Select all", clear: "Clear", start: "Start",
@@ -1557,6 +1557,7 @@ const APP = {
               <thead>
                 <tr>
                   <th>${this.t("word")}</th>
+                  <th class="col-hiragana">${this.t("hiragana")}</th>
                   <th>${this.t("meaning")}</th>
                 </tr>
               </thead>
@@ -1564,6 +1565,7 @@ const APP = {
                 ${k.vocab.map(v => `
                   <tr>
                     <td class="col-word"><span class="word-main${this.longClass(v.kanji, 9)}">${this.esc(v.kanji || "")}</span>${(v.hiragana && v.hiragana !== v.kanji) ? `<span class="word-reading${this.longClass(v.hiragana, 11)}">${this.esc(v.hiragana)}</span>` : ""}</td>
+                    <td class="col-hiragana">${(v.hiragana && v.hiragana !== v.kanji) ? `<span class="hiragana-text${this.longClass(v.hiragana, 11)}">${this.esc(v.hiragana)}</span>` : ""}</td>
                     <td class="kv-meaning">${this.esc(v.meaning || "")}</td>
                   </tr>
                 `).join("")}
@@ -1629,6 +1631,7 @@ const APP = {
       tr.innerHTML = `
         <td class="col-no">${this.esc(item.no || "-")}</td>
         <td class="col-word"><span class="word-main${this.longClass(item.kanji, 9)}">${this.esc(item.kanji || "")}</span>${showReading ? `<span class="word-reading${this.longClass(item.hiragana, 11)}">${this.esc(item.hiragana)}</span>` : ""}</td>
+        <td class="col-hiragana">${showReading ? `<span class="hiragana-text${this.longClass(item.hiragana, 11)}">${this.esc(item.hiragana)}</span>` : ""}</td>
         <td class="col-meaning">${this.esc(item.meaning_burmese || "")}</td>
       `;
       this.dom.tableBody.appendChild(tr);

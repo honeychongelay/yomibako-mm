@@ -847,3 +847,23 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
   body.is-reading .app-header{padding:12px 28px 8px;gap:10px}
   body.is-reading .reading-frame{height:calc(100dvh - 152px);min-height:0}
 }
+
+/* Wide screens (Honey iPad 2026-12-26): word, hiragana and meaning
+   on ONE line — hiragana gets its own blue column, the stacked
+   reading under the word is hidden. Phone (<700px) keeps the
+   merged word+reading stacked cell and hides this column.
+   Reading identical to the word renders an empty cell (JS). */
+.col-hiragana{font-family:"Noto Sans JP","Noto Sans Myanmar",sans-serif}
+.hiragana-text{display:block;color:#1d6fd1;font-size:14px;line-height:1.45;white-space:nowrap}
+.hiragana-text.is-long{white-space:normal;overflow-wrap:break-word}
+@media(max-width:699px){
+  .vocab-table .col-hiragana,.kanji-sub-table .col-hiragana{display:none}
+}
+@media(min-width:700px){
+  .vocab-table .word-reading,.kanji-sub-table .word-reading{display:none}
+  .vocab-table th:nth-child(1){width:36px}
+  .vocab-table th:nth-child(2){width:24%}
+  .vocab-table th:nth-child(3){width:24%}
+  .kanji-sub-table th:nth-child(1){width:26%}
+  .kanji-sub-table th:nth-child(2){width:26%}
+}
