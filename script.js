@@ -354,6 +354,15 @@ const APP = {
   },
 
   // Small non-blocking mascot reaction on navigation (~900ms, no layout shift).
+  // Tiny logo bounce/wiggle on tap (reduced-motion safe).
+  bounceLogo(el) {
+    if (!el || this.reducedMotion()) return;
+    el.classList.remove("logo-wiggle");
+    void el.offsetWidth; // restart animation
+    el.classList.add("logo-wiggle");
+    setTimeout(() => el.classList.remove("logo-wiggle"), 550);
+  },
+
   showMascotReaction(pose) {
     if (this.reducedMotion()) return;
     const wrap = document.getElementById("mascotReaction");
@@ -509,7 +518,7 @@ const APP = {
     });
 
     const mobileLogo = document.getElementById("navHomeLogoMobile");
-    if (mobileLogo) mobileLogo.addEventListener("click", () => this.showHomeView());
+    if (mobileLogo) mobileLogo.addEventListener("click", () => { this.bounceLogo(mobileLogo); this.showHomeView(); });
     document.querySelectorAll("[data-mini-level]").forEach(btn => {
       btn.addEventListener("click", () => this.openSkillsView(btn.dataset.miniLevel));
     });
@@ -529,7 +538,7 @@ const APP = {
       });
     });
 
-    this.dom.navHomeLogo.addEventListener("click", () => this.showHomeView());
+    this.dom.navHomeLogo.addEventListener("click", () => { this.bounceLogo(this.dom.navHomeLogo); this.showHomeView(); });
     this.dom.trailHome.addEventListener("click", () => this.showHomeView());
     this.dom.backToHomeBtn.addEventListener("click", () => this.showHomeView());
     this.dom.trailLevel.addEventListener("click", () => { if (this.state.view !== "reading") this.openSkillsView(this.state.level); });
