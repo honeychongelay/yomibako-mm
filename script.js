@@ -62,8 +62,8 @@ const APP = {
     my: {
       home: "ပင်မ", readingHome: "ပင်မ", saved: "သိမ်းထားတာ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
-      chooseLevel: "Level ရွေးရန်", books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
-      studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
+      books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
+      studyAction: "လေ့လာရန်", levels: "Level များ",
       kanjiDesc: "Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
       vocabDesc: "Week / Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
       grammarDesc: "Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
@@ -73,7 +73,7 @@ const APP = {
       grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
       weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
       selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
-      shuffle: "ရောရန်", tapFlip: "နှိပ်ပြီး လှန်ရန် · Tap to flip", tapNext: "နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next",
+      shuffle: "ရောရန်",
       previous: "အရင်", next: "နောက်", flip: "လှန်ရန်",
       language: "ဘာသာစကား",
       languageDesc: "UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။",
@@ -94,8 +94,8 @@ const APP = {
     en: {
       home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
       homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
-      chooseLevel: "Choose your level", books: "Books", notYet: "Coming soon", ready: "Ready",
-      studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
+      books: "Books", notYet: "Coming soon", ready: "Ready",
+      studyAction: "Study", levels: "Levels",
       kanjiDesc: "By Week / Unit · mnemonics and example words",
       vocabDesc: "By Week / Unit · meaning tables",
       grammarDesc: "By Day · explanations and examples",
@@ -105,7 +105,7 @@ const APP = {
       grammarDaySelect: "Choose Grammar Days to practise",
       weekUnitSelect: "Choose Weeks / Units to practise",
       selectAll: "Select all", clear: "Clear", start: "Start",
-      shuffle: "Shuffle", tapFlip: "နှိပ်ပြီး လှန်ရန် · Tap to flip", tapNext: "နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next",
+      shuffle: "Shuffle",
       previous: "Previous", next: "Next", flip: "Flip",
       language: "Language",
       languageDesc: "Switch the interface between Burmese and English.",
@@ -1538,16 +1538,16 @@ const APP = {
 
         card.innerHTML = `
           <div class="kanji-card-top">
-            <span class="kanji-num-badge">${this.esc(k.id || idx + 1)}.</span>
-            <div class="kanji-glyph">${this.esc(k.kanji || "")}</div>
+            <div class="kanji-glyph-wrap">
+              <span class="kanji-num-badge">${this.esc(k.id || idx + 1)}.</span>
+              <div class="kanji-glyph">${this.esc(k.kanji || "")}</div>
+            </div>
+            <div class="kanji-meta">
+              <div class="kanji-meta-row"><span class="badge-on">ON</span><span class="kmt-reading">${this.esc(onReading)}</span></div>
+              <div class="kanji-meta-row"><span class="badge-kun">KUN</span><span class="kmt-reading">${this.esc(kunReading)}</span></div>
+              <div class="kanji-meta-row kanji-meta-meaning"><span class="kanji-meta-label">${this.t("meaning")}</span><span class="kmt-meaning">${this.esc(k.meaning || "")}</span></div>
+            </div>
           </div>
-          <table class="kanji-meaning-table">
-            <tbody>
-              <tr><th scope="row"><span class="badge-on">ON</span></th><td class="kmt-reading">${this.esc(onReading)}</td></tr>
-              <tr><th scope="row"><span class="badge-kun">KUN</span></th><td class="kmt-reading">${this.esc(kunReading)}</td></tr>
-              <tr><th scope="row">${this.t("meaning")}</th><td class="kmt-meaning">${this.esc(k.meaning || "")}</td></tr>
-            </tbody>
-          </table>
 
           ${k.mnemonic ? `
           <div class="kanji-mnemonic-box">
