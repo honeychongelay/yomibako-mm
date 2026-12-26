@@ -1,0 +1,359 @@
+{
+  "chapter": 16,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第16課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "乗ります[電車に〜]",
+          "hiragana": "のります[でんしゃに〜]",
+          "meaning_burmese": "စီးသည်။ (ရထားကို)"
+        },
+        {
+          "no": 2,
+          "kanji": "降ります[電車を〜]",
+          "hiragana": "おります[でんしゃを〜]",
+          "meaning_burmese": "ဆင်းသည်။ (ရထားမှ)"
+        },
+        {
+          "no": 3,
+          "kanji": "乗り換えます",
+          "hiragana": "のりかえます",
+          "meaning_burmese": "ပြောင်းစီးသည်။ (ကား၊ ရထား၊ ယာဉ်)"
+        },
+        {
+          "no": 4,
+          "kanji": "あびます",
+          "hiragana": "あびます",
+          "meaning_burmese": "ရေချိုးသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "入れます",
+          "hiragana": "いれます",
+          "meaning_burmese": "ထည့်သည်။ သွင်းသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "出します",
+          "hiragana": "だします",
+          "meaning_burmese": "ထုတ်သည်။ တင်သည်(စာ၊ report)"
+        },
+        {
+          "no": 7,
+          "kanji": "下ろします [お金を]",
+          "hiragana": "おろします [おかねを]",
+          "meaning_burmese": "ထုတ်သည်(ပိုက်ဆံ)"
+        },
+        {
+          "no": 8,
+          "kanji": "入ります[大学に〜]",
+          "hiragana": "はいります[だいがくに〜]",
+          "meaning_burmese": "ဝင်သည်(တက္ကသိုလ်သို့)။"
+        },
+        {
+          "no": 9,
+          "kanji": "出ます[大学を〜]",
+          "hiragana": "でます[だいがくを〜]",
+          "meaning_burmese": "ထွက်သည်(တက္ကသိုလ်မှဘွဲ့ရသည်)။"
+        },
+        {
+          "no": 10,
+          "kanji": "押します",
+          "hiragana": "おします",
+          "meaning_burmese": "တွန်းသည်၊ ဖိသည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "飲みます",
+          "hiragana": "のみます",
+          "meaning_burmese": "သောက်သည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "始めます",
+          "hiragana": "はじめます",
+          "meaning_burmese": "စတင်သည်။"
+        },
+        {
+          "no": 13,
+          "kanji": "見学します",
+          "hiragana": "けんがくします",
+          "meaning_burmese": "လေ့လာသည်။"
+        },
+        {
+          "no": 14,
+          "kanji": "電話します",
+          "hiragana": "でんわします",
+          "meaning_burmese": "ဖုန်းဆက်သည်။"
+        },
+        {
+          "no": 15,
+          "kanji": "若い",
+          "hiragana": "わかい",
+          "meaning_burmese": "ငယ်သော"
+        },
+        {
+          "no": 16,
+          "kanji": "長い",
+          "hiragana": "ながい",
+          "meaning_burmese": "ရှည်သော"
+        },
+        {
+          "no": 17,
+          "kanji": "短い",
+          "hiragana": "みじかい",
+          "meaning_burmese": "တိုသော"
+        },
+        {
+          "no": 18,
+          "kanji": "明るい",
+          "hiragana": "あかるい",
+          "meaning_burmese": "လင်းသော"
+        },
+        {
+          "no": 19,
+          "kanji": "暗い",
+          "hiragana": "くらい",
+          "meaning_burmese": "မှောင်သော"
+        },
+        {
+          "no": 20,
+          "kanji": "体",
+          "hiragana": "からだ",
+          "meaning_burmese": "ခန္ဓာကိုယ်"
+        },
+        {
+          "no": 21,
+          "kanji": "頭",
+          "hiragana": "とう",
+          "meaning_burmese": "ခေါင်း၊ ဦးခေါင်း"
+        },
+        {
+          "no": 22,
+          "kanji": "髪",
+          "hiragana": "かみ",
+          "meaning_burmese": "ဆံပင်"
+        },
+        {
+          "no": 23,
+          "kanji": "顔",
+          "hiragana": "かお",
+          "meaning_burmese": "မျက်နှာ"
+        },
+        {
+          "no": 24,
+          "kanji": "目",
+          "hiragana": "め",
+          "meaning_burmese": "မျက်လုံး"
+        },
+        {
+          "no": 25,
+          "kanji": "耳",
+          "hiragana": "みみ",
+          "meaning_burmese": "နားရွက်"
+        },
+        {
+          "no": 26,
+          "kanji": "鼻",
+          "hiragana": "はな",
+          "meaning_burmese": "နှာခေါင်း"
+        },
+        {
+          "no": 27,
+          "kanji": "口",
+          "hiragana": "くち",
+          "meaning_burmese": "ပါးစပ်"
+        },
+        {
+          "no": 28,
+          "kanji": "歯",
+          "hiragana": "は",
+          "meaning_burmese": "သွား"
+        },
+        {
+          "no": 29,
+          "kanji": "おなか",
+          "hiragana": "おなか",
+          "meaning_burmese": "ဗိုက်"
+        },
+        {
+          "no": 30,
+          "kanji": "足",
+          "hiragana": "あし",
+          "meaning_burmese": "ခြေထောက်"
+        },
+        {
+          "no": 31,
+          "kanji": "背",
+          "hiragana": "せ",
+          "meaning_burmese": "အရပ် (ခန္ဓာကိုယ်)"
+        },
+        {
+          "no": 32,
+          "kanji": "サービス",
+          "hiragana": "さーびす",
+          "meaning_burmese": "ဝန်ဆောင်မှု"
+        },
+        {
+          "no": 33,
+          "kanji": "ジョギング",
+          "hiragana": "じょぎんぐ",
+          "meaning_burmese": "အပြေးလေ့ကျင့်ခန်း"
+        },
+        {
+          "no": 34,
+          "kanji": "シャワー",
+          "hiragana": "しゃわー",
+          "meaning_burmese": "ရေချိုးသောရေပန်း"
+        },
+        {
+          "no": 35,
+          "kanji": "緑",
+          "hiragana": "みどり",
+          "meaning_burmese": "အစိမ်းရောင်"
+        },
+        {
+          "no": 36,
+          "kanji": "[お]寺",
+          "hiragana": "[お]てら",
+          "meaning_burmese": "ဂျပန်ဘုရားကျောင်း"
+        },
+        {
+          "no": 37,
+          "kanji": "神社",
+          "hiragana": "じんじゃ",
+          "meaning_burmese": "ဂျပန်နတ်ဘုရားကျောင်း"
+        },
+        {
+          "no": 38,
+          "kanji": "～番",
+          "hiragana": "～ばん",
+          "meaning_burmese": "-နံပါတ်"
+        },
+        {
+          "no": 39,
+          "kanji": "どうやって",
+          "hiragana": "どうやって",
+          "meaning_burmese": "ဘယ်လိုလုပ်ပြီး"
+        },
+        {
+          "no": 40,
+          "kanji": "どの～",
+          "hiragana": "どの～",
+          "meaning_burmese": "ဘယ်ဟာ"
+        },
+        {
+          "no": 41,
+          "kanji": "どれ",
+          "hiragana": "どれ",
+          "meaning_burmese": "ဘယ်တစ်ခု"
+        },
+        {
+          "no": 42,
+          "kanji": "すごいですね",
+          "hiragana": "すごいですね",
+          "meaning_burmese": "တော်လိုက်တာ"
+        },
+        {
+          "no": 43,
+          "kanji": "[いいえ、]まだまだです",
+          "hiragana": "[いいえ、]まだまだです",
+          "meaning_burmese": "ဟင့်အင်း အဲဒီလောက်မဟုတ်ပါဘူး"
+        },
+        {
+          "no": 44,
+          "kanji": "お引き出しですか",
+          "hiragana": "おひきだしですか",
+          "meaning_burmese": "ငွေထုတ်မှာလား"
+        },
+        {
+          "no": 45,
+          "kanji": "まず",
+          "hiragana": "まず",
+          "meaning_burmese": "အရင်ဆုံး"
+        },
+        {
+          "no": 46,
+          "kanji": "次に",
+          "hiragana": "つぎに",
+          "meaning_burmese": "နောက်ပြီး"
+        },
+        {
+          "no": 47,
+          "kanji": "キャッシュカード",
+          "hiragana": "きゃっしゅかーど",
+          "meaning_burmese": "ငွေထုတ်ကဒ်"
+        },
+        {
+          "no": 48,
+          "kanji": "暗証番号",
+          "hiragana": "あんしょうばんごう",
+          "meaning_burmese": "လျှို့ဝှက်နံပါတ်"
+        },
+        {
+          "no": 49,
+          "kanji": "金額",
+          "hiragana": "きんがく",
+          "meaning_burmese": "ငွေပမာဏ"
+        },
+        {
+          "no": 50,
+          "kanji": "確認",
+          "hiragana": "かくにん",
+          "meaning_burmese": "အတည်ပြုခြင်း၊ စစ်ဆေးခြင်း"
+        },
+        {
+          "no": 51,
+          "kanji": "ボタン",
+          "hiragana": "ぼたん",
+          "meaning_burmese": "ခလုတ် button"
+        },
+        {
+          "no": 52,
+          "kanji": "JR",
+          "hiragana": "JR",
+          "meaning_burmese": "ဂျပန်ရထားလိုင်း Japan Railways"
+        },
+        {
+          "no": 53,
+          "kanji": "雪まつり",
+          "hiragana": "ゆきまつり",
+          "meaning_burmese": "နှင်းပွဲတော်"
+        },
+        {
+          "no": 54,
+          "kanji": "バンドン",
+          "hiragana": "ばんどん",
+          "meaning_burmese": "Bandung (in Indonesia)"
+        },
+        {
+          "no": 55,
+          "kanji": "フランケン",
+          "hiragana": "ふらんけん",
+          "meaning_burmese": "Franken (in Germany)"
+        },
+        {
+          "no": 56,
+          "kanji": "ベラクルス",
+          "hiragana": "べらくるす",
+          "meaning_burmese": "Veracruz (in Mexico)"
+        },
+        {
+          "no": 57,
+          "kanji": "梅田",
+          "hiragana": "うめだ",
+          "meaning_burmese": "Umedaမြို့။"
+        },
+        {
+          "no": 58,
+          "kanji": "大学前",
+          "hiragana": "だいがくまえ",
+          "meaning_burmese": "တက္ကသိုလ်ရှေ့(ကားမှတ် တိုင်)"
+        }
+      ]
+    }
+  ]
+}

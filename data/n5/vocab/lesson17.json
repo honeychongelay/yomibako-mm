@@ -1,0 +1,215 @@
+{
+  "chapter": 17,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第17課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "覚えます",
+          "hiragana": "おぼえます",
+          "meaning_burmese": "မှတ်မိသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "忘れます",
+          "hiragana": "わすれます",
+          "meaning_burmese": "မေ့သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "なくします",
+          "hiragana": "なくします",
+          "meaning_burmese": "ပျောက်ပစ်သည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "払います",
+          "hiragana": "はらいます",
+          "meaning_burmese": "ပေးချေသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "返します",
+          "hiragana": "かえします",
+          "meaning_burmese": "ပြန်ပေးသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "出かけます",
+          "hiragana": "でかけます",
+          "meaning_burmese": "အပြင်ထွက်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "脱ぎます",
+          "hiragana": "ぬぎます",
+          "meaning_burmese": "အင်္ကျီချွတ်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "持っていきます",
+          "hiragana": "もっていきます",
+          "meaning_burmese": "ယူသွားသည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "持ってきます",
+          "hiragana": "もってきます",
+          "meaning_burmese": "ယူလာသည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "心配します",
+          "hiragana": "しんぱいします",
+          "meaning_burmese": "စိတ်ပူသည်။"
+        },
+        {
+          "no": 11,
+          "kanji": "残業します",
+          "hiragana": "ざんぎょうします",
+          "meaning_burmese": "အချိန်ပိုလုပ်သည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "出張します",
+          "hiragana": "しゅっちょうします",
+          "meaning_burmese": "အလုပ်ခရီးသွားသည်"
+        },
+        {
+          "no": 13,
+          "kanji": "飲みます [薬を]",
+          "hiragana": "のみます [くすりを]",
+          "meaning_burmese": "သောက်သည်(ဆေးကို)။"
+        },
+        {
+          "no": 14,
+          "kanji": "入ります [おふろに〜]",
+          "hiragana": "はいります [おふろに〜]",
+          "meaning_burmese": "ဝင်သည် (ရေချိုးကန်သို့)။"
+        },
+        {
+          "no": 15,
+          "kanji": "大切 [な]",
+          "hiragana": "たいせつ [な]",
+          "meaning_burmese": "တန်ဖိုးထားသော"
+        },
+        {
+          "no": 16,
+          "kanji": "大丈夫 [な]",
+          "hiragana": "だいじょうぶ [な]",
+          "meaning_burmese": "ကိစ္စမရှိသော"
+        },
+        {
+          "no": 17,
+          "kanji": "危ない [な]",
+          "hiragana": "あぶない [な]",
+          "meaning_burmese": "အန္တရာယ်များသော"
+        },
+        {
+          "no": 18,
+          "kanji": "禁煙",
+          "hiragana": "きんえん",
+          "meaning_burmese": "ဆေးလိပ်မသောက်ရ"
+        },
+        {
+          "no": 19,
+          "kanji": "[健康] 保険書",
+          "hiragana": "[けんこう] ほけんしょ",
+          "meaning_burmese": "ကျန်းမာရေးအာမခံကဒ်ပြား"
+        },
+        {
+          "no": 20,
+          "kanji": "熱",
+          "hiragana": "ねつ",
+          "meaning_burmese": "ကိုယ်ပူခြင်း၊ အဖျားရှိခြင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "病気",
+          "hiragana": "びょうき",
+          "meaning_burmese": "ရောဂါ"
+        },
+        {
+          "no": 22,
+          "kanji": "薬",
+          "hiragana": "くすり",
+          "meaning_burmese": "ဆေး"
+        },
+        {
+          "no": 23,
+          "kanji": "[お] ふろ",
+          "hiragana": "[お] ふろ",
+          "meaning_burmese": "ရေစိမ်/ချိုးကန်"
+        },
+        {
+          "no": 24,
+          "kanji": "上着",
+          "hiragana": "うえちゃく",
+          "meaning_burmese": "အနွေးထည်/အပေါ်ထပ်အင်္ကျီ"
+        },
+        {
+          "no": 25,
+          "kanji": "下着",
+          "hiragana": "したぎ",
+          "meaning_burmese": "အတွင်းခံ"
+        },
+        {
+          "no": 26,
+          "kanji": "2, 3日",
+          "hiragana": "2, 3にち",
+          "meaning_burmese": "၂ ရက် ၃ ရက်"
+        },
+        {
+          "no": 27,
+          "kanji": "～までに",
+          "hiragana": "～までに",
+          "meaning_burmese": "---အထိ"
+        },
+        {
+          "no": 28,
+          "kanji": "ですから",
+          "hiragana": "ですから",
+          "meaning_burmese": "ဖြစ်လို့"
+        },
+        {
+          "no": 29,
+          "kanji": "どうしましたか",
+          "hiragana": "どうしましたか",
+          "meaning_burmese": "ဘယ်လိုဖြစ်သလဲ"
+        },
+        {
+          "no": 30,
+          "kanji": "のど",
+          "hiragana": "のど",
+          "meaning_burmese": "လည်ချောင်း"
+        },
+        {
+          "no": 31,
+          "kanji": "[～が] いたいです",
+          "hiragana": "[～が] いたいです",
+          "meaning_burmese": "နာတယ်။"
+        },
+        {
+          "no": 32,
+          "kanji": "かぜ",
+          "hiragana": "かぜ",
+          "meaning_burmese": "အအေးမိခြင်း"
+        },
+        {
+          "no": 33,
+          "kanji": "それから",
+          "hiragana": "それから",
+          "meaning_burmese": "နောက်ပြီး"
+        },
+        {
+          "no": 34,
+          "kanji": "お大事に",
+          "hiragana": "おだいじに",
+          "meaning_burmese": "ဂရုစိုက်ပါ (ကျန်းမာရေးကို)။"
+        }
+      ]
+    }
+  ]
+}

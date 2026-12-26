@@ -1,0 +1,377 @@
+{
+  "chapter": 8,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第8課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "ハンサム [な]",
+          "hiragana": "はんさむ [な]",
+          "meaning_burmese": "ခန့်ချောသော(ကျား)"
+        },
+        {
+          "no": 2,
+          "kanji": "きれい[な]",
+          "hiragana": "きれい[な]",
+          "meaning_burmese": "လှသော၊ ချောမောသော(မ)"
+        },
+        {
+          "no": 3,
+          "kanji": "静か[な]",
+          "hiragana": "しずか[な]",
+          "meaning_burmese": "တိတ်ဆိတ်သော"
+        },
+        {
+          "no": 4,
+          "kanji": "賑やか[な]",
+          "hiragana": "にぎやか[な]",
+          "meaning_burmese": "စည်ကားသော"
+        },
+        {
+          "no": 5,
+          "kanji": "有名 [な]",
+          "hiragana": "ゆうめい [な]",
+          "meaning_burmese": "နာမည်ကြီးသော"
+        },
+        {
+          "no": 6,
+          "kanji": "親切 [な]",
+          "hiragana": "しんせつ [な]",
+          "meaning_burmese": "ဖော်ရွေသော။ ကြင်နာတတ်သော"
+        },
+        {
+          "no": 7,
+          "kanji": "元気 [な]",
+          "hiragana": "げんき [な]",
+          "meaning_burmese": "ကျန်းမာသော၊ သန်မာသော"
+        },
+        {
+          "no": 8,
+          "kanji": "暇 [な]",
+          "hiragana": "ひま [な]",
+          "meaning_burmese": "အားသော၊ အားလပ်သော"
+        },
+        {
+          "no": 9,
+          "kanji": "便利 [な]",
+          "hiragana": "べんり [な]",
+          "meaning_burmese": "အဆင်ပြေသော"
+        },
+        {
+          "no": 10,
+          "kanji": "素敵 [な]",
+          "hiragana": "すてき [な]",
+          "meaning_burmese": "လှသော၊ စွဲမက်ဖွယ်ကောင်းသော"
+        },
+        {
+          "no": 11,
+          "kanji": "大きい",
+          "hiragana": "おおきい",
+          "meaning_burmese": "ကြီးသော"
+        },
+        {
+          "no": 12,
+          "kanji": "小さい",
+          "hiragana": "ちいさい",
+          "meaning_burmese": "သေးသော"
+        },
+        {
+          "no": 13,
+          "kanji": "新しい",
+          "hiragana": "あたらしい",
+          "meaning_burmese": "သစ်သော၊ အသစ်ဖြစ်သော"
+        },
+        {
+          "no": 14,
+          "kanji": "古い",
+          "hiragana": "ふるい",
+          "meaning_burmese": "ဟောင်းသော၊"
+        },
+        {
+          "no": 15,
+          "kanji": "いい、良い",
+          "hiragana": "いい、よい",
+          "meaning_burmese": "ကောင်းသော"
+        },
+        {
+          "no": 16,
+          "kanji": "悪い",
+          "hiragana": "わるい",
+          "meaning_burmese": "ဆိုးသော"
+        },
+        {
+          "no": 17,
+          "kanji": "暑い、熱い",
+          "hiragana": "あつい、あつい",
+          "meaning_burmese": "ပူအိုက်သော"
+        },
+        {
+          "no": 18,
+          "kanji": "寒い",
+          "hiragana": "さむい",
+          "meaning_burmese": "ချမ်းသော(ရာသီဥတု)"
+        },
+        {
+          "no": 19,
+          "kanji": "冷たい",
+          "hiragana": "つめたい",
+          "meaning_burmese": "အေးမြသော"
+        },
+        {
+          "no": 20,
+          "kanji": "難しい",
+          "hiragana": "むずかしい",
+          "meaning_burmese": "ခက်သော"
+        },
+        {
+          "no": 21,
+          "kanji": "易しい",
+          "hiragana": "やさしい",
+          "meaning_burmese": "လွယ်သော"
+        },
+        {
+          "no": 22,
+          "kanji": "高い",
+          "hiragana": "たかい",
+          "meaning_burmese": "မြင့်သော၊ ဈေးကြီးသော"
+        },
+        {
+          "no": 23,
+          "kanji": "安い",
+          "hiragana": "やすい",
+          "meaning_burmese": "သက်သာသော၊ ဈေးပေါသော"
+        },
+        {
+          "no": 24,
+          "kanji": "低い",
+          "hiragana": "ひくい",
+          "meaning_burmese": "နိမ့်သော"
+        },
+        {
+          "no": 25,
+          "kanji": "おもしろい",
+          "hiragana": "おもしろい",
+          "meaning_burmese": "စိတ်ဝင်စားစရာကောင်းသော"
+        },
+        {
+          "no": 26,
+          "kanji": "おいしい",
+          "hiragana": "おいしい",
+          "meaning_burmese": "အရသာရှိသော"
+        },
+        {
+          "no": 27,
+          "kanji": "忙しい",
+          "hiragana": "いそがしい",
+          "meaning_burmese": "အလုပ်များသော"
+        },
+        {
+          "no": 28,
+          "kanji": "楽しい",
+          "hiragana": "たのしい",
+          "meaning_burmese": "ပျော်ရွှင်သော"
+        },
+        {
+          "no": 29,
+          "kanji": "白い",
+          "hiragana": "しろい",
+          "meaning_burmese": "ဖြူသော"
+        },
+        {
+          "no": 30,
+          "kanji": "黒い",
+          "hiragana": "くろい",
+          "meaning_burmese": "မဲသော"
+        },
+        {
+          "no": 31,
+          "kanji": "赤い",
+          "hiragana": "あかい",
+          "meaning_burmese": "နီသော"
+        },
+        {
+          "no": 32,
+          "kanji": "青い",
+          "hiragana": "あおい",
+          "meaning_burmese": "ပြာသော"
+        },
+        {
+          "no": 33,
+          "kanji": "桜",
+          "hiragana": "さくら",
+          "meaning_burmese": "ဆာကူရာပန်း၊ ချယ်ရီပန်း"
+        },
+        {
+          "no": 34,
+          "kanji": "山",
+          "hiragana": "やま",
+          "meaning_burmese": "တောတောင်"
+        },
+        {
+          "no": 35,
+          "kanji": "町",
+          "hiragana": "まち",
+          "meaning_burmese": "မြို့."
+        },
+        {
+          "no": 36,
+          "kanji": "食べ物",
+          "hiragana": "たべもの",
+          "meaning_burmese": "စားစရာ"
+        },
+        {
+          "no": 37,
+          "kanji": "所",
+          "hiragana": "ところ",
+          "meaning_burmese": "နေရာ"
+        },
+        {
+          "no": 38,
+          "kanji": "寮",
+          "hiragana": "りょう",
+          "meaning_burmese": "အဆောင်"
+        },
+        {
+          "no": 39,
+          "kanji": "レストラン",
+          "hiragana": "れすとらん",
+          "meaning_burmese": "စားသောက်ဆိုင်"
+        },
+        {
+          "no": 40,
+          "kanji": "生活",
+          "hiragana": "せいかつ",
+          "meaning_burmese": "နေထိုင်မှု"
+        },
+        {
+          "no": 41,
+          "kanji": "[お]仕事",
+          "hiragana": "[お]しごと",
+          "meaning_burmese": "အလုပ်အကိုင်"
+        },
+        {
+          "no": 42,
+          "kanji": "どう",
+          "hiragana": "どう",
+          "meaning_burmese": "ဘယ်လိုလဲ"
+        },
+        {
+          "no": 43,
+          "kanji": "どんな～",
+          "hiragana": "どんな～",
+          "meaning_burmese": "ဘယ်လိုမျိုး"
+        },
+        {
+          "no": 44,
+          "kanji": "とても",
+          "hiragana": "とても",
+          "meaning_burmese": "အလွန်"
+        },
+        {
+          "no": 45,
+          "kanji": "あまり",
+          "hiragana": "あまり",
+          "meaning_burmese": "သိပ်--"
+        },
+        {
+          "no": 46,
+          "kanji": "そして",
+          "hiragana": "そして",
+          "meaning_burmese": "အဲဒီနောက်၊ ပြီးနောက်"
+        },
+        {
+          "no": 47,
+          "kanji": "～が、～",
+          "hiragana": "～が、～",
+          "meaning_burmese": "-ပေမဲ့လဲ-"
+        },
+        {
+          "no": 48,
+          "kanji": "お元気ですか",
+          "hiragana": "おげんきですか",
+          "meaning_burmese": "နေကောင်းလား(နှုတ်ဆက် သည့်အခါတွင်လည်းသုံးပါ သည်)"
+        },
+        {
+          "no": 49,
+          "kanji": "そうですね",
+          "hiragana": "そうですね",
+          "meaning_burmese": "ဟုတ်တယ်နော်"
+        },
+        {
+          "no": 50,
+          "kanji": "もういっぱい",
+          "hiragana": "もういっぱい",
+          "meaning_burmese": "နောက်တစ်ခွက်"
+        },
+        {
+          "no": 51,
+          "kanji": "いかがですか",
+          "hiragana": "いかがですか",
+          "meaning_burmese": "ဘယ်လိုလဲဟင်"
+        },
+        {
+          "no": 52,
+          "kanji": "いいえ、けっこうです",
+          "hiragana": "いいえ、けっこうです",
+          "meaning_burmese": "ဟင့်အင်း တော်ပါပြီ"
+        },
+        {
+          "no": 53,
+          "kanji": "もう～です[ね]",
+          "hiragana": "もう～です[ね]",
+          "meaning_burmese": "---ပြီနော်"
+        },
+        {
+          "no": 54,
+          "kanji": "そろそろ 失礼します",
+          "hiragana": "そろそろ しつれいします",
+          "meaning_burmese": "ဒါဆိုရင် ပြန်တော့ မယ်(ခွင့်ပြုပါအုံး)"
+        },
+        {
+          "no": 55,
+          "kanji": "いいえ",
+          "hiragana": "いいえ",
+          "meaning_burmese": "ရပါတယ်။ ကိစ္စမရှိပါဘူး"
+        },
+        {
+          "no": 56,
+          "kanji": "また いらっしゃって ください",
+          "hiragana": "また いらっしゃって ください",
+          "meaning_burmese": "နောက်လဲ လာပါနော်"
+        },
+        {
+          "no": 57,
+          "kanji": "シャンハイ",
+          "hiragana": "しゃんはい",
+          "meaning_burmese": "ရှင်ဟိုင်း"
+        },
+        {
+          "no": 58,
+          "kanji": "金閣寺",
+          "hiragana": "きんかくじ",
+          "meaning_burmese": "Kinkakuji ကျောင်းတော်"
+        },
+        {
+          "no": 59,
+          "kanji": "奈良公園",
+          "hiragana": "ならこうえん",
+          "meaning_burmese": "Nara ပန်းခြံ"
+        },
+        {
+          "no": 60,
+          "kanji": "富士山",
+          "hiragana": "ふじさん",
+          "meaning_burmese": "ဖူဂျီတောင်"
+        },
+        {
+          "no": 61,
+          "kanji": "「七人の 侍 」",
+          "hiragana": "「しちにんの さむらい 」",
+          "meaning_burmese": "ဆာမူရိုင်း၇ယောက်ရေးရုပ်ရှင်"
+        }
+      ]
+    }
+  ]
+}

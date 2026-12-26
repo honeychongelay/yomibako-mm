@@ -1,0 +1,311 @@
+{
+  "chapter": 21,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第21課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "思います",
+          "hiragana": "おもいます",
+          "meaning_burmese": "တွေးထင်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "言います",
+          "hiragana": "いいます",
+          "meaning_burmese": "ပြောသည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "勝ちます",
+          "hiragana": "かちます",
+          "meaning_burmese": "နိုင်သည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "負けます",
+          "hiragana": "まけます",
+          "meaning_burmese": "ရှုံးသည်"
+        },
+        {
+          "no": 5,
+          "kanji": "あります [お祭りが]",
+          "hiragana": "あります [おまつりが]",
+          "meaning_burmese": "ရှိသည်(ပွဲတော်)"
+        },
+        {
+          "no": 6,
+          "kanji": "役にたちます",
+          "hiragana": "やくにたちます",
+          "meaning_burmese": "အသုံးဝင်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "動きます",
+          "hiragana": "うごきます",
+          "meaning_burmese": "လှုပ်ရှားသည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "やめます [会社を～]",
+          "hiragana": "やめます [かいしゃを～]",
+          "meaning_burmese": "အလုပ်ထွက်သည်"
+        },
+        {
+          "no": 9,
+          "kanji": "気をつけます",
+          "hiragana": "きをつけます",
+          "meaning_burmese": "သတိထားသည်။ ဂရုစိုက်သည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "無駄 [な]",
+          "hiragana": "むだ [な]",
+          "meaning_burmese": "အလဟဿဖြစ်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "不便 [な]",
+          "hiragana": "ふべん [な]",
+          "meaning_burmese": "အဆင်မပြေသော"
+        },
+        {
+          "no": 12,
+          "kanji": "すごい",
+          "hiragana": "すごい",
+          "meaning_burmese": "အံ့သြစရာကောင်းသော"
+        },
+        {
+          "no": 13,
+          "kanji": "ほんとう",
+          "hiragana": "ほんとう",
+          "meaning_burmese": "တကယ်"
+        },
+        {
+          "no": 14,
+          "kanji": "うそ",
+          "hiragana": "うそ",
+          "meaning_burmese": "အလိမ်၊ အညာ"
+        },
+        {
+          "no": 15,
+          "kanji": "自動車",
+          "hiragana": "じどうしゃ",
+          "meaning_burmese": "မော်တော်ကား"
+        },
+        {
+          "no": 16,
+          "kanji": "交通",
+          "hiragana": "こうつう",
+          "meaning_burmese": "ယာဉ်သွားလာမှု"
+        },
+        {
+          "no": 17,
+          "kanji": "物価",
+          "hiragana": "ぶっか",
+          "meaning_burmese": "ကုန်ဈေးနှုန်း"
+        },
+        {
+          "no": 18,
+          "kanji": "放送",
+          "hiragana": "ほうそう",
+          "meaning_burmese": "သတင်းလွှင့်ခြင်း"
+        },
+        {
+          "no": 19,
+          "kanji": "ニュース",
+          "hiragana": "にゅーす",
+          "meaning_burmese": "သတင်း"
+        },
+        {
+          "no": 20,
+          "kanji": "アニメ",
+          "hiragana": "あにめ",
+          "meaning_burmese": "ဂျပန်ကာတွန်းကား"
+        },
+        {
+          "no": 21,
+          "kanji": "マンガ",
+          "hiragana": "まんが",
+          "meaning_burmese": "ကာတွန်း(ရုပ်ပြ)စာအုပ်"
+        },
+        {
+          "no": 22,
+          "kanji": "デザイン",
+          "hiragana": "でざいん",
+          "meaning_burmese": "ဒီဇိုင်း"
+        },
+        {
+          "no": 23,
+          "kanji": "夢",
+          "hiragana": "ゆめ",
+          "meaning_burmese": "အိပ်မက်"
+        },
+        {
+          "no": 24,
+          "kanji": "天才",
+          "hiragana": "てんさい",
+          "meaning_burmese": "ပါရမီရှင်"
+        },
+        {
+          "no": 25,
+          "kanji": "試合",
+          "hiragana": "しあい",
+          "meaning_burmese": "ပြိုင်ပွဲ"
+        },
+        {
+          "no": 26,
+          "kanji": "意見",
+          "hiragana": "いけん",
+          "meaning_burmese": "ထင်မြင်ချက်"
+        },
+        {
+          "no": 27,
+          "kanji": "話",
+          "hiragana": "はなし",
+          "meaning_burmese": "စကား၊ ပုံပြင်"
+        },
+        {
+          "no": 28,
+          "kanji": "地球",
+          "hiragana": "ちきゅう",
+          "meaning_burmese": "ကမ္ဘာမြေ"
+        },
+        {
+          "no": 29,
+          "kanji": "月",
+          "hiragana": "つき",
+          "meaning_burmese": "လ"
+        },
+        {
+          "no": 30,
+          "kanji": "最近",
+          "hiragana": "さいきん",
+          "meaning_burmese": "အခုတလော"
+        },
+        {
+          "no": 31,
+          "kanji": "たぶん",
+          "hiragana": "たぶん",
+          "meaning_burmese": "may be/ ---လောက်"
+        },
+        {
+          "no": 32,
+          "kanji": "きっと",
+          "hiragana": "きっと",
+          "meaning_burmese": "ကျိန်းသေ"
+        },
+        {
+          "no": 33,
+          "kanji": "ほんとうに",
+          "hiragana": "ほんとうに",
+          "meaning_burmese": "တကယ်"
+        },
+        {
+          "no": 34,
+          "kanji": "そんなに",
+          "hiragana": "そんなに",
+          "meaning_burmese": "အဲဒီလောက်(နောက်တွင် အငြင်းလိုက်လေ့ရှိသည်)"
+        },
+        {
+          "no": 35,
+          "kanji": "～について",
+          "hiragana": "～について",
+          "meaning_burmese": "---နဲ့ပတ်သက်ပြီး"
+        },
+        {
+          "no": 36,
+          "kanji": "久しぶりですね",
+          "hiragana": "ひさしぶりですね",
+          "meaning_burmese": "မတွေ့တာကြာပြီနော်"
+        },
+        {
+          "no": 37,
+          "kanji": "～でも飲みませんか。",
+          "hiragana": "～でものみませんか。",
+          "meaning_burmese": "မသောက်တော့ဘူးလား"
+        },
+        {
+          "no": 38,
+          "kanji": "もちろん",
+          "hiragana": "もちろん",
+          "meaning_burmese": "ဒါပေါ့၊ ဒါဘဲပေါ့။"
+        },
+        {
+          "no": 39,
+          "kanji": "もう帰らないと…",
+          "hiragana": "もうかえらないと…",
+          "meaning_burmese": "အိမ်ပြန်ရတော့မယ် (မပြန်လို့မရဘူး)"
+        },
+        {
+          "no": 40,
+          "kanji": "アインシュタイン",
+          "hiragana": "あいんしゅたいん",
+          "meaning_burmese": "Albert Einstein"
+        },
+        {
+          "no": 41,
+          "kanji": "ガガーリン",
+          "hiragana": "ががーりん",
+          "meaning_burmese": "Yuri Alekseyevich Gagarin"
+        },
+        {
+          "no": 42,
+          "kanji": "ガリレオ",
+          "hiragana": "がりれお",
+          "meaning_burmese": "Galileo Galilei"
+        },
+        {
+          "no": 43,
+          "kanji": "キング牧師",
+          "hiragana": "きんぐぼくし",
+          "meaning_burmese": "Martin Luther King, Jr."
+        },
+        {
+          "no": 44,
+          "kanji": "フランクリン",
+          "hiragana": "ふらんくりん",
+          "meaning_burmese": "Benjamin Franklin"
+        },
+        {
+          "no": 45,
+          "kanji": "かぐや姫",
+          "hiragana": "かぐやひめ",
+          "meaning_burmese": "Kaguya မင်းသမီး"
+        },
+        {
+          "no": 46,
+          "kanji": "天神祭り",
+          "hiragana": "てんじんまつり",
+          "meaning_burmese": "Tenjin ပွဲတော်"
+        },
+        {
+          "no": 47,
+          "kanji": "吉野山",
+          "hiragana": "よしのやま",
+          "meaning_burmese": "Yoshino တောင်"
+        },
+        {
+          "no": 48,
+          "kanji": "カンガルー",
+          "hiragana": "かんがるー",
+          "meaning_burmese": "သားပိုက်ကောင်"
+        },
+        {
+          "no": 49,
+          "kanji": "キャプテン・クック",
+          "hiragana": "きゃぷてん・くっく",
+          "meaning_burmese": "Captain James Cook"
+        },
+        {
+          "no": 50,
+          "kanji": "ヨーネン",
+          "hiragana": "よーねん",
+          "meaning_burmese": "yone ကုမ္ပဏီ"
+        }
+      ]
+    }
+  ]
+}

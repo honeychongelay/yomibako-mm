@@ -1,0 +1,293 @@
+{
+  "chapter": 1,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第1課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "わたし",
+          "hiragana": "わたし",
+          "meaning_burmese": "ကျွန်တော်၊ ကျွန်မ"
+        },
+        {
+          "no": 2,
+          "kanji": "あなた",
+          "hiragana": "あなた",
+          "meaning_burmese": "ခင်ဗျား၊ မင်း၊ နင်"
+        },
+        {
+          "no": 3,
+          "kanji": "あの人",
+          "hiragana": "あのひと",
+          "meaning_burmese": "ဟိုလူ (ရိုးရိုးအသုံး)"
+        },
+        {
+          "no": 4,
+          "kanji": "あの方",
+          "hiragana": "あのかた",
+          "meaning_burmese": "ဟိုလူ (ယဉ်ကျေးသောအသုံး)"
+        },
+        {
+          "no": 5,
+          "kanji": "～さん",
+          "hiragana": "～さん",
+          "meaning_burmese": "ကို--/မ--(နာမည်နောက် တွဲထားသုံးသည်။ မိမိနာမည်တွင်မသုံးပါ။)"
+        },
+        {
+          "no": 6,
+          "kanji": "～ちゃん",
+          "hiragana": "～ちゃん",
+          "meaning_burmese": "မောင်--/မ--(၁၀နှစ် အောက် ကလေးငယ်များ ကိုခေါ်သောအခါတွင် သုံးသည်)"
+        },
+        {
+          "no": 7,
+          "kanji": "～じん",
+          "hiragana": "～じん",
+          "meaning_burmese": "--လူမျိုး"
+        },
+        {
+          "no": 8,
+          "kanji": "アメリカ人",
+          "hiragana": "あめりかじん",
+          "meaning_burmese": "အမေရိကန်လူမျိုး"
+        },
+        {
+          "no": 9,
+          "kanji": "先生",
+          "hiragana": "せんせい",
+          "meaning_burmese": "ဆရာ/ဆရာမ"
+        },
+        {
+          "no": 10,
+          "kanji": "教師",
+          "hiragana": "きょうし",
+          "meaning_burmese": "ဆရာ/ဆရာမ (အလုပ် အကိုင်တွင်အသုံးများ)"
+        },
+        {
+          "no": 11,
+          "kanji": "学生",
+          "hiragana": "がくせい",
+          "meaning_burmese": "ကျောင်းသား/ ကျောင်းသူ"
+        },
+        {
+          "no": 12,
+          "kanji": "会社員",
+          "hiragana": "かいしゃいん",
+          "meaning_burmese": "ကုမ္ပဏီဝန်ထမ်း"
+        },
+        {
+          "no": 13,
+          "kanji": "社員",
+          "hiragana": "しゃいん",
+          "meaning_burmese": "ဝန်ထမ်း"
+        },
+        {
+          "no": 14,
+          "kanji": "銀行員",
+          "hiragana": "ぎんこういん",
+          "meaning_burmese": "ဘဏ်ဝန်ထမ်း"
+        },
+        {
+          "no": 15,
+          "kanji": "医者",
+          "hiragana": "いしゃ",
+          "meaning_burmese": "ဆရာဝန်"
+        },
+        {
+          "no": 16,
+          "kanji": "研究者",
+          "hiragana": "けんきゅうしゃ",
+          "meaning_burmese": "သုတေသနပြုသူ"
+        },
+        {
+          "no": 17,
+          "kanji": "大学",
+          "hiragana": "だいがく",
+          "meaning_burmese": "တက္ကသိုလ်"
+        },
+        {
+          "no": 18,
+          "kanji": "病院",
+          "hiragana": "びょういん",
+          "meaning_burmese": "ဆေးရုံ"
+        },
+        {
+          "no": 19,
+          "kanji": "だれ",
+          "hiragana": "だれ",
+          "meaning_burmese": "ဘယ်သူ(ရိုးရိုး)"
+        },
+        {
+          "no": 20,
+          "kanji": "どなた",
+          "hiragana": "どなた",
+          "meaning_burmese": "ဘယ်သူ(ယဉ်ကျေး)"
+        },
+        {
+          "no": 21,
+          "kanji": "～歳",
+          "hiragana": "～さい",
+          "meaning_burmese": "--နှစ်(အသက်)"
+        },
+        {
+          "no": 22,
+          "kanji": "何歳、おいくつ",
+          "hiragana": "なんさい、おいくつ",
+          "meaning_burmese": "အသက်ဘယ်နှစ်နှစ်လဲ"
+        },
+        {
+          "no": 23,
+          "kanji": "... はい",
+          "hiragana": "... はい",
+          "meaning_burmese": "ဟုတ်ကဲ့"
+        },
+        {
+          "no": 24,
+          "kanji": "... いいえ",
+          "hiragana": "... いいえ",
+          "meaning_burmese": "ဟင့်အင်း"
+        },
+        {
+          "no": 25,
+          "kanji": "初めまして",
+          "hiragana": "はじめまして",
+          "meaning_burmese": "တွေ့ရတာဝမ်းသာပါတယ်"
+        },
+        {
+          "no": 26,
+          "kanji": "～から来ました",
+          "hiragana": "～からきました",
+          "meaning_burmese": "--ကနေလာပါတယ်။"
+        },
+        {
+          "no": 27,
+          "kanji": "どうぞ、よろしくお願いします",
+          "hiragana": "どうぞ、よろしくおねがいします",
+          "meaning_burmese": "မိတ်ဆွေအဖြစ် ခင်ခင်မင်မင်ဆက်ဆံပါ"
+        },
+        {
+          "no": 28,
+          "kanji": "失礼ですが",
+          "hiragana": "しつれいですが",
+          "meaning_burmese": "တစ်ဆိတ်လောက်။ စိတ်မရှိပါနဲ့။"
+        },
+        {
+          "no": 29,
+          "kanji": "お名前は?",
+          "hiragana": "おなまえは?",
+          "meaning_burmese": "နာမည်ဘယ်လိုခေါ်ပါသလဲ။"
+        },
+        {
+          "no": 30,
+          "kanji": "こちらは、～さんです",
+          "hiragana": "こちらは、～さんです",
+          "meaning_burmese": "သူက ကို--/မ--ဖြစ်ပါတယ်။"
+        },
+        {
+          "no": 31,
+          "kanji": "アメリカ",
+          "hiragana": "あめりか",
+          "meaning_burmese": "အမေရိကန်"
+        },
+        {
+          "no": 32,
+          "kanji": "イギリス",
+          "hiragana": "いぎりす",
+          "meaning_burmese": "အင်္ဂလန်"
+        },
+        {
+          "no": 33,
+          "kanji": "インド",
+          "hiragana": "いんど",
+          "meaning_burmese": "အိန္ဒိယ"
+        },
+        {
+          "no": 34,
+          "kanji": "インドネシア",
+          "hiragana": "いんどねしあ",
+          "meaning_burmese": "အင်ဒိုနီးရှား"
+        },
+        {
+          "no": 35,
+          "kanji": "韓国",
+          "hiragana": "かんこく",
+          "meaning_burmese": "တောင်ကိုရီးယား"
+        },
+        {
+          "no": 36,
+          "kanji": "タイ",
+          "hiragana": "たい",
+          "meaning_burmese": "ထိုင်း"
+        },
+        {
+          "no": 37,
+          "kanji": "中国",
+          "hiragana": "ちゅうごく",
+          "meaning_burmese": "တရုတ်"
+        },
+        {
+          "no": 38,
+          "kanji": "ドイツ",
+          "hiragana": "どいつ",
+          "meaning_burmese": "ဂျာမနီ"
+        },
+        {
+          "no": 39,
+          "kanji": "日本",
+          "hiragana": "にほん",
+          "meaning_burmese": "ဂျပန်"
+        },
+        {
+          "no": 40,
+          "kanji": "ブラジル",
+          "hiragana": "ぶらじる",
+          "meaning_burmese": "ဘရာဇီး"
+        },
+        {
+          "no": 41,
+          "kanji": "IMC",
+          "hiragana": "IMC",
+          "meaning_burmese": "IMCကုမ္ပဏီ"
+        },
+        {
+          "no": 42,
+          "kanji": "パワー電気",
+          "hiragana": "ぱわーでんき",
+          "meaning_burmese": "Power Electric ကုမ္ပဏီ"
+        },
+        {
+          "no": 43,
+          "kanji": "ブラジルエアー",
+          "hiragana": "ぶらじるえあー",
+          "meaning_burmese": "Brazil Air ကုမ္ပဏီ"
+        },
+        {
+          "no": 44,
+          "kanji": "AKC",
+          "hiragana": "AKC",
+          "meaning_burmese": "AKCကုမ္ပဏီ"
+        },
+        {
+          "no": 45,
+          "kanji": "神戸病院",
+          "hiragana": "こうべびょういん",
+          "meaning_burmese": "Kobeဆေးရုံ"
+        },
+        {
+          "no": 46,
+          "kanji": "さくら大学",
+          "hiragana": "さくらだいがく",
+          "meaning_burmese": "Sakuraတက္ကသိုလ်"
+        },
+        {
+          "no": 47,
+          "kanji": "富士大学",
+          "hiragana": "ふじだいがく",
+          "meaning_burmese": "Fujiတက္ကသိုလ်"
+        }
+      ]
+    }
+  ]
+}

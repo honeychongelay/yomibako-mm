@@ -1,0 +1,329 @@
+{
+  "chapter": 12,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第12課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "簡単 [な]",
+          "hiragana": "かんたん[な]",
+          "meaning_burmese": "လွယ်သော"
+        },
+        {
+          "no": 2,
+          "kanji": "近い",
+          "hiragana": "ちかい",
+          "meaning_burmese": "နီးသော"
+        },
+        {
+          "no": 3,
+          "kanji": "遠い",
+          "hiragana": "とおい",
+          "meaning_burmese": "ဝေးသော"
+        },
+        {
+          "no": 4,
+          "kanji": "速い",
+          "hiragana": "はやい",
+          "meaning_burmese": "မြန်သော(အရှိန်မြန်သော)"
+        },
+        {
+          "no": 5,
+          "kanji": "遅い",
+          "hiragana": "おそい",
+          "meaning_burmese": "နှေးသော"
+        },
+        {
+          "no": 6,
+          "kanji": "多い[人が〜]",
+          "hiragana": "おおい[ひとが〜]",
+          "meaning_burmese": "များသော(လူ)"
+        },
+        {
+          "no": 7,
+          "kanji": "少ない[人が〜]",
+          "hiragana": "すくない[ひとが〜]",
+          "meaning_burmese": "နည်းသော(လူ)"
+        },
+        {
+          "no": 8,
+          "kanji": "暖かい、温かい",
+          "hiragana": "あたたかい、あたたかい",
+          "meaning_burmese": "နွေးသော"
+        },
+        {
+          "no": 9,
+          "kanji": "涼しい",
+          "hiragana": "すずしい",
+          "meaning_burmese": "အေးမြသော"
+        },
+        {
+          "no": 10,
+          "kanji": "甘い",
+          "hiragana": "あまい",
+          "meaning_burmese": "ချိုသော"
+        },
+        {
+          "no": 11,
+          "kanji": "辛い",
+          "hiragana": "からい",
+          "meaning_burmese": "စပ်သော"
+        },
+        {
+          "no": 12,
+          "kanji": "重い",
+          "hiragana": "おもい",
+          "meaning_burmese": "လေးသော"
+        },
+        {
+          "no": 13,
+          "kanji": "軽い",
+          "hiragana": "かるい",
+          "meaning_burmese": "ပေါ့သော"
+        },
+        {
+          "no": 14,
+          "kanji": "いい[コーヒーが〜]",
+          "hiragana": "いい[こーひーが〜]",
+          "meaning_burmese": "ကောင်းသော(ကော်ဖီက)"
+        },
+        {
+          "no": 15,
+          "kanji": "季節",
+          "hiragana": "きせつ",
+          "meaning_burmese": "ရာသီဥတု"
+        },
+        {
+          "no": 16,
+          "kanji": "春",
+          "hiragana": "はる",
+          "meaning_burmese": "နွေဦးပေါက်"
+        },
+        {
+          "no": 17,
+          "kanji": "夏",
+          "hiragana": "なつ",
+          "meaning_burmese": "နွေရာသီ"
+        },
+        {
+          "no": 18,
+          "kanji": "秋",
+          "hiragana": "あき",
+          "meaning_burmese": "ဆောင်းဦးပေါက်"
+        },
+        {
+          "no": 19,
+          "kanji": "冬",
+          "hiragana": "ふゆ",
+          "meaning_burmese": "ဆောင်းရာသီ"
+        },
+        {
+          "no": 20,
+          "kanji": "天気",
+          "hiragana": "てんき",
+          "meaning_burmese": "မိုးလေဝသ၊ ရာသီဥတု"
+        },
+        {
+          "no": 21,
+          "kanji": "雨",
+          "hiragana": "あめ",
+          "meaning_burmese": "မိုး"
+        },
+        {
+          "no": 22,
+          "kanji": "雪",
+          "hiragana": "ゆき",
+          "meaning_burmese": "နှင်း"
+        },
+        {
+          "no": 23,
+          "kanji": "曇り",
+          "hiragana": "くもり",
+          "meaning_burmese": "တိမ်ထူသော"
+        },
+        {
+          "no": 24,
+          "kanji": "ホテル",
+          "hiragana": "ほてる",
+          "meaning_burmese": "ဟိုတယ်"
+        },
+        {
+          "no": 25,
+          "kanji": "空港",
+          "hiragana": "くうこう",
+          "meaning_burmese": "လေဆိပ်"
+        },
+        {
+          "no": 26,
+          "kanji": "海",
+          "hiragana": "うみ",
+          "meaning_burmese": "ပင်လယ်"
+        },
+        {
+          "no": 27,
+          "kanji": "世界",
+          "hiragana": "せかい",
+          "meaning_burmese": "ကမ္ဘာလောက"
+        },
+        {
+          "no": 28,
+          "kanji": "パーティー",
+          "hiragana": "ぱーてぃー",
+          "meaning_burmese": "ပါတီပွဲ"
+        },
+        {
+          "no": 29,
+          "kanji": "[お]祭り",
+          "hiragana": "[お]まつり",
+          "meaning_burmese": "ပွဲတော်"
+        },
+        {
+          "no": 30,
+          "kanji": "すき焼き",
+          "hiragana": "すきやき",
+          "meaning_burmese": "ဂျပန် အမဲသား: hot pot"
+        },
+        {
+          "no": 31,
+          "kanji": "刺身",
+          "hiragana": "さしみ",
+          "meaning_burmese": "ဆာရှိမိ"
+        },
+        {
+          "no": 32,
+          "kanji": "[お]すし",
+          "hiragana": "[お]すし",
+          "meaning_burmese": "ဆူရှိ"
+        },
+        {
+          "no": 33,
+          "kanji": "天ぷら",
+          "hiragana": "てんぷら",
+          "meaning_burmese": "ဂျပန်အကြော်"
+        },
+        {
+          "no": 34,
+          "kanji": "豚肉",
+          "hiragana": "ぶたにく",
+          "meaning_burmese": "ဝက်သား"
+        },
+        {
+          "no": 35,
+          "kanji": "鶏肉",
+          "hiragana": "とりにく",
+          "meaning_burmese": "ကြက်သား"
+        },
+        {
+          "no": 36,
+          "kanji": "牛肉",
+          "hiragana": "ぎゅうにく",
+          "meaning_burmese": "အမဲသား"
+        },
+        {
+          "no": 37,
+          "kanji": "レモン",
+          "hiragana": "れもん",
+          "meaning_burmese": "သံပုရာသီး"
+        },
+        {
+          "no": 38,
+          "kanji": "生け花",
+          "hiragana": "いけばな",
+          "meaning_burmese": "ဂျပန်ပန်းအလှထိုးခြင်း"
+        },
+        {
+          "no": 39,
+          "kanji": "紅葉",
+          "hiragana": "もみじ",
+          "meaning_burmese": "သစ်ရွက်များအရောင် ပြောင်းခြင်း"
+        },
+        {
+          "no": 40,
+          "kanji": "どちら",
+          "hiragana": "どちら",
+          "meaning_burmese": "ဘယ်ဟာ"
+        },
+        {
+          "no": 41,
+          "kanji": "どちらも",
+          "hiragana": "どちらも",
+          "meaning_burmese": "နှစ်ခုစလုံး(ဘယ်ဟာမဆို)"
+        },
+        {
+          "no": 42,
+          "kanji": "いちばん",
+          "hiragana": "いちばん",
+          "meaning_burmese": "〜ဆုံး (အကောင်းဆုံး၊ အများဆုံး)"
+        },
+        {
+          "no": 43,
+          "kanji": "ずっと",
+          "hiragana": "ずっと",
+          "meaning_burmese": "တောက်လျှောက်၊ အမြဲတမ်း၊ အရမ်း"
+        },
+        {
+          "no": 44,
+          "kanji": "初めて",
+          "hiragana": "はじめて",
+          "meaning_burmese": "ပထမဆုံး"
+        },
+        {
+          "no": 45,
+          "kanji": "ただいま",
+          "hiragana": "ただいま",
+          "meaning_burmese": "ပြန်ရောက်ပါပြီ(နှုတ်ဆက်)"
+        },
+        {
+          "no": 46,
+          "kanji": "お帰りなさい",
+          "hiragana": "おかえりなさい",
+          "meaning_burmese": "ပြန်လာပါ(နှုတ်ဆက်)"
+        },
+        {
+          "no": 47,
+          "kanji": "わあ すごい 人ですね",
+          "hiragana": "わあ すごい ひとですね",
+          "meaning_burmese": "ကြည့်ပါအုံး လူတွေအများကြီးဘဲ"
+        },
+        {
+          "no": 48,
+          "kanji": "疲れました",
+          "hiragana": "つかれました",
+          "meaning_burmese": "ပင်ပန်းခဲ့တယ်။"
+        },
+        {
+          "no": 49,
+          "kanji": "祇園祭",
+          "hiragana": "ぎおんまつり",
+          "meaning_burmese": "Gion ပွဲတော်"
+        },
+        {
+          "no": 50,
+          "kanji": "ホンコン",
+          "hiragana": "ほんこん",
+          "meaning_burmese": "ဟောင်ကောင်"
+        },
+        {
+          "no": 51,
+          "kanji": "シンガポール",
+          "hiragana": "しんがぽーる",
+          "meaning_burmese": "စင်္ကာပူ"
+        },
+        {
+          "no": 52,
+          "kanji": "ABC ストア",
+          "hiragana": "ABC すとあ",
+          "meaning_burmese": "ABCစတိုးဆိုင်"
+        },
+        {
+          "no": 53,
+          "kanji": "ジャパン",
+          "hiragana": "じゃぱん",
+          "meaning_burmese": "Japanစူပါမားကတ်"
+        }
+      ]
+    }
+  ]
+}

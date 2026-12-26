@@ -1,0 +1,311 @@
+{
+  "chapter": 3,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第3課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "ここ",
+          "hiragana": "ここ",
+          "meaning_burmese": "ဒီမှာ၊ ဒီနေရာ"
+        },
+        {
+          "no": 2,
+          "kanji": "そこ",
+          "hiragana": "そこ",
+          "meaning_burmese": "ဟိုမှာ၊ ဟိုနေရာ"
+        },
+        {
+          "no": 3,
+          "kanji": "あそこ",
+          "hiragana": "あそこ",
+          "meaning_burmese": "ဟိုးမှာ၊ ဟိုးနေရာ"
+        },
+        {
+          "no": 4,
+          "kanji": "どこ",
+          "hiragana": "どこ",
+          "meaning_burmese": "ဘယ်မှာလဲ"
+        },
+        {
+          "no": 5,
+          "kanji": "こちら",
+          "hiragana": "こちら",
+          "meaning_burmese": "ဒီမှာ၊ ဒီဘက်မှာ"
+        },
+        {
+          "no": 6,
+          "kanji": "そちら",
+          "hiragana": "そちら",
+          "meaning_burmese": "ဟိုမှာ၊ ဟိုဘက်မှာ"
+        },
+        {
+          "no": 7,
+          "kanji": "あちら",
+          "hiragana": "あちら",
+          "meaning_burmese": "ဟိုးမှာ၊ ဟိုးဘက်မှာ"
+        },
+        {
+          "no": 8,
+          "kanji": "どちら",
+          "hiragana": "どちら",
+          "meaning_burmese": "ဘယ်မှာလဲ၊ ဘယ်ဘက်မှာလဲ"
+        },
+        {
+          "no": 9,
+          "kanji": "教室",
+          "hiragana": "きょうしつ",
+          "meaning_burmese": "စာသင်ခန်း"
+        },
+        {
+          "no": 10,
+          "kanji": "食堂",
+          "hiragana": "しょくどう",
+          "meaning_burmese": "ထမင်းဆိုင် ထမင်းစားတဲ့နေရာ"
+        },
+        {
+          "no": 11,
+          "kanji": "事務所",
+          "hiragana": "じむしょ",
+          "meaning_burmese": "ရုံးခန်း"
+        },
+        {
+          "no": 12,
+          "kanji": "会議室",
+          "hiragana": "かいぎしつ",
+          "meaning_burmese": "အစည်းအဝေးခန်း"
+        },
+        {
+          "no": 13,
+          "kanji": "受付",
+          "hiragana": "うけつけ",
+          "meaning_burmese": "စုံစမ်းရန်ကောင်တာ"
+        },
+        {
+          "no": 14,
+          "kanji": "ロビー",
+          "hiragana": "ろびー",
+          "meaning_burmese": "ဧည့်ခန်း၊ ဟိုတယ်ဧည့်ခန်း"
+        },
+        {
+          "no": 15,
+          "kanji": "部屋",
+          "hiragana": "へや",
+          "meaning_burmese": "အခန်း"
+        },
+        {
+          "no": 16,
+          "kanji": "トイレ",
+          "hiragana": "といれ",
+          "meaning_burmese": "အိမ်သာ"
+        },
+        {
+          "no": 17,
+          "kanji": "お手洗い",
+          "hiragana": "おてあらい",
+          "meaning_burmese": "အိမ်သာ"
+        },
+        {
+          "no": 18,
+          "kanji": "階段",
+          "hiragana": "かいだん",
+          "meaning_burmese": "လှေကား"
+        },
+        {
+          "no": 19,
+          "kanji": "エレベーター",
+          "hiragana": "えれべーたー",
+          "meaning_burmese": "ဓာတ်လှေကား"
+        },
+        {
+          "no": 20,
+          "kanji": "エスカレーター",
+          "hiragana": "えすかれーたー",
+          "meaning_burmese": "စက်လှေကား"
+        },
+        {
+          "no": 21,
+          "kanji": "自動販売機",
+          "hiragana": "じどうはんばいき",
+          "meaning_burmese": "အလိုအလျောက်စျေးရောင်း သည့်စက်"
+        },
+        {
+          "no": 22,
+          "kanji": "電話",
+          "hiragana": "でんわ",
+          "meaning_burmese": "တယ်လီဖုန်း"
+        },
+        {
+          "no": 23,
+          "kanji": "お国",
+          "hiragana": "おくに",
+          "meaning_burmese": "နိုင်ငံ"
+        },
+        {
+          "no": 24,
+          "kanji": "会社",
+          "hiragana": "かいしゃ",
+          "meaning_burmese": "ကုမ္ပဏီ"
+        },
+        {
+          "no": 25,
+          "kanji": "うち",
+          "hiragana": "うち",
+          "meaning_burmese": "အိမ်"
+        },
+        {
+          "no": 26,
+          "kanji": "靴",
+          "hiragana": "くつ",
+          "meaning_burmese": "ဖိနပ်"
+        },
+        {
+          "no": 27,
+          "kanji": "ネクタイ",
+          "hiragana": "ねくたい",
+          "meaning_burmese": "လည်စည်း"
+        },
+        {
+          "no": 28,
+          "kanji": "ワイン",
+          "hiragana": "わいん",
+          "meaning_burmese": "ဝိုင်"
+        },
+        {
+          "no": 29,
+          "kanji": "売り場",
+          "hiragana": "うりば",
+          "meaning_burmese": "အရောင်းကောင်တာ"
+        },
+        {
+          "no": 30,
+          "kanji": "地下",
+          "hiragana": "ちか",
+          "meaning_burmese": "မြေအောက်"
+        },
+        {
+          "no": 31,
+          "kanji": "～階",
+          "hiragana": "～がい",
+          "meaning_burmese": "အထပ်"
+        },
+        {
+          "no": 32,
+          "kanji": "何階",
+          "hiragana": "なんがい",
+          "meaning_burmese": "ဘယ်နှစ်ထပ်"
+        },
+        {
+          "no": 33,
+          "kanji": "円",
+          "hiragana": "えん",
+          "meaning_burmese": "ဂျပန်ပိုက်ဆံ ယန်း"
+        },
+        {
+          "no": 34,
+          "kanji": "いくら",
+          "hiragana": "いくら",
+          "meaning_burmese": "ဘယ်လောက်လဲ"
+        },
+        {
+          "no": 35,
+          "kanji": "百",
+          "hiragana": "ひゃく",
+          "meaning_burmese": "တစ်ရာ"
+        },
+        {
+          "no": 36,
+          "kanji": "千",
+          "hiragana": "せん",
+          "meaning_burmese": "တစ်ထောင်"
+        },
+        {
+          "no": 37,
+          "kanji": "万",
+          "hiragana": "まん",
+          "meaning_burmese": "တစ်သောင်း"
+        },
+        {
+          "no": 38,
+          "kanji": "すみません",
+          "hiragana": "すみません",
+          "meaning_burmese": "တောင်းပန်ပါတယ်၊ စိတ်မရှိပါနဲ့။ တစ်ဆိတ်လောက်"
+        },
+        {
+          "no": 39,
+          "kanji": "どうも。",
+          "hiragana": "どうも。",
+          "meaning_burmese": "ကျေးဇူးပါ။"
+        },
+        {
+          "no": 40,
+          "kanji": "いらっしゃいませ",
+          "hiragana": "いらっしゃいませ",
+          "meaning_burmese": "ကြိုဆိုပါတယ်"
+        },
+        {
+          "no": 41,
+          "kanji": "[～を]見せてください",
+          "hiragana": "[～を]みせてください",
+          "meaning_burmese": "(-ကို) ပြပါ"
+        },
+        {
+          "no": 42,
+          "kanji": "じゃ",
+          "hiragana": "じゃ",
+          "meaning_burmese": "ကဲ-"
+        },
+        {
+          "no": 43,
+          "kanji": "[～を]ください",
+          "hiragana": "[～を]ください",
+          "meaning_burmese": "(ကို-) ပေးပါ"
+        },
+        {
+          "no": 44,
+          "kanji": "イタリア",
+          "hiragana": "いたりあ",
+          "meaning_burmese": "အီတလီ"
+        },
+        {
+          "no": 45,
+          "kanji": "スイス",
+          "hiragana": "すいす",
+          "meaning_burmese": "ဆွစ်ဇာလန်"
+        },
+        {
+          "no": 46,
+          "kanji": "フランス",
+          "hiragana": "ふらんす",
+          "meaning_burmese": "ပြင်သစ်"
+        },
+        {
+          "no": 47,
+          "kanji": "ジャカルタ",
+          "hiragana": "じゃかるた",
+          "meaning_burmese": "ဂျာကာတာ"
+        },
+        {
+          "no": 48,
+          "kanji": "バンコク",
+          "hiragana": "ばんこく",
+          "meaning_burmese": "ဘန်ကောက်"
+        },
+        {
+          "no": 49,
+          "kanji": "ベルリン",
+          "hiragana": "べるりん",
+          "meaning_burmese": "ဘာလင်"
+        },
+        {
+          "no": 50,
+          "kanji": "新大阪",
+          "hiragana": "しんおおさか",
+          "meaning_burmese": "ရှင်းအိုဆာကာ"
+        }
+      ]
+    }
+  ]
+}

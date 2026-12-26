@@ -1,0 +1,179 @@
+{
+  "chapter": 23,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第23課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "聞きます [先生に]",
+          "hiragana": "ききます [せんせいに]",
+          "meaning_burmese": "မေးမြန်းသည်(ဆရာကို)။"
+        },
+        {
+          "no": 2,
+          "kanji": "回します",
+          "hiragana": "まわします",
+          "meaning_burmese": "လှည့်သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "引きます",
+          "hiragana": "ひきます",
+          "meaning_burmese": "ဆွဲသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "変えます",
+          "hiragana": "かえます",
+          "meaning_burmese": "လဲလှယ်သည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "触ります",
+          "hiragana": "さわります",
+          "meaning_burmese": "ကိုင်သည်၊ ထိသည်၊ တို့သည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "出ます [お釣りが～]",
+          "hiragana": "でます [おつりが～]",
+          "meaning_burmese": "ထွက်လာသည်/ကျလာသည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "歩きます",
+          "hiragana": "あるきます",
+          "meaning_burmese": "လမ်းလျှောက်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "渡ります [橋を～]",
+          "hiragana": "わたります [はしを～]",
+          "meaning_burmese": "ဖြတ်ကျော်သည်(တံတားကို)။"
+        },
+        {
+          "no": 9,
+          "kanji": "曲がります [右へ～]",
+          "hiragana": "まがります [みぎへ～]",
+          "meaning_burmese": "ကွေ့သည်(ညာဘက်ကို)"
+        },
+        {
+          "no": 10,
+          "kanji": "寂しい",
+          "hiragana": "さびしい",
+          "meaning_burmese": "အထီးကျန်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "[お] 湯",
+          "hiragana": "[お] ゆ",
+          "meaning_burmese": "ရေနွေး"
+        },
+        {
+          "no": 12,
+          "kanji": "音",
+          "hiragana": "おと",
+          "meaning_burmese": "အသံ"
+        },
+        {
+          "no": 13,
+          "kanji": "サイズ",
+          "hiragana": "さいず",
+          "meaning_burmese": "အရွယ်အစား"
+        },
+        {
+          "no": 14,
+          "kanji": "故障",
+          "hiragana": "こしょう",
+          "meaning_burmese": "ပျက်စီးနေခြင်း"
+        },
+        {
+          "no": 15,
+          "kanji": "道",
+          "hiragana": "みち",
+          "meaning_burmese": "လမ်း"
+        },
+        {
+          "no": 16,
+          "kanji": "交差点",
+          "hiragana": "こうさてん",
+          "meaning_burmese": "လမ်းဆုံ"
+        },
+        {
+          "no": 17,
+          "kanji": "信号",
+          "hiragana": "しんごう",
+          "meaning_burmese": "မီးပွိုင့်"
+        },
+        {
+          "no": 18,
+          "kanji": "角",
+          "hiragana": "かど",
+          "meaning_burmese": "လမ်းထောင့်"
+        },
+        {
+          "no": 19,
+          "kanji": "橋",
+          "hiragana": "はし",
+          "meaning_burmese": "တံတား"
+        },
+        {
+          "no": 20,
+          "kanji": "駐車場",
+          "hiragana": "ちゅうしゃじょう",
+          "meaning_burmese": "ကားရပ်ရန်နေရာ၊ parking"
+        },
+        {
+          "no": 21,
+          "kanji": "建物",
+          "hiragana": "たてもの",
+          "meaning_burmese": "အဆောက်အဦး"
+        },
+        {
+          "no": 22,
+          "kanji": "何回も",
+          "hiragana": "なんかいも",
+          "meaning_burmese": "အကြိမ်များစွာ"
+        },
+        {
+          "no": 23,
+          "kanji": "～目",
+          "hiragana": "～め",
+          "meaning_burmese": "---မြောက်"
+        },
+        {
+          "no": 24,
+          "kanji": "聖徳太子",
+          "hiragana": "しょうとくたいし",
+          "meaning_burmese": "Shotokuမင်းသား"
+        },
+        {
+          "no": 25,
+          "kanji": "法隆寺",
+          "hiragana": "ほうりゅうじ",
+          "meaning_burmese": "Houryuji ဘုရားကျောင်း"
+        },
+        {
+          "no": 26,
+          "kanji": "元気茶",
+          "hiragana": "げんきちゃ",
+          "meaning_burmese": "ကျန်းမာရေးလက်ဖက်ခြောက်"
+        },
+        {
+          "no": 27,
+          "kanji": "本田駅",
+          "hiragana": "ほんだえき",
+          "meaning_burmese": "Hondaဘူတာ"
+        },
+        {
+          "no": 28,
+          "kanji": "図書館前",
+          "hiragana": "としょかんまえ",
+          "meaning_burmese": "စာကြည့်တိုက်ရှေ့ ဘတ်စ်ကားမှတ်တိုင်"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "chapter": 10,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第10課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "あります",
+          "hiragana": "あります",
+          "meaning_burmese": "ရှိသည်။(သက်မဲ့)"
+        },
+        {
+          "no": 2,
+          "kanji": "います",
+          "hiragana": "います",
+          "meaning_burmese": "ရှိသည်။ နေသည်။(သက်ရှိ)"
+        },
+        {
+          "no": 3,
+          "kanji": "いろいろ[な]",
+          "hiragana": "いろいろ[な]",
+          "meaning_burmese": "အမျိုးမျိုး"
+        },
+        {
+          "no": 4,
+          "kanji": "男の 人",
+          "hiragana": "おとこのひと",
+          "meaning_burmese": "အမျိုးသား၊ ယောက်ျားလေး"
+        },
+        {
+          "no": 5,
+          "kanji": "女の 人",
+          "hiragana": "おんなのひと",
+          "meaning_burmese": "အမျိုးသမီး၊ မိန်းကလေး"
+        },
+        {
+          "no": 6,
+          "kanji": "男の 子",
+          "hiragana": "おとこのこ",
+          "meaning_burmese": "ကောင်လေး"
+        },
+        {
+          "no": 7,
+          "kanji": "女の 子",
+          "hiragana": "おんなのこ",
+          "meaning_burmese": "ကောင်မလေး"
+        },
+        {
+          "no": 8,
+          "kanji": "犬",
+          "hiragana": "いぬ",
+          "meaning_burmese": "ခွေး"
+        },
+        {
+          "no": 9,
+          "kanji": "猫",
+          "hiragana": "ねこ",
+          "meaning_burmese": "ကြောင်"
+        },
+        {
+          "no": 10,
+          "kanji": "パンダ",
+          "hiragana": "ぱんだ",
+          "meaning_burmese": "ပန်ဒါ"
+        },
+        {
+          "no": 11,
+          "kanji": "象",
+          "hiragana": "ぞう",
+          "meaning_burmese": "ဆင်"
+        },
+        {
+          "no": 12,
+          "kanji": "木",
+          "hiragana": "もく",
+          "meaning_burmese": "သစ်ပင်"
+        },
+        {
+          "no": 13,
+          "kanji": "物",
+          "hiragana": "もの",
+          "meaning_burmese": "အရာဝတ္ထု"
+        },
+        {
+          "no": 14,
+          "kanji": "電池",
+          "hiragana": "でんち",
+          "meaning_burmese": "ဓာတ်ခဲ"
+        },
+        {
+          "no": 15,
+          "kanji": "箱",
+          "hiragana": "はこ",
+          "meaning_burmese": "ဗူး"
+        },
+        {
+          "no": 16,
+          "kanji": "スイッチ",
+          "hiragana": "すいっち",
+          "meaning_burmese": "မီးခလုတ်"
+        },
+        {
+          "no": 17,
+          "kanji": "冷蔵庫",
+          "hiragana": "れいぞうこ",
+          "meaning_burmese": "ရေခဲသေတ္တာ"
+        },
+        {
+          "no": 18,
+          "kanji": "テーブル",
+          "hiragana": "てーぶる",
+          "meaning_burmese": "စားပွဲခုံ"
+        },
+        {
+          "no": 19,
+          "kanji": "ベッド",
+          "hiragana": "べっど",
+          "meaning_burmese": "အိပ်ရာ၊ ကုတင်"
+        },
+        {
+          "no": 20,
+          "kanji": "棚",
+          "hiragana": "たな",
+          "meaning_burmese": "စင်(စာအုပ်စင်၊ ပန်းကန်စင်)"
+        },
+        {
+          "no": 21,
+          "kanji": "ドア",
+          "hiragana": "どあ",
+          "meaning_burmese": "တံခါး"
+        },
+        {
+          "no": 22,
+          "kanji": "窓",
+          "hiragana": "まど",
+          "meaning_burmese": "ပြတင်းပေါက်"
+        },
+        {
+          "no": 23,
+          "kanji": "ポスト",
+          "hiragana": "ぽすと",
+          "meaning_burmese": "စာတိုက်ပုံး"
+        },
+        {
+          "no": 24,
+          "kanji": "ビル",
+          "hiragana": "びる",
+          "meaning_burmese": "အဆောက်အဦး"
+        },
+        {
+          "no": 25,
+          "kanji": "ATM",
+          "hiragana": "ATM",
+          "meaning_burmese": "အလိုအလျောက်ငွေထုတ်စက်"
+        },
+        {
+          "no": 26,
+          "kanji": "コンビニ",
+          "hiragana": "こんびに",
+          "meaning_burmese": "convenience store"
+        },
+        {
+          "no": 27,
+          "kanji": "公園",
+          "hiragana": "こうえん",
+          "meaning_burmese": "ပန်းခြံ"
+        },
+        {
+          "no": 28,
+          "kanji": "喫茶店",
+          "hiragana": "きっさてん",
+          "meaning_burmese": "လက်ဖက်ရည်/ကော်ဖီဆိုင်"
+        },
+        {
+          "no": 29,
+          "kanji": "本屋",
+          "hiragana": "ほんや",
+          "meaning_burmese": "စာအုပ်ဆိုင်"
+        },
+        {
+          "no": 30,
+          "kanji": "～屋",
+          "hiragana": "～や",
+          "meaning_burmese": "---ဆိုင်"
+        },
+        {
+          "no": 31,
+          "kanji": "乗り場",
+          "hiragana": "のりば",
+          "meaning_burmese": "---ယာဉ်စီးတဲ့နေရာ"
+        },
+        {
+          "no": 32,
+          "kanji": "県",
+          "hiragana": "けん",
+          "meaning_burmese": "တိုင်းဒေသ (prefecture)"
+        },
+        {
+          "no": 33,
+          "kanji": "上",
+          "hiragana": "うえ",
+          "meaning_burmese": "အပေါ်"
+        },
+        {
+          "no": 34,
+          "kanji": "下",
+          "hiragana": "した",
+          "meaning_burmese": "အောက်"
+        },
+        {
+          "no": 35,
+          "kanji": "前",
+          "hiragana": "まえ",
+          "meaning_burmese": "ရှေ့၊ အရှေ့."
+        },
+        {
+          "no": 36,
+          "kanji": "後ろ",
+          "hiragana": "うしろ",
+          "meaning_burmese": "နောက်၊ အနောက်"
+        },
+        {
+          "no": 37,
+          "kanji": "右",
+          "hiragana": "みぎ",
+          "meaning_burmese": "ညာဘက်"
+        },
+        {
+          "no": 38,
+          "kanji": "左",
+          "hiragana": "ひだり",
+          "meaning_burmese": "ဘယ်ဘက်"
+        },
+        {
+          "no": 39,
+          "kanji": "中",
+          "hiragana": "ちゅう",
+          "meaning_burmese": "အထဲ(မှာ)"
+        },
+        {
+          "no": 40,
+          "kanji": "外",
+          "hiragana": "がい",
+          "meaning_burmese": "အပြင်(မှာ)"
+        },
+        {
+          "no": 41,
+          "kanji": "隣",
+          "hiragana": "となり",
+          "meaning_burmese": "အနီး(မှာ)"
+        },
+        {
+          "no": 42,
+          "kanji": "近く",
+          "hiragana": "ちかく",
+          "meaning_burmese": "အနီးနား(မှာ)"
+        },
+        {
+          "no": 43,
+          "kanji": "間",
+          "hiragana": "あいだ",
+          "meaning_burmese": "နှစ်ခုကြား (မှာ)"
+        },
+        {
+          "no": 44,
+          "kanji": "～や～など",
+          "hiragana": "～や～など",
+          "meaning_burmese": "---နဲ့---တွေ"
+        },
+        {
+          "no": 45,
+          "kanji": "[どうも]すみません。",
+          "hiragana": "[どうも]すみません。",
+          "meaning_burmese": "ကျေးဇူးပါ(အနှောင့်အယှက်ဖြစ်ရင်ခွင့်လွှတ်ပါ)"
+        },
+        {
+          "no": 46,
+          "kanji": "ナンプラー",
+          "hiragana": "なんぷらー",
+          "meaning_burmese": "ငံပြာရည်"
+        },
+        {
+          "no": 47,
+          "kanji": "コーナー",
+          "hiragana": "こーなー",
+          "meaning_burmese": "ကော်နာ"
+        },
+        {
+          "no": 48,
+          "kanji": "いちばん下",
+          "hiragana": "いちばんした",
+          "meaning_burmese": "အောက်ဆုံး"
+        },
+        {
+          "no": 49,
+          "kanji": "東京ディズニーランド",
+          "hiragana": "とうきょうでぃずにーらんど",
+          "meaning_burmese": "တိုကျို ဒစ်စနေလန်း"
+        },
+        {
+          "no": 50,
+          "kanji": "アジアストア",
+          "hiragana": "あじあすとあ",
+          "meaning_burmese": "အာဂျီအာ စတိုးဆိုင်"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "chapter": 4,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第4課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "起きま",
+          "hiragana": "おきま",
+          "meaning_burmese": "ထသည်။ နိုးသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "寝ます",
+          "hiragana": "ねます",
+          "meaning_burmese": "အိပ်သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "働きます",
+          "hiragana": "はたらきます",
+          "meaning_burmese": "အလုပ်လုပ်သည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "休みます",
+          "hiragana": "やすみます",
+          "meaning_burmese": "အနားယူသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "勉強します",
+          "hiragana": "べんきょうします",
+          "meaning_burmese": "စာကျက်သည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "終わります",
+          "hiragana": "おわります",
+          "meaning_burmese": "ပြီးဆုံးသည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "デパート",
+          "hiragana": "でぱーと",
+          "meaning_burmese": "ကုန်တိုက်"
+        },
+        {
+          "no": 8,
+          "kanji": "銀行",
+          "hiragana": "ぎんこう",
+          "meaning_burmese": "ဘဏ်"
+        },
+        {
+          "no": 9,
+          "kanji": "郵便局",
+          "hiragana": "ゆうびんきょく",
+          "meaning_burmese": "စာတိုက်"
+        },
+        {
+          "no": 10,
+          "kanji": "図書館",
+          "hiragana": "としょかん",
+          "meaning_burmese": "စာကြည့်တိုက်"
+        },
+        {
+          "no": 11,
+          "kanji": "美術館",
+          "hiragana": "びじゅつかん",
+          "meaning_burmese": "အနုပညာပြတိုက်"
+        },
+        {
+          "no": 12,
+          "kanji": "今",
+          "hiragana": "いま",
+          "meaning_burmese": "အခု"
+        },
+        {
+          "no": 13,
+          "kanji": "～時",
+          "hiragana": "～じ",
+          "meaning_burmese": "--နာရီ"
+        },
+        {
+          "no": 14,
+          "kanji": "ふん",
+          "hiragana": "ふん",
+          "meaning_burmese": "မိနစ်"
+        },
+        {
+          "no": 15,
+          "kanji": "ぷん",
+          "hiragana": "ぷん",
+          "meaning_burmese": "မိနစ်"
+        },
+        {
+          "no": 16,
+          "kanji": "半",
+          "hiragana": "はん",
+          "meaning_burmese": "တစ်ဝက်"
+        },
+        {
+          "no": 17,
+          "kanji": "何時",
+          "hiragana": "なんじ",
+          "meaning_burmese": "ဘယ်နှစ်နာရီ၊ ဘယ်အချိန်"
+        },
+        {
+          "no": 18,
+          "kanji": "何分",
+          "hiragana": "なんぷん",
+          "meaning_burmese": "ဘယ်နှစ်မိနစ်"
+        },
+        {
+          "no": 19,
+          "kanji": "午前",
+          "hiragana": "ごぜん",
+          "meaning_burmese": "မနက်ပိုင်း am"
+        },
+        {
+          "no": 20,
+          "kanji": "午後",
+          "hiragana": "ごご",
+          "meaning_burmese": "နေ့ခင်းပိုင်း၊ ညနေပိုင်း pm"
+        },
+        {
+          "no": 21,
+          "kanji": "朝",
+          "hiragana": "あさ",
+          "meaning_burmese": "မနက်"
+        },
+        {
+          "no": 22,
+          "kanji": "昼",
+          "hiragana": "ひる",
+          "meaning_burmese": "နေ့လည်"
+        },
+        {
+          "no": 23,
+          "kanji": "晩/ 夜",
+          "hiragana": "ばん/ よる",
+          "meaning_burmese": "ည"
+        },
+        {
+          "no": 24,
+          "kanji": "おととい",
+          "hiragana": "おととい",
+          "meaning_burmese": "တစ်နေ့က"
+        },
+        {
+          "no": 25,
+          "kanji": "きのう",
+          "hiragana": "きのう",
+          "meaning_burmese": "မနေ့က"
+        },
+        {
+          "no": 26,
+          "kanji": "今日",
+          "hiragana": "きょう",
+          "meaning_burmese": "ဒီနေ့"
+        },
+        {
+          "no": 27,
+          "kanji": "明日",
+          "hiragana": "あした",
+          "meaning_burmese": "မနက်ဖြန်"
+        },
+        {
+          "no": 28,
+          "kanji": "あさって",
+          "hiragana": "あさって",
+          "meaning_burmese": "သဘက်ခါ"
+        },
+        {
+          "no": 29,
+          "kanji": "今朝",
+          "hiragana": "けさ",
+          "meaning_burmese": "ဒီမနက်"
+        },
+        {
+          "no": 30,
+          "kanji": "今晩",
+          "hiragana": "こんばん",
+          "meaning_burmese": "ဒီည"
+        },
+        {
+          "no": 31,
+          "kanji": "休み",
+          "hiragana": "やすみ",
+          "meaning_burmese": "နားရက်၊ အားလပ်ရက်"
+        },
+        {
+          "no": 32,
+          "kanji": "昼休み",
+          "hiragana": "ひるやすみ",
+          "meaning_burmese": "နေ့လည်နားချိန်"
+        },
+        {
+          "no": 33,
+          "kanji": "試験",
+          "hiragana": "しけん",
+          "meaning_burmese": "စာမေးပွဲ"
+        },
+        {
+          "no": 34,
+          "kanji": "会議",
+          "hiragana": "かいぎ",
+          "meaning_burmese": "အစည်းအဝေး"
+        },
+        {
+          "no": 35,
+          "kanji": "映画",
+          "hiragana": "えいが",
+          "meaning_burmese": "ရုပ်ရှင်"
+        },
+        {
+          "no": 36,
+          "kanji": "毎朝",
+          "hiragana": "まいあさ",
+          "meaning_burmese": "မနက်တိုင်း"
+        },
+        {
+          "no": 37,
+          "kanji": "毎晩",
+          "hiragana": "まいばん",
+          "meaning_burmese": "ညတိုင်း"
+        },
+        {
+          "no": 38,
+          "kanji": "毎日",
+          "hiragana": "まいにち",
+          "meaning_burmese": "နေ့တိုင်း"
+        },
+        {
+          "no": 39,
+          "kanji": "月曜日",
+          "hiragana": "げつようび",
+          "meaning_burmese": "တနင်္လာနေ့"
+        },
+        {
+          "no": 40,
+          "kanji": "火曜日",
+          "hiragana": "かようび",
+          "meaning_burmese": "အင်္ဂါနေ့"
+        },
+        {
+          "no": 41,
+          "kanji": "水曜日",
+          "hiragana": "すいようび",
+          "meaning_burmese": "ဗုဒ္ဓဟူးနေ့"
+        },
+        {
+          "no": 42,
+          "kanji": "木曜日",
+          "hiragana": "もくようび",
+          "meaning_burmese": "ကြာသပတေးနေ့"
+        },
+        {
+          "no": 43,
+          "kanji": "金曜日",
+          "hiragana": "きんようび",
+          "meaning_burmese": "သောကြာနေ့"
+        },
+        {
+          "no": 44,
+          "kanji": "土曜日",
+          "hiragana": "どようび",
+          "meaning_burmese": "စနေနေ့"
+        },
+        {
+          "no": 45,
+          "kanji": "日曜日",
+          "hiragana": "にちようび",
+          "meaning_burmese": "တနင်္ဂနွေနေ့"
+        },
+        {
+          "no": 46,
+          "kanji": "何曜日",
+          "hiragana": "なんようび",
+          "meaning_burmese": "ဘာနေ့"
+        },
+        {
+          "no": 47,
+          "kanji": "～から",
+          "hiragana": "～から",
+          "meaning_burmese": "--မှ"
+        },
+        {
+          "no": 48,
+          "kanji": "～まで",
+          "hiragana": "～まで",
+          "meaning_burmese": "--အထိ"
+        },
+        {
+          "no": 49,
+          "kanji": "～と～",
+          "hiragana": "～と～",
+          "meaning_burmese": "--နှင့်"
+        },
+        {
+          "no": 50,
+          "kanji": "大変ですね",
+          "hiragana": "たいへんですね",
+          "meaning_burmese": "ဒုက္ခများမှာဘဲနော်"
+        },
+        {
+          "no": 51,
+          "kanji": "番号",
+          "hiragana": "ばんごう",
+          "meaning_burmese": "နံပါတ်"
+        },
+        {
+          "no": 52,
+          "kanji": "何番",
+          "hiragana": "なんばん",
+          "meaning_burmese": "ဘာနံပါတ်"
+        },
+        {
+          "no": 53,
+          "kanji": "そちら",
+          "hiragana": "そちら",
+          "meaning_burmese": "အဲဒီမှာ၊ အဲဒီဘက်မှာ"
+        },
+        {
+          "no": 54,
+          "kanji": "ニューヨーク",
+          "hiragana": "にゅーよーく",
+          "meaning_burmese": "နယူးယောက်မြို့။"
+        },
+        {
+          "no": 55,
+          "kanji": "ペキン",
+          "hiragana": "ぺきん",
+          "meaning_burmese": "ပီကင်းမြို့။"
+        },
+        {
+          "no": 56,
+          "kanji": "ロサンゼルス",
+          "hiragana": "ろさんぜるす",
+          "meaning_burmese": "လော့စ်အိန်ဂျယ်လစ်မြို့။"
+        },
+        {
+          "no": 57,
+          "kanji": "ロンドン",
+          "hiragana": "ろんどん",
+          "meaning_burmese": "လန်ဒန်မြို့။"
+        },
+        {
+          "no": 58,
+          "kanji": "あすか",
+          "hiragana": "あすか",
+          "meaning_burmese": "Asukaစားသောက်ဆိုင်"
+        },
+        {
+          "no": 59,
+          "kanji": "アップル銀行",
+          "hiragana": "あっぷるぎんこう",
+          "meaning_burmese": "Appleဘဏ်"
+        },
+        {
+          "no": 60,
+          "kanji": "みどり図書館",
+          "hiragana": "みどりとしょかん",
+          "meaning_burmese": "Midoriစာကြည့်တိုက်"
+        },
+        {
+          "no": 61,
+          "kanji": "やまと美術館",
+          "hiragana": "やまとびじゅつかん",
+          "meaning_burmese": "Yamatoအနုပညာပြတိုက်"
+        }
+      ]
+    }
+  ]
+}

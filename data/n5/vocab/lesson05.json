@@ -1,0 +1,377 @@
+{
+  "chapter": 5,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第5課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "行きます",
+          "hiragana": "いきます",
+          "meaning_burmese": "သွားသည်"
+        },
+        {
+          "no": 2,
+          "kanji": "来ます",
+          "hiragana": "きます",
+          "meaning_burmese": "လာသည်"
+        },
+        {
+          "no": 3,
+          "kanji": "帰ります",
+          "hiragana": "かえります",
+          "meaning_burmese": "ပြန်သည် (အိမ်ပြန်သည်)"
+        },
+        {
+          "no": 4,
+          "kanji": "学校",
+          "hiragana": "がっこう",
+          "meaning_burmese": "စာသင်ကျောင်း"
+        },
+        {
+          "no": 5,
+          "kanji": "スーパー",
+          "hiragana": "すーぱー",
+          "meaning_burmese": "super market"
+        },
+        {
+          "no": 6,
+          "kanji": "駅",
+          "hiragana": "えき",
+          "meaning_burmese": "ဘူတာ"
+        },
+        {
+          "no": 7,
+          "kanji": "飛行機",
+          "hiragana": "ひこうき",
+          "meaning_burmese": "လေယာဉ်ပျံ"
+        },
+        {
+          "no": 8,
+          "kanji": "船",
+          "hiragana": "ふね",
+          "meaning_burmese": "သင်္ဘော"
+        },
+        {
+          "no": 9,
+          "kanji": "電車",
+          "hiragana": "でんしゃ",
+          "meaning_burmese": "လျှပ်စစ်ရထား"
+        },
+        {
+          "no": 10,
+          "kanji": "地下鉄",
+          "hiragana": "ちかてつ",
+          "meaning_burmese": "မြေအောက်ရထား"
+        },
+        {
+          "no": 11,
+          "kanji": "新幹線",
+          "hiragana": "しんかんせん",
+          "meaning_burmese": "ကျည်ဆံရထား"
+        },
+        {
+          "no": 12,
+          "kanji": "バス",
+          "hiragana": "ばす",
+          "meaning_burmese": "ဘတ်စ်ကား"
+        },
+        {
+          "no": 13,
+          "kanji": "タクシー",
+          "hiragana": "たくしー",
+          "meaning_burmese": "တက္ကစီ"
+        },
+        {
+          "no": 14,
+          "kanji": "自転車",
+          "hiragana": "じてんしゃ",
+          "meaning_burmese": "စက်ဘီး"
+        },
+        {
+          "no": 15,
+          "kanji": "歩いて",
+          "hiragana": "あるいて",
+          "meaning_burmese": "လမ်းလျှောက်ပြီး"
+        },
+        {
+          "no": 16,
+          "kanji": "人",
+          "hiragana": "ひと",
+          "meaning_burmese": "လူ"
+        },
+        {
+          "no": 17,
+          "kanji": "友達",
+          "hiragana": "ともだち",
+          "meaning_burmese": "သူငယ်ချင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "彼",
+          "hiragana": "かれ",
+          "meaning_burmese": "သူချစ်သူ"
+        },
+        {
+          "no": 19,
+          "kanji": "彼女",
+          "hiragana": "かのじょ",
+          "meaning_burmese": "သူမ/ချစ်သူ"
+        },
+        {
+          "no": 20,
+          "kanji": "家族",
+          "hiragana": "かぞく",
+          "meaning_burmese": "မိသားစု"
+        },
+        {
+          "no": 21,
+          "kanji": "一人",
+          "hiragana": "ひとり",
+          "meaning_burmese": "တစ်ယောက်တည်း"
+        },
+        {
+          "no": 22,
+          "kanji": "先週",
+          "hiragana": "せんしゅう",
+          "meaning_burmese": "ပြီးခဲ့တဲ့ အပတ်"
+        },
+        {
+          "no": 23,
+          "kanji": "今週",
+          "hiragana": "こんしゅう",
+          "meaning_burmese": "အခု အပတ်"
+        },
+        {
+          "no": 24,
+          "kanji": "来週",
+          "hiragana": "らいしゅう",
+          "meaning_burmese": "လာမဲ့ အပတ်"
+        },
+        {
+          "no": 25,
+          "kanji": "先月",
+          "hiragana": "せんげつ",
+          "meaning_burmese": "ပြီးခဲ့တဲ့ လ"
+        },
+        {
+          "no": 26,
+          "kanji": "今月",
+          "hiragana": "こんげつ",
+          "meaning_burmese": "ဒီလ"
+        },
+        {
+          "no": 27,
+          "kanji": "来月",
+          "hiragana": "らいげつ",
+          "meaning_burmese": "လာမဲ့ လ(နောက်လ)"
+        },
+        {
+          "no": 28,
+          "kanji": "去年",
+          "hiragana": "きょねん",
+          "meaning_burmese": "မနှစ်က (ပြီးခဲ့တဲ့ နှစ်)"
+        },
+        {
+          "no": 29,
+          "kanji": "今年",
+          "hiragana": "ことし",
+          "meaning_burmese": "ဒီနှစ်"
+        },
+        {
+          "no": 30,
+          "kanji": "来年",
+          "hiragana": "らいねん",
+          "meaning_burmese": "နောက်နှစ်၊ နှောင်းနှစ်"
+        },
+        {
+          "no": 31,
+          "kanji": "～年",
+          "hiragana": "～ねん",
+          "meaning_burmese": "-နှစ်"
+        },
+        {
+          "no": 32,
+          "kanji": "何年",
+          "hiragana": "なんねん",
+          "meaning_burmese": "ဘာနှစ်လဲ"
+        },
+        {
+          "no": 33,
+          "kanji": "～月",
+          "hiragana": "～がつ",
+          "meaning_burmese": "-လ(ဇန်နဝါရီလ၊ ဖေဖော်ဝါရီလ)"
+        },
+        {
+          "no": 34,
+          "kanji": "何月",
+          "hiragana": "なんがつ",
+          "meaning_burmese": "ဘယ်လ"
+        },
+        {
+          "no": 35,
+          "kanji": "1 日",
+          "hiragana": "ついたち",
+          "meaning_burmese": "၁ ရက်"
+        },
+        {
+          "no": 36,
+          "kanji": "2 日",
+          "hiragana": "ふつか",
+          "meaning_burmese": "၂ ရက်"
+        },
+        {
+          "no": 37,
+          "kanji": "3 日",
+          "hiragana": "みっか",
+          "meaning_burmese": "၃ ရက်"
+        },
+        {
+          "no": 38,
+          "kanji": "4 日",
+          "hiragana": "よっか",
+          "meaning_burmese": "၄ ရက်၊"
+        },
+        {
+          "no": 39,
+          "kanji": "5 日",
+          "hiragana": "いつか",
+          "meaning_burmese": "၅ ရက်"
+        },
+        {
+          "no": 40,
+          "kanji": "6 日",
+          "hiragana": "むいか",
+          "meaning_burmese": "၆ ရက်"
+        },
+        {
+          "no": 41,
+          "kanji": "7 日",
+          "hiragana": "なのか",
+          "meaning_burmese": "၇ ရက်"
+        },
+        {
+          "no": 42,
+          "kanji": "8 日",
+          "hiragana": "ようか",
+          "meaning_burmese": "၈ ရက်"
+        },
+        {
+          "no": 43,
+          "kanji": "9 日",
+          "hiragana": "ここのか",
+          "meaning_burmese": "၉ ရက်"
+        },
+        {
+          "no": 44,
+          "kanji": "10日",
+          "hiragana": "とおか",
+          "meaning_burmese": "၁၀ ရက်"
+        },
+        {
+          "no": 45,
+          "kanji": "14日",
+          "hiragana": "じゅうよっか",
+          "meaning_burmese": "၁၄ ရက်"
+        },
+        {
+          "no": 46,
+          "kanji": "20日",
+          "hiragana": "はつか",
+          "meaning_burmese": "၂၀ ရက်"
+        },
+        {
+          "no": 47,
+          "kanji": "24日",
+          "hiragana": "にじゅうよっか",
+          "meaning_burmese": "၂၄ ရက်"
+        },
+        {
+          "no": 48,
+          "kanji": "～日",
+          "hiragana": "～にち",
+          "meaning_burmese": "---ရက်"
+        },
+        {
+          "no": 49,
+          "kanji": "何日",
+          "hiragana": "なんにち",
+          "meaning_burmese": "ဘယ်ရက်"
+        },
+        {
+          "no": 50,
+          "kanji": "いつ",
+          "hiragana": "いつ",
+          "meaning_burmese": "ဘယ်တုန်းက၊ ဘယ်တော့"
+        },
+        {
+          "no": 51,
+          "kanji": "誕生日",
+          "hiragana": "たんじょうび",
+          "meaning_burmese": "မွေးနေ့"
+        },
+        {
+          "no": 52,
+          "kanji": "そうですね。",
+          "hiragana": "そうですね。",
+          "meaning_burmese": "ဟုတ်တယ်နော်"
+        },
+        {
+          "no": 53,
+          "kanji": "[どうも]ありがとう ございました",
+          "hiragana": "[どうも]ありがとう ございました",
+          "meaning_burmese": "ကျေးဇူးအများကြီးတင်ပါတယ်"
+        },
+        {
+          "no": 54,
+          "kanji": "どういたしまして",
+          "hiragana": "どういたしまして",
+          "meaning_burmese": "ရပါတယ်၊ ကြိုဆိုပါတယ်"
+        },
+        {
+          "no": 55,
+          "kanji": "～番線",
+          "hiragana": "～ばんせん",
+          "meaning_burmese": "ရထားစီးသော platform"
+        },
+        {
+          "no": 56,
+          "kanji": "次",
+          "hiragana": "つぎ",
+          "meaning_burmese": "နောက်ဟာ"
+        },
+        {
+          "no": 57,
+          "kanji": "普通",
+          "hiragana": "ふつう",
+          "meaning_burmese": "သာမန်/ရိုးရိုးရထား"
+        },
+        {
+          "no": 58,
+          "kanji": "急行",
+          "hiragana": "きゅうこう",
+          "meaning_burmese": "အမြန်ရထား"
+        },
+        {
+          "no": 59,
+          "kanji": "特急",
+          "hiragana": "とっきゅう",
+          "meaning_burmese": "အထူးရထား"
+        },
+        {
+          "no": 60,
+          "kanji": "甲子園",
+          "hiragana": "こうしえん",
+          "meaning_burmese": "Koushien"
+        },
+        {
+          "no": 61,
+          "kanji": "大阪城",
+          "hiragana": "おおさかじょう",
+          "meaning_burmese": "အိုဆာကာရဲတိုက်"
+        }
+      ]
+    }
+  ]
+}

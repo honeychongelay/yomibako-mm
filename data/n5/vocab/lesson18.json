@@ -1,0 +1,191 @@
+{
+  "chapter": 18,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第18課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "できます",
+          "hiragana": "できます",
+          "meaning_burmese": "တတ်သည်။ လုပ်တတ်သည်။ နိုင်သည်။ လုပ်နိုင်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "洗います",
+          "hiragana": "あらいます",
+          "meaning_burmese": "လက်ဆေးသည်။ အဝတ်လျှော်သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "弾きます",
+          "hiragana": "ひきます",
+          "meaning_burmese": "ပီယာနိုတီးသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "歌います",
+          "hiragana": "うたいます",
+          "meaning_burmese": "သီချင်းဆိုသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "集めます",
+          "hiragana": "あつめます",
+          "meaning_burmese": "စုဆောင်းသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "捨てます",
+          "hiragana": "すてます",
+          "meaning_burmese": "စွန့်ပစ်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "換えます",
+          "hiragana": "かえます",
+          "meaning_burmese": "လဲလှယ်သည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "運転します",
+          "hiragana": "うんてんします",
+          "meaning_burmese": "ကားမောင်းသည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "予約します",
+          "hiragana": "よやくします",
+          "meaning_burmese": "bookingလုပ်သည်။"
+        },
+        {
+          "no": 10,
+          "kanji": "ピアノ",
+          "hiragana": "ぴあの",
+          "meaning_burmese": "ပီယာနို"
+        },
+        {
+          "no": 11,
+          "kanji": "メートル",
+          "hiragana": "めーとる",
+          "meaning_burmese": "မီတာ(အကွာအဝေးကိုတိုင်း တာသောမီတာ)"
+        },
+        {
+          "no": 12,
+          "kanji": "現金",
+          "hiragana": "げんきん",
+          "meaning_burmese": "ငွေသား၊ လက်ငင်းငွေပေးချေခြင်း"
+        },
+        {
+          "no": 13,
+          "kanji": "趣味",
+          "hiragana": "しゅみ",
+          "meaning_burmese": "ဝါသနာ"
+        },
+        {
+          "no": 14,
+          "kanji": "日記",
+          "hiragana": "にっき",
+          "meaning_burmese": "နေ့စဉ်မှတ်တမ်း"
+        },
+        {
+          "no": 15,
+          "kanji": "お祈り",
+          "hiragana": "おいのり",
+          "meaning_burmese": "ဆုတောင်းခြင်း"
+        },
+        {
+          "no": 16,
+          "kanji": "課長",
+          "hiragana": "かちょう",
+          "meaning_burmese": "ဌာနခွဲမှူး။"
+        },
+        {
+          "no": 17,
+          "kanji": "部長",
+          "hiragana": "ぶちょう",
+          "meaning_burmese": "ဌာနမှူး။"
+        },
+        {
+          "no": 18,
+          "kanji": "社長",
+          "hiragana": "しゃちょう",
+          "meaning_burmese": "သူဌေး"
+        },
+        {
+          "no": 19,
+          "kanji": "動物",
+          "hiragana": "どうぶつ",
+          "meaning_burmese": "တိရစ္ဆာန်"
+        },
+        {
+          "no": 20,
+          "kanji": "馬",
+          "hiragana": "うま",
+          "meaning_burmese": "မြင်း"
+        },
+        {
+          "no": 21,
+          "kanji": "インターネット",
+          "hiragana": "いんたーねっと",
+          "meaning_burmese": "အင်တာနက်"
+        },
+        {
+          "no": 22,
+          "kanji": "特に",
+          "hiragana": "とくに",
+          "meaning_burmese": "အထူးသဖြင့်"
+        },
+        {
+          "no": 23,
+          "kanji": "へえ、",
+          "hiragana": "へえ、",
+          "meaning_burmese": "ဟယ်"
+        },
+        {
+          "no": 24,
+          "kanji": "それはおもしろいですね",
+          "hiragana": "それはおもしろいですね",
+          "meaning_burmese": "အဲဒါစိတ်ဝင်စားစ ရာပဲနော်"
+        },
+        {
+          "no": 25,
+          "kanji": "なかなか",
+          "hiragana": "なかなか",
+          "meaning_burmese": "တော်တော်နဲ့---"
+        },
+        {
+          "no": 26,
+          "kanji": "ほんとうですか",
+          "hiragana": "ほんとうですか",
+          "meaning_burmese": "တကယ်လားဟင်"
+        },
+        {
+          "no": 27,
+          "kanji": "ぜひ",
+          "hiragana": "ぜひ",
+          "meaning_burmese": "ဆက်ဆက်၊ ကျိန်းသေ"
+        },
+        {
+          "no": 28,
+          "kanji": "故郷",
+          "hiragana": "ふるさと",
+          "meaning_burmese": "မွေးရပ်မြေ"
+        },
+        {
+          "no": 29,
+          "kanji": "ビートルズ",
+          "hiragana": "びーとるず",
+          "meaning_burmese": "The Beatles"
+        },
+        {
+          "no": 30,
+          "kanji": "秋葉原",
+          "hiragana": "あきはばら",
+          "meaning_burmese": "Akihabara တိုကျိုမြို့လူစည်ကားသော နေရာတစ်ခု"
+        }
+      ]
+    }
+  ]
+}

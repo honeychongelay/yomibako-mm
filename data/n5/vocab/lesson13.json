@@ -1,0 +1,197 @@
+{
+  "chapter": 13,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第13課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "遊びます",
+          "hiragana": "あそびます",
+          "meaning_burmese": "ကစားသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "泳ぎます",
+          "hiragana": "およぎます",
+          "meaning_burmese": "ရေကူးသည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "迎えます",
+          "hiragana": "むかえます",
+          "meaning_burmese": "ကြိုသည်။ ကြိုဆိုသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "疲れます",
+          "hiragana": "つかれます",
+          "meaning_burmese": "ပင်ပန်းသည်။ မောပန်းသည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "結婚 します",
+          "hiragana": "けっこん します",
+          "meaning_burmese": "အိမ်ထောင်ပြုသည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "買い物 します",
+          "hiragana": "かいもの します",
+          "meaning_burmese": "ဈေးဝယ်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "食事 します",
+          "hiragana": "しょくじ します",
+          "meaning_burmese": "ထမင်းစားသည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "散歩 します[公園を]",
+          "hiragana": "さんぽ します[こうえんを]",
+          "meaning_burmese": "လမ်းလျှောက်သည် (ပန်းခြံမှာ)။"
+        },
+        {
+          "no": 9,
+          "kanji": "大変 [な]",
+          "hiragana": "たいへん[な]",
+          "meaning_burmese": "ပင်ပန်းသော၊ ခက်ခဲသော"
+        },
+        {
+          "no": 10,
+          "kanji": "欲しい",
+          "hiragana": "ほしい",
+          "meaning_burmese": "လိုချင်သော"
+        },
+        {
+          "no": 11,
+          "kanji": "広い",
+          "hiragana": "ひろい",
+          "meaning_burmese": "ကျယ်သော"
+        },
+        {
+          "no": 12,
+          "kanji": "狭い",
+          "hiragana": "せまい",
+          "meaning_burmese": "ကျဉ်းသော"
+        },
+        {
+          "no": 13,
+          "kanji": "プール",
+          "hiragana": "ぷーる",
+          "meaning_burmese": "ရေကူးကန်"
+        },
+        {
+          "no": 14,
+          "kanji": "川",
+          "hiragana": "かわ",
+          "meaning_burmese": "မြစ်ချောင်း"
+        },
+        {
+          "no": 15,
+          "kanji": "美術",
+          "hiragana": "びじゅつ",
+          "meaning_burmese": "အနုပညာ"
+        },
+        {
+          "no": 16,
+          "kanji": "釣り",
+          "hiragana": "つり",
+          "meaning_burmese": "ငါးမျှားခြင်း"
+        },
+        {
+          "no": 17,
+          "kanji": "スキー",
+          "hiragana": "すきー",
+          "meaning_burmese": "နှင်းလျှောစီးခြင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "週末",
+          "hiragana": "しゅうまつ",
+          "meaning_burmese": "စနေနှင့်တနင်္ဂနွေ(week end)"
+        },
+        {
+          "no": 19,
+          "kanji": "〜ごろ",
+          "hiragana": "〜ごろ",
+          "meaning_burmese": "---လောက်"
+        },
+        {
+          "no": 20,
+          "kanji": "何か",
+          "hiragana": "なにか",
+          "meaning_burmese": "တစ်ခုခု"
+        },
+        {
+          "no": 21,
+          "kanji": "どこか",
+          "hiragana": "どこか",
+          "meaning_burmese": "တစ်နေရာရာ"
+        },
+        {
+          "no": 22,
+          "kanji": "のどが かわきます",
+          "hiragana": "のどが かわきます",
+          "meaning_burmese": "အာခေါင်ခြောက်တယ်"
+        },
+        {
+          "no": 23,
+          "kanji": "おなかが すきます",
+          "hiragana": "おなかが すきます",
+          "meaning_burmese": "ဗိုက်ဆာတယ်"
+        },
+        {
+          "no": 24,
+          "kanji": "そうしましょう",
+          "hiragana": "そうしましょう",
+          "meaning_burmese": "အဲဒီလိုလုပ်ရအောင်"
+        },
+        {
+          "no": 25,
+          "kanji": "ご注文は？",
+          "hiragana": "ごちゅうもんは？",
+          "meaning_burmese": "ဘာစားမှာလဲ(စားသောက်ဆိုင်တွင်)"
+        },
+        {
+          "no": 26,
+          "kanji": "定食",
+          "hiragana": "ていしょく",
+          "meaning_burmese": "သတ်မှတ်ထားသောအစားအစာ (Set menu)"
+        },
+        {
+          "no": 27,
+          "kanji": "牛どん",
+          "hiragana": "ぎゅうどん",
+          "meaning_burmese": "အမဲသားဟင်းနှင့်ထမင်း"
+        },
+        {
+          "no": 28,
+          "kanji": "[少々] お待ちください",
+          "hiragana": "[しょうしょう] おまちください",
+          "meaning_burmese": "ခဏစောင့်ပါ"
+        },
+        {
+          "no": 29,
+          "kanji": "別々に",
+          "hiragana": "べつべつに",
+          "meaning_burmese": "သီးခြားစီ (ငွေရှင်းသည့်အချိန်တွင်အသုံးများ)"
+        },
+        {
+          "no": 30,
+          "kanji": "アキックス",
+          "hiragana": "あきっくす",
+          "meaning_burmese": "あきっくす ကုမ္ပဏီ"
+        },
+        {
+          "no": 31,
+          "kanji": "おはようテレビ",
+          "hiragana": "おはようてれび",
+          "meaning_burmese": "ohayoတီဗွီအစီအစဉ်"
+        }
+      ]
+    }
+  ]
+}

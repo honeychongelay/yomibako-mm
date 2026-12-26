@@ -1,0 +1,293 @@
+{
+  "chapter": 2,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第2課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "これ",
+          "hiragana": "これ",
+          "meaning_burmese": "ဒီဟာ"
+        },
+        {
+          "no": 2,
+          "kanji": "それ",
+          "hiragana": "それ",
+          "meaning_burmese": "ဟိုဟာ"
+        },
+        {
+          "no": 3,
+          "kanji": "あれ",
+          "hiragana": "あれ",
+          "meaning_burmese": "ဟိုးကဟာ"
+        },
+        {
+          "no": 4,
+          "kanji": "この～",
+          "hiragana": "この～",
+          "meaning_burmese": "ဒီ--"
+        },
+        {
+          "no": 5,
+          "kanji": "その～",
+          "hiragana": "その～",
+          "meaning_burmese": "ဟို--"
+        },
+        {
+          "no": 6,
+          "kanji": "あの～",
+          "hiragana": "あの～",
+          "meaning_burmese": "ဟိုး--"
+        },
+        {
+          "no": 7,
+          "kanji": "本",
+          "hiragana": "ほん",
+          "meaning_burmese": "စာအုပ်"
+        },
+        {
+          "no": 8,
+          "kanji": "辞書",
+          "hiragana": "じしょ",
+          "meaning_burmese": "အဘိဓာန်"
+        },
+        {
+          "no": 9,
+          "kanji": "雑誌",
+          "hiragana": "ざっし",
+          "meaning_burmese": "မဂ္ဂဇင်း"
+        },
+        {
+          "no": 10,
+          "kanji": "新聞",
+          "hiragana": "しんぶん",
+          "meaning_burmese": "သတင်းစာ"
+        },
+        {
+          "no": 11,
+          "kanji": "ノート",
+          "hiragana": "のーと",
+          "meaning_burmese": "မှတ်စုစာအုပ်"
+        },
+        {
+          "no": 12,
+          "kanji": "手帳",
+          "hiragana": "てちょう",
+          "meaning_burmese": "နေ့စဉ်မှတ်တမ်း"
+        },
+        {
+          "no": 13,
+          "kanji": "名刺",
+          "hiragana": "めいし",
+          "meaning_burmese": "လိပ်စာကတ်"
+        },
+        {
+          "no": 14,
+          "kanji": "カード",
+          "hiragana": "かーど",
+          "meaning_burmese": "ကတ်"
+        },
+        {
+          "no": 15,
+          "kanji": "鉛筆",
+          "hiragana": "えんぴつ",
+          "meaning_burmese": "ခဲတံ"
+        },
+        {
+          "no": 16,
+          "kanji": "ボールペン",
+          "hiragana": "ぼーるぺん",
+          "meaning_burmese": "ဘောပင်"
+        },
+        {
+          "no": 17,
+          "kanji": "シャープペンシル",
+          "hiragana": "しゃーぷぺんしる",
+          "meaning_burmese": "ဘောပင်ခဲတံ"
+        },
+        {
+          "no": 18,
+          "kanji": "かぎ",
+          "hiragana": "かぎ",
+          "meaning_burmese": "သော့"
+        },
+        {
+          "no": 19,
+          "kanji": "時計",
+          "hiragana": "とけい",
+          "meaning_burmese": "နာရီ"
+        },
+        {
+          "no": 20,
+          "kanji": "傘",
+          "hiragana": "かさ",
+          "meaning_burmese": "ထီး"
+        },
+        {
+          "no": 21,
+          "kanji": "かばん",
+          "hiragana": "かばん",
+          "meaning_burmese": "အိတ်၊ လက်ဆွဲအိတ်"
+        },
+        {
+          "no": 22,
+          "kanji": "CD",
+          "hiragana": "CD",
+          "meaning_burmese": "စီဒီ"
+        },
+        {
+          "no": 23,
+          "kanji": "テレビ",
+          "hiragana": "てれび",
+          "meaning_burmese": "တီဗွီ"
+        },
+        {
+          "no": 24,
+          "kanji": "ラジオ",
+          "hiragana": "らじお",
+          "meaning_burmese": "ရေဒီယို"
+        },
+        {
+          "no": 25,
+          "kanji": "カメラ",
+          "hiragana": "かめら",
+          "meaning_burmese": "ကင်မရာ"
+        },
+        {
+          "no": 26,
+          "kanji": "コンピュータ",
+          "hiragana": "こんぴゅーた",
+          "meaning_burmese": "ကွန်ပျူတာ"
+        },
+        {
+          "no": 27,
+          "kanji": "車",
+          "hiragana": "くるま",
+          "meaning_burmese": "ကား၊ ယာဉ်"
+        },
+        {
+          "no": 28,
+          "kanji": "机",
+          "hiragana": "つくえ",
+          "meaning_burmese": "စားပွဲခုံ"
+        },
+        {
+          "no": 29,
+          "kanji": "椅子",
+          "hiragana": "いす",
+          "meaning_burmese": "ထိုင်ခုံ"
+        },
+        {
+          "no": 30,
+          "kanji": "チョコレート",
+          "hiragana": "ちょこれーと",
+          "meaning_burmese": "ချောကလက်"
+        },
+        {
+          "no": 31,
+          "kanji": "コーヒー",
+          "hiragana": "こーひー",
+          "meaning_burmese": "ကော်ဖီ"
+        },
+        {
+          "no": 32,
+          "kanji": "[お]みやげ",
+          "hiragana": "[お]みやげ",
+          "meaning_burmese": "ဒေသထွက်လက်ဆောင်"
+        },
+        {
+          "no": 33,
+          "kanji": "英語",
+          "hiragana": "えいご",
+          "meaning_burmese": "အင်္ဂလိပ်စာ၊ စကား"
+        },
+        {
+          "no": 34,
+          "kanji": "日本語",
+          "hiragana": "にほんご",
+          "meaning_burmese": "ဂျပန်စာ၊ စကား"
+        },
+        {
+          "no": 35,
+          "kanji": "～語",
+          "hiragana": "～ご",
+          "meaning_burmese": "--စာ၊ --စကား"
+        },
+        {
+          "no": 36,
+          "kanji": "何",
+          "hiragana": "なん",
+          "meaning_burmese": "ဘာ (မေးခွန်းမေးရာတွင်သုံး)"
+        },
+        {
+          "no": 37,
+          "kanji": "そう",
+          "hiragana": "そう",
+          "meaning_burmese": "ဟုတ်လား၊ ဒီလိုလား"
+        },
+        {
+          "no": 38,
+          "kanji": "あのう",
+          "hiragana": "あのう",
+          "meaning_burmese": "ဟိုလေ--"
+        },
+        {
+          "no": 39,
+          "kanji": "えっ",
+          "hiragana": "えっ",
+          "meaning_burmese": "ဟယ်။ ဘာလဲ (မျှော်လင့်မထားသော အရာကို ကြားသောအခါ)"
+        },
+        {
+          "no": 40,
+          "kanji": "どうぞ",
+          "hiragana": "どうぞ",
+          "meaning_burmese": "ယူပါ။ လုပ်ပါ (please)"
+        },
+        {
+          "no": 41,
+          "kanji": "どうも",
+          "hiragana": "どうも",
+          "meaning_burmese": "ကျေးဇူးပါ"
+        },
+        {
+          "no": 42,
+          "kanji": "どうも ありがとう ございます。",
+          "hiragana": "どうも ありがとう ございます。",
+          "meaning_burmese": "ကျေးဇူးတင်ပါသည်"
+        },
+        {
+          "no": 43,
+          "kanji": "そうですか",
+          "hiragana": "そうですか",
+          "meaning_burmese": "ဟုတ်လား။ နားလည်ပါပြီ"
+        },
+        {
+          "no": 44,
+          "kanji": "違います。",
+          "hiragana": "ちがいます。",
+          "meaning_burmese": "မဟုတ်ပါဘူး"
+        },
+        {
+          "no": 45,
+          "kanji": "あ",
+          "hiragana": "あ",
+          "meaning_burmese": "ဟာ(တစ်စုံတစ်ခုကိုထူးဆန်းသောအခါ)"
+        },
+        {
+          "no": 46,
+          "kanji": "これから お世話に なります",
+          "hiragana": "これから おせわに なります",
+          "meaning_burmese": "အစစအရာရာကူညီဖေးမပေးပါ။"
+        },
+        {
+          "no": 47,
+          "kanji": "こちらこそ [どうぞ]よろしく[お願いします]",
+          "hiragana": "こちらこそ [どうぞ]よろしく[おねがいします]",
+          "meaning_burmese": "ကျွန်တော့်ကိုလည်းမိတ်ဆွေအဖြစ် အသိအမှတ်ပြုပါ။"
+        }
+      ]
+    }
+  ]
+}

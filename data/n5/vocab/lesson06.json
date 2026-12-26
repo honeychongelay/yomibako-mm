@@ -1,0 +1,359 @@
+{
+  "chapter": 6,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第6課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "食べます",
+          "hiragana": "たべます",
+          "meaning_burmese": "စားသည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "飲みます",
+          "hiragana": "のみます",
+          "meaning_burmese": "သောက်သည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "吸います",
+          "hiragana": "すいます",
+          "meaning_burmese": "ဆေးလိပ်သောက်သည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "見ます",
+          "hiragana": "みます",
+          "meaning_burmese": "ကြည့်သည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "聞きます",
+          "hiragana": "ききます",
+          "meaning_burmese": "နားထောင်သည်။"
+        },
+        {
+          "no": 6,
+          "kanji": "読みます",
+          "hiragana": "よみます",
+          "meaning_burmese": "ဖတ်သည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "書きます",
+          "hiragana": "かきます",
+          "meaning_burmese": "ရေးသည်။"
+        },
+        {
+          "no": 8,
+          "kanji": "買います",
+          "hiragana": "かいます",
+          "meaning_burmese": "ဝယ်သည်။"
+        },
+        {
+          "no": 9,
+          "kanji": "撮ります",
+          "hiragana": "とります",
+          "meaning_burmese": "ရိုက်သည်"
+        },
+        {
+          "no": 10,
+          "kanji": "[写真を～]",
+          "hiragana": "[しゃしんを～]",
+          "meaning_burmese": "(ဓာတ်ပုံကို)။"
+        },
+        {
+          "no": 11,
+          "kanji": "します",
+          "hiragana": "します",
+          "meaning_burmese": "လုပ်သည်။"
+        },
+        {
+          "no": 12,
+          "kanji": "会います",
+          "hiragana": "あいます",
+          "meaning_burmese": "တွေ့သည်"
+        },
+        {
+          "no": 13,
+          "kanji": "[友達に～]",
+          "hiragana": "[ともだちに～]",
+          "meaning_burmese": "(သူငယ်ချင်းနဲ့)။"
+        },
+        {
+          "no": 14,
+          "kanji": "ごはん",
+          "hiragana": "ごはん",
+          "meaning_burmese": "ထမင်း"
+        },
+        {
+          "no": 15,
+          "kanji": "朝ご飯",
+          "hiragana": "あさごはん",
+          "meaning_burmese": "မနက်စာ၊ မနက်ထမင်း"
+        },
+        {
+          "no": 16,
+          "kanji": "昼ご飯",
+          "hiragana": "ひるごはん",
+          "meaning_burmese": "နေ့လယ်စာ၊ နေ့လယ်ထမင်း"
+        },
+        {
+          "no": 17,
+          "kanji": "晩ご飯",
+          "hiragana": "ばんごはん",
+          "meaning_burmese": "ညစာ၊ ညထမင်း"
+        },
+        {
+          "no": 18,
+          "kanji": "パン",
+          "hiragana": "ぱん",
+          "meaning_burmese": "ပေါင်မုန့်"
+        },
+        {
+          "no": 19,
+          "kanji": "卵",
+          "hiragana": "たまご",
+          "meaning_burmese": "ကြက်ဥ"
+        },
+        {
+          "no": 20,
+          "kanji": "肉",
+          "hiragana": "にく",
+          "meaning_burmese": "အသား"
+        },
+        {
+          "no": 21,
+          "kanji": "魚",
+          "hiragana": "さかな",
+          "meaning_burmese": "ငါး"
+        },
+        {
+          "no": 22,
+          "kanji": "野菜",
+          "hiragana": "やさい",
+          "meaning_burmese": "ဟင်းသီးဟင်းရွက်"
+        },
+        {
+          "no": 23,
+          "kanji": "果物",
+          "hiragana": "くだもの",
+          "meaning_burmese": "သစ်သီးဝလံ"
+        },
+        {
+          "no": 24,
+          "kanji": "水",
+          "hiragana": "みず",
+          "meaning_burmese": "ရေ"
+        },
+        {
+          "no": 25,
+          "kanji": "お茶",
+          "hiragana": "おちゃ",
+          "meaning_burmese": "ဂျပန်ရေနွေးကြမ်း"
+        },
+        {
+          "no": 26,
+          "kanji": "紅茶",
+          "hiragana": "こうちゃ",
+          "meaning_burmese": "လက်ဖက်ရည်"
+        },
+        {
+          "no": 27,
+          "kanji": "牛乳",
+          "hiragana": "ぎゅうにゅう",
+          "meaning_burmese": "နွားနို့"
+        },
+        {
+          "no": 28,
+          "kanji": "ミルク",
+          "hiragana": "みるく",
+          "meaning_burmese": "နွားနို့၊ နို့ရည်"
+        },
+        {
+          "no": 29,
+          "kanji": "ジュース",
+          "hiragana": "じゅーす",
+          "meaning_burmese": "ဖျော်ရည်"
+        },
+        {
+          "no": 30,
+          "kanji": "ビール",
+          "hiragana": "びーる",
+          "meaning_burmese": "ဘီယာ"
+        },
+        {
+          "no": 31,
+          "kanji": "[お]酒",
+          "hiragana": "[お]さけ",
+          "meaning_burmese": "အရက်"
+        },
+        {
+          "no": 32,
+          "kanji": "たばこ",
+          "hiragana": "たばこ",
+          "meaning_burmese": "ဆေးလိပ်"
+        },
+        {
+          "no": 33,
+          "kanji": "手紙",
+          "hiragana": "てがみ",
+          "meaning_burmese": "စာ letter"
+        },
+        {
+          "no": 34,
+          "kanji": "レポート",
+          "hiragana": "れぽーと",
+          "meaning_burmese": "report အစီရင်ခံစာ"
+        },
+        {
+          "no": 35,
+          "kanji": "写真",
+          "hiragana": "しゃしん",
+          "meaning_burmese": "ဓာတ်ပုံ"
+        },
+        {
+          "no": 36,
+          "kanji": "ビデオ",
+          "hiragana": "びでお",
+          "meaning_burmese": "ဗီဒီယို"
+        },
+        {
+          "no": 37,
+          "kanji": "店",
+          "hiragana": "みせ",
+          "meaning_burmese": "ဆိုင်"
+        },
+        {
+          "no": 38,
+          "kanji": "庭",
+          "hiragana": "にわ",
+          "meaning_burmese": "ခြံ၊ ခြံဝင်း"
+        },
+        {
+          "no": 39,
+          "kanji": "宿題",
+          "hiragana": "しゅくだい",
+          "meaning_burmese": "အိမ်စာ"
+        },
+        {
+          "no": 40,
+          "kanji": "テニス",
+          "hiragana": "てにす",
+          "meaning_burmese": "တင်းနစ်အားကစား"
+        },
+        {
+          "no": 41,
+          "kanji": "サッカー",
+          "hiragana": "さっかー",
+          "meaning_burmese": "ဘောလုံးအားကစား"
+        },
+        {
+          "no": 42,
+          "kanji": "お花見",
+          "hiragana": "おはなみ",
+          "meaning_burmese": "ပန်းကြည့်ခြင်း"
+        },
+        {
+          "no": 43,
+          "kanji": "何",
+          "hiragana": "なに",
+          "meaning_burmese": "ဘာ"
+        },
+        {
+          "no": 44,
+          "kanji": "一緒に",
+          "hiragana": "いっしょに",
+          "meaning_burmese": "အတူတူ"
+        },
+        {
+          "no": 45,
+          "kanji": "ちょっと",
+          "hiragana": "ちょっと",
+          "meaning_burmese": "ခဏ၊ နည်းနည်း"
+        },
+        {
+          "no": 46,
+          "kanji": "いつも",
+          "hiragana": "いつも",
+          "meaning_burmese": "အမြဲတမ်း"
+        },
+        {
+          "no": 47,
+          "kanji": "ときどき",
+          "hiragana": "ときどき",
+          "meaning_burmese": "တစ်ခါတလေ"
+        },
+        {
+          "no": 48,
+          "kanji": "それから",
+          "hiragana": "それから",
+          "meaning_burmese": "အဲဒီနောက်"
+        },
+        {
+          "no": 49,
+          "kanji": "ええ",
+          "hiragana": "ええ",
+          "meaning_burmese": "အင်း"
+        },
+        {
+          "no": 50,
+          "kanji": "いいですね",
+          "hiragana": "いいですね",
+          "meaning_burmese": "ကောင်းတယ်နော်"
+        },
+        {
+          "no": 51,
+          "kanji": "わかりました",
+          "hiragana": "わかりました",
+          "meaning_burmese": "နားလည်ပါပြီ"
+        },
+        {
+          "no": 52,
+          "kanji": "何ですか",
+          "hiragana": "なんですか",
+          "meaning_burmese": "ဘာလဲ"
+        },
+        {
+          "no": 53,
+          "kanji": "じゃ、また[あした]",
+          "hiragana": "じゃ、また[あした]",
+          "meaning_burmese": "ကဲဒါဆို--မနက်ဖြန်"
+        },
+        {
+          "no": 54,
+          "kanji": "メキシコ",
+          "hiragana": "めきしこ",
+          "meaning_burmese": "မက္ကဆီကို"
+        },
+        {
+          "no": 55,
+          "kanji": "大阪デパート",
+          "hiragana": "おおさかでぱーと",
+          "meaning_burmese": "အိုဆာကာကုန်တိုက်"
+        },
+        {
+          "no": 56,
+          "kanji": "つるや",
+          "hiragana": "つるや",
+          "meaning_burmese": "Tsuruyaစားသောက်ဆိုင်"
+        },
+        {
+          "no": 57,
+          "kanji": "フランス屋",
+          "hiragana": "ふらんすや",
+          "meaning_burmese": "Furansuစူပါမားကတ်"
+        },
+        {
+          "no": 58,
+          "kanji": "毎日屋",
+          "hiragana": "まいにちや",
+          "meaning_burmese": "Mainichiစူပါမားကတ်"
+        }
+      ]
+    }
+  ]
+}

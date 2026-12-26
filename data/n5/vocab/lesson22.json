@@ -1,0 +1,197 @@
+{
+  "chapter": 22,
+  "sections": [
+    {
+      "section": 1,
+      "title": "第22課",
+      "vocab": [
+        {
+          "no": 1,
+          "kanji": "着ます",
+          "hiragana": "きます",
+          "meaning_burmese": "ဝတ်သည်။"
+        },
+        {
+          "no": 2,
+          "kanji": "はきます",
+          "hiragana": "はきます",
+          "meaning_burmese": "ဖိနပ်စီးသည်။"
+        },
+        {
+          "no": 3,
+          "kanji": "かぶります",
+          "hiragana": "かぶります",
+          "meaning_burmese": "ဦးထုပ်ဆောင်းသည်/ခြုံသည်။"
+        },
+        {
+          "no": 4,
+          "kanji": "かけます [めがねを～]",
+          "hiragana": "かけます [めがねを～]",
+          "meaning_burmese": "မျက်မှန်တပ်သည်။"
+        },
+        {
+          "no": 5,
+          "kanji": "します [ネクタイを～]",
+          "hiragana": "します [ねくたいを～]",
+          "meaning_burmese": "neck tie ကိုဝတ်ဆင်သည်"
+        },
+        {
+          "no": 6,
+          "kanji": "生まれます",
+          "hiragana": "うまれます",
+          "meaning_burmese": "မွေးဖွားသည်။"
+        },
+        {
+          "no": 7,
+          "kanji": "私たち",
+          "hiragana": "わたしたち",
+          "meaning_burmese": "ကျွန်တော်တို့/ကျွန်မတို့"
+        },
+        {
+          "no": 8,
+          "kanji": "コート",
+          "hiragana": "こーと",
+          "meaning_burmese": "အပေါ်ဝတ်အင်္ကျီ"
+        },
+        {
+          "no": 9,
+          "kanji": "セーター",
+          "hiragana": "せーたー",
+          "meaning_burmese": "သိုးမွှေးအနွေးထည်"
+        },
+        {
+          "no": 10,
+          "kanji": "スーツ",
+          "hiragana": "すーつ",
+          "meaning_burmese": "အနောက်တိုင်းကုတ်အင်္ကျီ"
+        },
+        {
+          "no": 11,
+          "kanji": "帽子",
+          "hiragana": "ぼうし",
+          "meaning_burmese": "ဦးထုပ်"
+        },
+        {
+          "no": 12,
+          "kanji": "メガネ",
+          "hiragana": "めがね",
+          "meaning_burmese": "မျက်မှန်"
+        },
+        {
+          "no": 13,
+          "kanji": "ケーキ",
+          "hiragana": "けーき",
+          "meaning_burmese": "ကိတ်မုန့်"
+        },
+        {
+          "no": 14,
+          "kanji": "[お] 弁当",
+          "hiragana": "[お] べんとう",
+          "meaning_burmese": "ထမင်းဗူး"
+        },
+        {
+          "no": 15,
+          "kanji": "ロボット",
+          "hiragana": "ろぼっと",
+          "meaning_burmese": "စက်ရုပ်"
+        },
+        {
+          "no": 16,
+          "kanji": "ユーモア",
+          "hiragana": "ゆーもあ",
+          "meaning_burmese": "ဟာသ"
+        },
+        {
+          "no": 17,
+          "kanji": "都合",
+          "hiragana": "つごう",
+          "meaning_burmese": "အခြေအနေ"
+        },
+        {
+          "no": 18,
+          "kanji": "よく",
+          "hiragana": "よく",
+          "meaning_burmese": "ခဏခဏ/မကြာမကြာ/ ကောင်းကောင်း"
+        },
+        {
+          "no": 19,
+          "kanji": "えーと",
+          "hiragana": "えーと",
+          "meaning_burmese": "အဲဒါဆိုရင်"
+        },
+        {
+          "no": 20,
+          "kanji": "おめでとう [ございます]",
+          "hiragana": "おめでとう [ございます]",
+          "meaning_burmese": "ဂုဏ်ယူပါတယ်။"
+        },
+        {
+          "no": 21,
+          "kanji": "お探しですか",
+          "hiragana": "おさがしですか",
+          "meaning_burmese": "တစ်ခုခုရှာနေပါသလား"
+        },
+        {
+          "no": 22,
+          "kanji": "では",
+          "hiragana": "では",
+          "meaning_burmese": "ဒါဆိုရင်-"
+        },
+        {
+          "no": 23,
+          "kanji": "こちら",
+          "hiragana": "こちら",
+          "meaning_burmese": "ဒီဘက်၊ ဒီဟာ"
+        },
+        {
+          "no": 24,
+          "kanji": "家賃",
+          "hiragana": "やちん",
+          "meaning_burmese": "အိမ်ငှားခ"
+        },
+        {
+          "no": 25,
+          "kanji": "ダイニングキッチン",
+          "hiragana": "だいにんぐきっちん",
+          "meaning_burmese": "ထမင်းစားခန်းပါသော မီးဖိုဆောင်"
+        },
+        {
+          "no": 26,
+          "kanji": "和室",
+          "hiragana": "わしつ",
+          "meaning_burmese": "ဂျပန်ရိုးရာအခန်း"
+        },
+        {
+          "no": 27,
+          "kanji": "押入れ",
+          "hiragana": "おしいれ",
+          "meaning_burmese": "ဂျပန်စတိုင်ဗီရို(မွေ့ရာ၊ စောင်၊ ခေါင်းအုံးများ သိမ်းဆည်းသည့်အခန်း)"
+        },
+        {
+          "no": 28,
+          "kanji": "布団",
+          "hiragana": "ふとん",
+          "meaning_burmese": "မွေ့ယာ"
+        },
+        {
+          "no": 29,
+          "kanji": "パリ",
+          "hiragana": "ぱり",
+          "meaning_burmese": "ပါရီမြို့"
+        },
+        {
+          "no": 30,
+          "kanji": "万里の長城",
+          "hiragana": "ばんりのちょうじょう",
+          "meaning_burmese": "The Great Wall of China သင်ခန်းစာတွင်ပါဝင်သော"
+        },
+        {
+          "no": 31,
+          "kanji": "みんなのアンケート",
+          "hiragana": "みんなのあんけーと",
+          "meaning_burmese": "မေးခွန်းမေးမြန်းခြင်း"
+        }
+      ]
+    }
+  ]
+}
