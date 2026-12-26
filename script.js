@@ -1701,11 +1701,6 @@ const APP = {
             ${item.example_jp ? `<p class="ex-jp-text">${this.esc(item.example_jp)}</p>` : ""}
             ${item.example_burmese ? `<p class="ex-mm-text">${this.esc(item.example_burmese)}</p>` : ""}
           </div>` : ""}
-          ${(item.extra_examples || []).map(ex => `
-          <div class="grammar-example-box">
-            ${ex.jp ? `<p class="ex-jp-text">${this.esc(ex.jp)}</p>` : ""}
-            ${ex.mm ? `<p class="ex-mm-text">${this.esc(ex.mm)}</p>` : ""}
-          </div>`).join("")}
         `;
         this.dom.grammarContainer.appendChild(card);
       });
