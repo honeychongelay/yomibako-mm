@@ -57,6 +57,10 @@
     <main class="app-main">
       <section class="step-view" id="viewHome">
         <div class="home-top">
+          <span class="hero-deco hero-deco-a" aria-hidden="true"></span>
+          <span class="hero-deco hero-deco-b" aria-hidden="true"></span>
+          <span class="hero-spark hero-spark-a" aria-hidden="true"></span>
+          <span class="hero-spark hero-spark-b" aria-hidden="true"></span>
           <img src="mascot-wave.png" alt="Sprout mascot waving" class="home-top-mascot" />
           <div class="home-top-text">
             <h2 class="wordmark wordmark-lg"><span class="wm-yomi">Yomi</span><span class="wm-bako">Bako</span><span class="wm-mm">MM</span></h2>
@@ -67,25 +71,30 @@
         <div class="cards-grid level-grid">
           <button class="level-card n5-card is-disabled" data-level="n5" type="button" disabled aria-disabled="true">
             <span class="level-top"><span class="level-pill">入門</span><span class="level-status" data-i18n="notYet">မရှိသေးပါ</span></span>
-            <strong>N5</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+            <strong>N5</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar · Reading</span>
+            <span class="level-deco" aria-hidden="true">入</span>
           </button>
           <button class="level-card n4-card is-disabled" data-level="n4" type="button" disabled aria-disabled="true">
             <span class="level-top"><span class="level-pill">基本</span><span class="level-status" data-i18n="notYet">မရှိသေးပါ</span></span>
-            <strong>N4</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+            <strong>N4</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar · Reading</span>
+            <span class="level-deco" aria-hidden="true">基</span>
           </button>
           <button class="level-card n3-card is-ready" data-level="n3" type="button">
             <span class="level-top"><span class="level-pill">中級</span><span class="level-status ready" data-i18n="ready">ရပြီ</span></span>
-            <strong>N3</strong><span class="level-sub">Kanji · Vocabulary · Grammar</span>
+            <strong>N3</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
             <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
+            <span class="level-deco" aria-hidden="true">中</span>
           </button>
           <button class="level-card n2-card is-ready" data-level="n2" type="button">
             <span class="level-top"><span class="level-pill">実務</span><span class="level-status ready" data-i18n="ready">ရပြီ</span></span>
-            <strong>N2</strong><span class="level-sub">Kanji · Vocabulary · Grammar</span>
+            <strong>N2</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
             <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
+            <span class="level-deco" aria-hidden="true">実</span>
           </button>
           <button class="level-card n1-card is-disabled" data-level="n1" type="button" disabled aria-disabled="true">
             <span class="level-top"><span class="level-pill">上級</span><span class="level-status" data-i18n="notYet">မရှိသေးပါ</span></span>
-            <strong>N1</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+            <strong>N1</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar · Reading</span>
+            <span class="level-deco" aria-hidden="true">上</span>
           </button>
         </div>
       </section>
@@ -103,18 +112,22 @@
           <button class="skill-card kanji-card" data-skill="kanji" type="button">
             <span class="skill-icon-circle">漢</span><strong>Kanji</strong>
             <span class="skill-desc" data-i18n="kanjiDesc">Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး</span><span class="skill-badge-tag"></span>
+            <img src="mascot-write.png" alt="" aria-hidden="true" class="skill-mascot" data-pose="mascot-write.png" loading="lazy" />
           </button>
           <button class="skill-card vocab-card" data-skill="vocab" type="button">
             <span class="skill-icon-circle">語</span><strong>Vocabulary</strong>
             <span class="skill-desc" data-i18n="vocabDesc">Unit အလိုက် · အဓိပ္ပာယ်ဇယား</span><span class="skill-badge-tag"></span>
+            <img src="mascot-think.png" alt="" aria-hidden="true" class="skill-mascot" data-pose="mascot-think.png" loading="lazy" />
           </button>
           <button class="skill-card grammar-card" data-skill="grammar" type="button">
             <span class="skill-icon-circle">文</span><strong>Grammar</strong>
             <span class="skill-desc" data-i18n="grammarDesc">Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ</span><span class="skill-badge-tag"></span>
+            <img src="mascot-celebrate.png" alt="" aria-hidden="true" class="skill-mascot" data-pose="mascot-celebrate.png" loading="lazy" />
           </button>
           <button class="skill-card reading-card" data-skill="reading" type="button">
             <span class="skill-icon-circle">読</span><strong>Reading</strong>
             <span class="skill-desc" data-i18n="readingDesc">စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်</span><span class="skill-badge-tag"></span>
+            <img src="mascot-read.png" alt="" aria-hidden="true" class="skill-mascot" data-pose="mascot-read.png" loading="lazy" />
           </button>
         </div>
       </section>
@@ -160,7 +173,7 @@
           </table>
         </div>
         <div class="grammar-cards-grid" id="grammarContainer" style="display:none;"></div>
-        <div class="flashcard-workspace" id="grammarFlashcardContainer" style="display:none;">
+        <div class="flashcard-workspace fc-grammar" id="grammarFlashcardContainer" style="display:none;">
           <div class="fc-unit-selector-card">
             <div class="fc-unit-header"><img src="mascot-celebrate.png" alt="Sprout mascot celebrating" class="fc-mascot" loading="lazy" /><h4 data-i18n="grammarDaySelect">လေ့ကျင့်မည့် Grammar Day ရွေးပါ</h4>
               <div class="fc-unit-actions">
@@ -172,15 +185,15 @@
           </div>
           <div class="fc-stage" id="grammarFcStage" style="display:none;">
             <div class="fc-top-bar"><span class="fc-counter-badge" id="grammarFcCounterBadge"></span><button class="fc-shuffle-btn" id="grammarFcShuffleBtn" type="button"><span data-i18n="shuffle">ရောရန်</span></button></div>
-            <div class="fc-card-3d" id="grammarFcCardElement"><div class="fc-card-inner" id="grammarFcCardInner">
+            <div class="fc-card-3d" id="grammarFcCardElement"><img src="mascot-celebrate.png" alt="" aria-hidden="true" class="fc-peek-mascot" loading="lazy" /><div class="fc-card-inner" id="grammarFcCardInner">
               <div class="fc-card-face fc-card-front"><span class="fc-hint-tag" data-i18n="tapFlip">အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ</span><div class="fc-front-vocab" id="grammarFcFrontPattern"></div><div class="fc-parent-kanji-pill"><span>Grammar</span></div></div>
-              <div class="fc-card-face fc-card-back"><div class="fc-back-meaning" id="grammarFcBackMeaning"></div><div class="grammar-example-box"><p class="ex-jp-text" id="grammarFcBackJp"></p><p class="ex-mm-text" id="grammarFcBackMm"></p></div></div>
+              <div class="fc-card-face fc-card-back"><span class="fc-hint-tag" data-i18n="tapNext">နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next</span><div class="fc-back-meaning" id="grammarFcBackMeaning"></div><div class="grammar-example-box"><p class="ex-jp-text" id="grammarFcBackJp"></p><p class="ex-mm-text" id="grammarFcBackMm"></p></div></div>
             </div></div>
             <div class="fc-controls"><button class="fc-ctrl-btn" id="grammarFcPrevBtn" type="button">‹ <span data-i18n="previous">အရင်</span></button><button class="fc-flip-btn" id="grammarFcFlipBtn" type="button"><span data-i18n="flip">လှန်ရန်</span></button><button class="fc-ctrl-btn" id="grammarFcNextBtn" type="button"><span data-i18n="next">နောက်</span> ›</button></div>
           </div>
         </div>
         <div class="kanji-cards-grid" id="kanjiContainer" style="display:none;"></div>
-        <div class="flashcard-workspace" id="flashcardContainer" style="display:none;">
+        <div class="flashcard-workspace fc-kanji" id="flashcardContainer" style="display:none;">
           <div class="fc-unit-selector-card">
             <div class="fc-unit-header"><img src="mascot-celebrate.png" alt="Sprout mascot celebrating" class="fc-mascot" loading="lazy" /><h4 data-i18n="weekUnitSelect">လေ့ကျင့်မည့် Week / Unit ရွေးပါ</h4>
               <div class="fc-unit-actions">
@@ -192,9 +205,9 @@
           </div>
           <div class="fc-stage" id="fcStage" style="display:none;">
             <div class="fc-top-bar"><span class="fc-counter-badge" id="fcCounterBadge"></span><button class="fc-shuffle-btn" id="fcShuffleBtn" type="button"><span data-i18n="shuffle">ရောရန်</span></button></div>
-            <div class="fc-card-3d" id="fcCardElement"><div class="fc-card-inner" id="fcCardInner">
+            <div class="fc-card-3d" id="fcCardElement"><img src="mascot-think.png" alt="" aria-hidden="true" class="fc-peek-mascot" loading="lazy" /><div class="fc-card-inner" id="fcCardInner">
               <div class="fc-card-face fc-card-front"><span class="fc-hint-tag" data-i18n="tapFlip">အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ</span><div class="fc-front-vocab" id="fcFrontVocab"></div><div class="fc-parent-kanji-pill"><span>Kanji: </span><strong id="fcFrontRootKanji"></strong></div></div>
-              <div class="fc-card-face fc-card-back"><div class="fc-back-reading" id="fcBackReading"></div><div class="fc-back-meaning" id="fcBackMeaning"></div><div class="fc-back-readings-row"><div class="fc-badge-item"><span class="badge-on">ON</span><span id="fcBackOn"></span></div><div class="fc-badge-item"><span class="badge-kun">KUN</span><span id="fcBackKun"></span></div></div><div class="fc-back-mnemonic" id="fcBackMnemonic"></div></div>
+              <div class="fc-card-face fc-card-back"><span class="fc-hint-tag" data-i18n="tapNext">နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next</span><div class="fc-back-reading" id="fcBackReading"></div><div class="fc-back-meaning" id="fcBackMeaning"></div><div class="fc-back-readings-row"><div class="fc-badge-item"><span class="badge-on">ON</span><span id="fcBackOn"></span></div><div class="fc-badge-item"><span class="badge-kun">KUN</span><span id="fcBackKun"></span></div></div><div class="fc-back-mnemonic" id="fcBackMnemonic"></div></div>
             </div></div>
             <div class="fc-controls"><button class="fc-ctrl-btn" id="fcPrevBtn" type="button">‹ <span data-i18n="previous">အရင်</span></button><button class="fc-flip-btn" id="fcFlipBtn" type="button"><span data-i18n="flip">လှန်ရန်</span></button><button class="fc-ctrl-btn" id="fcNextBtn" type="button"><span data-i18n="next">နောက်</span> ›</button></div>
           </div>
@@ -252,6 +265,8 @@
     </div>
   </aside>
 </div>
+
+<div class="mascot-reaction" id="mascotReaction" aria-hidden="true"><img id="mascotReactionImg" src="mascot-wave.png" alt="" /></div>
 
 <button class="floating-back" id="floatingBackBtn" type="button" style="display:none;" aria-label="Back">‹ <span data-i18n="back">ပြန်သွားရန်</span></button>
 

@@ -499,3 +499,194 @@ body.is-reading .reading-frame{background:#fdf6ec;height:calc(100dvh - 92px)}
   body.is-reading .brand-titles .wordmark{font-size:16px}
   body.is-reading .reading-tab{padding:6px 10px;font-size:11.5px;min-height:32px}
 }
+
+/* ---------- landing + cards redesign (approved sample 2026-12-26) ----------
+   Hero with waving mascot overflowing, level/skill cards in sample style:
+   pastel, big label, mascot pose popping over the card edge. Poses stay
+   inside the viewport horizontally (right>=0); only bottom overflow. */
+.home-top{position:relative;overflow:visible;min-height:172px;margin-bottom:30px;
+  padding:22px 24px;border-radius:26px;align-items:center;
+  background:linear-gradient(115deg,#e3f3cf 0%,#eef6d8 45%,#fdf0cd 100%);
+  border:1px solid #e6ecc9}
+.home-top-text{position:relative;z-index:2;max-width:60%}
+.home-top h2.wordmark-lg{font-size:34px}
+.home-top p{font-size:14px;color:#5d6b4a;margin-top:6px;max-width:300px}
+.home-top-mascot{position:absolute;right:20px;bottom:-20px;height:196px;width:auto;z-index:2;
+  filter:drop-shadow(0 10px 14px rgba(80,110,40,.28));pointer-events:none}
+.hero-deco{position:absolute;border-radius:50%;pointer-events:none;z-index:1}
+.hero-deco-a{width:170px;height:170px;right:96px;top:-70px;background:rgba(255,255,255,.45)}
+.hero-deco-b{width:110px;height:110px;left:-40px;bottom:-56px;background:rgba(255,255,255,.35)}
+.hero-spark{position:absolute;width:9px;height:9px;background:#f2c94c;pointer-events:none;z-index:1;
+  transform:rotate(45deg);border-radius:2px;opacity:.85}
+.hero-spark-a{left:44%;top:22px}
+.hero-spark-b{left:56%;bottom:30px;width:7px;height:7px;background:#a8d97a}
+@media(max-width:640px){
+  .home-top{min-height:150px;padding:18px;margin-bottom:26px}
+  .home-top-text{max-width:58%}
+  .home-top h2.wordmark-lg{font-size:26px}
+  .home-top p{font-size:12.5px}
+  .home-top-mascot{right:8px;bottom:-16px;height:162px}
+  .hero-deco-a{right:56px}
+}
+
+/* level cards */
+.cards-grid.level-grid{grid-template-columns:1fr 1fr;gap:14px}
+.level-card{position:relative;overflow:hidden;min-height:158px;border-radius:24px;
+  padding:16px;gap:5px;justify-content:flex-start;isolation:isolate
+  transition:transform .16s ease,box-shadow .16s ease}
+.level-card strong{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:.01em}
+.n5-card strong{color:#9a6a12}.n4-card strong{color:#2e7d4f}.n3-card strong{color:#5b3ea8}
+.n2-card strong{color:#b3402f}.n1-card strong{color:#1d5f9e}
+.level-top{position:relative;z-index:1}
+.level-pill{background:rgba(255,255,255,.82);box-shadow:0 2px 6px rgba(120,85,40,.10)}
+.level-status{background:rgba(255,255,255,.65);border-radius:999px;padding:3px 9px}
+.level-status.ready{color:#3f6212}
+.level-sub{font-size:11.5px;line-height:1.5;color:#5d6d7d}
+.card-action{margin-top:auto;color:#3f6212}
+.level-deco{position:absolute;right:2px;bottom:-26px;z-index:0;pointer-events:none;
+  font-size:104px;font-weight:800;line-height:1;color:rgba(255,255,255,.55);
+  transform:rotate(-8deg);transition:transform .22s ease}
+.level-deco::before{content:"";position:absolute;right:52px;bottom:64px;width:54px;height:54px;
+  border-radius:50%;background:rgba(255,255,255,.35)}
+.level-deco::after{content:"✦";position:absolute;right:96px;bottom:104px;font-size:15px;
+  color:rgba(255,255,255,.85)}
+.level-card strong,.level-card .level-sub,.level-card .card-action{position:relative;z-index:1}
+.n1-card{grid-column:1/-1;min-height:150px}
+.n1-card .level-deco{right:22px;font-size:118px}
+.level-card.is-ready:hover{transform:translateY(-4px)}
+.level-card.is-ready:hover .level-deco{transform:rotate(-4deg) translateY(-4px)}
+.level-card.is-ready:active{transform:scale(.97)}
+.level-card.is-disabled{box-shadow:var(--shadow);cursor:not-allowed}
+.n5-card.is-disabled{background:#fdf0d5}.n4-card.is-disabled{background:#e2f0e4}
+.n1-card.is-disabled{background:#e6f2fb}
+.level-card.is-disabled strong,.level-card.is-disabled .level-sub{opacity:.62}
+.level-card.is-disabled .level-pill{background:rgba(255,255,255,.82);color:#7a6a4f}
+@media(min-width:821px){
+  .cards-grid.level-grid{grid-template-columns:repeat(3,1fr)}
+  .n1-card{grid-column:span 2}
+  .level-card{min-height:176px}
+  .level-deco{font-size:116px}
+}
+
+/* skill cards */
+.skills-grid{grid-template-columns:1fr 1fr;gap:14px}
+.skill-card{position:relative;overflow:visible;min-height:172px;border-radius:24px;
+  padding:16px 66px 14px 16px;gap:5px;
+  transition:transform .16s ease,box-shadow .16s ease}
+.skill-icon-circle{width:40px;height:40px;font-size:18px;margin-bottom:2px;
+  box-shadow:0 5px 12px rgba(90,70,40,.22)}
+.skill-card strong{font-size:19px;font-weight:800}
+.skill-desc{font-size:11.5px;line-height:1.55}
+.skill-badge-tag{max-width:100%;white-space:normal;line-height:1.45}
+.skill-mascot{position:absolute;right:2px;bottom:-8px;height:96px;width:auto;z-index:2;
+  pointer-events:none;filter:drop-shadow(0 7px 9px rgba(80,90,40,.25));
+  transition:transform .22s ease}
+.skill-card.is-ready:hover{transform:translateY(-4px)}
+.skill-card.is-ready:hover .skill-mascot{transform:translateY(-5px) rotate(-3deg)}
+.skill-card.is-ready:active{transform:scale(.97)}
+.skill-card.is-disabled{box-shadow:var(--shadow);cursor:not-allowed}
+.kanji-card.is-disabled{background:#e9e4fb}.vocab-card.is-disabled{background:#fde7e2}
+.grammar-card.is-disabled{background:#e2f0e4}.reading-card.is-disabled{background:#fdf0d5}
+.skill-card.is-disabled strong,.skill-card.is-disabled .skill-desc{opacity:.62}
+.skill-card.is-disabled .skill-icon-circle{filter:saturate(.55);opacity:.85}
+.skill-card.is-disabled .skill-mascot{filter:saturate(.65) drop-shadow(0 7px 9px rgba(80,90,40,.20));opacity:.92}
+@media(max-width:380px){
+  .level-deco{font-size:92px}
+  .skill-card{padding-right:58px}.skill-mascot{height:86px}
+  .level-card strong{font-size:37px}
+}
+
+/* view transitions + mascot reaction */
+@keyframes viewEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step-view.view-enter{animation:viewEnter .25s ease both}
+.mascot-reaction{position:fixed;left:14px;bottom:calc(96px + env(safe-area-inset-bottom));
+  z-index:55;width:82px;height:82px;pointer-events:none;opacity:0;
+  transform:translateY(16px) scale(.7);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
+.mascot-reaction::before{content:"";position:absolute;inset:8px;background:#e9f5d8;
+  border:1px solid #d3e8b4;border-radius:50%;box-shadow:0 8px 20px rgba(90,140,60,.28)}
+.mascot-reaction img{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  height:78px;width:auto;filter:drop-shadow(0 5px 7px rgba(80,110,40,.30))}
+.mascot-reaction.show{opacity:1;transform:none}
+@media(min-width:821px){
+  .mascot-reaction{left:auto;right:22px;bottom:88px;width:92px;height:92px}
+  .mascot-reaction img{height:88px}
+}
+
+/* ---------- flashcard compact + pretty (Honey feedback) ----------
+   Selector = one scrollable chip row; card fits with controls on phone;
+   floating Back hidden in flashcard mode (JS), in-page back remains. */
+body.is-flashcard .search-box,body.is-flashcard .count-tag{display:none}
+.flashcard-workspace{gap:11px}
+.fc-unit-selector-card{padding:12px 14px;border-radius:20px}
+.fc-unit-header{flex-wrap:nowrap;gap:9px}
+.fc-unit-header h4{font-size:13px;line-height:1.45;min-width:0}
+.fc-mascot{width:38px}
+.fc-unit-actions{flex-wrap:nowrap;gap:6px;flex:0 0 auto}
+.fc-action-btn,.fc-start-btn{padding:7px 12px;font-size:12px;min-height:36px;white-space:nowrap}
+.fc-action-btn{background:#f3ead9;color:#7a6a4f}
+.fc-units-checkboxes{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;margin-top:10px;
+  padding:2px 2px 7px;scrollbar-width:thin;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.fc-chk-label{flex:0 0 auto;gap:5px;padding:6px 11px;font-size:12px;min-height:36px;
+  background:#fffdf8;border:1.5px solid #eadfc8;color:#7a6a4f}
+.fc-chk-label input{width:14px;height:14px;accent-color:#6da544;margin:0}
+.fc-chk-label:has(input:checked){background:#dff0c8;border-color:#8fbf5f;color:#3f6212}
+.fc-stage{gap:10px}
+.fc-top-bar{max-width:560px}
+.fc-counter-badge{background:#e9f5d8;color:#3f6212;padding:6px 13px;font-size:12px}
+.fc-shuffle-btn{padding:7px 14px;font-size:12px;min-height:36px;border-color:#eadfc8;color:#7a6a4f}
+.fc-card-3d{position:relative;height:min(46dvh,368px);min-height:292px}
+.fc-peek-mascot{position:absolute;right:6px;top:-26px;height:74px;width:auto;z-index:3;
+  pointer-events:none;filter:drop-shadow(0 6px 8px rgba(80,90,40,.28))}
+.fc-card-face{border-radius:26px;padding:24px 22px;gap:10px;border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 14px 30px rgba(120,90,50,.16)}
+.fc-grammar .fc-card-front{background:linear-gradient(140deg,#efe9fd,#f7f2ff 55%,#fdf3d7)}
+.fc-grammar .fc-card-back{background:linear-gradient(140deg,#f7f2ff,#efe9fd)}
+.fc-kanji .fc-card-front{background:linear-gradient(140deg,#e2f4e6,#f2faef 55%,#fdf3d7)}
+.fc-kanji .fc-card-back{background:linear-gradient(140deg,#f2faef,#e2f4e6)}
+.fc-hint-tag{background:rgba(255,255,255,.75);border-radius:999px;padding:4px 12px;
+  font-size:11px;color:#7a6a4f}
+.fc-front-vocab{font-size:38px;line-height:1.45;max-width:100%}
+.fc-parent-kanji-pill{background:rgba(255,255,255,.8);box-shadow:0 3px 8px rgba(120,85,40,.10)}
+.fc-card-back{padding-top:24px;justify-content:center}
+.fc-back-reading{color:#3f7a1e}
+.fc-back-meaning{font-size:20px}
+.fc-badge-item{background:rgba(255,255,255,.8);border-color:#eee3c8}
+.fc-back-mnemonic{background:rgba(255,253,248,.92)}
+.fc-card-back .grammar-example-box{background:rgba(255,253,248,.92);border-radius:16px;
+  padding:13px 15px;border:1px solid #f3e5c3}
+.fc-controls{gap:8px;width:100%;max-width:560px}
+.fc-ctrl-btn,.fc-flip-btn{flex:1;padding:11px 10px;min-height:46px;font-size:13px;white-space:nowrap}
+.fc-ctrl-btn{border-color:#eadfc8;color:#7a6a4f}
+.fc-flip-btn{background:#6da544;box-shadow:0 8px 18px rgba(90,140,60,.32)}
+@media(max-width:560px){
+  .fc-card-3d{height:min(46dvh,360px)}
+  .fc-front-vocab{font-size:32px}
+  .fc-peek-mascot{height:64px;top:-22px}
+  .fc-unit-header h4{font-size:12.5px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .step-view.view-enter{animation:none}
+  .mascot-reaction{transition:none}
+  .level-card,.skill-card,.level-deco,.skill-mascot,.fc-card-inner{transition:none}
+  .level-card.is-ready:hover,.skill-card.is-ready:hover{transform:none}
+  .level-card.is-ready:hover .level-deco,.skill-card.is-ready:hover .skill-mascot{transform:none}
+  html{scroll-behavior:auto}
+}
+/* flashcard mode: compact content header so card is on-screen */
+body.is-flashcard .content-header-card{padding:10px 16px 12px;margin-bottom:11px}
+body.is-flashcard .content-titles h2{font-size:17px}
+body.is-flashcard .content-header-card .back-btn{min-height:34px;padding:4px 2px}
+body.is-flashcard .mode-toggle-wrap{margin-top:9px}
+body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
+
+/* flashcard tap cycle: advance slide + peek bounce */
+@keyframes cardAdvance{from{opacity:.35;transform:translateX(26px)}to{opacity:1;transform:none}}
+.fc-card-3d.card-advance{animation:cardAdvance .28s ease both}
+@keyframes peekBounce{0%{transform:none}40%{transform:translateY(-9px) rotate(-4deg)}100%{transform:none}}
+.fc-peek-mascot.peek-bounce{animation:peekBounce .45s ease}
+@media(prefers-reduced-motion:reduce){
+  .fc-card-3d.card-advance,.fc-peek-mascot.peek-bounce{animation:none}
+}

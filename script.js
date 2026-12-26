@@ -22,6 +22,11 @@ const APP = {
     }
   },
 
+  SKILL_ORDER: ["kanji", "vocab", "grammar", "reading"],
+  SKILL_LABELS: { kanji: "Kanji", vocab: "Vocabulary", grammar: "Grammar", reading: "Reading" },
+  SKILL_POSES: { kanji: "write", vocab: "think", grammar: "celebrate", reading: "read" },
+  VIEW_POSES: { home: "wave", skills: "celebrate", shelf: "read", reading: "read", settings: "think" },
+
   state: {
     level: "n2",
     skill: "kanji",
@@ -68,7 +73,7 @@ const APP = {
       grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
       weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
       selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
-      shuffle: "ရောရန်", tapFlip: "အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ",
+      shuffle: "ရောရန်", tapFlip: "နှိပ်ပြီး လှန်ရန် · Tap to flip", tapNext: "နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next",
       previous: "အရင်", next: "နောက်", flip: "လှန်ရန်",
       language: "ဘာသာစကား",
       languageDesc: "UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။",
@@ -100,7 +105,7 @@ const APP = {
       grammarDaySelect: "Choose Grammar Days to practise",
       weekUnitSelect: "Choose Weeks / Units to practise",
       selectAll: "Select all", clear: "Clear", start: "Start",
-      shuffle: "Shuffle", tapFlip: "Tap to flip",
+      shuffle: "Shuffle", tapFlip: "နှိပ်ပြီး လှန်ရန် · Tap to flip", tapNext: "နောက်တစ်ခုအတွက် နှိပ်ရန် · Tap for next",
       previous: "Previous", next: "Next", flip: "Flip",
       language: "Language",
       languageDesc: "Switch the interface between Burmese and English.",
@@ -265,6 +270,7 @@ const APP = {
     const floatBtn = document.getElementById("floatingBackBtn");
     if (floatBtn) floatBtn.setAttribute("aria-label", this.t("back"));
     this.updateSkillBadges();
+    this.updateLevelSublabels();
     this.updateContentHeading();
     if (this.state.view === "shelf") this.renderShelf();
     if (this.state.view === "reading") this.dom.trailLevel.textContent = this.t("reading");
@@ -278,6 +284,12 @@ const APP = {
     const readySkills = this.AVAILABLE_SKILLS[this.state.level] || [];
     document.querySelectorAll(".skill-card").forEach(card => {
       const skillName = card.dataset.skill;
+      const poseImg = card.querySelector(".skill-mascot");
+      if (poseImg) {
+        poseImg.src = readySkills.includes(skillName)
+          ? (poseImg.dataset.pose || poseImg.src)
+          : "mascot-sleep.png";
+      }
       const badge = card.querySelector(".skill-badge-tag");
       if (!badge) return;
       if (!readySkills.includes(skillName)) {
@@ -323,17 +335,69 @@ const APP = {
     }
   },
 
+
+  // Level sublabels generated from AVAILABLE_SKILLS so they cannot go stale
+  // (e.g. N3 gained Vocabulary). Levels with nothing ready yet list all four.
+  updateLevelSublabels() {
+    document.querySelectorAll(".level-card").forEach(card => {
+      const sub = card.querySelector("[data-level-sub]");
+      if (!sub) return;
+      const ready = this.AVAILABLE_SKILLS[card.dataset.level] || [];
+      const skills = ready.length ? this.SKILL_ORDER.filter(k => ready.includes(k)) : this.SKILL_ORDER;
+      sub.textContent = skills.map(k => this.SKILL_LABELS[k]).join(" · ");
+    });
+  },
+
+  reducedMotion() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (e) { return false; }
+  },
+
+  // Small non-blocking mascot reaction on navigation (~900ms, no layout shift).
+  showMascotReaction(pose) {
+    if (this.reducedMotion()) return;
+    const wrap = document.getElementById("mascotReaction");
+    const img = document.getElementById("mascotReactionImg");
+    if (!wrap || !img) return;
+    img.src = "mascot-" + pose + ".png";
+    wrap.classList.remove("show");
+    void wrap.offsetWidth; // restart pop animation
+    wrap.classList.add("show");
+    if (this._reactionTimer) clearTimeout(this._reactionTimer);
+    this._reactionTimer = setTimeout(() => wrap.classList.remove("show"), 900);
+  },
+
+  animateViewIn(view) {
+    if (this.reducedMotion()) return;
+    const el = {
+      home: this.dom.viewHome, skills: this.dom.viewSkills, shelf: this.dom.viewShelf,
+      content: this.dom.viewContent, reading: this.dom.viewReading, settings: this.dom.viewSettings
+    }[view];
+    if (!el) return;
+    el.classList.remove("view-enter");
+    void el.offsetWidth;
+    el.classList.add("view-enter");
+  },
+
   setView(view) {
     this.state.view = view;
     document.body.classList.toggle("is-reading", view === "reading");
     const floatBtn = document.getElementById("floatingBackBtn");
-    // No floating back in Reading: the hub nav is the way back (one app).
-    if (floatBtn) floatBtn.style.display = (view === "home" || view === "reading") ? "none" : "inline-flex";
+    // No floating back in Reading (hub nav is the way back) or flashcard
+    // mode (in-page back exists; floating pill overlapped Next).
+    if (floatBtn) floatBtn.style.display =
+      (view === "home" || view === "reading" || this.state.activeMode === "flashcard") ? "none" : "inline-flex";
     // Reading swaps the header language toggle for Home/Saved tabs.
     const tabs = document.getElementById("readingTabs");
     const langToggle = document.getElementById("headerLangToggle");
     if (tabs) tabs.style.display = (view === "reading") ? "flex" : "none";
     if (langToggle) langToggle.style.display = (view === "reading") ? "none" : "";
+    if (!this._viewReady) { this._viewReady = true; return; }
+    this.animateViewIn(view);
+    const pose = this._reactionOverride
+      || (view === "content" ? (this.SKILL_POSES[this.state.skill] || "think") : this.VIEW_POSES[view]);
+    this._reactionOverride = null;
+    if (pose) this.showMascotReaction(pose);
   },
 
   setReadingTab(tab) {
@@ -355,6 +419,7 @@ const APP = {
   },
 
   goBack() {
+    this._reactionOverride = "wave";
     if (this.state.view === "content" && this.state.currentBook) this.openShelfView(this.state.skill);
     else if (this.state.view === "content" || this.state.view === "shelf") this.openSkillsView(this.state.level);
     else this.showHomeView();
@@ -501,10 +566,10 @@ const APP = {
     this.dom.fcClearAllBtn.addEventListener("click", () => this.toggleCheckboxes(this.dom.fcUnitsCheckboxes, false));
     this.dom.fcStartPracticeBtn.addEventListener("click", () => this.buildAndStartKanjiFlashcardDeck());
     this.dom.fcShuffleBtn.addEventListener("click", () => this.shuffleKanjiDeck());
-    this.dom.fcCardElement.addEventListener("click", () => this.dom.fcCardInner.classList.toggle("is-flipped"));
+    this.bindCardTapAndSwipe(this.dom.fcCardElement, "kanji");
     this.dom.fcFlipBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      this.dom.fcCardInner.classList.toggle("is-flipped");
+      this.tapFlashcard("kanji");
     });
     this.dom.fcPrevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -520,10 +585,10 @@ const APP = {
     this.dom.grammarFcClearAllBtn.addEventListener("click", () => this.toggleCheckboxes(this.dom.grammarFcRangesCheckboxes, false));
     this.dom.grammarFcStartPracticeBtn.addEventListener("click", () => this.buildAndStartGrammarFlashcardDeck());
     this.dom.grammarFcShuffleBtn.addEventListener("click", () => this.shuffleGrammarDeck());
-    this.dom.grammarFcCardElement.addEventListener("click", () => this.dom.grammarFcCardInner.classList.toggle("is-flipped"));
+    this.bindCardTapAndSwipe(this.dom.grammarFcCardElement, "grammar");
     this.dom.grammarFcFlipBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      this.dom.grammarFcCardInner.classList.toggle("is-flipped");
+      this.tapFlashcard("grammar");
     });
     this.dom.grammarFcPrevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -705,6 +770,11 @@ const APP = {
 
   switchMode(mode) {
     this.state.activeMode = mode;
+    document.body.classList.toggle("is-flashcard", mode === "flashcard");
+    const floatBtn = document.getElementById("floatingBackBtn");
+    if (floatBtn && this.state.view === "content") {
+      floatBtn.style.display = (mode === "flashcard") ? "none" : "inline-flex";
+    }
     this.dom.modeListBtn.classList.toggle("active", mode === "list");
     this.dom.modeFlashcardBtn.classList.toggle("active", mode === "flashcard");
 
@@ -895,6 +965,73 @@ const APP = {
     this.dom.grammarFcBackMeaning.textContent = item.meaning_burmese || "";
     this.dom.grammarFcBackJp.textContent = item.example_jp || "";
     this.dom.grammarFcBackMm.textContent = item.example_burmese || "";
+  },
+
+
+  // Tap cycle: front -> flip to back -> next card front. End of deck:
+  // celebrate reaction + wrap to first card. Buttons stay as secondary.
+  tapFlashcard(kind) {
+    const isGrammar = kind === "grammar";
+    const inner = isGrammar ? this.dom.grammarFcCardInner : this.dom.fcCardInner;
+    const deck = isGrammar ? this.state.grammarFcDeck : this.state.fcDeck;
+    if (!deck.length) return;
+    if (!inner.classList.contains("is-flipped")) {
+      inner.classList.add("is-flipped");
+      return;
+    }
+    const idx = isGrammar ? this.state.grammarFcCurrentIndex : this.state.fcCurrentIndex;
+    if (idx >= deck.length - 1) {
+      this.showMascotReaction("celebrate");
+      if (isGrammar) { this.state.grammarFcCurrentIndex = 0; this.renderCurrentGrammarFlashcard(); }
+      else { this.state.fcCurrentIndex = 0; this.renderCurrentKanjiFlashcard(); }
+    } else if (isGrammar) {
+      this.navigateGrammarCard(1);
+    } else {
+      this.navigateKanjiCard(1);
+    }
+    this.flashcardAdvanceFx(isGrammar ? this.dom.grammarFcCardElement : this.dom.fcCardElement);
+  },
+
+  flashcardAdvanceFx(cardEl) {
+    if (!cardEl || this.reducedMotion()) return;
+    cardEl.classList.remove("card-advance");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("card-advance");
+    const peek = cardEl.querySelector(".fc-peek-mascot");
+    if (peek) {
+      peek.classList.remove("peek-bounce");
+      void peek.offsetWidth;
+      peek.classList.add("peek-bounce");
+    }
+  },
+
+  swipeFlashcard(kind, dir) {
+    if (kind === "grammar") this.navigateGrammarCard(dir);
+    else this.navigateKanjiCard(dir);
+    this.flashcardAdvanceFx(kind === "grammar" ? this.dom.grammarFcCardElement : this.dom.fcCardElement);
+  },
+
+  bindCardTapAndSwipe(el, kind) {
+    if (!el) return;
+    let startX = null, startY = null, swipedAt = 0;
+    el.addEventListener("touchstart", (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (t) { startX = t.clientX; startY = t.clientY; }
+    }, { passive: true });
+    el.addEventListener("touchend", (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t || startX == null) return;
+      const dx = t.clientX - startX, dy = t.clientY - startY;
+      startX = startY = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        swipedAt = Date.now();
+        this.swipeFlashcard(kind, dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    el.addEventListener("click", () => {
+      if (Date.now() - swipedAt < 350) return; // swipe already handled
+      this.tapFlashcard(kind);
+    });
   },
 
   navigateGrammarCard(delta) {
