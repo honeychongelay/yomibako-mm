@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YomiBako MM | 読み箱</title>
+<meta name="description" content="JLPT N3 နှင့် N2 Kanji မှတ်နည်း၊ Vocabulary၊ Grammar ကို မြန်မာလို ရှင်းပြထားပါတယ်" />
+<link rel="icon" href="mascot.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <button class="brand" id="navHomeLogo" type="button" aria-label="YomiBako MM home">
+      <span class="brand-mark"><img src="mascot.png" alt="" /></span>
+      <span class="brand-titles"><strong>YomiBako MM</strong><small>読み箱</small></span>
+    </button>
+    <nav class="side-nav" aria-label="Main">
+      <button class="nav-item active" data-nav="home" type="button"><span class="nav-ic">⌂</span><span>Home<small>ပင်မ</small></span></button>
+      <button class="nav-item" data-nav="study" type="button"><span class="nav-ic">▤</span><span>Study<small>လေ့လာရန်</small></span></button>
+      <button class="nav-item" data-nav="cards" type="button"><span class="nav-ic">▦</span><span>Flashcards<small>ကတ်</small></span></button>
+      <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic">⚙</span><span>Settings<small>ဆက်တင်</small></span></button>
+    </nav>
+    <div class="side-mascot">
+      <img src="mascot.png" alt="Sprout mascot" />
+      <p>いっしょに勉強しよう！<small>အတူတူ လေ့လာကြရအောင်</small></p>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="app-header">
+      <button class="brand brand-mobile" id="navHomeLogoMobile" type="button" aria-label="YomiBako MM home">
+        <span class="brand-mark"><img src="mascot.png" alt="" /></span>
+        <span class="brand-titles"><strong>YomiBako MM</strong><small>読み箱</small></span>
+      </button>
+      <nav class="breadcrumb-trail" id="breadcrumbTrail" style="display:none;" aria-label="Breadcrumb">
+        <button class="trail-btn" id="trailHome" type="button">Home · ပင်မ</button>
+        <span class="trail-sep">/</span>
+        <button class="trail-btn" id="trailLevel" type="button">N2</button>
+        <span class="trail-sep" id="trailSkillSep">/</span>
+        <span class="trail-current" id="trailSkill">Kanji</span>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="my" type="button">မြန်မာ</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="step-view" id="viewHome">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="hero-kick">JLPT N5 – N1</span>
+            <h2>YomiBako MM</h2>
+            <p>Kanji မှတ်နည်း၊ Vocabulary အဓိပ္ပာယ်ဇယား၊ Grammar ရှင်းပြချက်တွေကို မြန်မာလို လေ့လာနိုင်ပါတယ်။</p>
+            <button class="hero-btn" id="heroStartBtn" type="button">N2 လေ့လာရန် <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="hero-mascot-wrap">
+            <span class="speech">いっしょに勉強しよう！</span>
+            <img src="mascot.png" alt="Green sprout mascot" class="hero-mascot-img" />
+          </div>
+        </div>
+        <div class="section-title"><h3>Level ရွေးရန် <small>· Choose your level</small></h3></div>
+        <div class="cards-grid level-grid">
+          <button class="level-card n5-card is-disabled" data-level="n5" type="button" disabled aria-disabled="true">
+            <span class="level-top"><span class="level-pill">入門</span><span class="level-status">မရှိသေးပါ</span></span>
+            <strong>N5</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+          </button>
+          <button class="level-card n4-card is-disabled" data-level="n4" type="button" disabled aria-disabled="true">
+            <span class="level-top"><span class="level-pill">基本</span><span class="level-status">မရှိသေးပါ</span></span>
+            <strong>N4</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+          </button>
+          <button class="level-card n3-card is-ready" data-level="n3" type="button">
+            <span class="level-top"><span class="level-pill">中級</span><span class="level-status ready">ရပြီ</span></span>
+            <strong>N3</strong><span class="level-sub">Kanji · Grammar</span>
+            <span class="card-action">လေ့လာရန် <span aria-hidden="true">›</span></span>
+          </button>
+          <button class="level-card n2-card is-ready" data-level="n2" type="button">
+            <span class="level-top"><span class="level-pill">実務</span><span class="level-status ready">ရပြီ</span></span>
+            <strong>N2</strong><span class="level-sub">Kanji · Vocabulary · Grammar</span>
+            <span class="card-action">လေ့လာရန် <span aria-hidden="true">›</span></span>
+          </button>
+          <button class="level-card n1-card is-disabled" data-level="n1" type="button" disabled aria-disabled="true">
+            <span class="level-top"><span class="level-pill">上級</span><span class="level-status">မရှိသေးပါ</span></span>
+            <strong>N1</strong><span class="level-sub">Kanji · Vocabulary · Grammar · Reading</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="step-view" id="viewSkills" style="display:none;">
+        <div class="step-header">
+          <button class="back-btn" id="backToHomeBtn" type="button">‹ Level များ · Levels</button>
+          <div class="step-heading">
+            <span class="badge-level" id="skillLevelBadge">N3</span>
+            <div><h3>လေ့လာရန် ရွေးပါ <small>· Choose a section</small></h3></div>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <button class="skill-card kanji-card" data-skill="kanji" type="button">
+            <span class="skill-icon-circle">漢</span><strong>Kanji · ခန်းဂျီး</strong>
+            <span class="skill-desc">Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး</span><span class="skill-badge-tag"></span>
+          </button>
+          <button class="skill-card vocab-card" data-skill="vocab" type="button">
+            <span class="skill-icon-circle">語</span><strong>Vocabulary · ဝေါဟာရ</strong>
+            <span class="skill-desc">Unit အလိုက် · အဓိပ္ပာယ်ဇယား</span><span class="skill-badge-tag"></span>
+          </button>
+          <button class="skill-card grammar-card" data-skill="grammar" type="button">
+            <span class="skill-icon-circle">文</span><strong>Grammar · သဒ္ဒါ</strong>
+            <span class="skill-desc">Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ</span><span class="skill-badge-tag"></span>
+          </button>
+          <button class="skill-card reading-card" data-skill="reading" type="button">
+            <span class="skill-icon-circle">読</span><strong>Reading · စာဖတ်ခြင်း</strong>
+            <span class="skill-desc">စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်</span><span class="skill-badge-tag"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="step-view" id="viewContent" style="display:none;">
+        <div class="content-header-card">
+          <div class="content-titles">
+            <button class="back-btn" id="backToSkillsBtn" type="button">‹ ပြန်သွားရန် · Back</button>
+            <h2 id="contentHeading">Loading…</h2>
+          </div>
+          <div class="mode-toggle-wrap" id="kanjiModeToggleWrap" style="display:none;">
+            <button class="mode-toggle-btn active" id="modeListBtn" type="button">List · စာရင်း</button>
+            <button class="mode-toggle-btn" id="modeFlashcardBtn" type="button">Flashcards · ကတ်</button>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" placeholder="Kanji, vocabulary ရှာရန် · Search" aria-label="Search" />
+            <button id="clearSearchBtn" class="clear-btn" type="button" style="display:none;" aria-label="Clear search">×</button>
+          </div>
+        </div>
+        <div class="units-strip" id="unitsStrip" style="display:none;"><div class="units-track" id="unitsTrack"></div></div>
+        <div class="sections-strip" id="sectionsStrip" style="display:none;"><div class="sections-track" id="sectionsTrack"></div></div>
+        <div class="count-tag" id="countTag"></div>
+        <div class="notice-banner" id="noticeBanner" style="display:none;"></div>
+        <div class="table-card" id="tableContainer" style="display:none;">
+          <table class="vocab-table">
+            <thead><tr><th class="col-no">#</th><th class="col-main" id="thMain">Kanji</th><th class="col-sub" id="thSub">Hiragana</th><th class="col-meaning">Meaning · အဓိပ္ပာယ်</th></tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="grammar-cards-grid" id="grammarContainer" style="display:none;"></div>
+        <div class="flashcard-workspace" id="grammarFlashcardContainer" style="display:none;">
+          <div class="fc-unit-selector-card">
+            <div class="fc-unit-header"><h4>လေ့ကျင့်မည့် Grammar Day ရွေးပါ</h4>
+              <div class="fc-unit-actions">
+                <button class="fc-action-btn" id="grammarFcSelectAllBtn" type="button">Select all</button>
+                <button class="fc-action-btn" id="grammarFcClearAllBtn" type="button">Clear</button>
+                <button class="fc-start-btn" id="grammarFcStartPracticeBtn" type="button">Start · စတင်ရန်</button>
+              </div></div>
+            <div class="fc-units-checkboxes" id="grammarFcRangesCheckboxes"></div>
+          </div>
+          <div class="fc-stage" id="grammarFcStage" style="display:none;">
+            <div class="fc-top-bar"><span class="fc-counter-badge" id="grammarFcCounterBadge"></span><button class="fc-shuffle-btn" id="grammarFcShuffleBtn" type="button">Shuffle · ရောရန်</button></div>
+            <div class="fc-card-3d" id="grammarFcCardElement"><div class="fc-card-inner" id="grammarFcCardInner">
+              <div class="fc-card-face fc-card-front"><span class="fc-hint-tag">အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ · Tap to flip</span><div class="fc-front-vocab" id="grammarFcFrontPattern"></div><div class="fc-parent-kanji-pill"><span>Grammar · သဒ္ဒါ</span></div></div>
+              <div class="fc-card-face fc-card-back"><div class="fc-back-meaning" id="grammarFcBackMeaning"></div><div class="grammar-example-box"><p class="ex-jp-text" id="grammarFcBackJp"></p><p class="ex-mm-text" id="grammarFcBackMm"></p></div></div>
+            </div></div>
+            <div class="fc-controls"><button class="fc-ctrl-btn" id="grammarFcPrevBtn" type="button">‹ Previous</button><button class="fc-flip-btn" id="grammarFcFlipBtn" type="button">Flip · လှန်ရန်</button><button class="fc-ctrl-btn" id="grammarFcNextBtn" type="button">Next ›</button></div>
+          </div>
+        </div>
+        <div class="kanji-cards-grid" id="kanjiContainer" style="display:none;"></div>
+        <div class="flashcard-workspace" id="flashcardContainer" style="display:none;">
+          <div class="fc-unit-selector-card">
+            <div class="fc-unit-header"><h4>လေ့ကျင့်မည့် Week / Unit ရွေးပါ</h4>
+              <div class="fc-unit-actions">
+                <button class="fc-action-btn" id="fcSelectAllBtn" type="button">Select all</button>
+                <button class="fc-action-btn" id="fcClearAllBtn" type="button">Clear</button>
+                <button class="fc-start-btn" id="fcStartPracticeBtn" type="button">Start · စတင်ရန်</button>
+              </div></div>
+            <div class="fc-units-checkboxes" id="fcUnitsCheckboxes"></div>
+          </div>
+          <div class="fc-stage" id="fcStage" style="display:none;">
+            <div class="fc-top-bar"><span class="fc-counter-badge" id="fcCounterBadge"></span><button class="fc-shuffle-btn" id="fcShuffleBtn" type="button">Shuffle · ရောရန်</button></div>
+            <div class="fc-card-3d" id="fcCardElement"><div class="fc-card-inner" id="fcCardInner">
+              <div class="fc-card-face fc-card-front"><span class="fc-hint-tag">အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ · Tap to flip</span><div class="fc-front-vocab" id="fcFrontVocab"></div><div class="fc-parent-kanji-pill"><span>Kanji: </span><strong id="fcFrontRootKanji"></strong></div></div>
+              <div class="fc-card-face fc-card-back"><div class="fc-back-reading" id="fcBackReading"></div><div class="fc-back-meaning" id="fcBackMeaning"></div><div class="fc-back-readings-row"><div class="fc-badge-item"><span class="badge-on">ON</span><span id="fcBackOn"></span></div><div class="fc-badge-item"><span class="badge-kun">KUN</span><span id="fcBackKun"></span></div></div><div class="fc-back-mnemonic" id="fcBackMnemonic"></div></div>
+            </div></div>
+            <div class="fc-controls"><button class="fc-ctrl-btn" id="fcPrevBtn" type="button">‹ Previous</button><button class="fc-flip-btn" id="fcFlipBtn" type="button">Flip · လှန်ရန်</button><button class="fc-ctrl-btn" id="fcNextBtn" type="button">Next ›</button></div>
+          </div>
+        </div>
+        <footer class="stepper-footer" id="stepperFooter" style="display:none;">
+          <button class="step-btn" id="prevSectionBtn" type="button">‹ Previous</button>
+          <span class="step-indicator" id="stepIndicator"></span>
+          <button class="step-btn" id="nextSectionBtn" type="button">Next ›</button>
+        </footer>
+      </section>
+
+      <section class="step-view" id="viewSettings" style="display:none;">
+        <div class="step-header"><div class="step-heading"><div><h3>Settings · ဆက်တင်</h3></div></div></div>
+        <div class="settings-card">
+          <div class="settings-mascot"><img src="mascot.png" alt="Green sprout mascot" /></div>
+          <div>
+            <h4>Language · ဘာသာစကား</h4>
+            <p>UI label တွေကို မြန်မာ / English တွဲပြထားပါတယ်။</p>
+            <div class="lang-toggle lang-toggle-big" role="group" aria-label="Language">
+              <button class="lang-btn active" data-lang="my" type="button">မြန်မာ</button>
+              <button class="lang-btn" data-lang="en" type="button">English</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="right-panel">
+    <div class="side-card">
+      <small>ဒီနေ့ GRAMMAR · N2</small>
+      <strong class="jp" id="todayGrammarPattern"></strong>
+      <p id="todayGrammarMeaning"></p>
+      <button class="side-btn" id="todayGrammarBtn" type="button">Grammar လေ့လာရန် ›</button>
+    </div>
+    <div class="side-card tip-card">
+      <small>မှတ်နည်း · MNEMONIC</small>
+      <strong class="jp" id="tipKanji"></strong>
+      <p id="tipMnemonic"></p>
+    </div>
+    <div class="side-card">
+      <small>LEVEL</small>
+      <div class="mini-levels">
+        <span class="mini disabled" aria-disabled="true">N5</span><span class="mini disabled" aria-disabled="true">N4</span>
+        <button class="mini" data-mini-level="n3" type="button">N3</button>
+        <button class="mini" data-mini-level="n2" type="button">N2</button>
+        <span class="mini disabled" aria-disabled="true">N1</span>
+      </div>
+      <p>မရှိသေးတဲ့ level တွေကို နှိပ်လို့မရပါ။</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="bottom-nav" aria-label="Main">
+  <button class="nav-item active" data-nav="home" type="button"><span class="nav-ic">⌂</span>Home<small>ပင်မ</small></button>
+  <button class="nav-item" data-nav="study" type="button"><span class="nav-ic">▤</span>Study<small>လေ့လာရန်</small></button>
+  <button class="nav-item" data-nav="cards" type="button"><span class="nav-ic">▦</span>Cards<small>ကတ်</small></button>
+  <button class="nav-item" data-nav="settings" type="button"><span class="nav-ic">⚙</span>Settings<small>ဆက်တင်</small></button>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>
