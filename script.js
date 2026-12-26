@@ -5,7 +5,7 @@
 
 const APP = {
   AVAILABLE_SKILLS: {
-    n3: ["kanji", "grammar"],
+    n3: ["kanji", "vocab", "grammar"],
     n2: ["vocab", "kanji", "grammar"],
     n5: [], n4: [], n1: []
   },
@@ -17,7 +17,8 @@ const APP = {
       vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg" }]
     },
     n3: {
-      kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }]
+      kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }],
+      vocab: [{ title: "日本語総まとめ N3 語彙", subtitle: "Vocabulary · N3", cover: "cover-soumatome-n3-vocab.jpg" }]
     }
   },
 
@@ -59,11 +60,11 @@ const APP = {
       chooseLevel: "Level ရွေးရန်", books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
       kanjiDesc: "Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
-      vocabDesc: "Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
+      vocabDesc: "Week / Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
       grammarDesc: "Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
       readingDesc: "စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်",
       back: "ပြန်သွားရန်", list: "စာရင်း",
-      searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်",
+      searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်", word: "စကားလုံး",
       grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
       weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
       selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
@@ -91,11 +92,11 @@ const APP = {
       chooseLevel: "Choose your level", books: "Books", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
       kanjiDesc: "By Week / Unit · mnemonics and example words",
-      vocabDesc: "By Unit · meaning tables",
+      vocabDesc: "By Week / Unit · meaning tables",
       grammarDesc: "By Day · explanations and examples",
       readingDesc: "Read passages and answer questions",
       back: "Back", list: "List",
-      searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning",
+      searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning", word: "Word",
       grammarDaySelect: "Choose Grammar Days to practise",
       weekUnitSelect: "Choose Weeks / Units to practise",
       selectAll: "Select all", clear: "Clear", start: "Start",
@@ -174,8 +175,6 @@ const APP = {
     grammarContainer: document.getElementById("grammarContainer"),
     kanjiContainer: document.getElementById("kanjiContainer"),
     tableBody: document.getElementById("tableBody"),
-    thMain: document.getElementById("thMain"),
-    thSub: document.getElementById("thSub"),
     stepperFooter: document.getElementById("stepperFooter"),
     prevSectionBtn: document.getElementById("prevSectionBtn"),
     nextSectionBtn: document.getElementById("nextSectionBtn"),
@@ -290,7 +289,7 @@ const APP = {
       } else if (skillName === "grammar") {
         badge.textContent = this.t("byDay") + " · " + this.t("flashcards");
       } else if (skillName === "vocab") {
-        badge.textContent = "Unit 1–12";
+        badge.textContent = (this.state.level === "n3") ? "Week 1–6 · Day 1–6" : "Unit 1–12";
       } else {
         badge.textContent = this.t("ready");
       }
@@ -308,7 +307,11 @@ const APP = {
     } else if (skill === "vocab") {
       const chapterData = this.state.cache[level + "_" + skill + "_" + unitIndex];
       const sec = chapterData && chapterData.sections ? chapterData.sections[sectionIndex] : null;
-      this.updateContentHeading();
+      this.dom.contentHeading.textContent = sec
+        ? (level === "n3"
+          ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+          : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
+        : `${level.toUpperCase()} Vocabulary`;
     }
   },
 
@@ -322,6 +325,7 @@ const APP = {
 
   setView(view) {
     this.state.view = view;
+    document.body.classList.toggle("is-reading", view === "reading");
     const floatBtn = document.getElementById("floatingBackBtn");
     // No floating back in Reading: the hub nav is the way back (one app).
     if (floatBtn) floatBtn.style.display = (view === "home" || view === "reading") ? "none" : "inline-flex";
@@ -1232,6 +1236,7 @@ const APP = {
     const numRaw = String(unitIndex + 1);
 
     const candidatePaths = [
+      `data/${level}/${skill}/week${numPadded}.json`,
       `data/${level}/${skill}/chapter${numPadded}.json`,
       `data/${level}/${skill}/chapter${numRaw}.json`,
       `data/${level}/${skill}/unit${numPadded}.json`,
@@ -1241,6 +1246,9 @@ const APP = {
 
     if (level === "n2" && skill === "vocab") {
       this.renderUnitsTrack(12, false);
+      this.dom.unitsStrip.style.display = "block";
+    } else if (level === "n3" && skill === "vocab") {
+      this.renderUnitsTrack(6, true);
       this.dom.unitsStrip.style.display = "block";
     } else {
       this.dom.unitsStrip.style.display = "none";
@@ -1306,7 +1314,7 @@ const APP = {
     chapterData.sections.forEach((sec, idx) => {
       const btn = document.createElement("button");
       btn.className = `sec-tag ${idx === this.state.sectionIndex ? "active" : ""}`;
-      btn.textContent = `${sec.section || idx + 1} ${sec.title || ""}`;
+      btn.textContent = (this.state.level === "n3" && this.state.skill === "vocab") ? `Day ${sec.section || idx + 1}` : `${sec.section || idx + 1} ${sec.title || ""}`;
       btn.addEventListener("click", () => {
         this.state.sectionIndex = idx;
         Array.from(this.dom.sectionsTrack.children).forEach(b => b.classList.remove("active"));
@@ -1329,7 +1337,9 @@ const APP = {
     this.state.activeList = sec ? (sec.vocab || []) : [];
 
     this.dom.contentHeading.textContent = sec
-      ? `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`
+      ? (level === "n3"
+        ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+        : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
       : `${level.toUpperCase()} Vocabulary · ဝေါဟာရ`;
 
     this.renderCurrentSkillView();
@@ -1403,16 +1413,14 @@ const APP = {
             <table class="kanji-sub-table">
               <thead>
                 <tr>
-                  <th>Kanji</th>
-                  <th>Hiragana</th>
+                  <th>${this.t("word")}</th>
                   <th>${this.t("meaning")}</th>
                 </tr>
               </thead>
               <tbody>
                 ${k.vocab.map(v => `
                   <tr>
-                    <td class="kv-kanji${this.longClass(v.kanji, 6)}">${this.esc(v.kanji || "")}</td>
-                    <td class="kv-kana${this.longClass(v.hiragana, 8)}">${this.esc(v.hiragana || "")}</td>
+                    <td class="col-word"><span class="word-main${this.longClass(v.kanji, 9)}">${this.esc(v.kanji || "")}</span>${(v.hiragana && v.hiragana !== v.kanji) ? `<span class="word-reading${this.longClass(v.hiragana, 11)}">${this.esc(v.hiragana)}</span>` : ""}</td>
                     <td class="kv-meaning">${this.esc(v.meaning || "")}</td>
                   </tr>
                 `).join("")}
@@ -1474,10 +1482,10 @@ const APP = {
     this.dom.tableBody.innerHTML = "";
     list.forEach(item => {
       const tr = document.createElement("tr");
+      const showReading = item.hiragana && item.hiragana !== item.kanji;
       tr.innerHTML = `
         <td class="col-no">${this.esc(item.no || "-")}</td>
-        <td class="col-main${this.longClass(item.kanji, 6)}">${this.esc(item.kanji || "")}</td>
-        <td class="col-sub${this.longClass(item.hiragana, 8)}">${this.esc(item.hiragana || "")}</td>
+        <td class="col-word"><span class="word-main${this.longClass(item.kanji, 9)}">${this.esc(item.kanji || "")}</span>${showReading ? `<span class="word-reading${this.longClass(item.hiragana, 11)}">${this.esc(item.hiragana)}</span>` : ""}</td>
         <td class="col-meaning">${this.esc(item.meaning_burmese || "")}</td>
       `;
       this.dom.tableBody.appendChild(tr);
