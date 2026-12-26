@@ -16,6 +16,8 @@ const APP = {
     unitIndex: 0,
     sectionIndex: 0,
     searchQuery: "",
+    lang: "my",
+    view: "home",
     cache: {},
     activeList: [],
 
@@ -34,6 +36,84 @@ const APP = {
     grammarList: [],
     grammarFcDeck: [],
     grammarFcCurrentIndex: 0
+  },
+
+  STRINGS: {
+    my: {
+      home: "ပင်မ", study: "လေ့လာရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
+      homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
+      chooseLevel: "Level ရွေးရန်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
+      studyAction: "လေ့လာရန်", levels: "Level များ", chooseSection: "လေ့လာရန် ရွေးပါ",
+      kanjiDesc: "Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
+      vocabDesc: "Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
+      grammarDesc: "Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
+      readingDesc: "စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်",
+      back: "ပြန်သွားရန်", list: "စာရင်း",
+      searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်",
+      grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
+      weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
+      selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
+      shuffle: "ရောရန်", tapFlip: "အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ",
+      previous: "အရင်", next: "နောက်", flip: "လှန်ရန်",
+      language: "ဘာသာစကား",
+      languageDesc: "UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။",
+      todayGrammar: "ဒီနေ့ Grammar · N2", studyGrammar: "Grammar လေ့လာရန်",
+      mnemonic: "မှတ်နည်း",
+      disabledLevelsNote: "မရှိသေးတဲ့ level တွေကို နှိပ်လို့မရပါ။",
+      byDay: "Day အလိုက်", loading: "ဖွင့်နေပါတယ်…",
+      preparingCards: "ကတ်များ ပြင်ဆင်နေပါတယ်…",
+      noResults: "ရှာတာနဲ့ ကိုက်တာ မရှိပါ။",
+      selectDayAlert: "Day တစ်ခု အနည်းဆုံး ရွေးပါ။",
+      selectUnitAlert: "Week / Unit တစ်ခု အနည်းဆုံး ရွေးပါ။",
+      noGrammarInDays: "ရွေးထားတဲ့ Day တွေမှာ Grammar မရှိပါ။",
+      noWordsInUnits: "ရွေးထားတဲ့ Week / Unit တွေမှာ စကားလုံး မရှိပါ။",
+      noGrammarLoaded: "Grammar မဖွင့်ရသေးပါ။",
+      noSections: "ဒီ Unit မှာ အပိုင်း မရှိပါ။",
+      all: "အားလုံး"
+    },
+    en: {
+      home: "Home", study: "Study", flashcards: "Flashcards", settings: "Settings",
+      homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
+      chooseLevel: "Choose your level", notYet: "Coming soon", ready: "Ready",
+      studyAction: "Study", levels: "Levels", chooseSection: "Choose a section",
+      kanjiDesc: "By Week / Unit · mnemonics and example words",
+      vocabDesc: "By Unit · meaning tables",
+      grammarDesc: "By Day · explanations and examples",
+      readingDesc: "Read passages and answer questions",
+      back: "Back", list: "List",
+      searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning",
+      grammarDaySelect: "Choose Grammar Days to practise",
+      weekUnitSelect: "Choose Weeks / Units to practise",
+      selectAll: "Select all", clear: "Clear", start: "Start",
+      shuffle: "Shuffle", tapFlip: "Tap to flip",
+      previous: "Previous", next: "Next", flip: "Flip",
+      language: "Language",
+      languageDesc: "Switch the interface between Burmese and English.",
+      todayGrammar: "Today's Grammar · N2", studyGrammar: "Study Grammar",
+      mnemonic: "Mnemonic",
+      disabledLevelsNote: "Levels that are not ready yet cannot be opened.",
+      byDay: "By Day", loading: "Loading…",
+      preparingCards: "Preparing cards…",
+      noResults: "No matches found.",
+      selectDayAlert: "Please select at least one Day.",
+      selectUnitAlert: "Please select at least one Week / Unit.",
+      noGrammarInDays: "No grammar in the selected Days.",
+      noWordsInUnits: "No words in the selected Weeks / Units.",
+      noGrammarLoaded: "No grammar patterns loaded.",
+      noSections: "No sections available in this unit.",
+      all: "All"
+    }
+  },
+
+  t(key) {
+    const table = this.STRINGS[this.state.lang] || this.STRINGS.my;
+    return table[key] || this.STRINGS.my[key] || key;
+  },
+
+  esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   },
 
   dom: {
@@ -140,11 +220,82 @@ const APP = {
   },
 
   applyLanguage(lang) {
-    document.documentElement.lang = lang === "en" ? "en" : "my";
-    try { localStorage.setItem("nihon-master-lang", lang); } catch (e) {}
+    this.state.lang = (lang === "en") ? "en" : "my";
+    document.documentElement.lang = this.state.lang;
+    try { localStorage.setItem("nihon-master-lang", this.state.lang); } catch (e) {}
     document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.lang === lang);
+      btn.classList.toggle("active", btn.dataset.lang === this.state.lang);
     });
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = this.t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      el.placeholder = this.t(el.dataset.i18nPlaceholder);
+    });
+    const floatBtn = document.getElementById("floatingBackBtn");
+    if (floatBtn) floatBtn.setAttribute("aria-label", this.t("back"));
+    this.updateSkillBadges();
+    this.updateContentHeading();
+    if (this.state.view === "content") {
+      if (this.state.activeMode === "flashcard") this.updateFlashcardCountTag();
+      else if (this.state.activeList && this.state.activeList.length) this.renderCurrentSkillView();
+    }
+  },
+
+  updateSkillBadges() {
+    const readySkills = this.AVAILABLE_SKILLS[this.state.level] || [];
+    document.querySelectorAll(".skill-card").forEach(card => {
+      const skillName = card.dataset.skill;
+      const badge = card.querySelector(".skill-badge-tag");
+      if (!badge) return;
+      if (!readySkills.includes(skillName)) {
+        badge.textContent = this.t("notYet");
+      } else if (skillName === "kanji") {
+        badge.textContent = (this.state.level === "n3")
+          ? "Week 1–6 · " + this.t("flashcards")
+          : "Unit 1–18 · " + this.t("flashcards");
+      } else if (skillName === "grammar") {
+        badge.textContent = this.t("byDay") + " · " + this.t("flashcards");
+      } else if (skillName === "vocab") {
+        badge.textContent = "Unit 1–12";
+      } else {
+        badge.textContent = this.t("ready");
+      }
+    });
+  },
+
+  updateContentHeading() {
+    const { level, skill, unitIndex, sectionIndex } = this.state;
+    if (!this.dom.contentHeading) return;
+    if (skill === "grammar") {
+      this.dom.contentHeading.textContent = level.toUpperCase() + " Grammar";
+    } else if (skill === "kanji") {
+      const label = (level === "n3") ? "Week " + (unitIndex + 1) : "Unit " + (unitIndex + 1);
+      this.dom.contentHeading.textContent = level.toUpperCase() + " Kanji — " + label;
+    } else if (skill === "vocab") {
+      const chapterData = this.state.cache[level + "_" + skill + "_" + unitIndex];
+      const sec = chapterData && chapterData.sections ? chapterData.sections[sectionIndex] : null;
+      this.updateContentHeading();
+    }
+  },
+
+  updateFlashcardCountTag() {
+    if (this.state.skill === "kanji") {
+      this.dom.countTag.textContent = this.state.level.toUpperCase() + " Kanji " + this.t("flashcards");
+    } else if (this.state.skill === "grammar") {
+      this.dom.countTag.textContent = "Grammar " + this.t("flashcards");
+    }
+  },
+
+  setView(view) {
+    this.state.view = view;
+    const floatBtn = document.getElementById("floatingBackBtn");
+    if (floatBtn) floatBtn.style.display = (view === "home") ? "none" : "inline-flex";
+  },
+
+  goBack() {
+    if (this.state.view === "content") this.openSkillsView(this.state.level);
+    else this.showHomeView();
   },
 
   async loadSidePanel() {
@@ -182,6 +333,7 @@ const APP = {
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "block";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("settings");
+    this.setView("settings");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -207,8 +359,6 @@ const APP = {
       });
     });
 
-    const heroBtn = document.getElementById("heroStartBtn");
-    if (heroBtn) heroBtn.addEventListener("click", () => this.openSkillsView("n2"));
     const mobileLogo = document.getElementById("navHomeLogoMobile");
     if (mobileLogo) mobileLogo.addEventListener("click", () => this.showHomeView());
     document.querySelectorAll("[data-mini-level]").forEach(btn => {
@@ -235,6 +385,8 @@ const APP = {
     this.dom.backToHomeBtn.addEventListener("click", () => this.showHomeView());
     this.dom.trailLevel.addEventListener("click", () => this.openSkillsView(this.state.level));
     this.dom.backToSkillsBtn.addEventListener("click", () => this.openSkillsView(this.state.level));
+    const floatingBackBtn = document.getElementById("floatingBackBtn");
+    if (floatingBackBtn) floatingBackBtn.addEventListener("click", () => this.goBack());
 
     this.dom.searchInput.addEventListener("input", (e) => {
       this.state.searchQuery = e.target.value.trim().toLowerCase();
@@ -314,6 +466,7 @@ const APP = {
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("home");
+    this.setView("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -333,25 +486,14 @@ const APP = {
         card.classList.add("is-ready");
         card.disabled = false;
         card.removeAttribute("aria-disabled");
-        if (badge) {
-          if (skillName === "kanji") {
-            badge.textContent = (this.state.level === "n3") ? "Week 1–6 · Flashcards" : "Unit 1–18 · Flashcards";
-          } else if (skillName === "grammar") {
-            badge.textContent = "Day အလိုက် · Flashcards";
-          } else if (skillName === "vocab") {
-            badge.textContent = "Unit 1–12";
-          } else {
-            badge.textContent = "ရပြီ";
-          }
-        }
       } else {
         card.classList.add("is-disabled");
         card.classList.remove("is-ready");
         card.disabled = true;
         card.setAttribute("aria-disabled", "true");
-        if (badge) badge.textContent = "မရှိသေးပါ";
       }
     });
+    this.updateSkillBadges();
 
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "block";
@@ -362,6 +504,7 @@ const APP = {
     this.dom.breadcrumbTrail.style.display = "flex";
     this.dom.trailSkillSep.style.display = "none";
     this.dom.trailSkill.style.display = "none";
+    this.setView("skills");
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -383,6 +526,7 @@ const APP = {
     this.dom.viewContent.style.display = "block";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     this.setNavActive("study");
+    this.setView("content");
 
     if (this.state.skill === "kanji" || this.state.skill === "grammar") {
       this.dom.modeToggleWrap.style.display = "flex";
@@ -415,7 +559,7 @@ const APP = {
         this.dom.unitsStrip.style.display = "none";
         this.dom.stepperFooter.style.display = "none";
         this.dom.flashcardContainer.style.display = "flex";
-        this.dom.countTag.textContent = `${this.state.level.toUpperCase()} Kanji Flashcards · ကတ်`;
+        this.updateFlashcardCountTag();
       } else {
         this.dom.unitsStrip.style.display = "block";
         this.renderCurrentSkillView();
@@ -425,7 +569,7 @@ const APP = {
         this.dom.unitsStrip.style.display = "none";
         this.dom.stepperFooter.style.display = "none";
         this.dom.grammarFlashcardContainer.style.display = "flex";
-        this.dom.countTag.textContent = "Grammar Flashcards · ကတ်";
+        this.updateFlashcardCountTag();
         this.initGrammarDayCheckboxes();
       } else {
         this.dom.unitsStrip.style.display = "block";
@@ -473,7 +617,7 @@ const APP = {
 
     const allBtn = document.createElement("button");
     allBtn.className = `unit-tag ${this.state.grammarDayIndex === -1 ? "active" : ""}`;
-    allBtn.textContent = `All`;
+    allBtn.textContent = this.t("all");
     allBtn.addEventListener("click", () => {
       this.state.grammarDayIndex = -1;
       this.renderGrammarDaysTrack();
@@ -511,8 +655,8 @@ const APP = {
     this.dom.stepperFooter.style.display = "flex";
 
     this.dom.stepIndicator.textContent = `Day ${this.state.grammarDayIndex + 1} / ${totalDays}`;
-    this.dom.prevSectionBtn.textContent = "← Prev Day";
-    this.dom.nextSectionBtn.textContent = "Next Day →";
+    this.dom.prevSectionBtn.textContent = "← " + this.t("previous") + " Day";
+    this.dom.nextSectionBtn.textContent = this.t("next") + " Day →";
     this.dom.prevSectionBtn.disabled = this.state.grammarDayIndex === 0;
     this.dom.nextSectionBtn.disabled = this.state.grammarDayIndex === totalDays - 1;
   },
@@ -525,7 +669,7 @@ const APP = {
     this.dom.grammarFcRangesCheckboxes.innerHTML = "";
 
     if (total === 0) {
-      this.dom.grammarFcRangesCheckboxes.innerHTML = "<p style='color:#64748b;'>No grammar patterns loaded.</p>";
+      this.dom.grammarFcRangesCheckboxes.innerHTML = "<p style='color:#64748b;'>" + this.t("noGrammarLoaded") + "</p>";
       return;
     }
 
@@ -551,7 +695,7 @@ const APP = {
     ).map(chk => chk.value);
 
     if (selectedRanges.length === 0) {
-      alert("Day တစ်ခု အနည်းဆုံး ရွေးပါ။");
+      alert(this.t("selectDayAlert"));
       return;
     }
 
@@ -563,7 +707,7 @@ const APP = {
     });
 
     if (deck.length === 0) {
-      alert("ရွေးထားတဲ့ Day တွေမှာ Grammar မရှိပါ။");
+      alert(this.t("noGrammarInDays"));
       return;
     }
 
@@ -585,7 +729,7 @@ const APP = {
     this.dom.grammarFcCardInner.classList.remove("is-flipped");
     void this.dom.grammarFcCardInner.offsetWidth;
     this.dom.grammarFcCardInner.classList.remove("no-anim");
-    this.dom.grammarFcCounterBadge.textContent = `Card ${idx + 1} / ${deck.length}`;
+    this.dom.grammarFcCounterBadge.textContent = `${this.state.lang === "en" ? "Card" : "ကတ်"} ${idx + 1} / ${deck.length}`;
 
     this.dom.grammarFcFrontPattern.textContent = item.pattern || "";
     this.dom.grammarFcBackMeaning.textContent = item.meaning_burmese || "";
@@ -631,11 +775,11 @@ const APP = {
     ).map(chk => parseInt(chk.value, 10));
 
     if (selectedUnits.length === 0) {
-      alert("Week / Unit တစ်ခု အနည်းဆုံး ရွေးပါ။");
+      alert(this.t("selectUnitAlert"));
       return;
     }
 
-    this.showNotice("ကတ်များ ပြင်ဆင်နေပါတယ်…");
+    this.showNotice(this.t("preparingCards"));
     const deck = [];
 
     // N3 Single JSON Flashcards
@@ -747,7 +891,7 @@ const APP = {
     this.hideNotice();
 
     if (deck.length === 0) {
-      alert("ရွေးထားတဲ့ Week / Unit တွေမှာ စကားလုံး မရှိပါ။");
+      alert(this.t("noWordsInUnits"));
       return;
     }
 
@@ -769,7 +913,7 @@ const APP = {
     this.dom.fcCardInner.classList.remove("is-flipped");
     void this.dom.fcCardInner.offsetWidth;
     this.dom.fcCardInner.classList.remove("no-anim");
-    this.dom.fcCounterBadge.textContent = `Card ${idx + 1} / ${deck.length}`;
+    this.dom.fcCounterBadge.textContent = `${this.state.lang === "en" ? "Card" : "ကတ်"} ${idx + 1} / ${deck.length}`;
 
     this.dom.fcFrontVocab.textContent = item.vocab;
     this.dom.fcFrontRootKanji.textContent = item.parent_kanji;
@@ -781,7 +925,7 @@ const APP = {
 
     if (item.mnemonic) {
       this.dom.fcBackMnemonic.style.display = "block";
-      this.dom.fcBackMnemonic.innerHTML = `မှတ်နည်း · ${this.formatMnemonic(item.mnemonic, item.meaning)}`;
+      this.dom.fcBackMnemonic.innerHTML = `${this.t("mnemonic")} · ${this.formatMnemonic(item.mnemonic, item.meaning)}`;
     } else {
       this.dom.fcBackMnemonic.style.display = "none";
     }
@@ -806,12 +950,12 @@ const APP = {
   // ==========================================
   async loadData() {
     const { level, skill, unitIndex } = this.state;
-    this.showNotice("ဖွင့်နေပါတယ်…");
+    this.showNotice(this.t("loading"));
 
     // 1. GRAMMAR (N2 / N3)
     if (skill === "grammar") {
       this.dom.sectionsStrip.style.display = "none";
-      this.dom.contentHeading.textContent = `${level.toUpperCase()} Grammar · သဒ္ဒါ`;
+      this.updateContentHeading();
 
       const candidateGrammarPaths = [
         `data/${level}/grammar.json`,
@@ -859,7 +1003,7 @@ const APP = {
       if (level === "n3") {
         this.renderUnitsTrack(6, true);
         this.dom.unitsStrip.style.display = (this.state.activeMode === "list") ? "block" : "none";
-        this.dom.contentHeading.textContent = `N3 Kanji · ခန်းဂျီး — Week ${unitIndex + 1}`;
+        this.updateContentHeading();
 
         let n3KanjiFull = this.state.cache["n3_kanji_full"];
         if (!n3KanjiFull) {
@@ -891,7 +1035,7 @@ const APP = {
       const totalUnits = (level === "n2") ? 18 : 10;
       this.renderUnitsTrack(totalUnits, false);
       this.dom.unitsStrip.style.display = (this.state.activeMode === "list") ? "block" : "none";
-      this.dom.contentHeading.textContent = `${level.toUpperCase()} Kanji · ခန်းဂျီး — Unit ${unitIndex + 1}`;
+      this.updateContentHeading();
 
       const numPadded = String(unitIndex + 1).padStart(2, "0");
       const numRaw = String(unitIndex + 1);
@@ -996,7 +1140,7 @@ const APP = {
 
   renderSections(chapterData) {
     if (!chapterData.sections || chapterData.sections.length === 0) {
-      this.showNotice("No sections available in this unit.");
+      this.showNotice(this.t("noSections"));
       return;
     }
 
@@ -1057,11 +1201,11 @@ const APP = {
         (v.hiragana && v.hiragana.toLowerCase().includes(q)) ||
         (v.vocab && v.vocab.some(sub => (sub.kanji && sub.kanji.includes(q)) || (sub.meaning && sub.meaning.includes(q))))
       );
-      this.dom.countTag.textContent = `ရှာတွေ့တာ ${list.length} ခု · ${list.length} results`;
+      this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} results` : `ရှာတွေ့တာ ${list.length} ခု`;
     }
 
     if (list.length === 0) {
-      this.showNotice("ရှာတာနဲ့ ကိုက်တာ မရှိပါ။");
+      this.showNotice(this.t("noResults"));
       return;
     }
     this.hideNotice();
@@ -1069,7 +1213,7 @@ const APP = {
     // 1. KANJI MASTER CARDS
     if (this.state.skill === "kanji") {
       if (!this.state.searchQuery) {
-        this.dom.countTag.textContent = `Kanji ${list.length} လုံး`;
+        this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} kanji` : `Kanji ${list.length} လုံး`;
       }
       this.dom.kanjiContainer.style.display = "flex";
       this.dom.kanjiContainer.innerHTML = "";
@@ -1082,26 +1226,20 @@ const APP = {
 
         card.innerHTML = `
           <div class="kanji-card-top">
-            <div class="kanji-main-info">
-              <span class="kanji-num-badge">${k.id || idx + 1}.</span>
-              <div class="kanji-glyph">${k.kanji || ""}</div>
-              <div class="kanji-readings-box">
-                <div class="reading-row">
-                  <span class="badge-on">ON</span>
-                  <span class="reading-text">${onReading}</span>
-                </div>
-                <div class="reading-row">
-                  <span class="badge-kun">KUN</span>
-                  <span class="reading-text">${kunReading}</span>
-                </div>
-              </div>
-            </div>
-            <div class="kanji-meaning-pill">${k.meaning || ""}</div>
+            <span class="kanji-num-badge">${this.esc(k.id || idx + 1)}.</span>
+            <div class="kanji-glyph">${this.esc(k.kanji || "")}</div>
           </div>
+          <table class="kanji-meaning-table">
+            <tbody>
+              <tr><th scope="row"><span class="badge-on">ON</span></th><td class="kmt-reading">${this.esc(onReading)}</td></tr>
+              <tr><th scope="row"><span class="badge-kun">KUN</span></th><td class="kmt-reading">${this.esc(kunReading)}</td></tr>
+              <tr><th scope="row">${this.t("meaning")}</th><td class="kmt-meaning">${this.esc(k.meaning || "")}</td></tr>
+            </tbody>
+          </table>
 
           ${k.mnemonic ? `
           <div class="kanji-mnemonic-box">
-            မှတ်နည်း · ${this.formatMnemonic(k.mnemonic, k.meaning)}
+            ${this.t("mnemonic")} · ${this.formatMnemonic(k.mnemonic, k.meaning)}
           </div>` : ""}
 
           ${(k.vocab && k.vocab.length > 0) ? `
@@ -1111,15 +1249,15 @@ const APP = {
                 <tr>
                   <th>Kanji</th>
                   <th>Hiragana</th>
-                  <th>Meaning</th>
+                  <th>${this.t("meaning")}</th>
                 </tr>
               </thead>
               <tbody>
                 ${k.vocab.map(v => `
                   <tr>
-                    <td class="kv-kanji">${v.kanji || ""}</td>
-                    <td class="kv-kana">${v.hiragana || ""}</td>
-                    <td class="kv-meaning">${v.meaning || ""}</td>
+                    <td class="kv-kanji">${this.esc(v.kanji || "")}</td>
+                    <td class="kv-kana">${this.esc(v.hiragana || "")}</td>
+                    <td class="kv-meaning">${this.esc(v.meaning || "")}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1142,9 +1280,9 @@ const APP = {
         const start = this.state.grammarDayIndex * this.state.grammarPageSize;
         const end = start + this.state.grammarPageSize;
         displayGrammar = list.slice(start, end);
-        this.dom.countTag.textContent = `Day ${this.state.grammarDayIndex + 1} · Grammar ${displayGrammar.length} ခု`;
+        this.dom.countTag.textContent = this.state.lang === "en" ? `Day ${this.state.grammarDayIndex + 1} · ${displayGrammar.length} patterns` : `Day ${this.state.grammarDayIndex + 1} · Grammar ${displayGrammar.length} ခု`;
       } else if (!this.state.searchQuery) {
-        this.dom.countTag.textContent = `Grammar အားလုံး ${list.length} ခု`;
+        this.dom.countTag.textContent = this.state.lang === "en" ? `All ${list.length} patterns` : `Grammar အားလုံး ${list.length} ခု`;
       }
 
       displayGrammar.forEach(item => {
@@ -1153,16 +1291,16 @@ const APP = {
         card.innerHTML = `
           <div class="grammar-card-header">
             <div class="grammar-pattern-wrap">
-              <span class="grammar-index-badge">#${item.no || "-"}</span>
-              <h3 class="grammar-pattern-title">${item.pattern || ""}</h3>
+              <span class="grammar-index-badge">#${this.esc(item.no || "-")}</span>
+              <h3 class="grammar-pattern-title">${this.esc(item.pattern || "")}</h3>
             </div>
-            <span class="grammar-meaning-badge">${item.meaning_burmese || ""}</span>
+            <span class="grammar-meaning-badge">${this.esc(item.meaning_burmese || "")}</span>
           </div>
 
           ${(item.example_jp || item.example_burmese) ? `
           <div class="grammar-example-box">
-            ${item.example_jp ? `<p class="ex-jp-text">${item.example_jp}</p>` : ""}
-            ${item.example_burmese ? `<p class="ex-mm-text">${item.example_burmese}</p>` : ""}
+            ${item.example_jp ? `<p class="ex-jp-text">${this.esc(item.example_jp)}</p>` : ""}
+            ${item.example_burmese ? `<p class="ex-mm-text">${this.esc(item.example_burmese)}</p>` : ""}
           </div>` : ""}
         `;
         this.dom.grammarContainer.appendChild(card);
@@ -1174,17 +1312,17 @@ const APP = {
 
     // 3. VOCABULARY TABLE
     if (!this.state.searchQuery) {
-      this.dom.countTag.textContent = `Vocabulary ${list.length} လုံး`;
+      this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} words` : `Vocabulary ${list.length} လုံး`;
     }
     this.dom.tableContainer.style.display = "block";
     this.dom.tableBody.innerHTML = "";
     list.forEach(item => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="col-no">${item.no || "-"}</td>
-        <td class="col-main">${item.kanji || ""}</td>
-        <td class="col-sub">${item.hiragana || ""}</td>
-        <td class="col-meaning">${item.meaning_burmese || ""}</td>
+        <td class="col-no">${this.esc(item.no || "-")}</td>
+        <td class="col-main">${this.esc(item.kanji || "")}</td>
+        <td class="col-sub">${this.esc(item.hiragana || "")}</td>
+        <td class="col-meaning">${this.esc(item.meaning_burmese || "")}</td>
       `;
       this.dom.tableBody.appendChild(tr);
     });
@@ -1193,8 +1331,8 @@ const APP = {
   updateStepper(total) {
     this.dom.stepperFooter.style.display = "flex";
     this.dom.stepIndicator.textContent = `Section ${this.state.sectionIndex + 1} / ${total}`;
-    this.dom.prevSectionBtn.textContent = "← Prev Section";
-    this.dom.nextSectionBtn.textContent = "Next Section →";
+    this.dom.prevSectionBtn.textContent = "← " + this.t("previous");
+    this.dom.nextSectionBtn.textContent = this.t("next") + " →";
     this.dom.prevSectionBtn.disabled = this.state.sectionIndex === 0;
     this.dom.nextSectionBtn.disabled = this.state.sectionIndex === total - 1;
   },
@@ -1252,7 +1390,11 @@ const APP = {
     // generated highlight markup from being re-processed.
     let formatted = text
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const quoted = [], radicals = [];
+    const quoted = [], radicals = [], entities = [];
+    formatted = formatted.replace(/&(amp|lt|gt);/g, (m) => {
+      entities.push(m);
+      return "\u0005" + (entities.length - 1) + "\u0006";
+    });
     formatted = formatted.replace(/"([^"]+)"/g, (m, inner) => {
       quoted.push(inner);
       return "\u0001" + (quoted.length - 1) + "\u0002";
@@ -1277,7 +1419,9 @@ const APP = {
     formatted = formatted.replace(/\u0003(\d+)\u0004/g,
       (m, i) => '<span class="bracket">(</span><span class="radical">' + radicals[Number(i)] + '</span><span class="bracket">)</span>');
     formatted = formatted.replace(/\u0001(\d+)\u0002/g,
-      (m, i) => '<span class="action">' + quoted[Number(i)] + '</span>');
+      (m, i) => '"<span class="action">' + quoted[Number(i)] + '</span>"');
+    formatted = formatted.replace(/\u0005(\d+)\u0006/g,
+      (m, i) => entities[Number(i)]);
     return formatted;
   },
 
