@@ -79,7 +79,7 @@ const APP = {
 
   STRINGS: {
     my: {
-      home: "ပင်မ", readingHome: "ပင်မ", saved: "သိမ်းထားတာ", study: "လေ့လာရန်", reading: "ဖတ်ရန်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
+      home: "ပင်မ", readingHome: "ပင်မ", saved: "သိမ်းထားတာ", study: "လေ့လာရန်", reading: "ပုံပြင်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
       books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ",
@@ -119,7 +119,7 @@ const APP = {
       shadowTrFailed: "ဘာသာပြန် မရပါ။ Japanese ပဲ ပြထားပါတယ်။"
     },
     en: {
-      home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Reading", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
+      home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Stories", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
       homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
       books: "Books", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels",
