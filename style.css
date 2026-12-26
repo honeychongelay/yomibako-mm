@@ -532,7 +532,7 @@ body.is-reading .reading-frame{background:#fdf6ec;height:calc(100dvh - 92px)}
 /* level cards */
 .cards-grid.level-grid{grid-template-columns:1fr 1fr;gap:14px}
 .level-card{position:relative;overflow:hidden;min-height:158px;border-radius:24px;
-  padding:16px;gap:5px;justify-content:flex-start;isolation:isolate
+  padding:16px;gap:5px;justify-content:flex-start;isolation:isolate;
   transition:transform .16s ease,box-shadow .16s ease}
 .level-card strong{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:.01em}
 .n5-card strong{color:#9a6a12}.n4-card strong{color:#2e7d4f}.n3-card strong{color:#5b3ea8}
@@ -1027,3 +1027,227 @@ body.is-flashcard .mode-toggle-btn{min-height:38px;padding:8px}
 /* N1 wide card bg shapes */
 .n1-card{background-image:radial-gradient(circle at 62% 18%,rgba(255,255,255,.55) 0 34px,transparent 35px),radial-gradient(circle at 82% 78%,rgba(255,255,255,.4) 0 52px,transparent 53px),radial-gradient(circle at 45% 88%,rgba(147,197,253,.35) 0 22px,transparent 23px),linear-gradient(135deg,#dbeafe,#e0f2fe 55%,#fef9c3)}
 .n1-card::after{content:"✦  ✦";position:absolute;right:38%;top:16px;color:rgba(255,255,255,.85);font-size:15px;letter-spacing:26px;pointer-events:none}
+
+/* ============================================================
+   Phase 2 audit overrides (2026-12-26) — appended, wins by order.
+   Palette / touch targets / calmer motion / breakpoint unify.
+   Earlier rules stay as history; everything below is effective.
+   ============================================================ */
+
+/* ---- 5. Palette (~12 tokens; legacy names remapped) ---- */
+:root{
+  --ink:#22301f;            /* primary text */
+  --muted:#4f5d4a;          /* secondary text, AA on cream */
+  --faint:#57624f;          /* smallest labels, AA on cream (was #8aa0b4, 2.5:1) */
+  --bg:#fdf6ec;             /* page cream */
+  --surface:#fffdf8;        /* card surface */
+  --line:#eadfc8;           /* hairlines */
+  --brand:#3f7a1e;          /* primary actions (white text AA) */
+  --brand-deep:#2f6b1a;     /* reading/hiragana + links + focus */
+  --brand-soft:#e9f5d8;     /* active/selected wash */
+  --warm:#65553a;           /* warm muted labels on cream washes, AA */
+  --disabled-ink:#6f6250;   /* disabled text, still readable */
+  --disabled-bg:#f1ead9;    /* disabled wash */
+  /* legacy aliases: every var(--blue*) use now renders green */
+  --blue:var(--brand-deep);--blue-dark:#245214;
+  --green:#7fb539;--green-dark:var(--brand-deep);--card:var(--surface);
+  --radius:24px;
+  /* 6. two shadow tiers only */
+  --shadow:0 6px 18px rgba(110,85,45,.10);
+  --shadow-raised:0 12px 28px rgba(110,85,45,.16);
+}
+/* hiragana/reading blue -> deep green, everywhere it appeared */
+.word-reading,.hiragana-text,.fc-back-reading{color:var(--brand-deep)}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid rgba(47,107,26,.55);outline-offset:2px}
+.search-box input:focus{border-color:var(--brand)}
+.fc-chk-label input{accent-color:var(--brand)}
+/* primary actions: AA green instead of #6da544 (white on it was 2.95:1) */
+.side-btn,.fc-start-btn,.fc-flip-btn,.shadow-open-btn,.shadow-ctrl.active,
+.floating-back{background:var(--brand);box-shadow:var(--shadow)}
+.side-btn:hover,.fc-start-btn:hover,.fc-flip-btn:hover,.floating-back:hover{background:var(--brand-deep)}
+/* faint/muted labels darkened to AA */
+.brand-titles small,.nav-item small,.section-title h3 small,.step-heading h3 small,
+.side-card small,.count-tag,.step-indicator,.kanji-num-badge,.col-no,
+.vocab-table th,.kanji-sub-table th,.search-icon{color:var(--faint)}
+.vocab-table .col-no{color:var(--disabled-ink)}
+.lang-btn,.mode-toggle-btn,.reading-tab{color:var(--muted)}
+.unit-tag,.sec-tag,.fc-action-btn,.fc-shuffle-btn,.fc-ctrl-btn,.step-btn,
+.shadow-ctrl,.shadow-status,.level-locked{color:var(--warm)}
+.shadow-seg-btn{color:var(--muted)}
+.book-sub,.skill-desc,.level-sub,.ex-mm-text,.shadow-line-tr{color:var(--muted)}
+/* level + skill hues: one family per card, dark enough to read */
+.n5-card strong{color:#8a5f0e}.n4-card strong{color:#b03a63}
+.n3-card strong{color:#5b3ea8}.n2-card strong{color:#b3402f}
+.n1-card strong{color:#1d5f9e}
+.kanji-card .skill-icon-circle{background:#6d4fc2}
+.vocab-card .skill-icon-circle{background:#c24a38}
+.grammar-card .skill-icon-circle{background:#2f7a4d}
+.reading-card .skill-icon-circle{background:#9a6a12}
+.card-action,.back-btn,.trail-btn{color:var(--brand-deep)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand-deep)}
+
+/* ---- 6. Touch targets >=44px, radius tiers, shadow tiers ---- */
+.nav-item,.lang-btn,.reading-tab,.mode-toggle-btn,.unit-tag,.sec-tag,
+.fc-action-btn,.fc-start-btn,.fc-shuffle-btn,.fc-chk-label,.fc-ctrl-btn,
+.fc-flip-btn,.shadow-ctrl,.shadow-seg-btn,.shadow-open-btn,.side-btn,
+.step-btn,.mini,.back-btn,.brand{min-height:44px}
+.lang-btn{padding:10px 14px}
+.lang-toggle-big .lang-btn{min-height:48px}
+.reading-tab{padding:10px 14px}
+body.is-reading .reading-tab{min-height:44px;padding:10px 12px}
+.trail-btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+.back-btn{padding:10px 4px}
+body.is-flashcard .content-header-card .back-btn{min-height:44px;padding:10px 2px}
+body.is-flashcard .mode-toggle-btn{min-height:44px;padding:10px}
+.unit-tag,.sec-tag{padding:10px 16px}
+.fc-action-btn,.fc-start-btn,.fc-shuffle-btn{padding:10px 14px}
+.fc-chk-label{padding:10px 13px}
+.shadow-ctrl{padding:10px 15px}
+.shadow-seg-btn{padding:10px 12px}
+.mini{display:grid;place-items:center}
+.clear-btn{width:44px;height:44px;right:4px}
+.search-box input{padding-right:54px}
+.shadow-line{min-height:44px}
+/* taller flashcard controls compensated so card+controls stay on-screen */
+.fc-card-3d{height:min(43dvh,368px);min-height:272px}
+/* radius: cards 24 / rectangular controls 14 / pills 999 */
+.sidebar,.app-header,.home-top,.level-card,.skill-card,.side-card,
+.settings-card,.content-header-card,.table-card,.kanji-master-card,
+.grammar-item-card,.fc-unit-selector-card,.fc-card-face,.shadow-paste,
+.shadow-video-card,.shadow-player-wrap,.side-mascot{border-radius:24px}
+.nav-item,.mode-toggle-wrap,.mode-toggle-btn,.badge-level,.shadow-controls,
+.shadow-line,.grammar-example-box,.kanji-mnemonic-box,.fc-back-mnemonic,
+.kanji-meaning-table,.grammar-usage-box,.notice-banner{border-radius:14px}
+.lang-toggle,.lang-btn,.reading-tabs,.reading-tab,.unit-tag,.sec-tag,
+.level-pill,.level-status,.skill-badge-tag,.grammar-meaning-badge,
+.fc-action-btn,.fc-start-btn,.fc-shuffle-btn,.fc-chk-label,.fc-ctrl-btn,
+.fc-flip-btn,.fc-counter-badge,.fc-hint-tag,.shadow-ctrl,.shadow-seg,
+.shadow-seg-btn,.shadow-open-btn,.side-btn,.step-btn,.search-box input,
+.shadow-paste-row input,.floating-back{border-radius:999px}
+/* book cover + kanji glyph tile keep their shapes (not UI chrome) */
+/* shadow: flat tier for cards, raised tier for hero/primary/hover */
+.level-card,.skill-card{box-shadow:var(--shadow)}
+.level-card.is-ready:hover,.skill-card.is-ready:hover,
+.fc-card-face,.shadow-player-wrap{box-shadow:var(--shadow-raised)}
+.level-pill,.skill-icon-circle,.fc-parent-kanji-pill{box-shadow:var(--shadow)}
+.bottom-nav{box-shadow:0 -6px 18px rgba(110,85,45,.10)}
+
+/* ---- 2. Calmer: no sparkle/bounce/wiggle, subtle press only ---- */
+.hero-spark{display:none}
+.level-deco::after,.n1-card::after{content:none;display:none}
+.brand.logo-wiggle .brand-mark img{animation:none}
+.fc-peek-mascot.peek-bounce{animation:none}
+.fc-card-3d.card-advance{animation:none}
+.level-card,.skill-card,.level-plush,.skill-mascot,.level-deco{
+  transition:transform .16s ease,box-shadow .16s ease}
+.level-card.is-ready:hover,.skill-card.is-ready:hover{transform:translateY(-2px)}
+.level-card.is-ready:hover .level-plush,
+.skill-card.is-ready:hover .skill-mascot,
+.level-card.is-ready:hover .level-deco{transform:none}
+.level-card.is-ready:active,.skill-card.is-ready:active,
+.shadow-open-btn:active,.shadow-video-card:active{transform:scale(.98)}
+@keyframes viewEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step-view.view-enter{animation:viewEnter .18s ease both}
+/* mascot reaction: kept, but small and plain (frequency is JS-side) */
+.mascot-reaction{width:56px;height:56px;transition:opacity .16s ease,transform .16s ease;
+  transform:translateY(8px)}
+.mascot-reaction img{height:52px}
+.mascot-reaction::before{box-shadow:var(--shadow)}
+/* hero mascot slightly smaller at every size */
+.home-top-mascot{height:168px}
+@media(max-width:640px){.home-top-mascot{height:140px}}
+
+/* ---- disabled: clearly off (desaturated + dashed) but readable ---- */
+.level-card.is-disabled,.skill-card.is-disabled{filter:saturate(.35);
+  border:1.5px dashed #d8cbb2;box-shadow:none;cursor:not-allowed}
+.level-card.is-disabled strong,.level-card.is-disabled .level-sub,
+.skill-card.is-disabled strong,.skill-card.is-disabled .skill-desc{opacity:.8}
+.level-card.is-disabled .level-pill,.skill-card.is-disabled .skill-badge-tag{
+  background:rgba(255,255,255,.85);color:var(--warm)}
+.skill-card.is-disabled .skill-icon-circle{filter:grayscale(.7);opacity:.8}
+.level-card.is-disabled .level-plush,.skill-card.is-disabled .skill-mascot{
+  filter:grayscale(.7);opacity:.75}
+.nav-item.is-disabled,.nav-item:disabled{background:var(--disabled-bg);
+  color:var(--disabled-ink);cursor:not-allowed}
+.nav-item.is-disabled:hover,.nav-item:disabled:hover{background:var(--disabled-bg)}
+.nav-item.is-disabled small,.nav-item:disabled small{color:var(--disabled-ink)}
+.book-card.is-disabled{cursor:not-allowed}
+.book-card.is-disabled .book-cover{filter:grayscale(.8);opacity:.72}
+.book-card.is-disabled .book-title,.book-card.is-disabled .book-sub{color:var(--disabled-ink)}
+.mini.disabled{background:var(--disabled-bg);color:var(--disabled-ink)}
+.step-btn:disabled{opacity:.65;color:var(--disabled-ink)}
+
+/* ---- toast / hint / counts (Phase 1 classes) ---- */
+#appToast{background:#2f3a26;color:#fff;border:0;border-radius:999px;
+  padding:12px 20px;font-size:13.5px;font-weight:700;line-height:1.55;
+  box-shadow:var(--shadow-raised)}
+.fc-hint-tag{background:rgba(255,255,255,.88);color:var(--warm);
+  font-size:12px;padding:6px 12px}
+.count-tag{font-size:13px;color:var(--faint)}
+.fc-counter-badge{background:var(--brand-soft);color:#245214;font-size:12.5px;padding:7px 13px}
+.book-sub{font-weight:600}
+
+/* ---- 11. Breakpoints unified; shelf + widths; sidebar logo ---- */
+/* sidebar logo fits: smaller wordmark, titles can shrink, no clipping */
+.sidebar .brand{width:100%;max-width:100%;min-width:0;overflow:visible}
+.sidebar .brand-titles{flex:1 1 auto;min-width:0}
+.sidebar .brand-titles .wordmark{font-size:16.5px;max-width:100%}
+.sidebar .wm-mm{margin-left:.22em;font-size:.82em}
+/* fractional widths between 820 and 821 get the iPad layout too:
+   every former min-width:821px rule re-asserted as width>820px */
+@media(width>820px){
+  .cards-grid.level-grid{grid-template-columns:repeat(3,1fr)}
+  .n1-card{grid-column:span 2}
+  .level-card{min-height:176px}
+  .level-deco{font-size:92px}
+  .level-plush{height:78px}
+  .n1-card .level-plush{height:84px;right:20px}
+  .mascot-reaction{left:auto;right:22px;bottom:88px;width:64px;height:64px}
+  .mascot-reaction img{height:60px}
+  /* Study and Stories share one content max-width */
+  .main-col{max-width:980px;margin-inline:auto}
+  body.is-reading .main-col{max-width:980px;margin:0 auto}
+}
+/* iPad band, gap-free (was 821–1179px) */
+@media(width>820px) and (width<1180px){
+  .shell{display:block;max-width:none;padding:0 0 96px}
+  .sidebar{display:none}
+  .main-col{max-width:980px;margin:0 auto;padding:20px 28px 0}
+  .brand-mobile{display:flex;flex:0 1 auto;overflow:hidden}
+  .app-header{gap:12px;padding:12px 18px}
+  .breadcrumb-trail{min-width:0;flex:0 1 auto}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:#fff;border-top:1px solid var(--line);justify-content:center;
+    padding:8px 6px calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 18px rgba(110,85,45,.10)}
+  .bottom-nav .nav-item{flex:0 1 168px;flex-direction:column;justify-content:center;
+    gap:2px;padding:7px 2px;font-size:11.5px;text-align:center;min-height:54px}
+  .bottom-nav .nav-item small{font-size:10px}
+  .mascot-reaction{left:18px;right:auto;bottom:calc(96px + env(safe-area-inset-bottom))}
+  .home-top{min-height:190px;padding:26px 30px}
+  .home-top-mascot{height:184px;right:28px}
+  .home-top-text{max-width:58%}
+  .cards-grid.level-grid{grid-template-columns:repeat(3,1fr)}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .vocab-table-wrap{margin:0}
+  .reading-view{margin:0}
+  .reading-frame{height:calc(100dvh - 196px);min-height:420px}
+  /* Stories capped to the same 980px as Study (was full-bleed here) */
+  body.is-reading .main-col{max-width:980px;margin:0 auto;padding:0 28px}
+  body.is-reading .app-header{padding:12px 4px 8px;gap:10px}
+  body.is-reading .reading-frame{height:calc(100dvh - 152px);min-height:0}
+}
+/* desktop/tablet shelf: wider, 3 columns, bigger covers */
+@media(min-width:700px){
+  .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px;gap:22px 18px}
+  .book-cover{max-width:148px}
+  .book-plank{max-width:168px}
+}
+@media(prefers-reduced-motion:reduce){
+  .step-view.view-enter,.fc-card-3d.card-advance,.fc-peek-mascot.peek-bounce,
+  .brand.logo-wiggle .brand-mark img{animation:none}
+  .level-card,.skill-card,.mascot-reaction{transition:none}
+  .level-card.is-ready:hover,.skill-card.is-ready:hover,
+  .level-card.is-ready:active,.skill-card.is-ready:active{transform:none}
+}

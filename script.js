@@ -14,9 +14,9 @@ const APP = {
   // Books by level + skill. Future book = one entry here + its cover file.
   BOOKS: {
     n2: {
-      grammar: [{ title: "N2 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n2.jpg" }],
-      kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg" }],
-      vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg" }]
+      grammar: [{ title: "N2 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n2.jpg", count: 180 }],
+      kanji: [{ title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 }],
+      vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 }]
     },
     n1: {
       grammar: [{ title: "N1 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n1.jpg" }]
@@ -28,14 +28,21 @@ const APP = {
       vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }]
     },
     n3: {
-      grammar: [{ title: "N3 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n3.jpg" }],
-      kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg" }],
+      grammar: [{ title: "N3 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n3.jpg", count: 131 }],
+      kanji: [{ title: "日本語総まとめ N3 漢字", subtitle: "Kanji · N3", cover: "cover-soumatome-n3-kanji.jpg", count: 326 }],
       vocab: [{ title: "日本語総まとめ N3 語彙", subtitle: "Vocabulary · N3", cover: "cover-soumatome-n3-vocab.jpg" }]
     }
   },
 
   SKILL_ORDER: ["kanji", "vocab", "grammar", "reading"],
-  SKILL_LABELS: { kanji: "Kanji", vocab: "Vocabulary", grammar: "Grammar", reading: "Reading" },
+  SKILL_LABELS: {
+    my: { kanji: "Kanji", vocab: "Vocabulary", grammar: "Grammar", reading: "စာပိုဒ်လေ့ကျင့်ရန်" },
+    en: { kanji: "Kanji", vocab: "Vocabulary", grammar: "Grammar", reading: "Passages" }
+  },
+  LEVEL_PILLS: {
+    my: { n5: "အစပျိုး", n4: "အခြေခံ", n3: "အလယ်အလတ်", n2: "အဆင့်မြင့်", n1: "အမြင့်ဆုံး" },
+    en: { n5: "Beginner", n4: "Basic", n3: "Intermediate", n2: "Upper", n1: "Advanced" }
+  },
   SKILL_POSES: { kanji: "write", vocab: "think", grammar: "celebrate", reading: "read" },
   VIEW_POSES: { home: "wave", skills: "celebrate", shelf: "read", reading: "read", shadowing: "write", settings: "think" },
 
@@ -69,6 +76,7 @@ const APP = {
     grammarFcDeck: [],
     grammarFcCurrentIndex: 0,
 
+    todayGrammarDayIndex: null,
     shadow: {
       videosLoaded: false, videoId: "", title: "", lines: [],
       translations: {}, trLang: "my", activeIndex: -1,
@@ -83,14 +91,17 @@ const APP = {
       homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
       books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ",
-      kanjiDesc: "Week / Unit အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
-      vocabDesc: "Week / Unit အလိုက် · အဓိပ္ပာယ်ဇယား",
-      grammarDesc: "Day အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
+      kanjiDesc: "အပတ် / ယူနစ် အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
+      vocabDesc: "အပတ် / ယူနစ် အလိုက် · အဓိပ္ပာယ်ဇယား",
+      grammarDesc: "နေ့ အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
+      skillKanji: "Kanji", skillVocab: "Vocabulary", skillGrammar: "Grammar", passages: "စာပိုဒ်လေ့ကျင့်ရန်",
+      week: "အပတ်", day: "နေ့", lesson: "သင်ခန်းစာ", unit: "ယူနစ်", section: "အပိုင်း", cards: "ကတ်",
+      fcHint: "ကတ်ကို နှိပ်ပြီး လှန်ရန်", emptySection: "ဒီအပိုင်းမှာ စာရင်း မရှိသေးပါ။",
       readingDesc: "စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်",
       back: "ပြန်သွားရန်", list: "စာရင်း",
       searchPlaceholder: "Kanji, vocabulary ရှာရန်", meaning: "အဓိပ္ပာယ်", word: "စကားလုံး", hiragana: "Hiragana",
-      grammarDaySelect: "လေ့ကျင့်မည့် Grammar Day ရွေးပါ",
-      weekUnitSelect: "လေ့ကျင့်မည့် Week / Unit ရွေးပါ",
+      grammarDaySelect: "လေ့ကျင့်မည့် Grammar နေ့ ရွေးပါ",
+      weekUnitSelect: "လေ့ကျင့်မည့် အပတ် / ယူနစ် ရွေးပါ",
       selectAll: "အကုန်ရွေးရန်", clear: "ရှင်းရန်", start: "စတင်ရန်",
       shuffle: "ရောရန်",
       previous: "အရင်", next: "နောက်", flip: "လှန်ရန်",
@@ -98,19 +109,20 @@ const APP = {
       languageDesc: "UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။",
       todayGrammar: "ဒီနေ့ Grammar · N2", studyGrammar: "Grammar လေ့လာရန်",
       mnemonic: "မှတ်နည်း",
-      disabledLevelsNote: "မရှိသေးတဲ့ level တွေကို နှိပ်လို့မရပါ။",
-      byDay: "Day အလိုက်", loading: "ဖွင့်နေပါတယ်…",
+      byDay: "နေ့ အလိုက်", loading: "ဖွင့်နေပါတယ်…",
       preparingCards: "ကတ်များ ပြင်ဆင်နေပါတယ်…",
       noResults: "ရှာတာနဲ့ ကိုက်တာ မရှိပါ။",
-      selectDayAlert: "Day တစ်ခု အနည်းဆုံး ရွေးပါ။",
-      selectUnitAlert: "Week / Unit တစ်ခု အနည်းဆုံး ရွေးပါ။",
-      noGrammarInDays: "ရွေးထားတဲ့ Day တွေမှာ Grammar မရှိပါ။",
-      noWordsInUnits: "ရွေးထားတဲ့ Week / Unit တွေမှာ စကားလုံး မရှိပါ။",
+      selectDayAlert: "နေ့ တစ်ခု အနည်းဆုံး ရွေးပါ။",
+      selectUnitAlert: "အပတ် / ယူနစ် တစ်ခု အနည်းဆုံး ရွေးပါ။",
+      noGrammarInDays: "ရွေးထားတဲ့ နေ့တွေမှာ Grammar မရှိပါ။",
+      noWordsInUnits: "ရွေးထားတဲ့ အပတ် / ယူနစ်တွေမှာ စကားလုံး မရှိပါ။",
       noGrammarLoaded: "Grammar မဖွင့်ရသေးပါ။",
-      noSections: "ဒီ Unit မှာ အပိုင်း မရှိပါ။",
+      noSections: "ဒီယူနစ်မှာ အပိုင်း မရှိပါ။",
       all: "အားလုံး",
       shadowPaste: "YouTube link ထည့်ရန်", shadowOpen: "ဖွင့်ရန်",
-      shadowLoop: "Loop", shadowOff: "ပိတ်",
+      shadowLoop: "ဒီစာကြောင်း ထပ်ခါ", shadowOff: "ပိတ်",
+      shadowExplain: "Japanese subtitle နဲ့ လေ့ကျင့်ရန် · စာကြောင်းကို နှိပ်ပြီး နားထောင်၊ လိုက်ဆိုရန်",
+      shadowPrev: "အရင်စာကြောင်း", shadowNext: "နောက်စာကြောင်း",
       shadowLoading: "ဖွင့်နေပါတယ်…",
       shadowBadLink: "YouTube link မဟုတ်ပါ။",
       shadowNoCaptions: "ဒီ video မှာ Japanese subtitle မရှိပါ။",
@@ -127,6 +139,9 @@ const APP = {
       vocabDesc: "By Week / Unit · meaning tables",
       grammarDesc: "By Day · explanations and examples",
       readingDesc: "Read passages and answer questions",
+      skillKanji: "Kanji", skillVocab: "Vocabulary", skillGrammar: "Grammar", passages: "Passages",
+      week: "Week", day: "Day", lesson: "Lesson", unit: "Unit", section: "Section", cards: "Cards",
+      fcHint: "Tap the card to flip it", emptySection: "Nothing in this section yet.",
       back: "Back", list: "List",
       searchPlaceholder: "Search kanji, vocabulary", meaning: "Meaning", word: "Word", hiragana: "Hiragana",
       grammarDaySelect: "Choose Grammar Days to practise",
@@ -138,7 +153,6 @@ const APP = {
       languageDesc: "Switch the interface between Burmese and English.",
       todayGrammar: "Today's Grammar · N2", studyGrammar: "Study Grammar",
       mnemonic: "Mnemonic",
-      disabledLevelsNote: "Levels that are not ready yet cannot be opened.",
       byDay: "By Day", loading: "Loading…",
       preparingCards: "Preparing cards…",
       noResults: "No matches found.",
@@ -150,7 +164,9 @@ const APP = {
       noSections: "No sections available in this unit.",
       all: "All",
       shadowPaste: "Paste a YouTube link", shadowOpen: "Open",
-      shadowLoop: "Loop", shadowOff: "Off",
+      shadowLoop: "Loop line", shadowOff: "Off",
+      shadowExplain: "Practise with Japanese subtitles · tap a line to listen and repeat",
+      shadowPrev: "Previous line", shadowNext: "Next line",
       shadowLoading: "Loading…",
       shadowBadLink: "That is not a YouTube link.",
       shadowNoCaptions: "This video has no Japanese subtitles.",
@@ -177,6 +193,99 @@ const APP = {
 
   booksFor(level, skill) {
     return (this.BOOKS[level] && this.BOOKS[level][skill]) || [];
+  },
+
+  skillLabel(skill) {
+    const table = this.SKILL_LABELS[this.state.lang] || this.SKILL_LABELS.my;
+    return table[skill] || this.capitalize(skill || "");
+  },
+
+  // Week/Day/Lesson/Unit/Section label in the UI language, e.g. အပတ် 1 / Week 1.
+  partLabel(kind, num) {
+    return this.t(kind) + " " + num;
+  },
+
+  // Scope word for search/counts: what the current list actually covers.
+  scopeKind() {
+    const { level, skill } = this.state;
+    if (skill === "grammar") return "allGrammar";
+    if (skill === "kanji") return level === "n3" ? "week" : "unit";
+    if (level === "n3") return "day";
+    if (level === "n5" || level === "n4") return "lesson";
+    return "section";
+  },
+
+  updateSearchPlaceholder() {
+    if (!this.dom.searchInput) return;
+    const kind = this.scopeKind();
+    const enWord = { week: "Week", day: "Day", lesson: "Lesson", section: "Section", unit: "Unit" }[kind];
+    this.dom.searchInput.placeholder = (kind === "allGrammar")
+      ? (this.state.lang === "en" ? "Search all Grammar" : "Grammar အားလုံးထဲရှာရန်")
+      : (this.state.lang === "en" ? "Search this " + enWord : "ဒီ " + enWord + " ထဲရှာရန်");
+  },
+
+  // One back system: the in-page back button names its destination.
+  updateBackLabels() {
+    const level = this.state.level.toUpperCase();
+    if (this.dom.shelfBackBtn) this.dom.shelfBackBtn.textContent = "‹ " + level;
+    if (this.dom.backToSkillsBtn) {
+      this.dom.backToSkillsBtn.textContent = "‹ " + (this.state.currentBook ? this.t("books") : level);
+    }
+    const shadowBackBtn = document.getElementById("shadowBackBtn");
+    if (shadowBackBtn) shadowBackBtn.textContent = "‹ Shadowing";
+  },
+
+  showComingSoon() {
+    const toast = document.getElementById("appToast");
+    if (!toast) return;
+    toast.textContent = "မရှိသေးပါ / Coming soon";
+    toast.style.display = "block";
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2200);
+  },
+
+  formatBookCount(book) {
+    if (!book || !book.count) return "";
+    const skill = this.state.skill;
+    if (this.state.lang === "en") {
+      const noun = skill === "vocab" ? "words" : skill === "kanji" ? "kanji" : "patterns";
+      return book.count.toLocaleString("en-US") + " " + noun;
+    }
+    const digits = String(book.count).replace(/[0-9]/g, d => "၀၁၂၃၄၅၆၇၈၉"[Number(d)]);
+    const noun = skill === "vocab" ? "စကားလုံး" : skill === "kanji" ? "Kanji" : "Grammar";
+    return noun + " " + digits;
+  },
+
+  updateModeToggleLabels() {
+    if (!this.dom.modeListBtn || !this.dom.modeFlashcardBtn) return;
+    const listCount = this.state.skill === "grammar"
+      ? this.state.grammarList.length
+      : (this.state.activeList || []).length;
+    const deckCount = this.state.skill === "grammar"
+      ? this.state.grammarFcDeck.length
+      : this.state.fcDeck.length;
+    this.dom.modeListBtn.textContent = this.t("list") + (listCount ? " (" + listCount + ")" : "");
+    this.dom.modeFlashcardBtn.textContent = this.t("cards") + (deckCount ? " (" + deckCount + ")" : "");
+  },
+
+  updateFcHint() {
+    let seen = false;
+    try { seen = localStorage.getItem("ybmm-fc-hint-seen") === "1"; } catch (e) {}
+    document.querySelectorAll("[data-fc-hint]").forEach(el => {
+      el.style.display = seen ? "none" : "";
+    });
+  },
+
+  dismissFcHint() {
+    try { localStorage.setItem("ybmm-fc-hint-seen", "1"); } catch (e) {}
+    document.querySelectorAll("[data-fc-hint]").forEach(el => { el.style.display = "none"; });
+  },
+
+  updateTodayGrammarBtn() {
+    const label = document.getElementById("todayGrammarBtnLabel");
+    if (!label) return;
+    label.textContent = this.t("studyGrammar") +
+      (this.state.todayGrammarDayIndex == null ? "" : " · " + this.partLabel("day", this.state.todayGrammarDayIndex + 1));
   },
 
   dom: {
@@ -303,9 +412,23 @@ const APP = {
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
       el.placeholder = this.t(el.dataset.i18nPlaceholder);
     });
-    const floatBtn = document.getElementById("floatingBackBtn");
-    if (floatBtn) floatBtn.setAttribute("aria-label", this.t("back"));
+    document.querySelectorAll("[data-level-pill]").forEach(el => {
+      const pills = this.LEVEL_PILLS[this.state.lang] || this.LEVEL_PILLS.my;
+      el.textContent = pills[el.dataset.levelPill] || "";
+    });
+    const shadowPrevBtn = document.getElementById("shadowPrevBtn");
+    const shadowNextBtn = document.getElementById("shadowNextBtn");
+    if (shadowPrevBtn) shadowPrevBtn.setAttribute("aria-label", this.t("shadowPrev"));
+    if (shadowNextBtn) shadowNextBtn.setAttribute("aria-label", this.t("shadowNext"));
     this.updateSkillBadges();
+    this.updateBackLabels();
+    this.updateSearchPlaceholder();
+    this.updateModeToggleLabels();
+    this.updateTodayGrammarBtn();
+    if (this.state.view === "shelf" || this.state.view === "content") {
+      this.dom.trailSkill.textContent = this.skillLabel(this.state.skill);
+    }
+    this.relabelTracks();
     this.updateLevelSublabels();
     this.updateContentHeading();
     if (this.state.view === "shelf") this.renderShelf();
@@ -313,6 +436,44 @@ const APP = {
     if (this.state.view === "content") {
       if (this.state.activeMode === "flashcard") this.updateFlashcardCountTag();
       else if (this.state.activeList && this.state.activeList.length) this.renderCurrentSkillView();
+    }
+  },
+
+  // Re-label unit/section/day tracks + flashcard checkboxes in place on
+  // language switch (selections and scroll positions are kept).
+  relabelTracks() {
+    if (this.state.view !== "content") return;
+    const { level, skill } = this.state;
+    // Tracks stay hidden in flashcard mode; only checkbox labels below.
+    if (this.state.activeMode !== "flashcard") {
+    if (skill === "grammar") {
+      if (this.state.grammarList.length) this.renderGrammarDaysTrack();
+    } else if (skill === "kanji") {
+      const total = level === "n3" ? 6 : 18;
+      this.renderUnitsTrack(total, level === "n3");
+    } else if (skill === "vocab") {
+      if (level === "n2") this.renderUnitsTrack(12, false);
+      else if (level === "n3") this.renderUnitsTrack(6, true);
+      else if (level === "n5" || level === "n4") {
+        this.renderUnitsTrack(25, false, i => this.partLabel("lesson", this.lessonNo(level, i)));
+      }
+      const chapterData = this.state.cache[level + "_" + skill + "_" + this.state.unitIndex];
+      if (chapterData && chapterData.sections) this.renderSections(chapterData);
+    }
+    }
+    // Flashcard checkbox labels
+    if (this.dom.fcUnitsCheckboxes) {
+      this.dom.fcUnitsCheckboxes.querySelectorAll(".fc-chk-label").forEach(label => {
+        const input = label.querySelector("input");
+        if (input) label.lastChild.textContent = " " + this.partLabel(level === "n3" ? "week" : "unit", input.value) + "\n      ";
+      });
+    }
+    if (this.dom.grammarFcRangesCheckboxes) {
+      this.dom.grammarFcRangesCheckboxes.querySelectorAll(".fc-chk-label").forEach((label, i) => {
+        if (label.querySelector("input")) {
+          label.lastChild.textContent = " " + this.partLabel("day", i + 1) + "\n      ";
+        }
+      });
     }
   },
 
@@ -326,14 +487,14 @@ const APP = {
         badge.textContent = this.t("notYet");
       } else if (skillName === "kanji") {
         badge.textContent = (this.state.level === "n3")
-          ? "Week 1–6 · " + this.t("flashcards")
-          : "Unit 1–18 · " + this.t("flashcards");
+          ? this.t("week") + " 1–6 · " + this.t("cards")
+          : this.t("unit") + " 1–18 · " + this.t("cards");
       } else if (skillName === "grammar") {
-        badge.textContent = this.t("byDay") + " · " + this.t("flashcards");
+        badge.textContent = this.t("byDay") + " · " + this.t("cards");
       } else if (skillName === "vocab") {
-        badge.textContent = (this.state.level === "n3") ? "Week 1–6 · Day 1–6"
-          : (this.state.level === "n5") ? "Lesson 1–25"
-          : (this.state.level === "n4") ? "Lesson 26–50" : "Unit 1–12";
+        badge.textContent = (this.state.level === "n3") ? this.t("week") + " 1–6 · " + this.t("day") + " 1–6"
+          : (this.state.level === "n5") ? this.t("lesson") + " 1–25"
+          : (this.state.level === "n4") ? this.t("lesson") + " 26–50" : this.t("unit") + " 1–12";
       } else {
         badge.textContent = this.t("ready");
       }
@@ -344,28 +505,28 @@ const APP = {
     const { level, skill, unitIndex, sectionIndex } = this.state;
     if (!this.dom.contentHeading) return;
     if (skill === "grammar") {
-      this.dom.contentHeading.textContent = level.toUpperCase() + " Grammar";
+      this.dom.contentHeading.textContent = level.toUpperCase() + " " + this.skillLabel("grammar");
     } else if (skill === "kanji") {
-      const label = (level === "n3") ? "Week " + (unitIndex + 1) : "Unit " + (unitIndex + 1);
-      this.dom.contentHeading.textContent = level.toUpperCase() + " Kanji — " + label;
+      const label = this.partLabel(level === "n3" ? "week" : "unit", unitIndex + 1);
+      this.dom.contentHeading.textContent = level.toUpperCase() + " " + this.skillLabel("kanji") + " — " + label;
     } else if (skill === "vocab") {
       const chapterData = this.state.cache[level + "_" + skill + "_" + unitIndex];
       const sec = chapterData && chapterData.sections ? chapterData.sections[sectionIndex] : null;
       this.dom.contentHeading.textContent = sec
         ? (level === "n3"
-          ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+          ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("week", unitIndex + 1)} • ${this.partLabel("day", sec.section || sectionIndex + 1)}`
           : (level === "n5" || level === "n4")
-          ? `${level.toUpperCase()} Vocabulary · Lesson ${this.lessonNo(level, unitIndex)} • ${sec.title || ""}`
-          : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
-        : `${level.toUpperCase()} Vocabulary`;
+          ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("lesson", this.lessonNo(level, unitIndex))} • ${sec.title || ""}`
+          : `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("unit", unitIndex + 1)} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
+        : `${level.toUpperCase()} ${this.skillLabel("vocab")}`;
     }
   },
 
   updateFlashcardCountTag() {
     if (this.state.skill === "kanji") {
-      this.dom.countTag.textContent = this.state.level.toUpperCase() + " Kanji " + this.t("flashcards");
+      this.dom.countTag.textContent = this.state.level.toUpperCase() + " " + this.skillLabel("kanji") + " " + this.t("cards");
     } else if (this.state.skill === "grammar") {
-      this.dom.countTag.textContent = "Grammar " + this.t("flashcards");
+      this.dom.countTag.textContent = this.skillLabel("grammar") + " " + this.t("cards");
     }
   },
 
@@ -378,7 +539,7 @@ const APP = {
       if (!sub) return;
       const ready = this.AVAILABLE_SKILLS[card.dataset.level] || [];
       const skills = ready.length ? this.SKILL_ORDER.filter(k => ready.includes(k)) : this.SKILL_ORDER;
-      sub.textContent = skills.map(k => this.SKILL_LABELS[k]).join(" · ");
+      sub.textContent = skills.map(k => this.skillLabel(k)).join(" · ");
     });
   },
 
@@ -429,11 +590,6 @@ const APP = {
       if (this.dom.viewShadowing) this.dom.viewShadowing.style.display = "none";
       this.pauseShadowPlayer();
     }
-    const floatBtn = document.getElementById("floatingBackBtn");
-    // No floating back in Reading (hub nav is the way back) or flashcard
-    // mode (in-page back exists; floating pill overlapped Next).
-    if (floatBtn) floatBtn.style.display =
-      (view === "home" || view === "reading" || view === "shadowing" || this.state.activeMode === "flashcard") ? "none" : "inline-flex";
     // Reading swaps the header language toggle for Home/Saved tabs.
     const tabs = document.getElementById("readingTabs");
     const langToggle = document.getElementById("headerLangToggle");
@@ -479,7 +635,10 @@ const APP = {
       const res = await fetch("data/n2/grammar.json");
       if (res.ok) {
         const list = this.normalizeGrammar(await res.json());
-        const item = list[dayIndex % list.length];
+        const itemIndex = dayIndex % list.length;
+        const item = list[itemIndex];
+        this.state.todayGrammarDayIndex = Math.floor(itemIndex / this.state.grammarPageSize);
+        this.updateTodayGrammarBtn();
         const pat = document.getElementById("todayGrammarPattern");
         const mean = document.getElementById("todayGrammarMeaning");
         if (pat) pat.textContent = item.pattern;
@@ -526,7 +685,6 @@ const APP = {
     if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
     this.dom.breadcrumbTrail.style.display = "flex";
     this.dom.trailLevel.textContent = this.t("reading");
-    this.dom.trailLevel.disabled = true;
     this.dom.trailSkillSep.style.display = "none";
     this.dom.trailSkill.style.display = "none";
     this.dom.trailBookSep.style.display = "none";
@@ -539,7 +697,7 @@ const APP = {
   bindEvents() {
     document.querySelectorAll(".level-card").forEach(card => {
       card.addEventListener("click", () => {
-        if (card.disabled || card.classList.contains("is-disabled")) return;
+        if (card.disabled || card.classList.contains("is-disabled")) { this.showComingSoon(); return; }
         this.openSkillsView(card.dataset.level);
       });
     });
@@ -560,16 +718,21 @@ const APP = {
     document.querySelectorAll("[data-mini-level]").forEach(btn => {
       btn.addEventListener("click", () => this.openSkillsView(btn.dataset.miniLevel));
     });
-    const todayBtn = document.getElementById("todayGrammarBtn");
-    if (todayBtn) todayBtn.addEventListener("click", () => {
+    const openTodayGrammar = () => {
       this.state.level = "n2";
-      this.openContentView("grammar");
-    });
+      const book = this.booksFor("n2", "grammar")[0] || null;
+      this.openContentView("grammar", { book, grammarDayIndex: this.state.todayGrammarDayIndex });
+    };
+    const todayBtn = document.getElementById("todayGrammarBtn");
+    if (todayBtn) todayBtn.addEventListener("click", (e) => { e.stopPropagation(); openTodayGrammar(); });
+    const todayCard = document.getElementById("todayGrammarCard");
+    if (todayCard) todayCard.addEventListener("click", openTodayGrammar);
 
     document.querySelectorAll(".skill-card").forEach(card => {
       card.addEventListener("click", (e) => {
         if (card.classList.contains("is-disabled")) {
           e.preventDefault();
+          this.showComingSoon();
           return;
         }
         this.openContentView(card.dataset.skill);
@@ -577,14 +740,9 @@ const APP = {
     });
 
     this.dom.navHomeLogo.addEventListener("click", () => { this.bounceLogo(this.dom.navHomeLogo); this.showHomeView(); });
-    this.dom.trailHome.addEventListener("click", () => this.showHomeView());
     this.dom.backToHomeBtn.addEventListener("click", () => this.showHomeView());
-    this.dom.trailLevel.addEventListener("click", () => { if (this.state.view !== "reading") this.openSkillsView(this.state.level); });
     this.dom.backToSkillsBtn.addEventListener("click", () => this.goBack());
     if (this.dom.shelfBackBtn) this.dom.shelfBackBtn.addEventListener("click", () => this.goBack());
-    this.dom.trailSkill.addEventListener("click", () => { if (this.state.currentBook) this.openShelfView(this.state.skill); });
-    const floatingBackBtn = document.getElementById("floatingBackBtn");
-    if (floatingBackBtn) floatingBackBtn.addEventListener("click", () => this.goBack());
     document.querySelectorAll("[data-reading-tab]").forEach(btn => {
       btn.addEventListener("click", () => this.setReadingTab(btn.dataset.readingTab));
     });
@@ -593,12 +751,14 @@ const APP = {
     });
 
     this.dom.searchInput.addEventListener("input", (e) => {
+      if (this.state.activeMode === "flashcard") return;
       this.state.searchQuery = e.target.value.trim().toLowerCase();
       this.dom.clearSearchBtn.style.display = this.state.searchQuery ? "block" : "none";
       this.renderCurrentSkillView();
     });
 
     this.dom.clearSearchBtn.addEventListener("click", () => {
+      if (this.state.activeMode === "flashcard") return;
       this.dom.searchInput.value = "";
       this.state.searchQuery = "";
       this.dom.clearSearchBtn.style.display = "none";
@@ -712,7 +872,6 @@ const APP = {
     this.state.currentBook = null;
     this.dom.skillLevelBadge.textContent = level.toUpperCase();
     this.dom.trailLevel.textContent = level.toUpperCase();
-    this.dom.trailLevel.disabled = false;
 
     const readySkills = this.AVAILABLE_SKILLS[this.state.level] || [];
 
@@ -731,11 +890,12 @@ const APP = {
         if (mascot) mascot.src = "mascot-sleep.png";
         card.classList.add("is-disabled");
         card.classList.remove("is-ready");
-        card.disabled = true;
+        card.disabled = false; // tappable: tap shows the coming-soon notice
         card.setAttribute("aria-disabled", "true");
       }
     });
     this.updateSkillBadges();
+    this.updateBackLabels();
 
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "block";
@@ -761,11 +921,11 @@ const APP = {
     this.dom.trailLevel.textContent = this.state.level.toUpperCase();
     this.dom.trailSkillSep.style.display = "inline";
     this.dom.trailSkill.style.display = "inline";
-    this.dom.trailSkill.textContent = this.capitalize(skill);
-    this.dom.trailSkill.disabled = true;
+    this.dom.trailSkill.textContent = this.skillLabel(skill);
     this.dom.trailBookSep.style.display = "none";
     this.dom.trailBook.style.display = "none";
     this.dom.breadcrumbTrail.style.display = "flex";
+    this.updateBackLabels();
     this.renderShelf();
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "none";
@@ -781,18 +941,26 @@ const APP = {
   renderShelf() {
     const books = this.booksFor(this.state.level, this.state.skill);
     this.dom.shelfHeading.textContent =
-      this.state.level.toUpperCase() + " " + this.capitalize(this.state.skill) + " · " + this.t("books");
+      this.state.level.toUpperCase() + " " + this.skillLabel(this.state.skill) + " · " + this.t("books");
     this.dom.shelfGrid.innerHTML = "";
     books.forEach((book, i) => {
       const btn = document.createElement("button");
       btn.className = "book-card";
       btn.type = "button";
+      const countLabel = this.formatBookCount(book);
       btn.innerHTML =
         '<span class="book-cover"><img src="' + this.esc(book.cover) + '" alt="' + this.esc(book.title) + '" loading="lazy" /></span>' +
         '<span class="book-plank" aria-hidden="true"></span>' +
         '<span class="book-title">' + this.esc(book.title) + "</span>" +
-        '<span class="book-sub">' + this.esc(book.subtitle) + "</span>";
-      btn.addEventListener("click", () => this.openContentView(this.state.skill, { book: books[i] }));
+        '<span class="book-sub">' + this.esc(book.subtitle) + "</span>" +
+        (countLabel ? '<span class="book-sub">' + this.esc(countLabel) + "</span>" : "");
+      if (book.disabled) {
+        btn.classList.add("is-disabled");
+        btn.setAttribute("aria-disabled", "true");
+        btn.addEventListener("click", () => this.showComingSoon());
+      } else {
+        btn.addEventListener("click", () => this.openContentView(this.state.skill, { book: books[i] }));
+      }
       this.dom.shelfGrid.appendChild(btn);
     });
   },
@@ -806,15 +974,18 @@ const APP = {
     this.state.skill = skill;
     this.state.unitIndex = 0;
     this.state.sectionIndex = 0;
-    this.state.grammarDayIndex = 0;
+    this.state.grammarDayIndex = (opts && opts.grammarDayIndex != null) ? opts.grammarDayIndex : 0;
     this.state.searchQuery = "";
+    this.state.fcDeck = [];
+    this.state.grammarFcDeck = [];
+    if (this.dom.fcStage) this.dom.fcStage.style.display = "none";
+    if (this.dom.grammarFcStage) this.dom.grammarFcStage.style.display = "none";
     this.dom.searchInput.value = "";
     this.dom.clearSearchBtn.style.display = "none";
 
     this.dom.trailSkillSep.style.display = "inline";
     this.dom.trailSkill.style.display = "inline";
-    this.dom.trailSkill.textContent = this.capitalize(skill);
-    this.dom.trailSkill.disabled = !this.state.currentBook;
+    this.dom.trailSkill.textContent = this.skillLabel(skill);
     if (this.state.currentBook) {
       this.dom.trailBookSep.style.display = "inline";
       this.dom.trailBook.style.display = "inline";
@@ -824,6 +995,8 @@ const APP = {
       this.dom.trailBook.style.display = "none";
     }
     this.dom.breadcrumbTrail.style.display = "flex";
+    this.updateBackLabels();
+    this.updateSearchPlaceholder();
 
     this.dom.viewHome.style.display = "none";
     this.dom.viewSkills.style.display = "none";
@@ -852,10 +1025,12 @@ const APP = {
   switchMode(mode) {
     this.state.activeMode = mode;
     document.body.classList.toggle("is-flashcard", mode === "flashcard");
-    const floatBtn = document.getElementById("floatingBackBtn");
-    if (floatBtn && this.state.view === "content") {
-      floatBtn.style.display = (mode === "flashcard") ? "none" : "inline-flex";
-    }
+    // Search is hidden (CSS) and disabled in flashcard mode so it cannot
+    // break the mode; switching back to list restores it with its query.
+    if (this.dom.searchInput) this.dom.searchInput.disabled = (mode === "flashcard");
+    if (this.dom.clearSearchBtn) this.dom.clearSearchBtn.disabled = (mode === "flashcard");
+    if (mode === "flashcard") this.updateFcHint();
+    this.updateModeToggleLabels();
     this.dom.modeListBtn.classList.toggle("active", mode === "list");
     this.dom.modeFlashcardBtn.classList.toggle("active", mode === "flashcard");
 
@@ -917,7 +1092,7 @@ const APP = {
     for (let i = 0; i < totalDays; i++) {
       const btn = document.createElement("button");
       btn.className = `unit-tag ${this.state.grammarDayIndex === i ? "active" : ""}`;
-      btn.textContent = `Day ${i + 1}`;
+      btn.textContent = this.partLabel("day", i + 1);
       btn.addEventListener("click", () => {
         this.state.grammarDayIndex = i;
         this.renderGrammarDaysTrack();
@@ -965,9 +1140,9 @@ const APP = {
     const totalDays = Math.ceil(total / this.state.grammarPageSize);
     this.dom.stepperFooter.style.display = "flex";
 
-    this.dom.stepIndicator.textContent = `Day ${this.state.grammarDayIndex + 1} / ${totalDays}`;
-    this.dom.prevSectionBtn.textContent = "← " + this.t("previous") + " Day";
-    this.dom.nextSectionBtn.textContent = this.t("next") + " Day →";
+    this.dom.stepIndicator.textContent = this.partLabel("day", this.state.grammarDayIndex + 1) + " / " + totalDays;
+    this.dom.prevSectionBtn.textContent = "← " + this.t("previous") + " " + this.t("day");
+    this.dom.nextSectionBtn.textContent = this.t("next") + " " + this.t("day") + " →";
     this.dom.prevSectionBtn.disabled = this.state.grammarDayIndex === 0;
     this.dom.nextSectionBtn.disabled = this.state.grammarDayIndex === totalDays - 1;
   },
@@ -994,7 +1169,7 @@ const APP = {
       label.className = "fc-chk-label";
       label.innerHTML = `
         <input type="checkbox" value="${start}-${end}" ${i === 0 ? "checked" : ""}>
-        Day ${i + 1}
+        ${this.partLabel("day", i + 1)}
       `;
       this.dom.grammarFcRangesCheckboxes.appendChild(label);
     }
@@ -1006,7 +1181,7 @@ const APP = {
     ).map(chk => chk.value);
 
     if (selectedRanges.length === 0) {
-      alert(this.t("selectDayAlert"));
+      this.showNotice(this.t("selectDayAlert"), "mascot-think.png");
       return;
     }
 
@@ -1018,12 +1193,14 @@ const APP = {
     });
 
     if (deck.length === 0) {
-      alert(this.t("noGrammarInDays"));
+      this.showNotice(this.t("noGrammarInDays"), "mascot-think.png");
       return;
     }
 
     this.state.grammarFcDeck = deck.sort(() => Math.random() - 0.5);
     this.state.grammarFcCurrentIndex = 0;
+    this.hideNotice();
+    this.updateModeToggleLabels();
 
     this.dom.grammarFcStage.style.display = "flex";
     this.renderCurrentGrammarFlashcard();
@@ -1052,6 +1229,7 @@ const APP = {
   // Tap cycle: front -> flip to back -> next card front. End of deck:
   // celebrate reaction + wrap to first card. Buttons stay as secondary.
   tapFlashcard(kind) {
+    this.dismissFcHint();
     const isGrammar = kind === "grammar";
     const inner = isGrammar ? this.dom.grammarFcCardInner : this.dom.fcCardInner;
     const deck = isGrammar ? this.state.grammarFcDeck : this.state.fcDeck;
@@ -1141,7 +1319,7 @@ const APP = {
       label.className = "fc-chk-label";
       label.innerHTML = `
         <input type="checkbox" value="${i}" ${i === 1 ? "checked" : ""}>
-        ${isWeek ? 'Week ' + i : 'Unit ' + i}
+        ${this.partLabel(isWeek ? 'week' : 'unit', i)}
       `;
       this.dom.fcUnitsCheckboxes.appendChild(label);
     }
@@ -1153,7 +1331,7 @@ const APP = {
     ).map(chk => parseInt(chk.value, 10));
 
     if (selectedUnits.length === 0) {
-      alert(this.t("selectUnitAlert"));
+      this.showNotice(this.t("selectUnitAlert"), "mascot-think.png");
       return;
     }
 
@@ -1269,12 +1447,13 @@ const APP = {
     this.hideNotice();
 
     if (deck.length === 0) {
-      alert(this.t("noWordsInUnits"));
+      this.showNotice(this.t("noWordsInUnits"), "mascot-think.png");
       return;
     }
 
     this.state.fcDeck = deck.sort(() => Math.random() - 0.5);
     this.state.fcCurrentIndex = 0;
+    this.updateModeToggleLabels();
 
     this.dom.fcStage.style.display = "flex";
     this.renderCurrentKanjiFlashcard();
@@ -1361,6 +1540,7 @@ const APP = {
 
         if (this.state.activeMode === "flashcard") {
           this.initGrammarDayCheckboxes();
+          this.updateModeToggleLabels();
         } else {
           this.renderGrammarDaysTrack();
           this.renderCurrentSkillView();
@@ -1399,6 +1579,7 @@ const APP = {
           if (currentWeek) {
             this.hideNotice();
             this.state.activeList = currentWeek.cards || [];
+            this.updateModeToggleLabels();
             if (this.state.activeMode === "list") this.renderCurrentSkillView();
             return;
           }
@@ -1441,6 +1622,7 @@ const APP = {
         this.state.cache[cacheKey] = loadedKanji;
         this.hideNotice();
         this.state.activeList = loadedKanji.cards || loadedKanji.vocab || loadedKanji;
+        this.updateModeToggleLabels();
         if (this.state.activeMode === "list") this.renderCurrentSkillView();
       } else {
         this.showNotice(`【${level.toUpperCase()} - Kanji】Unit ${unitIndex + 1} file not found.`);
@@ -1472,7 +1654,7 @@ const APP = {
       this.renderUnitsTrack(6, true);
       this.dom.unitsStrip.style.display = "block";
     } else if (isMinna && skill === "vocab") {
-      this.renderUnitsTrack(25, false, i => `Lesson ${this.lessonNo(level, i)}`);
+      this.renderUnitsTrack(25, false, i => this.partLabel("lesson", this.lessonNo(level, i)));
       this.dom.unitsStrip.style.display = "block";
     } else {
       this.dom.unitsStrip.style.display = "none";
@@ -1521,7 +1703,7 @@ const APP = {
     for (let i = 0; i < total; i++) {
       const btn = document.createElement("button");
       btn.className = `unit-tag ${i === this.state.unitIndex ? "active" : ""}`;
-      btn.textContent = labelFn ? labelFn(i) : (isWeek ? `Week ${i + 1}` : `Unit ${i + 1}`);
+      btn.textContent = labelFn ? labelFn(i) : this.partLabel(isWeek ? "week" : "unit", i + 1);
       btn.addEventListener("click", () => {
         this.state.unitIndex = i;
         this.state.sectionIndex = 0;
@@ -1543,7 +1725,7 @@ const APP = {
     chapterData.sections.forEach((sec, idx) => {
       const btn = document.createElement("button");
       btn.className = `sec-tag ${idx === this.state.sectionIndex ? "active" : ""}`;
-      btn.textContent = (this.state.level === "n3" && this.state.skill === "vocab") ? `Day ${sec.section || idx + 1}` : `${sec.section || idx + 1} ${sec.title || ""}`;
+      btn.textContent = (this.state.level === "n3" && this.state.skill === "vocab") ? this.partLabel("day", sec.section || idx + 1) : `${sec.section || idx + 1} ${sec.title || ""}`;
       btn.addEventListener("click", () => {
         this.state.sectionIndex = idx;
         Array.from(this.dom.sectionsTrack.children).forEach(b => b.classList.remove("active"));
@@ -1567,17 +1749,19 @@ const APP = {
 
     this.dom.contentHeading.textContent = sec
       ? (level === "n3"
-        ? `${level.toUpperCase()} Vocabulary · Week ${unitIndex + 1} • Day ${sec.section || sectionIndex + 1}`
+        ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("week", unitIndex + 1)} • ${this.partLabel("day", sec.section || sectionIndex + 1)}`
         : (level === "n5" || level === "n4")
-        ? `${level.toUpperCase()} Vocabulary · Lesson ${this.lessonNo(level, unitIndex)} • ${sec.title || ""}`
-        : `${level.toUpperCase()} Vocabulary · Unit ${unitIndex + 1} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
-      : `${level.toUpperCase()} Vocabulary · ဝေါဟာရ`;
+        ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("lesson", this.lessonNo(level, unitIndex))} • ${sec.title || ""}`
+        : `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("unit", unitIndex + 1)} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
+      : `${level.toUpperCase()} ${this.skillLabel("vocab")}`;
 
     this.renderCurrentSkillView();
     this.updateStepper(chapterData.sections.length);
   },
 
   renderCurrentSkillView() {
+    if (this.state.activeMode === "flashcard") return;
+    this.updateSearchPlaceholder();
     this.dom.tableContainer.style.display = "none";
     this.dom.grammarContainer.style.display = "none";
     this.dom.kanjiContainer.style.display = "none";
@@ -1598,19 +1782,25 @@ const APP = {
         (v.hiragana && v.hiragana.toLowerCase().includes(q)) ||
         (v.vocab && v.vocab.some(sub => (sub.kanji && sub.kanji.includes(q)) || (sub.meaning && sub.meaning.includes(q))))
       );
-      this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} results` : `ရှာတွေ့တာ ${list.length} ခု`;
+      this.dom.countTag.textContent = this.state.lang === "en" ? `Results: ${list.length}` : `ရှာတွေ့တာ: ${list.length} ခု`;
     }
 
     if (list.length === 0) {
-      this.showNotice(this.t("noResults"), "mascot-think.png");
+      // Search with no match vs a section that is simply empty.
+      this.showNotice(this.t(this.state.searchQuery ? "noResults" : "emptySection"), "mascot-think.png");
+      this.updateModeToggleLabels();
       return;
     }
+    this.updateModeToggleLabels();
     this.hideNotice();
 
     // 1. KANJI MASTER CARDS
     if (this.state.skill === "kanji") {
       if (!this.state.searchQuery) {
-        this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} kanji` : `Kanji ${list.length} လုံး`;
+        const scope = this.partLabel(this.state.level === "n3" ? "week" : "unit", this.state.unitIndex + 1);
+        this.dom.countTag.textContent = this.state.lang === "en"
+          ? `This ${scope}: ${list.length} kanji`
+          : `ဒီ ${this.state.level === "n3" ? "Week" : "Unit"}: Kanji ${list.length} လုံး`;
       }
       this.dom.kanjiContainer.style.display = "flex";
       this.dom.kanjiContainer.innerHTML = "";
@@ -1677,9 +1867,11 @@ const APP = {
         const start = this.state.grammarDayIndex * this.state.grammarPageSize;
         const end = start + this.state.grammarPageSize;
         displayGrammar = list.slice(start, end);
-        this.dom.countTag.textContent = this.state.lang === "en" ? `Day ${this.state.grammarDayIndex + 1} · ${displayGrammar.length} patterns` : `Day ${this.state.grammarDayIndex + 1} · Grammar ${displayGrammar.length} ခု`;
+        this.dom.countTag.textContent = this.state.lang === "en"
+          ? `${this.partLabel("day", this.state.grammarDayIndex + 1)}: ${displayGrammar.length} patterns`
+          : `ဒီ Day ${this.state.grammarDayIndex + 1}: Grammar ${displayGrammar.length} ခု`;
       } else if (!this.state.searchQuery) {
-        this.dom.countTag.textContent = this.state.lang === "en" ? `All ${list.length} patterns` : `Grammar အားလုံး ${list.length} ခု`;
+        this.dom.countTag.textContent = this.state.lang === "en" ? `All Grammar: ${list.length} patterns` : `Grammar အားလုံး: ${list.length} ခု`;
       }
 
       displayGrammar.forEach((item, idx) => {
@@ -1711,7 +1903,10 @@ const APP = {
 
     // 3. VOCABULARY TABLE
     if (!this.state.searchQuery) {
-      this.dom.countTag.textContent = this.state.lang === "en" ? `${list.length} words` : `Vocabulary ${list.length} လုံး`;
+      const scopeWord = { day: "Day", lesson: "Lesson", section: "Section" }[this.scopeKind()] || "Section";
+      this.dom.countTag.textContent = this.state.lang === "en"
+        ? `This ${scopeWord}: ${list.length} words`
+        : `ဒီ ${scopeWord}: စကားလုံး ${list.length} လုံး`;
     }
     this.dom.tableContainer.style.display = "block";
     this.dom.tableBody.innerHTML = "";
@@ -1732,8 +1927,8 @@ const APP = {
     this.dom.stepperFooter.style.display = "flex";
     const isMinna = (this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab";
     this.dom.stepIndicator.textContent = isMinna
-      ? `Lesson ${this.lessonNo(this.state.level, this.state.unitIndex)} / ${this.state.level === "n4" ? 50 : 25}`
-      : `Section ${this.state.sectionIndex + 1} / ${total}`;
+      ? this.partLabel("lesson", this.lessonNo(this.state.level, this.state.unitIndex)) + " / " + (this.state.level === "n4" ? 50 : 25)
+      : this.partLabel("section", this.state.sectionIndex + 1) + " / " + total;
     this.dom.prevSectionBtn.textContent = "← " + this.t("previous");
     this.dom.nextSectionBtn.textContent = this.t("next") + " →";
     this.dom.prevSectionBtn.disabled = isMinna ? this.state.unitIndex === 0 : this.state.sectionIndex === 0;
