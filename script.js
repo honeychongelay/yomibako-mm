@@ -1911,11 +1911,22 @@ const APP = {
     window.scrollTo({ top: 0 });
     this.loadShadowPlayer(videoId);
     let data = null, errorCode = "";
+    // Prefetched captions first (instant, guaranteed for listed videos);
+    // pasted links fall through to the live API, best effort.
     try {
-      const res = await fetch("/api/captions?v=" + encodeURIComponent(videoId));
-      data = await res.json().catch(() => null);
-      if (!res.ok) errorCode = (data && data.error && data.error.code) || "upstream";
-    } catch (e) { errorCode = "upstream"; }
+      const res = await fetch("data/shadowing/" + encodeURIComponent(videoId) + ".json");
+      if (res.ok) {
+        const json = await res.json().catch(() => null);
+        if (json && Array.isArray(json.lines) && json.lines.length) data = json;
+      }
+    } catch (e) {}
+    if (!data) {
+      try {
+        const res = await fetch("/api/captions?v=" + encodeURIComponent(videoId));
+        data = await res.json().catch(() => null);
+        if (!res.ok) errorCode = (data && data.error && data.error.code) || "upstream";
+      } catch (e) { errorCode = "upstream"; }
+    }
     if (token !== sh.openToken) return;
     if (errorCode || !data || !Array.isArray(data.lines) || !data.lines.length) {
       status.textContent = this.t(errorCode === "no_captions" || errorCode === "invalid_id"
