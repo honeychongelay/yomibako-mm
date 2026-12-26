@@ -17,11 +17,11 @@
   <meta name="twitter:title" content="YomiBako — Japanese Reading N5–N1" />
   <meta name="twitter:description" content="Cozy Japanese reading stories from N5 to N1, with Burmese translations, furigana, vocabulary and audio. မြန်မာဘာသာပြန်နဲ့ ဂျပန်စာဖတ်လေ့ကျင့်ကြရအောင်။" />
   <meta name="twitter:image" content="https://yomibako.vercel.app/image.png" />
-  <meta name="theme-color" content="#FF7614" />
+  <meta name="theme-color" content="#7fb539" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Baloo+2:wght@800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;600;700;800&family=Baloo+2:wght@800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -1247,15 +1247,117 @@
     }
   </style>
   <style>
-    /* Hub embed (YomiBako MM): one app, one header, one nav.
-       Hide the inner brand header (duck + YomiBako) and the inner
-       Home/Saved bottom bar; the hub header provides Home/Saved tabs
-       (calling goHome()/openLibrary('saved')). Stories, covers,
-       reader, audio, popovers and settings are untouched. */
+    /* Hub embed (YomiBako MM): one app, one header, one nav, ONE
+       design system with Study (Honey 2026-12-26: "Study နဲ့
+       reading က ui တွေ အရမ်း မကွဲတောင် လုပ်၊ တခုတည်း ဖြစ်အောင်").
+       Hide inner brand header + Home/Saved bar (hub header has the
+       tabs); remap Reading's orange/Inter system onto Study tokens:
+       cream #fdf6ec, sprout green #7fb539/#3f7a1e, pastel level
+       tiles, Plus Jakarta Sans + Noto Sans Myanmar, radius 20-22,
+       warm shadow. Stories, covers, reader text untouched. */
     .brand-header, #bottom-nav, .header-logo { display: none !important; }
-    html, body { background: #fdfbf7; }
-    .page-shell { max-width: none; padding: 4px 16px 36px; }
-    @media (min-width: 760px) { .page-shell { padding-bottom: 44px; } }
+    :root {
+      --bg:#fdf6ec; --surface:#ffffff; --ink:#1c2733; --muted:#5d6d7d;
+      --orange:#6da544; --orange-soft:#e9f5d8; --orange-dark:#3f7a1e;
+      --teal:#7fb539; --teal-soft:#e9f7ee; --teal-dark:#256b45;
+      --gold:#ecc86a; --gold-bg:#fdf3d7; --gold-ink:#7a5b12;
+      --border:#f0e2cd;
+      --shadow-sm:0 4px 16px rgba(150,110,50,.08);
+      --shadow-md:0 8px 24px rgba(150,110,50,.10);
+      --font-ui:'Plus Jakarta Sans','Noto Sans Myanmar','Noto Sans JP',system-ui,sans-serif;
+      --font-mm:'Noto Sans Myanmar','Plus Jakarta Sans',sans-serif;
+    }
+    html, body { background:#fdf6ec; color:var(--ink); font-family:var(--font-ui); }
+    .page-shell { max-width:none; padding:4px 16px 36px; }
+    @media (min-width:760px) { .page-shell { padding-bottom:44px; } }
+
+    /* headings like Study section titles (18px/800) */
+    .section-row-head { margin:18px 2px 13px; }
+    .section-h2 { font-size:18px; font-weight:800; letter-spacing:0; }
+    .section-h2 .section-en, .section-ja { color:#8aa0b4; font-size:13px; font-weight:600; }
+    .sub-title { font-family:var(--font-ui); font-size:19px; font-weight:800; }
+    .carousel-title-en { font-size:20px; }
+    @media (min-width:760px) { .carousel-title-en { font-size:26px; } }
+
+    /* level pills = Study level-tile pastels */
+    .badge-n5,.badge-n4,.badge-n3,.badge-n2,.badge-n1 { border-radius:999px; padding:4px 11px; font-size:12px; }
+    .badge-n5 { background:#fdf0d5; color:#7a5b12; }
+    .badge-n4 { background:#e2f0e4; color:#256b45; }
+    .badge-n3 { background:#e9e4fb; color:#4c3a8f; }
+    .badge-n2 { background:#fde7e2; color:#9c3550; }
+    .badge-n1 { background:#e6f2fb; color:#1d4e89; }
+    .see-all-btn { background:#fdf0d5; color:#7a5b12; font-weight:800; }
+    .see-all-btn:hover { background:#fbe7bd; }
+    .see-all-btn.n4-btn { background:#e2f0e4; color:#256b45; }
+    .see-all-btn.n4-btn:hover { background:#d2e8d6; }
+    .see-all-btn.n3-btn { background:#e9e4fb; color:#4c3a8f; }
+    .see-all-btn.n3-btn:hover { background:#ddd2f5; }
+    .see-all-btn.n2-btn { background:#fde7e2; color:#9c3550; }
+    .see-all-btn.n2-btn:hover { background:#fad9d0; }
+    .see-all-btn.n1-btn { background:#e6f2fb; color:#1d4e89; }
+    .see-all-btn.n1-btn:hover { background:#d3e7f7; }
+
+    /* cards: Study radius/border/shadow; hero like Study home-top */
+    .carousel-card { border-radius:22px; border:1px solid #e6ecc9;
+      background:linear-gradient(120deg,#e7f4d8,#fdf3d7);
+      box-shadow:var(--shadow-md); }
+    .prog-card, .full-row-card, .empty-box { border-radius:20px;
+      border-color:#f0e2cd; box-shadow:var(--shadow-sm); }
+    .empty-box { border:1px dashed #e3d5bd; background:#fffdf8; }
+    .book-cover-frame { border-radius:12px; box-shadow:5px 7px 16px rgba(120,85,40,.22); }
+    .carousel-cover-wrap { box-shadow:5px 7px 16px rgba(120,85,40,.26); }
+    .done-dot { background:#6da544; }
+    .c-dot { background:#e3d5bd; }
+    .c-dot.active { background:#6da544; }
+    .prog-bar-track { background:#f3ead9; }
+    .prog-bar-fill { background:#7fb539; }
+    .prog-pct { color:#3f7a1e; }
+
+    /* buttons/pills like Study */
+    .start-reading-btn, .btn-finish { background:#6da544; border-radius:999px;
+      font-weight:800; box-shadow:0 6px 16px rgba(90,140,60,.32); }
+    .btn-finish.completed { background:#3f7a1e; }
+    .lib-pill { background:#fffdf8; border:1.5px solid #eadfc8; color:#7a6a4f; font-weight:800; }
+    .lib-pill.active { background:#dff0c8; border-color:#b7d98a; color:#3f6212; }
+    .lib-tabs { background:rgba(253,246,236,.94); }
+    .search-input { background:#fffdf8; border:1.5px solid #eadfc8; border-radius:999px;
+      box-shadow:none; font-family:var(--font-ui); }
+    .search-input:focus { border-color:#7fb539; box-shadow:0 0 0 3px rgba(127,181,57,.20); }
+    .sub-header { background:rgba(253,246,236,.94); border-bottom-color:#f0e2cd; }
+    .back-icon-btn { border-color:#f0e2cd; box-shadow:var(--shadow-sm); }
+
+    /* reader: green/pastel accents, Study surfaces */
+    .reader-view.theme-light { background:#fdf6ec; color:#1c2733; }
+    .theme-light .reader-topbar { background:rgba(253,246,236,.94); }
+    .reader-topbar { border-bottom-color:#f0e2cd; }
+    .reader-banner-card { border-radius:22px; border-color:#e6ecc9;
+      background:linear-gradient(120deg,#e7f4d8,#fdf3d7); box-shadow:var(--shadow-md); }
+    .theme-dark .reader-banner-card { background:#1E2631; border-color:rgba(255,255,255,.1); }
+    .sentences-wrap { background:#fffdf8; border-color:#f0e2cd;
+      border-radius:20px; box-shadow:var(--shadow-sm); }
+    .theme-dark .sentences-wrap { background:#1A222D; border-color:rgba(255,255,255,.08); }
+    .sent-card { border-bottom-color:#f6efe0; }
+    .sent-card:hover { background:#f7f1e2; }
+    .theme-dark .sent-card:hover { background:rgba(255,255,255,.05); }
+    .sent-card.speaking { background:rgba(236,200,106,.28); }
+    .sent-mm { color:#256b45; }
+    .theme-dark .sent-mm { color:#5EEAD4; }
+    .reader-en-sub { color:#3f7a1e; }
+    .tool-btn { background:#fffdf8; border:1.5px solid #eadfc8; color:var(--ink); font-weight:800; }
+    .tool-btn.active { background:#6da544; border-color:#6da544; color:#fff; }
+    .theme-dark .tool-btn { background:rgba(255,255,255,.08);
+      border-color:rgba(255,255,255,.14); color:#E2E8F0; }
+    .theme-dark .tool-btn.active { background:#6da544; border-color:#6da544; color:#fff; }
+    .mini-audio:hover { background:#e9f5d8; color:#3f7a1e; }
+    .reader-back-fab { background:rgba(255,253,248,.96); border-color:#f0e2cd;
+      box-shadow:0 8px 20px rgba(150,110,50,.20); }
+    .vocab-popover-sheet { border-radius:22px; border:1px solid #f0e2cd;
+      box-shadow:0 18px 44px rgba(150,110,50,.22); }
+    .vp-reading { color:#256b45; }
+    .vp-pos { background:#fdf3d7; color:#7a5b12; border-radius:999px; }
+    .vp-btn { background:#e9f5d8; color:#3f7a1e; border-radius:999px; font-weight:800; }
+    .duck-loading-dots span { background:#7fb539; }
+    .duck-loading-dots span:nth-child(2) { background:#ecc86a; }
   </style>
 </head>
 <body>
@@ -1274,7 +1376,7 @@
 
     <section>
       <div class="section-row-head">
-        <h2 class="section-h2">Recommended</h2>
+        <h2 class="section-h2">အကြံပြုထားတာ <span class="section-en">· Recommended</span></h2>
       </div>
       <div id="carousel-slot"></div>
       <div id="carousel-dots" class="carousel-dots"></div>
@@ -1287,7 +1389,7 @@
         <h2 class="section-h2 clickable" onclick="openAllLevel('N5')">
           <span>N5</span>
         </h2>
-        <button class="see-all-btn" onclick="openAllLevel('N5')">See all</button>
+        <button class="see-all-btn" onclick="openAllLevel('N5')">အားလုံးကြည့်ရန်</button>
       </div>
       <div id="n5-preview-row" class="h-scroll"></div>
     </section>
@@ -1297,7 +1399,7 @@
         <h2 class="section-h2 clickable" onclick="openAllLevel('N4')">
           <span>N4</span>
         </h2>
-        <button class="see-all-btn n4-btn" onclick="openAllLevel('N4')">See all</button>
+        <button class="see-all-btn n4-btn" onclick="openAllLevel('N4')">အားလုံးကြည့်ရန်</button>
       </div>
       <div id="n4-preview-row" class="h-scroll"></div>
     </section>
@@ -1307,7 +1409,7 @@
         <h2 class="section-h2 clickable" onclick="openAllLevel('N3')">
           <span>N3</span>
         </h2>
-        <button class="see-all-btn n3-btn" onclick="openAllLevel('N3')">See all</button>
+        <button class="see-all-btn n3-btn" onclick="openAllLevel('N3')">အားလုံးကြည့်ရန်</button>
       </div>
       <div id="n3-preview-row" class="h-scroll"></div>
     </section>
@@ -1317,7 +1419,7 @@
         <h2 class="section-h2 clickable" onclick="openAllLevel('N2')">
           <span>N2</span>
         </h2>
-        <button class="see-all-btn n2-btn" onclick="openAllLevel('N2')">See all</button>
+        <button class="see-all-btn n2-btn" onclick="openAllLevel('N2')">အားလုံးကြည့်ရန်</button>
       </div>
       <div id="n2-preview-row" class="h-scroll"></div>
     </section>
@@ -1327,7 +1429,7 @@
         <h2 class="section-h2 clickable" onclick="openAllLevel('N1')">
           <span>N1</span>
         </h2>
-        <button class="see-all-btn n1-btn" onclick="openAllLevel('N1')">See all</button>
+        <button class="see-all-btn n1-btn" onclick="openAllLevel('N1')">အားလုံးကြည့်ရန်</button>
       </div>
       <div id="n1-preview-row" class="h-scroll"></div>
     </section>
@@ -1353,7 +1455,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="level-search" type="text" class="search-input" placeholder="Search" oninput="renderLevelAllList(this.value)" />
+        <input id="level-search" type="text" class="search-input" placeholder="ရှာရန် · Search" oninput="renderLevelAllList(this.value)" />
       </div>
       <div id="level-all-list" class="list-cards"></div>
     </div>
@@ -1366,13 +1468,13 @@
         <div class="library-brand">
           <div class="brand-logo logo-asset" role="img" aria-label="YomiBako duck logo" onclick="duckLogoTap(this)"></div>
           <div>
-            <h1 class="brand-name">Saved</h1>
+            <h1 class="brand-name">သိမ်းထားတာ</h1>
           </div>
         </div>
       </div>
       <div class="lib-tabs">
-        <button id="lib-tab-saved" class="lib-pill active" onclick="setLibFilter('saved')">Bookmarked</button>
-        <button id="lib-tab-done" class="lib-pill" onclick="setLibFilter('done')">Completed</button>
+        <button id="lib-tab-saved" class="lib-pill active" onclick="setLibFilter('saved')">သိမ်းထားတာ</button>
+        <button id="lib-tab-done" class="lib-pill" onclick="setLibFilter('done')">ဖတ်ပြီးသား</button>
       </div>
       <div id="library-list" class="list-cards"></div>
     </div>
@@ -1395,14 +1497,14 @@
         </div>
         <div class="r-actions">
           <button id="btn-trans-all" class="tool-btn" onclick="toggleAllTrans()">
-            <span id="trans-all-label">Show All MM</span>
+            <span id="trans-all-label">မြန်မာအကုန်ပြရန်</span>
           </button>
           <button id="btn-audio" class="tool-btn" onclick="toggleAudioAll()" aria-label="Read Aloud">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             </svg>
-            <span id="audio-label">Audio</span>
+            <span id="audio-label">အသံ</span>
           </button>
           <button id="btn-star" class="tool-btn" onclick="toggleBookmark()" aria-label="Bookmark">
             <span id="star-glyph">&#9734;</span>
@@ -1418,17 +1520,17 @@
 
       <div id="settings-drawer" class="settings-drawer hidden">
         <div class="drawer-row">
-          <span class="drawer-label">Reading Aids</span>
+          <span class="drawer-label">ဖတ်ရှုအကူ</span>
           <div class="drawer-controls">
-            <button id="btn-furi" class="tool-btn active" onclick="toggleFurigana()">Furigana: ON</button>
+            <button id="btn-furi" class="tool-btn active" onclick="toggleFurigana()">Furigana: ဖွင့်</button>
           </div>
         </div>
         <div class="drawer-row">
-          <span class="drawer-label">Theme &amp; Text Size</span>
+          <span class="drawer-label">အရောင် နှင့် စာလုံးအရွယ်</span>
           <div class="drawer-controls">
-            <button id="th-light" class="tool-btn" onclick="setTheme('light')">Light</button>
-            <button id="th-paper" class="tool-btn active" onclick="setTheme('paper')">Paper</button>
-            <button id="th-dark" class="tool-btn" onclick="setTheme('dark')">Dark</button>
+            <button id="th-light" class="tool-btn" onclick="setTheme('light')">အလင်း</button>
+            <button id="th-paper" class="tool-btn active" onclick="setTheme('paper')">စာရွက်</button>
+            <button id="th-dark" class="tool-btn" onclick="setTheme('dark')">အမှောင်</button>
             <button class="tool-btn" onclick="changeFont(-2)">A-</button>
             <button class="tool-btn" onclick="changeFont(2)">A+</button>
           </div>
@@ -1457,10 +1559,10 @@
           <div class="reader-duck-img duck-pose-read"></div>
           <div class="duck-bubble">おつかれさま！</div>
         </div>
-        <button id="btn-finish" class="btn-finish" onclick="markFinished()">Mark as Finished</button>
+        <button id="btn-finish" class="btn-finish" onclick="markFinished()">ဖတ်ပြီးပြီ မှတ်ရန်</button>
         <div class="next-prev-row">
-          <button id="btn-prev" class="tool-btn" onclick="stepStory(-1)">&larr; Previous Story</button>
-          <button id="btn-next" class="tool-btn" onclick="stepStory(1)">Next Story &rarr;</button>
+          <button id="btn-prev" class="tool-btn" onclick="stepStory(-1)">&larr; အရင်ပုံပြင်</button>
+          <button id="btn-next" class="tool-btn" onclick="stepStory(1)">နောက်ပုံပြင် &rarr;</button>
         </div>
       </div>
     </main>
@@ -1488,7 +1590,7 @@
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         </svg>
-        <span>Speak Pronunciation</span>
+        <span>အသံထွက်နားထောင်ရန်</span>
       </button>
     </div>
   </div>
@@ -1501,13 +1603,13 @@
           <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5z" opacity="0.9"></path>
           <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2V5.5z" opacity="0.9"></path>
         </svg>
-        <span>Home</span>
+        <span>ပင်မ</span>
       </button>
       <button id="nav-library" class="nav-item" onclick="openLibrary('saved')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
         </svg>
-        <span>Saved</span>
+        <span>သိမ်းထားတာ</span>
       </button>
     </div>
   </nav>
@@ -8821,7 +8923,7 @@ function bannerArtHtml(story) {
             <div class="carousel-title-en">${s.title_en}</div>
             <div class="carousel-title-ja">${s.title_ja}</div>
             <div class="carousel-preview-mm">${s.title_mm}</div>
-            <span class="start-reading-btn">Start Reading &rarr;</span>
+            <span class="start-reading-btn">စဖတ်ရန် &rarr;</span>
           </div>
           <div class="carousel-cover-wrap">${coverHtml(s)}</div>
         </div>
@@ -8842,7 +8944,7 @@ function bannerArtHtml(story) {
         <div class="book-card-v" onclick="openStory('${s.id}', 'home')">
           <div class="book-cover-frame">
             ${coverHtml(s)}
-            ${state.done.includes(s.id) ? '<span class="done-dot">Done</span>' : ''}
+            ${state.done.includes(s.id) ? '<span class="done-dot">ပြီးပြီ</span>' : ''}
           </div>
           <div class="book-v-en">${s.title_en}</div>
           <div class="book-v-ja">${s.title_ja}</div>
@@ -8855,7 +8957,7 @@ function bannerArtHtml(story) {
         <div class="full-row-card" onclick="openStory('${s.id}', '${from}')">
           <div class="row-cover">
             ${coverHtml(s)}
-            ${state.done.includes(s.id) ? '<span class="done-dot">Done</span>' : ''}
+            ${state.done.includes(s.id) ? '<span class="done-dot">ပြီးပြီ</span>' : ''}
           </div>
           <div class="row-body">
             <div>
@@ -8878,7 +8980,7 @@ function bannerArtHtml(story) {
         (!q || s.title_en.toLowerCase().includes(q) || s.title_ja.toLowerCase().includes(q) || s.title_mm.toLowerCase().includes(q) || (s.author || '').toLowerCase().includes(q)));
       document.getElementById('level-all-list').innerHTML = filtered.length
         ? filtered.map(s => fullRowCardHtml(s, 'level-all')).join('')
-        : `<div class="empty-box">No ${state.activeAllLevel} stories found.</div>`;
+        : `<div class="empty-box">${state.activeAllLevel} ပုံပြင် မတွေ့ပါ။</div>`;
     }
 
     function setLibFilter(f) {
@@ -9034,12 +9136,12 @@ function bannerArtHtml(story) {
       document.getElementById('sentences-wrap').classList.toggle('hide-furi', !state.furiOn);
       const b = document.getElementById('btn-furi');
       b.classList.toggle('active', state.furiOn);
-      b.textContent = state.furiOn ? 'Furigana: ON' : 'Furigana: OFF';
+      b.textContent = state.furiOn ? 'Furigana: ဖွင့်' : 'Furigana: ပိတ်';
     }
 
     function updateTransAllBtn() {
       document.getElementById('btn-trans-all').classList.toggle('active', state.allTransOn);
-      document.getElementById('trans-all-label').textContent = state.allTransOn ? 'Hide All MM' : 'Show All MM';
+      document.getElementById('trans-all-label').textContent = state.allTransOn ? 'မြန်မာဖျောက်ရန်' : 'မြန်မာအကုန်ပြရန်';
     }
 
     function toggleAllTrans() {
@@ -9085,7 +9187,7 @@ function bannerArtHtml(story) {
     function updateFinishBtn() {
       const done = state.done.includes(STORIES[state.activeStoryIdx].id);
       const b = document.getElementById('btn-finish');
-      b.textContent = done ? 'Finished ✓' : 'Mark as Finished';
+      b.textContent = done ? 'ဖတ်ပြီးပြီ ✓' : 'ဖတ်ပြီးပြီ မှတ်ရန်';
       b.classList.toggle('completed', done);
     }
 
@@ -9116,7 +9218,7 @@ function bannerArtHtml(story) {
       if (!('speechSynthesis' in window)) return;
       state.speakingAll = true; state.speakIdx = 0;
       document.getElementById('btn-audio').classList.add('active');
-      document.getElementById('audio-label').textContent = 'Stop';
+      document.getElementById('audio-label').textContent = 'ရပ်ရန်';
       playQueue();
     }
 
@@ -9141,7 +9243,7 @@ function bannerArtHtml(story) {
       const btn = document.getElementById('btn-audio');
       const lbl = document.getElementById('audio-label');
       if (btn) btn.classList.remove('active');
-      if (lbl) lbl.textContent = 'Audio';
+      if (lbl) lbl.textContent = 'အသံ';
     }
 
 

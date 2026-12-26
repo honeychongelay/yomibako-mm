@@ -474,7 +474,7 @@ body{background:linear-gradient(180deg,#fdf8ef,#fdf3e3)}
 .reading-tab.active{background:#fff;color:#3f6212;box-shadow:0 1px 4px rgba(0,0,0,.13)}
 .reading-view{min-width:0;max-width:100%}
 .reading-frame{display:block;width:100%;max-width:100%;height:calc(100dvh - 122px);min-height:440px;
-  border:0;border-radius:0;background:#fdfbf7;box-shadow:none}
+  border:0;border-radius:0;background:#fdf6ec;box-shadow:none}
 @media(max-width:820px){
   .reading-view{margin:0 -14px}
   .reading-frame{width:100%;height:calc(100dvh - 186px);min-height:420px;border-radius:0}
@@ -482,12 +482,12 @@ body{background:linear-gradient(180deg,#fdf8ef,#fdf3e3)}
 }
 
 /* ---------- Reading seamless: no card-in-card (Honey 2026-12-26) ----------
-   Flat header on the same cream as reading.html (#fdfbf7), content
+   Flat header on the Study cream (#fdf6ec, same as reading.html), content
    edge-to-edge, bottom nav is the only nav. */
-body.is-reading{background:#fdfbf7}
+body.is-reading{background:#fdf6ec}
 body.is-reading .app-header{background:transparent;border:0;box-shadow:none;
   border-radius:0;margin-bottom:0;padding:10px 4px;min-height:0}
-body.is-reading .reading-frame{background:#fdfbf7;height:calc(100dvh - 92px)}
+body.is-reading .reading-frame{background:#fdf6ec;height:calc(100dvh - 92px)}
 @media(max-width:820px){
   body.is-reading .main-col{padding:0}
   body.is-reading .app-header{padding:10px 14px 6px;gap:6px}
