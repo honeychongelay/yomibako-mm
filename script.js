@@ -5,7 +5,7 @@
 
 const APP = {
   AVAILABLE_SKILLS: {
-    n5: ["vocab"], n4: ["vocab"],
+    n5: ["vocab", "grammar"], n4: ["kanji", "vocab", "grammar"],
     n3: ["kanji", "vocab", "grammar"],
     n2: ["vocab", "kanji", "grammar"],
     n1: ["grammar"]
@@ -28,10 +28,13 @@ const APP = {
       grammar: [{ title: "N1 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n1.jpg" }]
     },
     n5: {
-      vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }]
+      vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }],
+      grammar: [{ title: "N5 Grammar Note", subtitle: "Meraki", cover: "cover-grammar-n5.jpg", count: 118 }]
     },
     n4: {
-      vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }]
+      kanji: [{ title: "にほんごチャレンジ N4・N5 かんじ", subtitle: "Kanji · N4", cover: "cover-nihongo-challenge-n4-kanji.jpg", count: 200 }],
+      vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }],
+      grammar: [{ title: "N4 Grammar Note", subtitle: "CIC", cover: "cover-grammar-n4.jpg", count: 91 }]
     },
     n3: {
       grammar: [{ title: "N3 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n3.jpg", count: 131 }],
@@ -203,17 +206,21 @@ const APP = {
 
   // Kanji books organised by Week (Soumatome) vs Unit (Kanji Master).
   kanjiIsWeek() {
-    return this.state.level === "n3" ||
+    return this.state.level === "n3" || this.state.level === "n4" ||
       (this.state.level === "n2" && this.state.currentBook && this.state.currentBook.id === "soumatome");
   },
   kanjiTotal() {
     if (this.state.level === "n3") return 6;
+    if (this.state.level === "n4") return this.N4_KANJI_GROUPS;
     if (this.kanjiIsWeek()) return 8;
     return this.state.level === "n2" ? 18 : 10;
   },
   kanjiWeekFile() {
-    return this.state.level === "n3" ? "data/n3/kanji.json" : "data/n2/kanji-soumatome.json";
+    if (this.state.level === "n3") return "data/n3/kanji.json";
+    if (this.state.level === "n4") return "data/n4/kanji.json";
+    return "data/n2/kanji-soumatome.json";
   },
+  N4_KANJI_GROUPS: 7,
   isMimikara() {
     return this.state.level === "n2" && this.state.skill === "vocab" &&
       this.state.currentBook && this.state.currentBook.id === "mimikara";
@@ -512,7 +519,9 @@ const APP = {
       if (!readySkills.includes(skillName)) {
         badge.textContent = this.t("notYet");
       } else if (skillName === "kanji") {
-        badge.textContent = (this.state.level === "n3")
+        badge.textContent = (this.state.level === "n4")
+          ? this.t("week") + " 1–" + this.N4_KANJI_GROUPS + " · " + this.t("cards")
+          : (this.state.level === "n3")
           ? this.t("week") + " 1–6 · " + this.t("cards")
           : this.state.level === "n2"
           ? this.t("unit") + " 1–18 · " + this.t("week") + " 1–8 · " + this.t("cards")
@@ -1928,7 +1937,9 @@ const APP = {
 
       displayGrammar.forEach((item, idx) => {
         const card = document.createElement("div");
-        card.className = "grammar-item-card accent-" + (idx % 4);
+        const hasDetail = !!(item.usage || item.explanation_burmese);
+        card.className = "grammar-item-card accent-" + (idx % 4) + (hasDetail ? " is-expandable" : "");
+        if (hasDetail) { card.setAttribute("role", "button"); card.setAttribute("tabindex", "0"); card.setAttribute("aria-expanded", "false"); }
         card.innerHTML = `
           <div class="grammar-card-header">
             <div class="grammar-pattern-wrap">
@@ -1936,16 +1947,32 @@ const APP = {
               <h3 class="grammar-pattern-title">${this.esc(item.pattern || "")}</h3>
             </div>
             <span class="grammar-meaning-badge">${this.esc(item.meaning_burmese || "")}</span>
+            ${hasDetail ? `<span class="grammar-chevron" aria-hidden="true">›</span>` : ""}
           </div>
 
-          ${item.usage ? `<div class="grammar-usage-box">${this.esc(item.usage).replace(/\n/g, "<br>")}</div>` : ""}
-          ${item.explanation_burmese ? `<p class="grammar-explanation">${this.esc(item.explanation_burmese)}</p>` : ""}
           ${(item.example_jp || item.example_burmese) ? `
           <div class="grammar-example-box">
             ${item.example_jp ? `<p class="ex-jp-text">${this.esc(item.example_jp)}</p>` : ""}
             ${item.example_burmese ? `<p class="ex-mm-text">${this.esc(item.example_burmese)}</p>` : ""}
           </div>` : ""}
+          ${hasDetail ? `<div class="grammar-detail" hidden>
+            ${item.usage ? `<div class="grammar-usage-box">${this.esc(item.usage).replace(/\n/g, "<br>")}</div>` : ""}
+            ${item.explanation_burmese ? `<p class="grammar-explanation">${this.esc(item.explanation_burmese)}</p>` : ""}
+          </div>` : ""}
         `;
+        if (hasDetail) {
+          const toggle = () => {
+            const detail = card.querySelector(".grammar-detail");
+            const open = detail.hidden;
+            detail.hidden = !open;
+            card.classList.toggle("is-open", open);
+            card.setAttribute("aria-expanded", String(open));
+          };
+          card.addEventListener("click", toggle);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          });
+        }
         this.dom.grammarContainer.appendChild(card);
       });
 

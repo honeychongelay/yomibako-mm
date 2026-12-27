@@ -1251,3 +1251,10 @@ body.is-flashcard .mode-toggle-btn{min-height:44px;padding:10px}
   .level-card.is-ready:hover,.skill-card.is-ready:hover,
   .level-card.is-ready:active,.skill-card.is-ready:active{transform:none}
 }
+
+/* Grammar card expand (usage + explanation on tap) */
+.grammar-item-card.is-expandable{cursor:pointer}
+.grammar-chevron{margin-left:auto;font-size:22px;line-height:1;color:var(--muted,#8a7a63);transition:transform .2s ease;align-self:center}
+.grammar-item-card.is-open .grammar-chevron{transform:rotate(90deg)}
+.grammar-detail .grammar-usage-box{margin-top:12px}
+@media (prefers-reduced-motion: reduce){.grammar-chevron{transition:none}}
