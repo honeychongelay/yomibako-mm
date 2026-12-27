@@ -104,7 +104,7 @@ const APP = {
       vocabDesc: "အပတ် / ယူနစ် အလိုက် · အဓိပ္ပာယ်ဇယား",
       grammarDesc: "နေ့ အလိုက် · ရှင်းပြချက်နဲ့ ဥပမာ",
       skillKanji: "Kanji", skillVocab: "Vocabulary", skillGrammar: "Grammar", passages: "စာပိုဒ်လေ့ကျင့်ရန်",
-      week: "အပတ်", day: "နေ့", lesson: "သင်ခန်းစာ", unit: "ယူနစ်", section: "အပိုင်း", cards: "ကတ်",
+      week: "အပတ်", day: "နေ့", lesson: "အခန်း", unit: "ယူနစ်", section: "အပိုင်း", cards: "ကတ်",
       fcHint: "ကတ်ကို နှိပ်ပြီး လှန်ရန်", emptySection: "ဒီအပိုင်းမှာ စာရင်း မရှိသေးပါ။",
       readingDesc: "စာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေရန်",
       back: "ပြန်သွားရန်", list: "စာရင်း",
@@ -504,7 +504,7 @@ const APP = {
     if (this.dom.grammarFcRangesCheckboxes) {
       this.dom.grammarFcRangesCheckboxes.querySelectorAll(".fc-chk-label").forEach((label, i) => {
         if (label.querySelector("input")) {
-          label.lastChild.textContent = " " + this.partLabel("day", i + 1) + "\n      ";
+          const g = this.grammarGroups()[i]; label.lastChild.textContent = " " + (g ? this.partLabel(g.kind, g.num) : this.partLabel("day", i + 1)) + "\n      ";
         }
       });
     }
@@ -527,7 +527,7 @@ const APP = {
           ? this.t("unit") + " 1–18 · " + this.t("week") + " 1–8 · " + this.t("cards")
           : this.t("unit") + " 1–18 · " + this.t("cards");
       } else if (skillName === "grammar") {
-        badge.textContent = this.t("byDay") + " · " + this.t("cards");
+        badge.textContent = (this.state.level === "n5" ? this.t("lesson") + " 1–25" : this.t("byDay")) + " · " + this.t("cards");
       } else if (skillName === "vocab") {
         badge.textContent = (this.state.level === "n3") ? this.t("week") + " 1–6 · " + this.t("day") + " 1–6"
           : (this.state.level === "n5") ? this.t("lesson") + " 1–25"
@@ -1118,30 +1118,40 @@ const APP = {
   // ==========================================
   // GRAMMAR DAY TRACK (Day 1, Day 2, ...)
   // ==========================================
+  // Grammar groups: N5 by Lesson (အခန်း 1-25), other levels by Day chunks.
+  grammarGroups() {
+    const list = this.state.grammarList || [];
+    if (this.state.level === "n5" && list.some(x => x.lesson)) {
+      const byLesson = new Map();
+      list.forEach(x => { const k = x.lesson || 1; if (!byLesson.has(k)) byLesson.set(k, []); byLesson.get(k).push(x); });
+      return [...byLesson.keys()].sort((a, b) => a - b).map(num => ({ kind: "lesson", num, items: byLesson.get(num) }));
+    }
+    const groups = [];
+    for (let i = 0; i < list.length; i += this.state.grammarPageSize) {
+      groups.push({ kind: "day", num: groups.length + 1, items: list.slice(i, i + this.state.grammarPageSize) });
+    }
+    return groups;
+  },
+
   renderGrammarDaysTrack() {
-    const total = this.state.grammarList.length;
-    if (total === 0) {
+    const groups = this.grammarGroups();
+    if (groups.length === 0) {
       this.dom.unitsStrip.style.display = "none";
       return;
     }
-
     this.dom.unitsTrack.innerHTML = "";
     this.dom.unitsStrip.style.display = "block";
-
-    const totalDays = Math.ceil(total / this.state.grammarPageSize);
-
-    for (let i = 0; i < totalDays; i++) {
+    groups.forEach((g, i) => {
       const btn = document.createElement("button");
       btn.className = `unit-tag ${this.state.grammarDayIndex === i ? "active" : ""}`;
-      btn.textContent = this.partLabel("day", i + 1);
+      btn.textContent = this.partLabel(g.kind, g.num);
       btn.addEventListener("click", () => {
         this.state.grammarDayIndex = i;
         this.renderGrammarDaysTrack();
         this.renderCurrentSkillView();
       });
       this.dom.unitsTrack.appendChild(btn);
-    }
-
+    });
     const allBtn = document.createElement("button");
     allBtn.className = `unit-tag ${this.state.grammarDayIndex === -1 ? "active" : ""}`;
     allBtn.textContent = this.t("all");
@@ -1162,9 +1172,8 @@ const APP = {
   },
 
   nextGrammarDay() {
-    const total = this.state.grammarList.length;
-    const totalDays = Math.ceil(total / this.state.grammarPageSize);
-    if (this.state.grammarDayIndex < totalDays - 1) {
+    const groups = this.grammarGroups();
+    if (this.state.grammarDayIndex < groups.length - 1) {
       this.state.grammarDayIndex++;
       this.renderGrammarDaysTrack();
       this.renderCurrentSkillView();
@@ -1172,77 +1181,60 @@ const APP = {
   },
 
   updateGrammarStepper() {
-    const total = this.state.grammarList.length;
-    if (this.state.searchQuery || this.state.grammarDayIndex === -1 || total <= this.state.grammarPageSize) {
+    const groups = this.grammarGroups();
+    if (this.state.searchQuery || this.state.grammarDayIndex === -1 || groups.length <= 1) {
       this.dom.stepperFooter.style.display = "none";
       return;
     }
-
-    const totalDays = Math.ceil(total / this.state.grammarPageSize);
+    const g = groups[this.state.grammarDayIndex] || groups[0];
     this.dom.stepperFooter.style.display = "flex";
-
-    this.dom.stepIndicator.textContent = this.partLabel("day", this.state.grammarDayIndex + 1) + " / " + totalDays;
-    this.dom.prevSectionBtn.textContent = "← " + this.t("previous") + " " + this.t("day");
-    this.dom.nextSectionBtn.textContent = this.t("next") + " " + this.t("day") + " →";
+    this.dom.stepIndicator.textContent = this.partLabel(g.kind, g.num) + " / " + groups.length;
+    this.dom.prevSectionBtn.textContent = "← " + this.t("previous") + " " + this.t(g.kind);
+    this.dom.nextSectionBtn.textContent = this.t("next") + " " + this.t(g.kind) + " →";
     this.dom.prevSectionBtn.disabled = this.state.grammarDayIndex === 0;
-    this.dom.nextSectionBtn.disabled = this.state.grammarDayIndex === totalDays - 1;
+    this.dom.nextSectionBtn.disabled = this.state.grammarDayIndex === groups.length - 1;
   },
 
   // ==========================================
   // GRAMMAR FLASHCARDS
   // ==========================================
   initGrammarDayCheckboxes() {
-    const total = this.state.grammarList.length;
+    const groups = this.grammarGroups();
     this.dom.grammarFcRangesCheckboxes.innerHTML = "";
-
-    if (total === 0) {
+    if (groups.length === 0) {
       this.dom.grammarFcRangesCheckboxes.innerHTML = "<p style='color:#64748b;'>" + this.t("noGrammarLoaded") + "</p>";
       return;
     }
-
-    const step = this.state.grammarPageSize;
-    const totalDays = Math.ceil(total / step);
-
-    for (let i = 0; i < totalDays; i++) {
-      const start = i * step + 1;
-      const end = Math.min((i + 1) * step, total);
+    groups.forEach((g, i) => {
       const label = document.createElement("label");
       label.className = "fc-chk-label";
       label.innerHTML = `
-        <input type="checkbox" value="${start}-${end}" ${i === 0 ? "checked" : ""}>
-        ${this.partLabel("day", i + 1)}
+        <input type="checkbox" value="${i}" ${i === 0 ? "checked" : ""}>
+        ${this.partLabel(g.kind, g.num)}
       `;
       this.dom.grammarFcRangesCheckboxes.appendChild(label);
-    }
+    });
   },
 
   buildAndStartGrammarFlashcardDeck() {
-    const selectedRanges = Array.from(
+    const selected = Array.from(
       this.dom.grammarFcRangesCheckboxes.querySelectorAll("input[type='checkbox']:checked")
-    ).map(chk => chk.value);
-
-    if (selectedRanges.length === 0) {
+    ).map(chk => Number(chk.value));
+    if (selected.length === 0) {
       this.showNotice(this.t("selectDayAlert"), "mascot-think.png");
       return;
     }
-
+    const groups = this.grammarGroups();
     let deck = [];
-    selectedRanges.forEach(range => {
-      const [start, end] = range.split("-").map(Number);
-      const slice = this.state.grammarList.slice(start - 1, end);
-      deck = deck.concat(slice);
-    });
-
+    selected.forEach(i => { if (groups[i]) deck = deck.concat(groups[i].items); });
     if (deck.length === 0) {
       this.showNotice(this.t("noGrammarInDays"), "mascot-think.png");
       return;
     }
-
     this.state.grammarFcDeck = deck.sort(() => Math.random() - 0.5);
     this.state.grammarFcCurrentIndex = 0;
     this.hideNotice();
     this.updateModeToggleLabels();
-
     this.dom.grammarFcStage.style.display = "flex";
     this.renderCurrentGrammarFlashcard();
   },
@@ -1751,8 +1743,78 @@ const APP = {
         example_burmese: item["ဥပမာ စာကြောင်း (Burmese)"] || item["Example (Myanmar)"] || item.example_burmese || "",
         usage: item.usage || "",
         explanation_burmese: item.explanation_burmese || "",
+        lesson: item.lesson || null,
+        poster: item.poster || null,
+        form_table: item.form_table || null,
         extra_examples: Array.isArray(item.extra_examples) ? item.extra_examples : []
       }));
+  },
+
+  // Clean infographic table for form/conjugation patterns (no cartoon).
+  formTableHtml(ft) {
+    if (!ft || !Array.isArray(ft.rows)) return "";
+    const head = (ft.cols || []).map(c => `<th>${this.esc(c)}</th>`).join("");
+    const body = ft.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="ft-first"' : ""}>${this.esc(c)}</td>`).join("")}</tr>`).join("");
+    return `<div class="form-poster">
+      ${ft.title ? `<div class="form-poster-title">${this.esc(ft.title)}</div>` : ""}
+      <div class="form-table-wrap"><table class="form-table">${head ? `<thead><tr>${head}</tr></thead>` : ""}<tbody>${body}</tbody></table></div>
+      ${ft.note ? `<div class="form-poster-note">${this.esc(ft.note)}</div>` : ""}
+    </div>`;
+  },
+
+  // Verb Group poster, layout faithful to Honey's PDF (hiragana chart +
+  // i/e Line highlight + examples + exceptions table), logos and the
+  // romaji chart removed.
+  verbGroupPosterHtml() {
+    const chart = [
+      ["ん","わ","ら","や","ま","は","な","た","さ","か","あ"],
+      ["","", "り","","み","ひ","に","ち","し","き","い"],
+      ["","","る","ゆ","む","ふ","ぬ","つ","す","く","う"],
+      ["","","れ","","め","へ","ね","て","せ","け","え"],
+      ["","を","ろ","よ","も","ほ","の","と","そ","こ","お"]
+    ];
+    const chartHtml = (hlRow, cls) => `<div class="vg-chart" aria-hidden="true">${chart.map((row, r) =>
+      row.map(c => `<span class="vg-cell${r === hlRow && c ? " " + cls : ""}">${c}</span>`).join("")).join("")}</div>`;
+    const ex = (rows) => rows.map(([a, b, mm]) =>
+      `<div class="vg-ex"><span>${a}</span><span class="vg-hl">${b}</span><span>ます</span><span class="vg-mm">${mm}</span></div>`).join("");
+    const exceptions = [
+      ["借ります","かります","ချေးယူသည်"],["浴びます","あびます","ရေချိုးသည်"],["見ます／診ます","みます","ကြည့်သည်"],
+      ["居ます","います","ရှိသည်"],["出来ます","できます","ပြုလုပ်နိုင်သည်"],["起きます","おきます","အိပ်ရာထသည် / ဖြစ်ပေါ်သည်"],
+      ["着ます","きます","ဝတ်ဆင်သည်"],["降ります","おります","ဆင်းသည် (電車を 降ります ရထားပေါ်ကဆင်း)"],
+      ["足ります","たります","လုံလောက်သည်"],["過ぎます","すぎます","ကျော်လွန်သည် (အချိန်)"],
+      ["落ちます","おちます","ကျသည် (သစ်ရွက်ကြွေ)"],["煮ます","にます","ချက်ပြုတ်သည်"],
+      ["下ります","おります","ဆင်းသည် / အပေါ်မှ အောက်သို့ ကျသည်"],["信じます","しんじます","ယုံကြည်သည်"],
+      ["生きます","いきます","အသက်ရှင်သည်"],["存じます","ぞんじます","သိသည်"]
+    ];
+    return `<div class="vg-poster">
+      <div class="vg-title">ます Form မှ Group ခွဲခြင်း</div>
+      <div class="vg-group3"><span class="vg-tag vg-tag3">Group III</span>
+        <span class="vg-cloud">来ます　きます　လာသည်<br>します　ပြုလုပ်သည်</span></div>
+      <div class="vg-section">
+        <div class="vg-chart-label">ひらがな</div>
+        <div class="vg-row">${chartHtml(1, "vg-hl-i")}
+          <div class="vg-side"><p>い Line နဲ့ အဆုံးသတ်တဲ့ Verb တွေကို Group I လို့ သတ်မှတ်ပါတယ်</p>
+          <p><span class="vg-line vg-line-i">い Line</span> + ます <span class="vg-tag vg-tag1">Group I</span></p>
+          ${ex([["か","い","ဝယ်သည်"],["か","き","ရေးသည်"],["はな","し","စကားပြောသည်"],["ま","ち","စောင့်သည်"],["よ","び","ခေါ်သည်"],["の","み","သောက်သည်"],["かえ","り","ပြန်သည် (အိမ်)"],["あ","り","ရှိသည်"]])}
+          </div></div>
+      </div>
+      <div class="vg-section">
+        <div class="vg-chart-label">ひらがな</div>
+        <div class="vg-row">${chartHtml(3, "vg-hl-e")}
+          <div class="vg-side"><p>え Line နဲ့ အဆုံးသတ်တဲ့ Verb တွေကို Group II လို့ သတ်မှတ်ပါတယ်</p>
+          <p><span class="vg-line vg-line-e">え Line</span> + ます <span class="vg-tag vg-tag2">Group II</span></p>
+          ${ex([["た","べ","စားသည်"],["ね","","အိပ်သည်"],["（電話を）か","け","ဖုန်းဆက်သည်"]])}
+          <p class="vg-warn">※ ခြွင်းချက်အနေနဲ့ い Line နဲ့ အဆုံးသတ်ပေမယ့် Group II ဖြစ်တဲ့ Verb တွေလည်း ရှိပါတယ်</p>
+          </div></div>
+      </div>
+      <div class="vg-exceptions">
+        <div class="vg-exc-title">※ Group II ရဲ့ ခြွင်းချက် Verb များ</div>
+        <div class="form-table-wrap"><table class="form-table vg-exc-table">
+          <thead><tr><th>No</th><th>かんじ</th><th>よみかた</th><th>いみ</th></tr></thead>
+          <tbody>${exceptions.map((r, i) => `<tr><td>${i + 1}</td><td class="ft-first">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>
+    </div>`;
   },
 
   lessonNo(level, unitIndex) { return (level === "n4" ? 26 : 1) + unitIndex; },
@@ -1925,20 +1987,21 @@ const APP = {
       let displayGrammar = list;
 
       if (!this.state.searchQuery && this.state.grammarDayIndex !== -1) {
-        const start = this.state.grammarDayIndex * this.state.grammarPageSize;
-        const end = start + this.state.grammarPageSize;
-        displayGrammar = list.slice(start, end);
+        const groups = this.grammarGroups();
+        const g = groups[this.state.grammarDayIndex] || groups[0];
+        displayGrammar = g ? g.items : list;
         this.dom.countTag.textContent = this.state.lang === "en"
-          ? `${this.partLabel("day", this.state.grammarDayIndex + 1)}: ${displayGrammar.length} patterns`
-          : `ဒီ Day ${this.state.grammarDayIndex + 1}: Grammar ${displayGrammar.length} ခု`;
+          ? `${this.partLabel(g.kind, g.num)}: ${displayGrammar.length} patterns`
+          : `ဒီ ${this.t(g.kind)} ${g.num}: Grammar ${displayGrammar.length} ခု`;
       } else if (!this.state.searchQuery) {
         this.dom.countTag.textContent = this.state.lang === "en" ? `All Grammar: ${list.length} patterns` : `Grammar အားလုံး: ${list.length} ခု`;
       }
 
       displayGrammar.forEach((item, idx) => {
         const card = document.createElement("div");
-        const hasDetail = !!(item.usage || item.explanation_burmese);
-        card.className = "grammar-item-card accent-" + (idx % 4) + (hasDetail ? " is-expandable" : "");
+        const isPoster = item.poster === "verb-group";
+        const hasDetail = !isPoster && !!(item.usage || item.explanation_burmese || item.form_table);
+        card.className = "grammar-item-card accent-" + (idx % 4) + (hasDetail ? " is-expandable" : "") + (isPoster ? " is-poster" : "") + (item.form_table && !isPoster ? " has-form-table" : "");
         if (hasDetail) { card.setAttribute("role", "button"); card.setAttribute("tabindex", "0"); card.setAttribute("aria-expanded", "false"); }
         card.innerHTML = `
           <div class="grammar-card-header">
@@ -1955,7 +2018,9 @@ const APP = {
             ${item.example_jp ? `<p class="ex-jp-text">${this.esc(item.example_jp)}</p>` : ""}
             ${item.example_burmese ? `<p class="ex-mm-text">${this.esc(item.example_burmese)}</p>` : ""}
           </div>` : ""}
+          ${isPoster ? this.verbGroupPosterHtml() : ""}
           ${hasDetail ? `<div class="grammar-detail" hidden>
+            ${item.form_table ? this.formTableHtml(item.form_table) : ""}
             ${item.usage ? `<div class="grammar-usage-box">${this.esc(item.usage).replace(/\n/g, "<br>")}</div>` : ""}
             ${item.explanation_burmese ? `<p class="grammar-explanation">${this.esc(item.explanation_burmese)}</p>` : ""}
           </div>` : ""}

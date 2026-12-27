@@ -1258,3 +1258,39 @@ body.is-flashcard .mode-toggle-btn{min-height:44px;padding:10px}
 .grammar-item-card.is-open .grammar-chevron{transform:rotate(90deg)}
 .grammar-detail .grammar-usage-box{margin-top:12px}
 @media (prefers-reduced-motion: reduce){.grammar-chevron{transition:none}}
+
+/* Grammar form poster / infographic (clean, no cartoon) */
+.form-poster{margin-top:12px;background:#fbfdf6;border:1px solid #dfe9cf;border-radius:16px;padding:14px}
+.form-poster-title{font-weight:800;font-size:16px;text-align:center;background:#e6f2fb;border-radius:999px;padding:8px 14px;margin-bottom:12px}
+.form-table-wrap{overflow-x:auto}
+.form-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:#fff}
+.form-table th{background:#7fb539;color:#fff;text-align:left;padding:8px 10px;font-weight:700;white-space:nowrap}
+.form-table td{padding:8px 10px;border-bottom:1px solid #e7efdb;vertical-align:top}
+.form-table tbody tr:nth-child(even) td{background:#f2f8e8}
+.form-table .ft-first{font-weight:800;white-space:nowrap}
+.form-poster-note{margin-top:10px;font-size:13.5px;color:#8a5a12;background:#fdf0d5;border-radius:10px;padding:8px 12px;line-height:1.8}
+.grammar-item-card.is-poster{cursor:default}
+/* Verb Group poster — PDF layout, logos/romaji chart removed */
+.vg-poster{margin-top:14px;background:#fff;border:1px solid #e3e9d8;border-radius:16px;padding:18px 16px}
+.vg-title{background:#dcebf8;border-radius:12px;text-align:center;font-weight:800;font-size:18px;padding:12px;margin:0 auto 16px;max-width:460px}
+.vg-tag{display:inline-block;border-radius:8px;padding:4px 12px;font-weight:800;font-size:14px}
+.vg-tag1{background:#f7e3a1}.vg-tag2{background:#cfe8b8}.vg-tag3{background:#f6cfae}
+.vg-group3{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.vg-cloud{background:#f6d7c3;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;padding:16px 26px;line-height:1.9;font-size:15px}
+.vg-section{margin-bottom:20px}
+.vg-chart-label{font-size:13px;color:#555;margin-bottom:4px}
+.vg-row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.vg-chart{display:grid;grid-template-columns:repeat(11,30px);flex:0 0 auto}
+.vg-cell{border:1px solid #d9b84a;text-align:center;line-height:30px;height:30px;font-size:15px;background:#fff}
+.vg-hl-i{background:#fdf0d5}.vg-hl-e{background:#e2f0d0}
+.vg-side{flex:1 1 240px;min-width:230px;font-size:14.5px;line-height:1.8}
+.vg-side p{margin:0 0 10px}
+.vg-line{display:inline-block;border-radius:8px;padding:3px 14px;font-weight:800}
+.vg-line-i{background:#bcd6f2}.vg-line-e{background:#bcd6f2}
+.vg-ex{display:flex;gap:2px;align-items:baseline;margin:2px 0 2px 18px;font-size:15px}
+.vg-ex .vg-hl{background:#fdf0d5;padding:0 3px}
+.vg-ex .vg-mm{margin-left:14px;color:#333}
+.vg-warn{color:#d33;margin-top:12px}
+.vg-exc-title{font-weight:700;margin-bottom:8px}
+.vg-exc-table th{background:#7fb539}
+@media (max-width:560px){.vg-chart{grid-template-columns:repeat(11,26px)}.vg-cell{line-height:26px;height:26px;font-size:13px}.vg-ex{margin-left:4px}}
