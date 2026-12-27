@@ -1,0 +1,1064 @@
+[
+  {
+    "no": 1,
+    "Grammar": "だい（1）か：Noun は Noun です。",
+    "မြန်မာဘာသာပြန်": "Noun သည် Noun ဖြစ်သည်",
+    "usage": "",
+    "explanation_burmese": "は - သည်၊က၊မှာ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 2,
+    "Grammar": "だい（1）か：Noun は Noun じゃありません。",
+    "မြန်မာဘာသာပြန်": "Noun သည် Noun မဟုတ်ဘူး။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 3,
+    "Grammar": "だい（1）か：Noun は Noun ですか。",
+    "မြန်မာဘာသာပြန်": "Noun သည် Noun ဖြစ်ပါသလား။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 4,
+    "Grammar": "だい（1）か：Noun と Noun",
+    "မြန်မာဘာသာပြန်": "Noun နှင့် Noun",
+    "usage": "",
+    "explanation_burmese": "と - နှင့်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 5,
+    "Grammar": "だい（1）か：Noun の Noun",
+    "မြန်မာဘာသာပြန်": "Noun ၏/ရဲ့ Noun",
+    "usage": "",
+    "explanation_burmese": "の - ၏ ၊ ရဲ့",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 6,
+    "Grammar": "だい（1）か：Noun も Noun",
+    "မြန်မာဘာသာပြန်": "Nounလည်းပဲ Noun ဖြစ်သည်",
+    "usage": "",
+    "explanation_burmese": "も - လည်းဘဲ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 7,
+    "Grammar": "だい（2）か：これ、それ、あれ は Noun (Things) ですか。",
+    "မြန်မာဘာသာပြန်": "ဒီဟာ ၊ဟိုဟာ၊ ဟိုးကဟာ သည် ဘာ ဖြစ်ပါသလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 8,
+    "Grammar": "だい（2）か：これ、それ、あれ は Noun (Things) ですか、Noun (Things) ですか。",
+    "မြန်မာဘာသာပြန်": "ဒီဟာ ၊ဟိုဟာ၊ ဟိုးကဟာ သည် ဘာဖြစ်ပါသလဲ , ဒီဟာ ၊ဟိုဟာ၊ ဟိုးကဟာ သည် ဘာ ဖြစ်ပါသလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 9,
+    "Grammar": "だい（2）か：Noun の Noun",
+    "မြန်မာဘာသာပြန်": "Noun ရဲ့ / ၏ Noun",
+    "usage": "なん の Noun ですか。 / だれ の Noun ですか。 / Noun の Noun です。Noun の です。",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "なん の Noun ですか。",
+    "ဥပမာ စာကြောင်း (Burmese)": "( ဘာ Noun အမျိုးအစားလည်း )"
+  },
+  {
+    "no": 10,
+    "Grammar": "だい（2）か：この、その、あの",
+    "မြန်မာဘာသာပြန်": "ဒီ၊ အဲ့ဒီ၊ ဟို (နောက် Noun လိုက်)",
+    "usage": "",
+    "explanation_burmese": "この、その、あの နောက် Noun လိုက်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 11,
+    "Grammar": "だい（3）か：ここ、そこ、あそこ は Place です。",
+    "မြန်မာဘာသာပြန်": "ဒီ ၊ အဲ့ဒီ ၊ ဟိုးကနေရာ သည် ဘယ်နေရာလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 12,
+    "Grammar": "だい（3）か：Place は ここ、そこ、あそこ です。",
+    "မြန်မာဘာသာပြန်": "ဒီနေရာသည် ဒီ ၊ အဲ့ဒီ ၊ ဟိုး မှာ ဖြစ်ပါတယ်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 13,
+    "Grammar": "だい（3）か：Place, Thing, Person は Place です。",
+    "မြန်မာဘာသာပြန်": "နေရာ ၊ အရာဝတ္ထု ၊ လူ သည်/က ဒီနေရာ ဖြစ်ပါတယ်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "Place, Thing, Person は ここ、そこ、あそこ です。",
+    "ဥပမာ စာကြောင်း (Burmese)": "နေရာ ၊ အရာဝတ္ထု ၊ လူ သည်/က ဒီ ၊ အဲ့ဒီ ၊ ဟိုး မှာ ဖြစ်ပါတယ်။"
+  },
+  {
+    "no": 14,
+    "Grammar": "だい（3）か：くに、かいしゃ、だいがく、がっこう は どちら ですか。",
+    "မြန်မာဘာသာပြန်": "နိုင်ငံ ၊ ကုမ္ပဏီ ၊ တက္ကသိုလ် ၊ ကျောင်း က / သည် ဘယ်ဘက်မှာ လဲ ။",
+    "usage": "",
+    "explanation_burmese": "( どちら- နာမည်ကိုမေးတာ )",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 15,
+    "Grammar": "だい（3）か：どこ の Noun ですか。",
+    "မြန်မာဘာသာပြန်": "( ဘယ်နိုင်ငံရဲ့ Noun ဖြစ်သလဲ ၊ ဘယ်နိုင်ငံထုတ်လည်း၊made in ကိုမေးတာ )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 16,
+    "Grammar": "だい（3）か：なん の Noun ですか。",
+    "မြန်မာဘာသာပြန်": "( ဘာ Noun အမျိုးအစားလဲ )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 17,
+    "Grammar": "だい（3）か：この、その、あの Noun は いくら ですか。",
+    "မြန်မာဘာသာပြန်": "( ဒီ ၊ အဲ့ဒီ ၊ ဟို Noun သည် ဘယ်လောက် ဖြစ်ပါသလဲ )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 18,
+    "Grammar": "だい（4）か：いま なんじ ですか。",
+    "မြန်မာဘာသာပြန်": "အခု ဘယ်နှစ်နာရီ ထိုးပီလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 19,
+    "Grammar": "だい（4）か：いま なんじ なんぽん ですか。",
+    "မြန်မာဘာသာပြန်": "အခု ဘယ်နှစ်နာရီ ဘယ်နှစ်မိနစ် ရှိပီလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 20,
+    "Grammar": "だい（4）か：Noun から Noun まで です。",
+    "မြန်မာဘာသာပြန်": "Noun မှ Noun အထိ",
+    "usage": "",
+    "explanation_burmese": "(からー မှ ၊ まで ー အထိ)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 21,
+    "Grammar": "だい（4）か：Time に Vます。",
+    "မြန်မာဘာသာပြန်": "( အဲ့အချိန်မှာတခုခုပြုလုပ်တာ )",
+    "usage": "Vます - V1 (きょう、あした、あさって、こんばん) / Vました- V2 (きのう、おととい、けさ)",
+    "explanation_burmese": "(に ー ၌ ၊ မှာ ၊ တွင်) အချိန်နဲ့ ပတ်သက်ရင် Particle နှစ်မျိုးရှိ ၊ တိကျတဲ့ အချိန် に ထည့်ကိုထည့်ရမယ် ၊ မတိကျတဲ့ အချိန် に မထည့်ရ ၊ Mon-Sun ထည့်လည်းရ မထည့်လည်းရ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 22,
+    "Grammar": "だい（5）か：Place へ いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "Place သို့ သွားသည်၊ လာသည်၊ ပြန်သည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 23,
+    "Grammar": "だい（5）か：Noun で",
+    "မြန်မာဘာသာပြန်": "( ဖြင့် ၊ by )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 24,
+    "Grammar": "だい（5）か：Noun と",
+    "မြန်မာဘာသာပြန်": "( နှင့် ၊ နှင့်အတူ",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 25,
+    "Grammar": "だい（5）か：Time / Date に Vます。",
+    "မြန်မာဘာသာပြန်": "Time / Date ၌ Vသည်။",
+    "usage": "",
+    "explanation_burmese": "にち、げつ、Mon-fri ( に လိုက်လည်းရ ၊ မလိုက်လည်းရ ) らいねん、らいしゅう、らいげつ ( に လုံးဝမလိုက်ရ )",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 26,
+    "Grammar": "だい（5）か：だれ も / どこ も / なに も",
+    "မြန်မာဘာသာပြန်": "မည်သူမျှ / မည်သည့်နေရာမျှ / မည်သည့်အရာမျှ (အငြင်းလိုက်)",
+    "usage": "",
+    "explanation_burmese": "だれ も ၊ どこ も ၊ なに も အငြင်းလိုက်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 27,
+    "Grammar": "だい（5）か：Noun は Place へ いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "Noun သည် Place သို့ သွားသည်၊ လာသည်၊ ပြန်သည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "どこ へ いきます、きます、かえります。",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 28,
+    "Grammar": "だい（5）か：のりもの で Place へ いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "ယာဉ်ဖြင့် Place သို့ သွားသည်၊ လာသည်၊ ပြန်သည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "なんで Place へ いきます、きます、かえります。",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 29,
+    "Grammar": "だい（5）か：Person と Place へ いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "Person နှင့် Place သို့ သွားသည်၊ လာသည်၊ ပြန်သည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "だれ と Place へ いきます、きます、かえります。",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 30,
+    "Grammar": "だい（5）か：Time に Place へ いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "Time ၌ Place သို့ သွားသည်၊ လာသည်၊ ပြန်သည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "いつ Place へ いきます、きます、かえります。",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 31,
+    "Grammar": "だい（6）か：を",
+    "မြန်မာဘာသာပြန်": "( ကို )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 32,
+    "Grammar": "だい（6）か：Noun を Vます。",
+    "မြန်မာဘာသာပြန်": "( Noun ကို Vသည် )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 33,
+    "Grammar": "だい（6）か：Noun を します。",
+    "မြန်မာဘာသာပြန်": "( Noun ကို လုပ်သည် )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 34,
+    "Grammar": "だい（6）か：Place で Vます。",
+    "မြန်မာဘာသာပြန်": "( လှုပ်ရှားမှု ရှိတဲ့ Verb )",
+    "usage": "Place မှာ Vသည်",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 35,
+    "Grammar": "だい（6）か：Vます ー Vませんか。",
+    "မြန်မာဘာသာပြန်": "( မ Vဘူးလား ၊ Vမလား )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 36,
+    "Grammar": "だい（6）か：Vます ー ましょう。",
+    "မြန်မာဘာသာပြန်": "( Vကြစို့ ၊ ကြရအောင် )",
+    "usage": "",
+    "explanation_burmese": "တခုခုကို အတူတူပြုလုပ်ဖို့ ဖိတ်ကြားရင်သုံး",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 37,
+    "Grammar": "だい（7）か：Sub1 は Sub2 に Noun を Verbます。",
+    "မြန်မာဘာသာပြန်": "Sub1 သည် Sub2 အား Noun ကို Verbသည်။",
+    "usage": "Sub1 は Sub2 を Verbます。 / あげます ( ကိုယ်က သူများကိုပေး ) ၊ もらいます ( ကိုယ်က သူများဆီက ရယူတာ ) ၊ くれます ( သူများက ကိုယ့်ကိုပေးတာ )",
+    "explanation_burmese": "は ー သည် ၊ က ၊ မှာ / に ー အား ၊ ဆီက / を ー ကို ။ Verb မှာ Subject နှစ်ခုလိုတာရှိတယ် ။ Sub1ရဲ့ နောက်မှာ は လိုက် ၊ Sub2 ရဲ့ နောက် に ( or ) を လိုက် ။ ဝါကျတစ်ကြောင်းမှာ Sub1 နေရာကဘဲ တွေးရမယ် အဲ့ဒီ စတွေးတဲ့ နောက်မှာ Particle は လိုက်ပေး။ Sub1 ပေါ်မူတည်ပီး အနောက်က Verb ကခွဲသွားတယ်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 38,
+    "Grammar": "だい（8）か：い Adj",
+    "မြန်မာဘာသာပြန်": "い Adj ( い Adj ကို သည် ပြောင်းချင်ရင် です ကပ် )",
+    "usage": "~です。 / ~くないです。 / ~かったです。 / ~くなかったです。",
+    "explanation_burmese": "Adj မှာ နှစ်မျိုးရှိတယ်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 39,
+    "Grammar": "だい（8）か：な Adj",
+    "မြန်မာဘာသာပြန်": "な Adj ( な Adj ကို သည် ပြောင်းချင်ရင် です ကပ် )",
+    "usage": "~です。 / ~じゃありません。 / ~でした。 / ~じゃありませんでした。",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 40,
+    "Grammar": "だい（8）か：どうですか。",
+    "မြန်မာဘာသာပြန်": "ဘယ်လိုလဲ။",
+    "usage": "",
+    "explanation_burmese": "Adj ကို မေးခွန်းချင်ရင် どうですか。 Adj အဖြေလိုချင်တဲ့အတွက်ကြောင့် どうですか နဲ့မေးရခြင်းဖြစ်တယ် ။ Adj သီးသန့်ကို မေးချင်ရင် どうですか。",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 41,
+    "Grammar": "だい（8）か：Adj + Noun / どんな + Noun ですか。",
+    "မြန်မာဘာသာပြန်": "ဘယ်လို Noun ဖြစ်ပါသလဲ။",
+    "usage": "Adj + Noun / い Adj + Noun / な Adj + Noun / どんな + Noun ですか。",
+    "explanation_burmese": "Adj ရဲ့ ရည်ရွယ်ချက်က Noun ကို အထူးပြုပြောခြင်းဖြစ်တယ် ။ Adj +Noun ကိုမေးခွန်းမေးချင်ရင် どんな+Noun ですか。 どんな နဲ့ どう က( ဘယ်လိုလဲ ) ဆိုတဲ့ အဓိပ္ပာယ်တူသော်လည်း Adj သီးသန့်ကို မေးချင်ရင် どうですか。 Adj +Noun ကိုမေးခွန်းမေးချင်ရင် どんな+Noun すか。 どんな နောက် Noun လိုက်လို့ရ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 42,
+    "Grammar": "だい（9）か：から",
+    "မြန်မာဘာသာပြန်": "သောကြောင့် ၊ အတွက်ကြောင့်",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 43,
+    "Grammar": "だい（9）か：から (Noun နောက်ကတွေ့တဲ့ から / ဝါကျရဲ့အဆုံးမှာ から)",
+    "မြန်မာဘာသာပြန်": "မှ / သောကြောင့်",
+    "usage": "",
+    "explanation_burmese": "Noun နောက်ကတွေ့တဲ့ から က(မှ)ဖြစ်ပီး ဝါကျရဲ့အဆုံးမှာ から ကို တွေ့ရင်(သောကြောင့်)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 44,
+    "Grammar": "だい（9）か：から (Reason ကိုပေးချင်ရင်)",
+    "မြန်မာဘာသာပြန်": "အကြောင်းပြချက် ပေးချင်ရင် から ကိုသုံး",
+    "usage": "",
+    "explanation_burmese": "Reason ကိုပေးချင်ရင် から ကိုသုံး/ဖြစ်နေတဲ့အဖြစ်အပျက်ရဲ့နောက်မှာ から ကိုထည့်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 45,
+    "Grammar": "だい（9）か：どうして",
+    "မြန်မာဘာသာပြန်": "ဘာကြောင့်လဲ",
+    "usage": "",
+    "explanation_burmese": "(တယောက်ယောက်ဆီကအကြောင်းပြချက်လိုချင်ရင်)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 46,
+    "Grammar": "だい（9）か：が",
+    "မြန်မာဘာသာပြန်": "သည် ၊ က ၊ မှာ",
+    "usage": "",
+    "explanation_burmese": "(အရှေ့ကNounကိုအထူးပြုချင်ရင်သုံး) Particle が နောက်(います, あります,すきです,きらいです,へたです じょうずです,わかります) စိတ်ခံစားမှုနဲ့ ဆိုင်တဲ့ကြိယာ(Verb ) နဲ့ (Adj ) နာမဝိသေသနများရဲ့ အရှေ့မှာ Particle が အသုံးများ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 47,
+    "Grammar": "だい（10）か：います",
+    "မြန်မာဘာသာပြန်": "သက်ရှိ (ရှိသည်)",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 48,
+    "Grammar": "だい（10）か：あります",
+    "မြန်မာဘာသာပြန်": "သက်မဲ့ (ရှိသည်)",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 49,
+    "Grammar": "だい（10）か：います、あります (Particle が、は)",
+    "မြန်မာဘာသာပြန်": "ရှိခြင်းကိုပြချင်တဲ့ Verb တွေရဲ့ရှေ့မှာ Particle (が、は) သုံးပေးရတယ်",
+    "usage": "",
+    "explanation_burmese": "Verb ချင်းတူသော်လည်းရှိကြောင်းကို ပြချင်တဲ့(います,あります) Verb တွေရဲ့ရှေ့မှာဆိုရင် Particle (が、は) သုံးပေးရတယ်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 50,
+    "Grammar": "だい（10）か：Place နောက်မှာလိုက်တဲ့ Particle (3) မျိုး",
+    "မြန်မာဘာသာပြန်": "Place နေရာရဲ့နောက်မှာလိုက်တဲ့ Particle (3) မျိုးရှိတယ်",
+    "usage": "1.へ (いきます、きます、かえります) / 2.で (A.V) / 3.に (N.A.V)(すわります、すみます、とめます)",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 51,
+    "Grammar": "だい（10）か：なに / だれ",
+    "မြန်မာဘာသာပြန်": "သက်မဲ့ကို မေးခွန်းမေးချင်ရင် なに / လူကိုမေးခွန်းမေးချင်ရင် だれ",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 52,
+    "Grammar": "だい（10）か：Place に Noun(သက်ရှိ) が います。",
+    "မြန်မာဘာသာပြန်": "Place ၌ Noun(သက်ရှိ) ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 53,
+    "Grammar": "だい（10）か：Place に Noun(သက်မဲ့) が あります。",
+    "မြန်မာဘာသာပြန်": "Place ၌ Noun(သက်မဲ့) ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 54,
+    "Grammar": "だい（10）か：Noun(သက်မဲ့) は Place に あります。",
+    "မြန်မာဘာသာပြန်": "Noun(သက်မဲ့) သည် Place ၌ ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 55,
+    "Grammar": "だい（10）か：Noun(သက်ရှိ) は Place に います。",
+    "မြန်မာဘာသာပြန်": "Noun(သက်ရှိ) သည် Place ၌ ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 56,
+    "Grammar": "だい（11）か：Noun(သက်မဲ့) が အရေအတွက် あります。",
+    "မြန်မာဘာသာပြန်": "Noun(သက်မဲ့) အရေအတွက် ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 57,
+    "Grammar": "だい（11）か：Noun(သက်ရှိ) が အရေအတွက် います。",
+    "မြန်မာဘာသာပြန်": "Noun(သက်ရှိ) အရေအတွက် ရှိသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 58,
+    "Grammar": "だい（11）か：Noun を အရေအတွက် Vます。",
+    "မြန်မာဘာသာပြန်": "Noun ကို အရေအတွက် Vသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 59,
+    "Grammar": "だい（11）か：Time / Date (ကြာချိန်) に အရေအတွက်/အကြိမ် Vます。",
+    "မြန်မာဘာသာပြန်": "Time / Date (ကြာချိန်) ၌ အရေအတွက်/အကြိမ် Vသည်။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 60,
+    "Grammar": "だい（11）か：Noun をください。",
+    "မြန်မာဘာသာပြန်": "Noun ကို ပေးပါ။",
+    "usage": "",
+    "explanation_burmese": "အရေအတွက်ပြစကားလုံးရဲ့နောက်မှာ Particle သုံးစရာမလို ။ အချိန်ကြာချိန် နောက်မှာ (に) လိုက်ဖို့(၂)မျိုးတွေး ။ かい(အကြိမ်) に လိုက်/かい (အကြိမ်မပါရင်)に မလိုက်",
+    "Example Sentence (Japanese)": "Noun を အရေအတွက် ください。",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 61,
+    "Grammar": "だい（12）か：Noun1 は Noun2 よい Adj です。",
+    "မြန်မာဘာသာပြန်": "Noun1 သည် Noun2 ထက်ပိုပီး Adj ဖြစ်သည် ၊ အရာဝတ္ထုတခုနဲ့တခု နှိုင်းယှဉ်တဲ့ အခါမှာသုံး",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 62,
+    "Grammar": "だい（12）か：Noun1 は Noun2 と どちら が Adj ですか。",
+    "မြန်မာဘာသာပြန်": "Noun1နဲ့Noun2မှာဘယ်ဟာကပိုပီးAdjဖြစ်သလဲ၊နှစ်ခုထဲကတခုကိုရွေးချယ်ခိုင်းတဲ့အခါမှာသုံး",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "Ans. Noun の ほう が Adj です。",
+    "ဥပမာ စာကြောင်း (Burmese)": "Noun က ပိုပီး Adj ဖြစ်ပါတယ် ( or ) どちら も Adj です。 နှစ်ခုစလုံး ကြိုက်ပါတယ်"
+  },
+  {
+    "no": 63,
+    "Grammar": "だい（12）か：Noun ( のなか ) で Q.W がいちばん Adj ですか。",
+    "မြန်မာဘာသာပြန်": "Noun (၏အထဲ) တွင် Q.W က အဆုံး Adj ဖြစ်ပါသလဲ။",
+    "usage": "いちばん Adj です Adj အဖြစ်ဆုံး",
+    "explanation_burmese": "なに ー ဘယ်ဟာ ( သက်မဲ့မေး ) / だれ ー ဘယ်သူ / いつ ー ဘယ်ချိန် / どこ ー ဘယ်နေရာ / いちばん ー အကောင်းဆုံး ၊ အကြိုက်ဆုံး",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 64,
+    "Grammar": "だい（13）か：Noun が ほしいです。",
+    "မြန်မာဘာသာပြန်": "Noun ကို လိုချင်သည်။",
+    "usage": "",
+    "explanation_burmese": "ほしい ကိုတွေ့တာနဲ့Nounရှေ့ Particle が လိုက်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 65,
+    "Grammar": "だい（13）か：V たい Form",
+    "မြန်မာဘာသာပြန်": "V ချင်တယ်",
+    "usage": "Vます ကနေပီး ますကိုဖြုတ် たいပေါင်း (Vချင်တယ်)",
+    "explanation_burmese": "မလုပ်ချင်ရင် ၊ မ Vချင်ရင် たくない၊ い Adj ကလည်း い နဲ့ ဆုံးတယ် ၊ Vたい Form ကလည်း い နဲ့ဆုံးတဲ့အတွက် い Adjနဲ့ Vたい Form နဲ့က ပုံစံတူတယ် အဓိပ္ပာယ် မတူဘူး။",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 66,
+    "Grammar": "だい（13）か：Verb ます + に いきます、きます、かえります。",
+    "မြန်မာဘာသာပြန်": "တခုခုပြုလုပ်ရန် သွားသည် ၊ လာသည် ၊ ပြန်သည်",
+    "usage": "",
+    "explanation_burmese": "ますကိုဖြုတ် にပေါင်း ။ ချွင်းချက် အနေဖြင့် Verb3 group တွေ ဆိုရင် (する、します) တတွဲလုံးဖြုတ်ရမယ်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 67,
+    "Grammar": "だい（14）か：Verb ကို て Form ပြောင်းခြင်း",
+    "မြန်မာဘာသာပြန်": "Verb ကို て Form ပြောင်းခြင်း",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 68,
+    "Grammar": "だい（14）か：Verb て ください。",
+    "မြန်မာဘာသာပြန်": "( Verb ပါ )",
+    "usage": "",
+    "explanation_burmese": "Verb ကို て Formပြောင်း くださいပေါင်း (ခိုင်း ၊တောင်းဆို ၊ဦးစားပေး)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 69,
+    "Grammar": "だい（14）か：Verb て います。Verb て いる。",
+    "မြန်မာဘာသာပြန်": "Vနေသည် ( Ving နဲ့တူ )",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 70,
+    "Grammar": "だい（14）か：Verb てます。Verb て る。",
+    "မြန်မာဘာသာပြန်": "Vနေသည် (စကားပြောရာမှာအသုံးများ)",
+    "usage": "",
+    "explanation_burmese": "စကားပြောရာမှာအသုံးများ い ကိုဖြုတ် ပြောလို့ရ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 71,
+    "Grammar": "だい（14）か：Verb ましょうか。",
+    "မြန်မာဘာသာပြန်": "( Verb ကြစို့လား ၊ Verb ပေးရမလား)",
+    "usage": "",
+    "explanation_burmese": "ますကိုဖြုတ် ましょうか ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 72,
+    "Grammar": "だい（15）か：Verb て もいいですか。",
+    "မြန်မာဘာသာပြန်": "Verb လည်းဘဲရလား၊ Verb လို့ရလား၊ ကိုယ်လုပ်ချင်တာကို ခွင့်တောင်းတာ",
+    "usage": "",
+    "explanation_burmese": "Verb ကို て Form ပြောင်း もいいですか ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 73,
+    "Grammar": "だい（15）か：Verb て は いけません。",
+    "မြန်မာဘာသာပြန်": "Verb လို့မရဘူး ၊ မ Verb သင့်ဘူး",
+    "usage": "",
+    "explanation_burmese": "Verb ကို て Form ပြောင်း はいけません ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 74,
+    "Grammar": "だい（15）か：Verb ています。",
+    "မြန်မာဘာသာပြန်": "( Verb နေသည် )",
+    "usage": "",
+    "explanation_burmese": "ယခု လက်ရှိလုပ်နေတဲ့ ကိစ္စ ၊ ကို့အတွက် အမြဲမှန်ကန်နေတဲ့ ကိစ္စ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 75,
+    "Grammar": "だい（16）か：Verb て、Verb て、Verbます。",
+    "မြန်မာဘာသာပြန်": "~ ပီး၊ ~ ပီး၊ ~ သည်။",
+    "usage": "",
+    "explanation_burmese": "(ဝါကျများ တစ်ကြောင်းနဲ့တစ်ကြောင်းဆက်ရာ တွင်သုံး)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 76,
+    "Grammar": "だい（16）か：Verb て から",
+    "မြန်မာဘာသာပြန်": "( Verb ပြီးနောက် )",
+    "usage": "",
+    "explanation_burmese": "Verb ကို て Form ပြောင်း から ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 77,
+    "Grammar": "だい（16）か：Noun が Adj",
+    "မြန်မာဘာသာပြန်": "がーသည် ၊ က ၊ ကို",
+    "usage": "",
+    "explanation_burmese": "Noun က(မိုးလေဝသ ၊ ရာသီဥတု ၊ လူ့ခန္ဓာကိုယ် အစိတ်အပိုင်း ၊ ခံစားချက် ) ဆိုရင် particle が ကိုသုံး",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 78,
+    "Grammar": "だい（16）か：い Adj , な Adj , Noun ကို て Form ပြောင်းခြင်း",
+    "မြန်မာဘာသာပြန်": "い Adj , な Adj , Noun ကို て Form ပြောင်းခြင်း",
+    "usage": "い Adj い ကိုဖြုတ် くて ပေါင်း / な Adj な ကိုဖြုတ် で ပေါင်း / Noun Noun + で",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 79,
+    "Grammar": "だい（17）か：Verb ကို ない Form ပြောင်းခြင်း",
+    "မြန်မာဘာသာပြန်": "Verb ကို ない Form ပြောင်းခြင်း",
+    "usage": "",
+    "explanation_burmese": "ない Form သည် Verb ません နဲ့ တူ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 80,
+    "Grammar": "だい（17）か：Verb ない で ください。",
+    "မြန်မာဘာသာပြန်": "မ Verb ပါနဲ့ (တားမြစ်ရင်သုံး)",
+    "usage": "",
+    "explanation_burmese": "Verb ကိုない Form ပြောင်း でください ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 81,
+    "Grammar": "だい（17）か：Verb なければなりません。",
+    "မြန်မာဘာသာပြန်": "မ Verb လို့ မရဘူး ၊ Verb ကို Verb ရမယ်",
+    "usage": "",
+    "explanation_burmese": "Verb ကို ないပြောင်း いကိုဖြုတ် ければなりませんပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 82,
+    "Grammar": "だい（17）か：Verb なくてもいいです。",
+    "မြန်မာဘာသာပြန်": "မ Verb လည်းဘဲ ရပါတယ်",
+    "usage": "",
+    "explanation_burmese": "Verb ကို ないပြောင်း いကိုဖြုတ် くてもいいですပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 83,
+    "Grammar": "だい（18）か：Vdic + こと = Noun",
+    "မြန်မာဘာသာပြန်": "Vdic နဲ့ こと နဲ့ ပေါင်းရင် (ခြင်း) ဆိုတဲ့ အဓိပ္ပာယ်ရတယ်",
+    "usage": "",
+    "explanation_burmese": "こと- ကိစ္စ ၊ အကြောင်းအရာ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 84,
+    "Grammar": "だい（18）か：Vdic + こと が できる/ できます。",
+    "မြန်မာဘာသာပြန်": "Vdic + こと ကို လုပ်နိုင်သည် / လုပ်နိုင်ပါသည်။",
+    "usage": "",
+    "explanation_burmese": "လူ - အရည်အချင်းပြ၊ နေရာ - အဲ့ဒီနေရာမှာ လုပ်လို့ရနိုင်တာပြ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 85,
+    "Grammar": "だい（18）か：Noun が できます。",
+    "မြန်မာဘာသာပြန်": "Noun ကို လုပ်နိုင်သည်။",
+    "usage": "",
+    "explanation_burmese": "ရိုးရိုး Noun လည်းသုံးလို့ရ၊ Group3 က Noun တွေကိုする ဖြုတ်ပီး Noun အနေနဲ့ သုံးလို့ရ",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 86,
+    "Grammar": "だい（18）か：しゅみ は なんですか。",
+    "မြန်မာဘာသာပြန်": "ဝါသနာ က ဘာဖြစ်ပါသလဲ။",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "しゅみ は Vdic+こと です。",
+    "ဥပမာ စာကြောင်း (Burmese)": "しゅみ は Noun です。"
+  },
+  {
+    "no": 87,
+    "Grammar": "だい（18）か：まえに",
+    "မြန်မာဘာသာပြန်": "မပြုလုပ်ခင် ၊ မတိုင်ခင်",
+    "usage": "Vdic + まえに / Noun + の + まえに / Time + まえに",
+    "explanation_burmese": "まえに နဲ့ အချိန်နဲ့ တွဲသုံးရင် နောက်က Verb က Verb2 ဆိုရင် まえに ရဲ့ အဓိပ္ပာယ်က(လွန်ခဲ့သော) ၊ Verb1ဆိုရင် (မတိုင်မီ)",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 88,
+    "Grammar": "だい（19）か：Verb た こと が あります。",
+    "မြန်မာဘာသာပြန်": "Verb ဖူးတယ် ၊ အတွေ့အကြုံပြောပြ",
+    "usage": "",
+    "explanation_burmese": "Verb た Form ပြောင်းခြင်း ။ Verb ကို た Form ပြောင်း こと が あります ပေါင်း",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 89,
+    "Grammar": "だい（19）か：Verb たり、たり、する。",
+    "မြန်မာဘာသာပြန်": "Verb တာတို့၊Verb တာတို့ လုပ်တယ်။",
+    "usage": "",
+    "explanation_burmese": "Verb ကို た Form ပြောင်း り ပေါင်း ။ いろいろな ことのなか から、ひとつが ふたつえらんでい ( ~て、~て ) には じゅんばん が あります。",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 90,
+    "Grammar": "だい（19）か：~なります",
+    "မြန်မာဘာသာပြန်": "( ဖြစ်လာသည် )",
+    "usage": "い Adj い ကိုဖြုတ် く なりますပေါင်း / な Adj な ကိုဖြုတ် に なりますပေါင်း / Noun Noun に なります",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 91,
+    "Grammar": "だい（20）か：Verb (Polite Form) ていねいけい / (Plain Form) ふつうけい",
+    "မြန်မာဘာသာပြန်": "Verb ၏ ယဉ်ကျေးသောပုံစံနှင့် ရိုးရိုးပုံစံ",
+    "usage": "~ます。→ ~V dic / ~ません。→ ~V ない (ない Form) / ~ました。→ ~V た (た Form) / ~ませんでした。→ ~V なかった (なかった Form)",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 92,
+    "Grammar": "だい（20）か：い Adj (Polite Form) ていねいけい / (Plain Form) ふつうけい",
+    "မြန်မာဘာသာပြန်": "い Adj ၏ ယဉ်ကျေးသောပုံစံနှင့် ရိုးရိုးပုံစံ",
+    "usage": "~です。→ ~い。 / ~くないです。→ ~くない。 / ~かったです。→ ~かった。 / ~くなかったです。→ ~くなかった。",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 93,
+    "Grammar": "だい（20）か：な Adj (Polite Form) ていねいけい / (Plain Form) ふつうけい",
+    "မြန်မာဘာသာပြန်": "な Adj ၏ ယဉ်ကျေးသောပုံစံနှင့် ရိုးရိုးပုံစံ",
+    "usage": "~です。→ ~だ。 / ~じゃありません。→ ~じゃない。 / ~でした。→ ~だった。 / ~じゃありませんでした。→ ~じゃなかった。",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 94,
+    "Grammar": "だい（20）か：Noun (Polite Form) ていねいけい / (Plain Form) ふつうけい",
+    "မြန်မာဘာသာပြန်": "Noun ၏ ယဉ်ကျေးသောပုံစံနှင့် ရိုးရိုးပုံစံ",
+    "usage": "~です。→ ~だ。 / ~じゃありません。→ ~じゃない。 / ~でした。→ ~だった。 / ~じゃありませんでした。→ ~じゃなかった。",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 95,
+    "Grammar": "だい（21）か：All Plain Form と おもいます。",
+    "မြန်မာဘာသာပြန်": "~ လို့ ထင်တယ် ၊ တွေးတယ်",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 96,
+    "Grammar": "だい（21）か：All Plain Form と いいました。",
+    "မြန်မာဘာသာပြန်": "~လို့ပြောခဲ့တယ်၊ကိုယ်ကတိုက်ရိုက်ပြောတာမျိုးမဟုတ်ဘဲတယောက်ယောက်က ပြောခဲ့တာကို ပြန်ပြောချင်ရင်သုံး",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 97,
+    "Grammar": "だい（21）か：~でしょう。",
+    "မြန်မာဘာသာပြန်": "( ခန့်မှန်းတာ ၉၀%မိုးလေဝသခန့်မှန်းချက်တွေမှာသုံး )",
+    "usage": "Vdic + でしょう / い Adj + でしょう / な Adj + (な ဖြုတ်) + でしょう / Noun + でしょう",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 98,
+    "Grammar": "だい（22）か：Verb Plain Form + Noun",
+    "မြန်မာဘာသာပြန်": "Verb Plain Form ဖြင့် Noun ကို အထူးပြုခြင်း",
+    "usage": "Vdic + Noun / Vない + Noun / Vた + Noun / Vなかった + Noun",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 99,
+    "Grammar": "だい（23）か：All Plain Form + とき",
+    "မြန်မာဘာသာပြန်": "とき - အချိန်အခါ ၊ တုန်းက ( အချိန်အခါပြ )",
+    "usage": "V P.F + とき / い P.F + とき / な P.F (だ ကိုဖြုတ် な ပြန်ထည့်) + とき / Noun P.F (だ ကိုဖြုတ် の ပေါင်း) + とき",
+    "explanation_burmese": "V d.F とき - တခုခုလုပ်တော့မယ့်အချိန် / Vた とき - လုပ်ပီးသွားတဲ့အချိန်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 100,
+    "Grammar": "だい（23）か：Vdic + と....စာကြောင်း",
+    "မြန်မာဘာသာပြန်": "と - လျှင် ၊ သောအခါ",
+    "usage": "",
+    "explanation_burmese": "( အမြဲတမ်းမှန်ကန်တဲ့ကိစ္စတွေကိုရှင်းပြချင်ရင်သုံး ၊ လုပ်လိုက်လျှင် မလွဲမသွေ ဖြစ်မယ့်အရာ )",
+    "Example Sentence (Japanese)": "Vない + と",
+    "ဥပမာ စာကြောင်း (Burmese)": "( မ Verb လျှင် )"
+  },
+  {
+    "no": 101,
+    "Grammar": "だい（24）か：Sub1 は/が Sub2 に Noun を Vました。 / Sub1 は/が Sub2 に Noun を Vて Vました。",
+    "မြန်မာဘာသာပြန်": "くれました - သူများက ကိုယ့်ကိုပေး ၊ もらいました - ကိုယ်က သူများဆီက လက်ခံရရှိ ၊ あげました - ကိုယ်က သူများကို ပေးခဲ့တာ",
+    "usage": "",
+    "explanation_burmese": "ပေးတယ်ဆိုတာ ပစ္စည်းတခုခုကို ပေးတာဖြစ်နိုင်သလို ၊ အခြေအနေတခုခု တမျိုးမျိုးကို လုပ်ပေးတာလည်း ဖြစ်နိုင်တယ်။ မှန်ကန်တဲ့ဝါကျတကြောင်း ဖြစ်ချင်ရင် Sub1 နေရာ ကဘဲ ထောက်ပီး စဉ်းစားရမယ်။ Sub2 နောက်က に - အား ၊ ဆီက ။ ပေး - အား ၊ ယူ - ဆီက ။ Sub2 နောက်မှာ Particle を လည်းဖြစ်နိုင်တယ်။ အဲ့ဒီဝါကျမှာ Noun မပါရင် Noun နောက်က (Particle を) က Sub2 နောက်လိုက် ။ အခန်း (၇) နှင့် တွဲကြည့်ရန်",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 102,
+    "Grammar": "だい（25）か：~たら",
+    "မြန်မာဘာသာပြန်": "နောက်ပိုင်းလုပ်မယ့် ကိစ္စ ၊ သေချာသော အနာဂတ် ၊ မသေချာသော အနာဂတ်",
+    "usage": "Verb Plain Form: ~VD.F / ~V ない Form / ~V た + ら / ~V なかった + ら ။ い Adj: ~い。/ ~くない。/ ~かった。+ ら / ~くなかった。+ ら ။ な Adj: ~だ。/ ~じゃない。/ ~だった。+ ら / ~じゃなかった。+ ら ။ Noun: ~だ。/ ~じゃない。/ ~だった。+ ら / ~じゃなかった。+ ら",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 103,
+    "Grammar": "だい（25）か：ても、でも",
+    "မြန်မာဘာသာပြန်": "လည်းဘဲ ၊ တောင်မှ",
+    "usage": "Verb て、で + も / い Adj くて + も / な Adj で + も / Noun で + も",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 104,
+    "Grammar": "いくら / ごろ",
+    "မြန်မာဘာသာပြန်": "いくら ကြာချိန်နှင့် ကုန်ကျငွေနဲ့ ပတ်သက်ပီး ပြောတယ် ၊ ごろ က အချိန်ကို ခန့်မှန်းတာမှာသုံး",
+    "usage": "",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 105,
+    "Grammar": "い Adj 、 な Adj 、 Noun ကို て Form ပြောင်းခြင်း",
+    "မြန်မာဘာသာပြန်": "い Adj 、 な Adj 、 Noun ကို て Form ပြောင်းခြင်း",
+    "usage": "い Adj い ကိုဖြုတ် くて ပေါင်း / な Adj な ကိုဖြုတ် で ပေါင်း / Noun Noun + で ပေါင်း",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 106,
+    "Grammar": "~なります",
+    "မြန်မာဘာသာပြန်": "( ~ ဖြစ်လာသည် )",
+    "usage": "い Adj い ကိုဖြုတ် く なります ပေါင်း / な Adj な ကိုဖြုတ် に なります ပေါင်း / Noun Noun + に なります ပေါင်း",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 107,
+    "Grammar": "Verb အုပ်စုခွဲနည်း：Group(1)",
+    "မြန်မာဘာသာပြန်": "၃ လိုင်း う လိုင်းနဲ့ ဆုံးရမယ်။ V D.F ကနေ Vます Form ပြောင်းချင်ရင် ၃ လိုင်းကနေ ၂ လိုင်းပြောင်း ます ပေါင်း",
+    "usage": "る：とる→とります (ရိုက်သည်) / う：かう→かいます (ဝယ်သည်) / つ：まつ→まちます (စောင့်သည်) / む：よむ→よみます (ဖတ်သည်) / ぶ：あそぶ→あそびます (ကစားသည်) / ぬ：しぬ→しにます (သေသည်) / く：かく→かきます (ရေးသည်) / ぐ：およぐ→およぎます (ရေကူးသည်) / す：はなす→はなします (စကားပြောသည်)",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "とる",
+    "ဥပမာ စာကြောင်း (Burmese)": "とります"
+  },
+  {
+    "no": 108,
+    "Grammar": "Verb အုပ်စုခွဲနည်း：Group(2)",
+    "မြန်မာဘာသာပြန်": "る နဲ့ ဆုံးရမယ် ပီးရင် る ရဲ့ရှေ့မှာ (၂)လိုင်း (သို့) (၄)လိုင်းရှိရမယ်။ ချွင်းချက်အနည်းငယ်ရှိ VD.F Form ကနေ Vます Formကို ပြောင်းချင်ရင်(る ကိုဖြုတ် ます ပေါင်း)",
+    "usage": "たべる→たべます (စားသည်) / ねる→ねます (အိပ်သည်) / みる→みます (ကြည့်သည်)",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "たべる",
+    "ဥပမာ စာကြောင်း (Burmese)": "たべます"
+  },
+  {
+    "no": 109,
+    "Grammar": "Verb အုပ်စုခွဲနည်း：Group(3)",
+    "မြန်မာဘာသာပြန်": "Group(3)ဆိုရင် အလွတ်ကျက်",
+    "usage": "する→します (လုပ်သည်) / くる→きます (လာသည်)",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "する",
+    "ဥပမာ စာကြောင်း (Burmese)": "します"
+  },
+  {
+    "no": 110,
+    "Grammar": "Verb ကို て Form ပြောင်းခြင်း (V~ပီး)：Group(1)",
+    "မြန်မာဘာသာပြန်": "る、う、つ နဲ့ဆုံးရင် って、む、ぶ、ぬ နဲ့ဆုံးရင် んで、く နဲ့ဆုံးရင် いて、ぐ နဲ့ဆုံးရင် いで 、す နဲ့ဆုံးရင် して။",
+    "usage": "る・って：とる→とって / う・って：かう→かって / つ・って：まつ→まって / む・んで：よむ→よんで / ぶ・んで：あそぶ→あそんで / ぬ・んで：しぬ→しんで / く・いて：かく→かいて / ぐ・いで：およぐ→およいで / す・して：はなす→はなして",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "とる",
+    "ဥပမာ စာကြောင်း (Burmese)": "とって"
+  },
+  {
+    "no": 111,
+    "Grammar": "Verb ကို て Form ပြောင်းခြင်း (V~ပီး)：Group(2)",
+    "မြန်မာဘာသာပြန်": "る ကိုဖြုတ် て ပေါင်း",
+    "usage": "たべる→たべて / ねる→ねて / みる→みて / おきる→おきて",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "たべる",
+    "ဥပမာ စာကြောင်း (Burmese)": "たべて"
+  },
+  {
+    "no": 112,
+    "Grammar": "Verb ကို て Form ပြောင်းခြင်း (V~ပီး)：Group(3)",
+    "မြန်မာဘာသာပြန်": "Group(3)ဆိုရင် အလွတ်ကျက်",
+    "usage": "する→して / くる→きて",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "する",
+    "ဥပမာ စာကြောင်း (Burmese)": "して"
+  },
+  {
+    "no": 113,
+    "Grammar": "Verb ကို た Form ပြောင်းခြင်း (V~ခဲ့သည်)：Group(1)",
+    "မြန်မာဘာသာပြန်": "る、う、つ နဲ့ဆုံးရင် った、む、ぶ、ぬ နဲ့ဆုံးရင် んだ、く နဲ့ဆုံးရင် いた、ぐ နဲ့ဆုံးရင် いだ 、す နဲ့ဆုံးရင် した。",
+    "usage": "Verb た Form က Vました နဲ့တူ ။ る・って：とる→とった / う・って：かう→かった / つ・って：まつ→まった / む・んで：よむ→よんだ / ぶ・んで：あそぶ→あそんだ / ぬ・んで：しぬ→しんだ / く・いて：かく→かいた / ぐ・いで：およぐ→およいだ / す・して：はなす→はなした",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "とる",
+    "ဥပမာ စာကြောင်း (Burmese)": "とった"
+  },
+  {
+    "no": 114,
+    "Grammar": "Verb ကို た Form ပြောင်းခြင်း (V~ခဲ့သည်)：Group(2)",
+    "မြန်မာဘာသာပြန်": "る ကိုဖြုတ် て ပေါင်း",
+    "usage": "たべる→たべた / ねる→ねた / みる→みた / おきる→おきた",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "たべる",
+    "ဥပမာ စာကြောင်း (Burmese)": "たべた"
+  },
+  {
+    "no": 115,
+    "Grammar": "Verb ကို た Form ပြောင်းခြင်း (V~ခဲ့သည်)：Group(3)",
+    "မြန်မာဘာသာပြန်": "Group(3)ဆိုရင် အလွတ်ကျက်",
+    "usage": "する→した / くる→きた",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "する",
+    "ဥပမာ စာကြောင်း (Burmese)": "した"
+  },
+  {
+    "no": 116,
+    "Grammar": "Verb ကို ない Form ပြောင်းခြင်း (V~ဘူး) အငြင်းပုံစံ",
+    "မြန်မာဘာသာပြန်": "Verb ない Form သည် Vません နဲ့တူ",
+    "usage": "Group(1) ၃ လိုင်းကနေ ၁ လိုင်းပြောင်း ない ပေါင်း ။ う နဲ့ ဆုံးရင် わ ပြောင်း ない ပေါင်း ။ ある ကို ない Form ပြောင်းရင် ない ဘဲရ ။ Group(2) る ကိုဖြုတ် ない ပေါင်း ။ Group(3) する→しない / くる→こない",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "する",
+    "ဥပမာ စာကြောင်း (Burmese)": "しない"
+  },
+  {
+    "no": 117,
+    "Grammar": "Verb ကို なかった Form ပြောင်းခြင်း (မV~ခဲ့ဘူး) အငြင်းပုံစံ",
+    "မြန်မာဘာသာပြန်": "Verb なかった Form သည် Vませんでした နဲ့တူ",
+    "usage": "Verb ကို ない From ပြောင်း いကို ဖြုတ် かった ပေါင်း",
+    "explanation_burmese": "",
+    "Example Sentence (Japanese)": "",
+    "ဥပမာ စာကြောင်း (Burmese)": ""
+  },
+  {
+    "no": 118,
+    "Grammar": "Verb ကို たい Form ပြောင်းခြင်း (V~ချင်တယ်)",
+    "မြန်မာဘာသာပြန်": "Vます ဆိုရင် ます ကိုဖြုတ် たい ပေါင်း",
+    "usage": "အငြင်းဆိုရင် (မV~ချင်ဘူး) Vたい ကနေ いကိုဖြုတ် くないပေါင်း ။ くない ပေါင်းရခြင်းမှာ たい Formကလည်း い နဲ့ဆုံးတယ် い Adjကလည်း い နဲ့ဆုံးတာခြင်းတူသည့်အတွက် い Adj အငြင်းပြောင်းနည်းအတိုင်း い ကိုဖြုတ်ပီး くない ပေါင်းရခြင်းဖြစ်တယ်။",
+    "explanation_burmese": "たべます / たべたい (စားချင်တယ်) / たべたくない (မစားချင်ဘူး) / たべかった (စားချင်ခဲ့တယ်) / たべなかった (မစားချင်ခဲ့ဘူး)",
+    "Example Sentence (Japanese)": "たべたい",
+    "ဥပမာ စာကြောင်း (Burmese)": "စားချင်တယ်"
+  }
+]
