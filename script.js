@@ -19,7 +19,10 @@ const APP = {
         { id: "kanji-master", title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 },
         { id: "soumatome", title: "日本語総まとめ N2 漢字", subtitle: "Kanji · N2", cover: "cover-soumatome-n2-kanji.jpg", count: 664 }
       ],
-      vocab: [{ title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 }]
+      vocab: [
+        { id: "tango2500", title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 },
+        { id: "mimikara", title: "耳から覚える 語彙 N2", subtitle: "Vocabulary · N2", cover: "cover-mimikara-n2-vocab.jpg", count: 1160 }
+      ]
     },
     n1: {
       grammar: [{ title: "N1 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n1.jpg" }]
@@ -211,6 +214,11 @@ const APP = {
   kanjiWeekFile() {
     return this.state.level === "n3" ? "data/n3/kanji.json" : "data/n2/kanji-soumatome.json";
   },
+  isMimikara() {
+    return this.state.level === "n2" && this.state.skill === "vocab" &&
+      this.state.currentBook && this.state.currentBook.id === "mimikara";
+  },
+  MIMIKARA_RANGES: ["1–100","101–220","221–270","271–370","371–460","461–510","511–580","581–655","656–680","681–740","741–790","791–840","841–890","891–990","991–1090","1091–1160"],
 
   skillLabel(skill) {
     const table = this.SKILL_LABELS[this.state.lang] || this.SKILL_LABELS.my;
@@ -227,6 +235,7 @@ const APP = {
     const { level, skill } = this.state;
     if (skill === "grammar") return "allGrammar";
     if (skill === "kanji") return this.kanjiIsWeek() ? "week" : "unit";
+    if (this.isMimikara()) return "unit";
     if (level === "n3") return "day";
     if (level === "n5" || level === "n4") return "lesson";
     return "section";
@@ -468,12 +477,13 @@ const APP = {
     } else if (skill === "kanji") {
       this.renderUnitsTrack(this.kanjiTotal(), this.kanjiIsWeek());
     } else if (skill === "vocab") {
-      if (level === "n2") this.renderUnitsTrack(12, false);
+      if (level === "n2" && this.isMimikara()) this.renderUnitsTrack(16, false, i => this.MIMIKARA_RANGES[i]);
+      else if (level === "n2") this.renderUnitsTrack(12, false);
       else if (level === "n3") this.renderUnitsTrack(6, true);
       else if (level === "n5" || level === "n4") {
         this.renderUnitsTrack(25, false, i => this.partLabel("lesson", this.lessonNo(level, i)));
       }
-      const chapterData = this.state.cache[level + "_" + skill + "_" + this.state.unitIndex];
+      const chapterData = this.state.cache[level + "_" + skill + "_" + (this.isMimikara() ? "mimikara_" : "") + this.state.unitIndex];
       if (chapterData && chapterData.sections) this.renderSections(chapterData);
     }
     }
@@ -512,7 +522,7 @@ const APP = {
       } else if (skillName === "vocab") {
         badge.textContent = (this.state.level === "n3") ? this.t("week") + " 1–6 · " + this.t("day") + " 1–6"
           : (this.state.level === "n5") ? this.t("lesson") + " 1–25"
-          : (this.state.level === "n4") ? this.t("lesson") + " 26–50" : this.t("unit") + " 1–12";
+          : (this.state.level === "n4") ? this.t("lesson") + " 26–50" : this.t("unit") + " 1–12 · 1–1160";
       } else {
         badge.textContent = this.t("ready");
       }
@@ -528,14 +538,18 @@ const APP = {
       const label = this.partLabel(this.kanjiIsWeek() ? "week" : "unit", unitIndex + 1);
       this.dom.contentHeading.textContent = level.toUpperCase() + " " + this.skillLabel("kanji") + " — " + label;
     } else if (skill === "vocab") {
-      const chapterData = this.state.cache[level + "_" + skill + "_" + unitIndex];
+      const chapterData = this.state.cache[level + "_" + skill + "_" + (this.isMimikara() ? "mimikara_" : "") + unitIndex];
       const sec = chapterData && chapterData.sections ? chapterData.sections[sectionIndex] : null;
       this.dom.contentHeading.textContent = sec
         ? (level === "n3"
           ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("week", unitIndex + 1)} • ${this.partLabel("day", sec.section || sectionIndex + 1)}`
           : (level === "n5" || level === "n4")
           ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("lesson", this.lessonNo(level, unitIndex))} • ${sec.title || ""}`
-          : `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("unit", unitIndex + 1)} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
+          : this.isMimikara()
+          ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.MIMIKARA_RANGES[unitIndex]}`
+          : this.isMimikara()
+        ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.MIMIKARA_RANGES[unitIndex]}`
+        : `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("unit", unitIndex + 1)} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
         : `${level.toUpperCase()} ${this.skillLabel("vocab")}`;
     }
   },
@@ -1665,9 +1679,12 @@ const APP = {
       `data/${level}/${skill}/unit${numPadded}.json`,
       `data/${level}/${skill}/unit${numRaw}.json`
     ];
-    const cacheKey = `${level}_${skill}_${unitIndex}`;
+    const cacheKey = `${level}_${skill}_${this.isMimikara() ? "mimikara_" : ""}${unitIndex}`;
 
-    if (level === "n2" && skill === "vocab") {
+    if (level === "n2" && skill === "vocab" && this.isMimikara()) {
+      this.renderUnitsTrack(16, false, i => this.MIMIKARA_RANGES[i]);
+      this.dom.unitsStrip.style.display = "block";
+    } else if (level === "n2" && skill === "vocab") {
       this.renderUnitsTrack(12, false);
       this.dom.unitsStrip.style.display = "block";
     } else if (level === "n3" && skill === "vocab") {
@@ -1681,6 +1698,19 @@ const APP = {
     }
 
     let loadedChapter = this.state.cache[cacheKey] || null;
+    if (!loadedChapter && this.isMimikara()) {
+      let book = this.state.cache["n2_vocab_mimikara_book"] || null;
+      if (!book) {
+        try {
+          const res = await fetch("data/n2/vocab-mimikara.json");
+          if (res.ok) { book = await res.json(); this.state.cache["n2_vocab_mimikara_book"] = book; }
+        } catch (e) {}
+      }
+      if (book && book.chapters && book.chapters[unitIndex]) {
+        loadedChapter = book.chapters[unitIndex];
+        this.state.cache[cacheKey] = loadedChapter;
+      }
+    }
     if (!loadedChapter) {
       for (const p of candidatePaths) {
         try {
@@ -1760,7 +1790,7 @@ const APP = {
 
   updateActiveDataset() {
     const { level, skill, unitIndex, sectionIndex } = this.state;
-    const cacheKey = `${level}_${skill}_${unitIndex}`;
+    const cacheKey = `${level}_${skill}_${this.isMimikara() ? "mimikara_" : ""}${unitIndex}`;
     const chapterData = this.state.cache[cacheKey];
 
     if (!chapterData) return;
@@ -1772,6 +1802,8 @@ const APP = {
         ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("week", unitIndex + 1)} • ${this.partLabel("day", sec.section || sectionIndex + 1)}`
         : (level === "n5" || level === "n4")
         ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("lesson", this.lessonNo(level, unitIndex))} • ${sec.title || ""}`
+        : this.isMimikara()
+        ? `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.MIMIKARA_RANGES[unitIndex]}`
         : `${level.toUpperCase()} ${this.skillLabel("vocab")} · ${this.partLabel("unit", unitIndex + 1)} • ${sec.section || sectionIndex + 1} ${sec.title || ""}`)
       : `${level.toUpperCase()} ${this.skillLabel("vocab")}`;
 
@@ -1946,7 +1978,9 @@ const APP = {
   updateStepper(total) {
     this.dom.stepperFooter.style.display = "flex";
     const isMinna = (this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab";
-    this.dom.stepIndicator.textContent = isMinna
+    this.dom.stepIndicator.textContent = this.isMimikara()
+      ? this.MIMIKARA_RANGES[this.state.unitIndex]
+      : isMinna
       ? this.partLabel("lesson", this.lessonNo(this.state.level, this.state.unitIndex)) + " / " + (this.state.level === "n4" ? 50 : 25)
       : this.partLabel("section", this.state.sectionIndex + 1) + " / " + total;
     this.dom.prevSectionBtn.textContent = "← " + this.t("previous");
@@ -1956,6 +1990,10 @@ const APP = {
   },
 
   prevSection() {
+    if (this.isMimikara()) {
+      if (this.state.unitIndex > 0) { this.state.unitIndex--; this.state.sectionIndex = 0; this.loadData(); }
+      return;
+    }
     if ((this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab") {
       if (this.state.unitIndex > 0) { this.state.unitIndex--; this.state.sectionIndex = 0; this.loadData(); }
       return;
@@ -1968,12 +2006,16 @@ const APP = {
   },
 
   nextSection() {
+    if (this.isMimikara()) {
+      if (this.state.unitIndex < 15) { this.state.unitIndex++; this.state.sectionIndex = 0; this.loadData(); }
+      return;
+    }
     if ((this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab") {
       if (this.state.unitIndex < 24) { this.state.unitIndex++; this.state.sectionIndex = 0; this.loadData(); }
       return;
     }
     const { level, skill, unitIndex } = this.state;
-    const cacheKey = `${level}_${skill}_${unitIndex}`;
+    const cacheKey = `${level}_${skill}_${this.isMimikara() ? "mimikara_" : ""}${unitIndex}`;
     const chapterData = this.state.cache[cacheKey];
     if (!chapterData) return;
 
