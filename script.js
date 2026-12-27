@@ -29,7 +29,7 @@ const APP = {
     },
     n5: {
       vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }],
-      grammar: [{ title: "N5 Grammar Note", subtitle: "Meraki", cover: "cover-grammar-n5.jpg", count: 118 }]
+      grammar: [{ title: "N5 Grammar Note", subtitle: "MAY", cover: "cover-grammar-n5.jpg", count: 94 }]
     },
     n4: {
       kanji: [{ title: "にほんごチャレンジ N4・N5 かんじ", subtitle: "Kanji · N4", cover: "cover-nihongo-challenge-n4-kanji.jpg", count: 200 }],
