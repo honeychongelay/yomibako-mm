@@ -2086,8 +2086,9 @@ const APP = {
     if (!words.length) return;
     const rows = Array.from(this.dom.tableBody.children);
     const openBtn = document.createElement("button");
-    openBtn.type = "button"; openBtn.className = "vap-open"; openBtn.textContent = "▶";
-    openBtn.setAttribute("aria-label", "အသံဖွင့်ရန်");
+    openBtn.type = "button"; openBtn.className = "vap-open";
+    openBtn.innerHTML = `<span class="vap-open-icon" aria-hidden="true">▶</span>${this.state.lang === "en" ? "Listen" : "အသံနားထောင်မယ်"}`;
+    openBtn.setAttribute("aria-label", this.state.lang === "en" ? "Listen" : "အသံနားထောင်မယ်");
     this.dom.countTag.appendChild(openBtn);
     const el = document.createElement("div");
     el.className = "vocab-audio-player"; el.style.display = "none";
