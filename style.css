@@ -1418,7 +1418,7 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   transition:transform .25s cubic-bezier(.32,1.25,.42,1),background .25s}
 .vap-icon-btn:hover{background:#fff;transform:scale(1.07)}
 .vap-icon-btn:active{transform:scale(.92)}
-.vap-icon-btn svg{width:16px;height:16px;display:block;pointer-events:none}
+.vap-icon-btn svg{width:18px;height:18px;display:block;pointer-events:none}
 .vap-icon-min{display:none}
 .vocab-audio-player.is-full .vap-icon-max{display:none}
 .vocab-audio-player.is-full .vap-icon-min{display:block}
@@ -1482,7 +1482,7 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   justify-content:space-between;z-index:20;padding:2px 0 6px}
 .vocab-audio-player.is-full .vap-title{display:block;text-align:center;flex:1}
 .vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px}
-.vocab-audio-player.is-full .vap-icon-btn svg{width:20px;height:20px}
+.vocab-audio-player.is-full .vap-icon-btn svg{width:22px;height:22px}
 .vocab-audio-player.is-full .vap-body{flex-direction:column;justify-content:center;
   text-align:center;gap:8px;padding:6px 0 2px;z-index:2}
 .vocab-audio-player.is-full .vap-now{flex:0 0 auto;width:100%}
@@ -1593,7 +1593,7 @@ body.is-vocab .sec-tag{min-width:92px}
 .vocab-audio-player.is-full .vap-pause-badge{width:32px;height:32px;left:-4px;bottom:4px}
 .vocab-audio-player.is-full .vap-pause-badge svg{width:13px;height:13px}
 .vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px;flex:0 0 42px}
-.vocab-audio-player.is-full .vap-icon-btn svg{width:20px;height:20px}
+.vocab-audio-player.is-full .vap-icon-btn svg{width:22px;height:22px}
 
 
 /* Prettier gentle animations (layout unchanged, no status text) */
