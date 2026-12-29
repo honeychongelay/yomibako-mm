@@ -1419,9 +1419,9 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
 .vap-icon-btn:hover{background:#fff;transform:scale(1.07)}
 .vap-icon-btn:active{transform:scale(.92)}
 .vap-icon-btn svg{width:18px;height:18px;display:block;pointer-events:none}
-.vap-icon-min{display:none}
-.vocab-audio-player.is-full .vap-icon-max{display:none}
-.vocab-audio-player.is-full .vap-icon-min{display:block}
+.vap-icon-btn svg.vap-icon-min{display:none!important}
+.vocab-audio-player.is-full .vap-icon-btn svg.vap-icon-max{display:none!important}
+.vocab-audio-player.is-full .vap-icon-btn svg.vap-icon-min{display:block!important}
 .vap-body{flex:1;display:flex;flex-direction:row;align-items:center;gap:12px;
   padding:8px 2px 14px 2px;min-height:0;position:relative;z-index:2}
   50%{transform:translateY(-4px) rotate(1.6deg) scale(1.015)}}
@@ -1448,9 +1448,9 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   transition:transform .22s cubic-bezier(.32,1.25,.42,1),width .6s,height .6s}
 .vap-play:hover{transform:scale(1.05)}.vap-play:active{transform:scale(.93)}
 .vap-play>svg{width:18px;height:18px;fill:#fff;pointer-events:none}
-.vap-icon-pause{display:none}
-.vocab-audio-player.is-playing .vap-icon-play{display:none}
-.vocab-audio-player.is-playing .vap-icon-pause{display:block}
+.vap-play svg.vap-icon-pause{display:none!important}
+.vocab-audio-player.is-playing .vap-play svg.vap-icon-play{display:none!important}
+.vocab-audio-player.is-playing .vap-play svg.vap-icon-pause{display:block!important}
 .vap-speeds{display:none;gap:2px;padding:3px;border-radius:999px;background:rgba(70,110,50,.08)}
 .vap-speed{border:0;background:transparent;border-radius:999px;padding:7px 12px;
   font:inherit;font-size:12.5px;font-weight:700;color:#7a8a6a;cursor:pointer;transition:.25s}
@@ -1594,6 +1594,11 @@ body.is-vocab .sec-tag{min-width:92px}
 .vocab-audio-player.is-full .vap-pause-badge svg{width:13px;height:13px}
 .vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px;flex:0 0 42px}
 .vocab-audio-player.is-full .vap-icon-btn svg{width:22px;height:22px}
+/* fullscreen: min + close grouped top-right side by side (like mini/preview);
+   title centered absolutely so it never pushes them apart */
+.vocab-audio-player.is-full .vap-bar-top{justify-content:flex-end;gap:8px}
+.vocab-audio-player.is-full .vap-title{position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);flex:none;pointer-events:none;white-space:nowrap}
 
 
 /* Prettier gentle animations (layout unchanged, no status text) */
