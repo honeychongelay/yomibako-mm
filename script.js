@@ -625,6 +625,7 @@ const APP = {
   },
 
   setView(view) {
+    if (view !== "content") this.stopVocabAudio(true);
     this.state.view = view;
     document.body.classList.toggle("is-reading", view === "reading");
     if (view !== "shadowing") {
@@ -1883,7 +1884,7 @@ const APP = {
   },
 
   renderCurrentSkillView() {
-    if (this.state.activeMode === "flashcard") return;
+    if (this.state.activeMode === "flashcard") { this.stopVocabAudio(true); return; }
     this.updateSearchPlaceholder();
     this.dom.tableContainer.style.display = "none";
     this.dom.grammarContainer.style.display = "none";
@@ -1916,6 +1917,7 @@ const APP = {
     }
     this.updateModeToggleLabels();
     this.hideNotice();
+    if (this.state.skill !== "vocab") this.stopVocabAudio(true);
 
     // 1. KANJI MASTER CARDS
     if (this.state.skill === "kanji") {
@@ -2065,6 +2067,136 @@ const APP = {
       `;
       this.dom.tableBody.appendChild(tr);
     });
+    this.syncVocabAudioPlayer(list);
+  },
+
+  // Vocab audio trial: ONLY N2 Vocabulary, first book (Tango 2500),
+  // Unit 1, Section 1. Every other page is untouched.
+  isVocabAudioPage() {
+    return this.state.level === "n2" && this.state.skill === "vocab" &&
+      this.state.currentBook && this.state.currentBook.id === "tango2500" &&
+      this.state.unitIndex === 0 && this.state.sectionIndex === 0 &&
+      this.state.activeMode !== "flashcard" && !this.state.searchQuery;
+  },
+  vocabAudio: null,
+  syncVocabAudioPlayer(list) {
+    if (!this.isVocabAudioPage() || !list.length) { this.stopVocabAudio(true); return; }
+    this.stopVocabAudio(true);
+    const words = list.map(v => ({
+      jp: v.hiragana || v.kanji || "", word: v.kanji || v.hiragana || "",
+      mm: (v.meaning_burmese || "").replace(/\(.*?\)/g, "").trim()
+    })).filter(w => w.jp && w.mm);
+    if (!words.length) return;
+    const rows = Array.from(this.dom.tableBody.children);
+    const el = document.createElement("div");
+    el.className = "vocab-audio-player";
+    el.innerHTML = `<div class="vap-controls">
+      <button type="button" class="vap-play">▶&nbsp; Play</button>
+      <button type="button" class="vap-stop" aria-label="Stop">■</button>
+      <select class="vap-speed" aria-label="Speed">
+        <option value="1">1x</option><option value="1.25">1.25x</option>
+        <option value="1.5" selected>1.5x</option><option value="1.75">1.75x</option>
+        <option value="2">2x</option></select></div>
+      <div class="vap-bar"><div class="vap-fill"></div></div>
+      <div class="vap-meta"><span class="vap-progress">0 / ${words.length}</span><span class="vap-now"></span></div>`;
+    document.body.appendChild(el);
+    document.body.classList.add("has-vocab-audio");
+    const audio = new Audio(); audio.preload = "auto";
+    const A = this.vocabAudio = { el, audio, words, rows, idx: 0, step: 0,
+      playing: false, paused: false, runId: 0,
+      playBtn: el.querySelector(".vap-play"), speedEl: el.querySelector(".vap-speed"),
+      fill: el.querySelector(".vap-fill"), progress: el.querySelector(".vap-progress"),
+      now: el.querySelector(".vap-now") };
+    const tts = (lang, text) => "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" +
+      lang + "&q=" + encodeURIComponent(text);
+    const seq = i => [["ja", words[i].jp], ["my", words[i].mm], ["ja", words[i].jp], ["my", words[i].mm]];
+    const setRow = i => {
+      rows.forEach(r => r.classList.remove("vap-current"));
+      if (i < words.length && rows[i]) {
+        rows[i].classList.add("vap-current");
+        rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      A.progress.textContent = Math.min(i + 1, words.length) + " / " + words.length;
+      A.fill.style.width = (Math.min(i, words.length) / words.length * 100) + "%";
+      A.now.textContent = i < words.length ? words[i].word + " · " + words[i].mm : "ပြီးပါပြီ ✓";
+    };
+    const advance = run => {
+      if (run !== A.runId || !A.playing) return;
+      A.step++; if (A.step > 3) { A.step = 0; A.idx++; }
+      setTimeout(() => speak(run), 80);
+    };
+    const fallback = (lang, text, run) => {
+      if (!("speechSynthesis" in window)) { advance(run); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === "ja" ? "ja-JP" : "my-MM";
+      u.rate = parseFloat(A.speedEl.value);
+      const v = speechSynthesis.getVoices().find(v =>
+        v.lang.toLowerCase().startsWith(lang === "ja" ? "ja" : "my"));
+      if (v) u.voice = v;
+      u.onend = () => advance(run); u.onerror = () => advance(run);
+      speechSynthesis.speak(u);
+    };
+    const speak = run => {
+      if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
+      if (A.idx >= words.length) {
+        A.playing = false; A.playBtn.innerHTML = "▶&nbsp; Play";
+        setRow(words.length); A.fill.style.width = "100%"; return;
+      }
+      const [lang, text] = seq(A.idx)[A.step];
+      setRow(A.idx);
+      const nStep = A.step + 1, nIdx = nStep > 3 ? A.idx + 1 : A.idx;
+      if (nIdx < words.length) {
+        const [nl, nt] = seq(nIdx)[nStep > 3 ? 0 : nStep];
+        const pre = new Audio(tts(nl, nt)); pre.preload = "auto";
+      }
+      audio.onended = () => advance(run);
+      audio.onerror = () => fallback(lang, text, run);
+      audio.src = tts(lang, text);
+      audio.preservesPitch = true; audio.webkitPreservesPitch = true;
+      audio.playbackRate = parseFloat(A.speedEl.value);
+      audio.play().catch(() => fallback(lang, text, run));
+    };
+    A.playBtn.addEventListener("click", () => {
+      if (A.playing && !A.paused) {
+        A.paused = true; audio.pause();
+        if ("speechSynthesis" in window) speechSynthesis.pause();
+        A.playBtn.innerHTML = "▶&nbsp; Resume"; return;
+      }
+      if (A.paused) {
+        A.paused = false; audio.play().catch(() => {});
+        if ("speechSynthesis" in window) speechSynthesis.resume();
+        A.playBtn.innerHTML = "❚❚&nbsp; Pause"; return;
+      }
+      if (A.idx >= words.length) { A.idx = 0; A.step = 0; }
+      A.playing = true; A.paused = false; A.runId++;
+      A.playBtn.innerHTML = "❚❚&nbsp; Pause";
+      speak(A.runId);
+    });
+    el.querySelector(".vap-stop").addEventListener("click", () => {
+      A.playing = false; A.paused = false; A.idx = 0; A.step = 0; A.runId++;
+      audio.pause(); audio.removeAttribute("src"); audio.load();
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      A.playBtn.innerHTML = "▶&nbsp; Play";
+      rows.forEach(r => r.classList.remove("vap-current"));
+      A.progress.textContent = "0 / " + words.length;
+      A.fill.style.width = "0"; A.now.textContent = "";
+    });
+    A.speedEl.addEventListener("change", () => {
+      audio.playbackRate = parseFloat(A.speedEl.value);
+    });
+  },
+  stopVocabAudio(remove) {
+    const A = this.vocabAudio;
+    if (!A) return;
+    A.playing = false; A.paused = false; A.runId++;
+    try { A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load(); } catch (e) {}
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    A.rows.forEach(r => r.classList.remove("vap-current"));
+    if (remove) {
+      A.el.remove();
+      document.body.classList.remove("has-vocab-audio");
+      this.vocabAudio = null;
+    }
   },
 
   updateStepper(total) {
@@ -2148,6 +2280,7 @@ const APP = {
   },
 
   clearContentDisplay() {
+    this.stopVocabAudio(true);
     this.dom.sectionsStrip.style.display = "none";
     this.dom.tableBody.innerHTML = "";
     if (this.dom.grammarContainer) this.dom.grammarContainer.innerHTML = "";
