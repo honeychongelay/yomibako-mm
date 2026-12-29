@@ -1317,3 +1317,5 @@ body.has-vocab-audio .main-col{padding-bottom:96px}
 .vap-fill{height:100%;width:0;border-radius:99px;background:#2e9e4f;transition:width .3s}
 .vocab-table tbody tr.vap-current td{background:#eaf5dc}
 .vocab-table tbody tr.vap-current .word-main{color:#1d6b2e}
+.vap-open{margin-left:10px;width:34px;height:34px;border:0;border-radius:50%;vertical-align:middle;color:#fff;background:linear-gradient(180deg,#57b968,#2e9e4f);box-shadow:0 2px 0 #1f7a3a;font:inherit;font-size:13px;cursor:pointer}
+.vap-open:active{transform:translateY(1px)}

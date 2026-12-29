@@ -2082,14 +2082,15 @@ const APP = {
   syncVocabAudioPlayer(list) {
     if (!this.isVocabAudioPage() || !list.length) { this.stopVocabAudio(true); return; }
     this.stopVocabAudio(true);
-    const words = list.map(v => ({
-      jp: v.hiragana || v.kanji || "", word: v.kanji || v.hiragana || "",
-      mm: (v.meaning_burmese || "").replace(/\(.*?\)/g, "").replace(/[A-Za-z0-9]/g, " ").replace(/[၊။;\/\\|]+/g, " ").replace(/\s+/g, " ").trim()
-    })).filter(w => w.jp && w.mm);
+    const words = list.map((v, i) => ({ jp: v.hiragana || v.kanji || "", n: i + 1 })).filter(w => w.jp);
     if (!words.length) return;
     const rows = Array.from(this.dom.tableBody.children);
+    const openBtn = document.createElement("button");
+    openBtn.type = "button"; openBtn.className = "vap-open"; openBtn.textContent = "▶";
+    openBtn.setAttribute("aria-label", "အသံဖွင့်ရန်");
+    this.dom.countTag.appendChild(openBtn);
     const el = document.createElement("div");
-    el.className = "vocab-audio-player";
+    el.className = "vocab-audio-player"; el.style.display = "none";
     el.innerHTML = `<button type="button" class="vap-play" aria-label="Play">▶</button>
       <button type="button" class="vap-stop" aria-label="Stop">■</button>
       <span class="vap-progress">0 / ${words.length}</span>
@@ -2098,15 +2099,12 @@ const APP = {
         <option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
       <div class="vap-bar"><div class="vap-fill"></div></div>`;
     document.body.appendChild(el);
-    document.body.classList.add("has-vocab-audio");
     const audio = new Audio(); audio.preload = "auto";
-    const A = this.vocabAudio = { el, audio, words, rows, idx: 0, step: 0,
+    const A = this.vocabAudio = { el, openBtn, audio, words, rows, idx: 0, step: 0,
       playing: false, paused: false, runId: 0, retries: 0,
       playBtn: el.querySelector(".vap-play"), speedEl: el.querySelector(".vap-speed"),
       fill: el.querySelector(".vap-fill"), progress: el.querySelector(".vap-progress") };
-    const tts = (lang, text) => "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" +
-      lang + "&q=" + encodeURIComponent(text);
-    const seq = i => [["ja", words[i].jp], ["my", words[i].mm], ["ja", words[i].jp], ["my", words[i].mm]];
+    const src = (i, step) => "audio/n2-vocab-u1s1/" + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
     const setRow = i => {
       rows.forEach(r => r.classList.remove("vap-current"));
       if (i < words.length && rows[i]) {
@@ -2122,27 +2120,6 @@ const APP = {
       A.retries = 0; A.step++; if (A.step > 3) { A.step = 0; A.idx++; }
       setTimeout(() => speak(run), 80);
     };
-    const fallback = (lang, text, run) => {
-      // No Burmese device voice on iPhone: never silently skip MM.
-      const voices = ("speechSynthesis" in window) ? speechSynthesis.getVoices() : [];
-      const v = voices.find(v => v.lang.toLowerCase().startsWith(lang === "ja" ? "ja" : "my"));
-      if (!v) {
-        if (A.retries < 3) {
-          A.retries++;
-          A.progress.textContent = "အသံပြန်ကြိုးစားနေသည်…";
-          setTimeout(() => { if (run === A.runId && A.playing && !A.paused) speak(run, true); }, 700);
-        } else {
-          A.progress.textContent = "အသံမရပါ၊ နောက်တစ်ခုဆက်မယ်";
-          setTimeout(() => advance(run), 900);
-        }
-        return;
-      }
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "ja" ? "ja-JP" : "my-MM"; u.voice = v;
-      u.rate = parseFloat(A.speedEl.value);
-      u.onend = () => advance(run); u.onerror = () => advance(run);
-      speechSynthesis.speak(u);
-    };
     let preloaded = null;
     const speak = (run, isRetry) => {
       if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
@@ -2150,25 +2127,23 @@ const APP = {
         A.playing = false; A.playBtn.textContent = "▶";
         setRow(words.length); A.fill.style.width = "100%"; return;
       }
-      const [lang, text] = seq(A.idx)[A.step];
       setRow(A.idx);
-      const url = tts(lang, text);
+      const url = src(A.idx, A.step);
       // Reuse the preloaded element for this exact utterance when possible.
       if (preloaded && preloaded.dataset.url === url) { A.audio = preloaded; }
       else { A.audio = new Audio(); A.audio.preload = "auto"; }
       const cur = A.audio; preloaded = null;
       // Preload next utterance only (one ahead, not a burst).
-      const nStep = A.step + 1, nIdx = nStep > 3 ? A.idx + 1 : A.idx;
-      if (nIdx < words.length) {
-        const [nl, nt] = seq(nIdx)[nStep > 3 ? 0 : nStep];
-        preloaded = new Audio(tts(nl, nt)); preloaded.preload = "auto";
-        preloaded.dataset.url = tts(nl, nt);
+      const nStep2 = A.step + 1, nIdx2 = nStep2 > 3 ? A.idx + 1 : A.idx;
+      if (nIdx2 < words.length) {
+        const nUrl = src(nIdx2, nStep2 > 3 ? 0 : nStep2);
+        preloaded = new Audio(nUrl); preloaded.preload = "auto"; preloaded.dataset.url = nUrl;
       }
       let settled = false;
       const fail = () => {
         if (settled || run !== A.runId || !A.playing) return; settled = true;
         if (!isRetry) setTimeout(() => speak(run, true), 500);
-        else fallback(lang, text, run);
+        else { A.progress.textContent = "အသံမရပါ"; setTimeout(() => advance(run), 700); }
       };
       cur.onended = () => { if (!settled) { settled = true; advance(run); } };
       cur.onerror = fail;
@@ -2178,15 +2153,18 @@ const APP = {
       const pr = cur.play();
       if (pr && pr.catch) pr.catch(fail);
     };
+    openBtn.addEventListener("click", () => {
+      el.style.display = "flex"; document.body.classList.add("has-vocab-audio");
+      openBtn.style.display = "none";
+      if (!A.playing) A.playBtn.click();
+    });
     A.playBtn.addEventListener("click", () => {
       if (A.playing && !A.paused) {
         A.paused = true; A.audio.pause();
-        if ("speechSynthesis" in window) speechSynthesis.pause();
         A.playBtn.textContent = "▶"; return;
       }
       if (A.paused) {
         A.paused = false; A.audio.play().catch(() => {});
-        if ("speechSynthesis" in window) speechSynthesis.resume();
         A.playBtn.textContent = "❚❚"; return;
       }
       if (A.idx >= words.length) { A.idx = 0; A.step = 0; }
@@ -2197,7 +2175,6 @@ const APP = {
     el.querySelector(".vap-stop").addEventListener("click", () => {
       A.playing = false; A.paused = false; A.idx = 0; A.step = 0; A.runId++;
       A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load();
-      if ("speechSynthesis" in window) speechSynthesis.cancel();
       A.playBtn.textContent = "▶";
       rows.forEach(r => r.classList.remove("vap-current"));
       A.progress.textContent = "0 / " + words.length;
@@ -2212,10 +2189,9 @@ const APP = {
     if (!A) return;
     A.playing = false; A.paused = false; A.runId++;
     try { A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load(); } catch (e) {}
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
     A.rows.forEach(r => r.classList.remove("vap-current"));
     if (remove) {
-      A.el.remove();
+      A.el.remove(); if (A.openBtn) A.openBtn.remove();
       document.body.classList.remove("has-vocab-audio");
       this.vocabAudio = null;
     }
