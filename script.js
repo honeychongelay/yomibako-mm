@@ -1821,6 +1821,9 @@ const APP = {
   lessonNo(level, unitIndex) { return (level === "n4" ? 26 : 1) + unitIndex; },
 
   renderUnitsTrack(total, isWeek = false, labelFn = null) {
+    if (this.dom.unitsStrip) this.dom.unitsStrip.dataset.label =
+      (this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab" ? "LESSON" :
+      this.isMimikara() ? "RANGE" : isWeek ? "WEEK" : "UNIT";
     this.dom.unitsTrack.innerHTML = "";
     for (let i = 0; i < total; i++) {
       const btn = document.createElement("button");
@@ -1841,6 +1844,9 @@ const APP = {
       return;
     }
 
+    if (this.dom.sectionsStrip) this.dom.sectionsStrip.dataset.label =
+      (this.state.level === "n3" && this.state.skill === "vocab") ? "DAY" :
+      (this.state.level === "n5" || this.state.level === "n4") && this.state.skill === "vocab" ? "" : "SECTION";
     this.dom.sectionsTrack.innerHTML = "";
     this.dom.sectionsStrip.style.display = chapterData.sections.length > 1 ? "block" : "none";
 
@@ -1884,6 +1890,12 @@ const APP = {
   },
 
   renderCurrentSkillView() {
+    document.body.classList.toggle("is-vocab", this.state.skill === "vocab");
+    if (this.state.skill === "vocab" && this.state.searchQuery) {
+      this.state.searchQuery = "";
+      if (this.dom.searchInput) this.dom.searchInput.value = "";
+      if (this.dom.clearSearchBtn) this.dom.clearSearchBtn.style.display = "none";
+    }
     if (this.state.activeMode === "flashcard") { this.stopVocabAudio(true); return; }
     this.updateSearchPlaceholder();
     this.dom.tableContainer.style.display = "none";
@@ -2061,8 +2073,8 @@ const APP = {
       const showReading = item.hiragana && item.hiragana !== item.kanji;
       tr.innerHTML = `
         <td class="col-no">${this.esc(item.no || "-")}</td>
-        <td class="col-word"><span class="word-main${this.longClass(item.kanji, 9)}">${this.esc(item.kanji || "")}</span>${showReading ? `<span class="word-reading${this.longClass(item.hiragana, 11)}">${this.esc(item.hiragana)}</span>` : ""}</td>
-        <td class="col-hiragana">${showReading ? `<span class="hiragana-text${this.longClass(item.hiragana, 11)}">${this.esc(item.hiragana)}</span>` : ""}</td>
+        <td class="col-word"><span class="word-main${this.longClass(item.kanji, 9)}">${this.esc(item.kanji || "")}</span><span class="word-reading${showReading ? this.longClass(item.hiragana, 11) : " is-empty"}"${showReading ? "" : ' aria-hidden="true"'}>${showReading ? this.esc(item.hiragana) : "&nbsp;"}</span></td>
+        <td class="col-hiragana"><span class="hiragana-text${showReading ? this.longClass(item.hiragana, 11) : " is-empty"}"${showReading ? "" : ' aria-hidden="true"'}>${showReading ? this.esc(item.hiragana) : "&nbsp;"}</span></td>
         <td class="col-meaning">${this.esc(item.meaning_burmese || "")}</td>
       `;
       this.dom.tableBody.appendChild(tr);
@@ -2082,39 +2094,97 @@ const APP = {
   syncVocabAudioPlayer(list) {
     if (!this.isVocabAudioPage() || !list.length) { this.stopVocabAudio(true); return; }
     this.stopVocabAudio(true);
-    const words = list.map((v, i) => ({ jp: v.hiragana || v.kanji || "", n: i + 1 })).filter(w => w.jp);
+    const words = list.map((v, i) => ({
+      kanji: v.kanji || "", hiragana: (v.hiragana && v.hiragana !== v.kanji) ? v.hiragana : "",
+      meaning: v.meaning_burmese || "", jp: v.hiragana || v.kanji || "", n: i + 1
+    })).filter(w => w.jp);
     if (!words.length) return;
     const rows = Array.from(this.dom.tableBody.children);
+    const sprout = `<svg class="vap-sprout" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 13c0-3.5-2.6-5.5-6.5-5.5 0 4 2.2 6 6.5 5.5z" fill="currentColor"/><path d="M12 11c0-3.8 2.7-6 7-6 0 4.3-2.4 6.5-7 6z" fill="currentColor" opacity=".72"/></svg>`;
+    const label = this.state.lang === "en" ? "Listen" : "အသံနားထောင်မယ်";
     const openBtn = document.createElement("button");
     openBtn.type = "button"; openBtn.className = "vap-open";
-    openBtn.innerHTML = `<span class="vap-open-icon" aria-hidden="true">▶</span>${this.state.lang === "en" ? "Listen" : "အသံနားထောင်မယ်"}`;
-    openBtn.setAttribute("aria-label", this.state.lang === "en" ? "Listen" : "အသံနားထောင်မယ်");
+    openBtn.innerHTML = `<span class="vap-open-sprout">${sprout}<span class="vap-open-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></span><span>${label}</span><span class="vap-eq" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    openBtn.setAttribute("aria-label", label);
+    openBtn.setAttribute("aria-expanded", "false");
     this.dom.countTag.appendChild(openBtn);
     const el = document.createElement("div");
-    el.className = "vocab-audio-player"; el.style.display = "none";
-    el.innerHTML = `<button type="button" class="vap-play" aria-label="Play">▶</button>
-      <button type="button" class="vap-stop" aria-label="Stop">■</button>
-      <span class="vap-progress">0 / ${words.length}</span>
-      <select class="vap-speed" aria-label="Speed">
-        <option value="0.75">0.75x</option><option value="1" selected>1x</option>
-        <option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
-      <div class="vap-bar"><div class="vap-fill"></div></div>`;
+    el.className = "vocab-audio-player"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<div class="vap-grab" aria-hidden="true"></div>
+      <div class="vap-bar-top">
+        <button type="button" class="vap-icon-btn vap-expand" aria-label="Expand" aria-expanded="false">
+          <svg class="vap-icon-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <svg class="vap-icon-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+        </button>
+        <div class="vap-title">UNIT 1 · 1 家族</div>
+        <button type="button" class="vap-icon-btn vap-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="vap-body">
+        <img class="vap-mascot" src="mascot-wave.png" alt="">
+        <div class="vap-now"><div class="vap-now-inner">
+          <div class="vap-now-word"></div>
+          <div class="vap-now-hira"></div>
+          <div class="vap-now-meaning"></div>
+        </div></div>
+        <div class="vap-progress-wrap"><div class="vap-track"><div class="vap-fill"></div></div>
+          <div class="vap-pos-row"><span class="vap-progress">1 / ${words.length}</span><span>${words.length} words</span></div></div>
+        <div class="vap-controls">
+          <div class="vap-ring-wrap">
+            <svg class="vap-ring" viewBox="0 0 112 112" aria-hidden="true"><circle class="vap-ring-track" cx="56" cy="56" r="50"/><circle class="vap-ring-prog" cx="56" cy="56" r="50"/></svg>
+            <button type="button" class="vap-play" aria-label="Play">
+              <span class="vap-play-sprout">${sprout}</span>
+              <svg class="vap-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="vap-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+            </button>
+          </div>
+          <div class="vap-speeds" role="group" aria-label="Speed">${[0.75,1,1.25,1.5].map(v =>
+            `<button type="button" class="vap-speed${v === 1 ? " on" : ""}" data-speed="${v}">${v}×</button>`).join("")}</div>
+        </div>
+      </div>`;
     document.body.appendChild(el);
     const audio = new Audio(); audio.preload = "auto";
-    const A = this.vocabAudio = { el, openBtn, audio, words, rows, idx: 0, step: 0,
-      playing: false, paused: false, runId: 0, retries: 0,
-      playBtn: el.querySelector(".vap-play"), speedEl: el.querySelector(".vap-speed"),
-      fill: el.querySelector(".vap-fill"), progress: el.querySelector(".vap-progress") };
+    const A = this.vocabAudio = { el, openBtn, audio, words, rows, idx: 0, step: 0, speed: 1,
+      playing: false, paused: false, open: false, full: false, runId: 0, retries: 0, shownIdx: -1,
+      playBtn: el.querySelector(".vap-play"), fill: el.querySelector(".vap-fill"),
+      progress: el.querySelector(".vap-progress"), nowInner: el.querySelector(".vap-now-inner"),
+      nowWord: el.querySelector(".vap-now-word"), nowHira: el.querySelector(".vap-now-hira"),
+      nowMeaning: el.querySelector(".vap-now-meaning"), ring: el.querySelector(".vap-ring-prog") };
+    const CIRC = 2 * Math.PI * 50;
+    A.ring.style.strokeDasharray = CIRC; A.ring.style.strokeDashoffset = CIRC;
     const src = (i, step) => "audio/n2-vocab-u1s1/" + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
+    const setPlayingUI = () => {
+      const on = A.playing && !A.paused;
+      el.classList.toggle("is-playing", on);
+      openBtn.classList.toggle("is-playing", on);
+      A.playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+    };
+    const showWord = i => {
+      const w = words[Math.min(i, words.length - 1)]; if (!w) return;
+      const apply = () => {
+        A.nowWord.textContent = w.kanji;
+        A.nowHira.textContent = w.hiragana || "\u00a0";
+        A.nowHira.classList.toggle("is-empty", !w.hiragana);
+        A.nowMeaning.textContent = w.meaning;
+        A.nowInner.classList.remove("flip");
+      };
+      if (A.shownIdx !== -1 && A.shownIdx !== i && A.open) {
+        A.nowInner.classList.add("flip"); setTimeout(apply, 190);
+      } else apply();
+      A.shownIdx = i;
+    };
     const setRow = i => {
       rows.forEach(r => r.classList.remove("vap-current"));
       if (i < words.length && rows[i]) {
         rows[i].classList.add("vap-current");
-        rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
+        if (!A.full) rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
+        showWord(i);
       }
-      A.progress.textContent = Math.min(i + 1, words.length) + " / " + words.length;
-      A.fill.style.width = (Math.min(i, words.length) / words.length * 100) + "%";
-      if (i >= words.length) A.progress.textContent = words.length + " / " + words.length;
+      const done = Math.min(i + 1, words.length);
+      A.progress.textContent = done + " / " + words.length;
+      A.fill.style.width = (done / words.length * 100) + "%";
+      A.ring.style.strokeDashoffset = CIRC * (1 - done / words.length);
     };
     const advance = run => {
       if (run !== A.runId || !A.playing) return;
@@ -2125,16 +2195,15 @@ const APP = {
     const speak = (run, isRetry) => {
       if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
       if (A.idx >= words.length) {
-        A.playing = false; A.playBtn.textContent = "▶";
-        setRow(words.length); A.fill.style.width = "100%"; return;
+        A.playing = false; A.paused = false; setPlayingUI();
+        setRow(words.length - 1); A.fill.style.width = "100%";
+        A.ring.style.strokeDashoffset = 0; return;
       }
       setRow(A.idx);
       const url = src(A.idx, A.step);
-      // Reuse the preloaded element for this exact utterance when possible.
       if (preloaded && preloaded.dataset.url === url) { A.audio = preloaded; }
       else { A.audio = new Audio(); A.audio.preload = "auto"; }
       const cur = A.audio; preloaded = null;
-      // Preload next utterance only (one ahead, not a burst).
       const nStep2 = A.step + 1, nIdx2 = nStep2 > 3 ? A.idx + 1 : A.idx;
       if (nIdx2 < words.length) {
         const nUrl = src(nIdx2, nStep2 > 3 ? 0 : nStep2);
@@ -2142,7 +2211,7 @@ const APP = {
       }
       let settled = false;
       const fail = () => {
-        if (settled || run !== A.runId || !A.playing) return; settled = true;
+        if (settled || run !== A.runId || !A.playing || A.paused) return; settled = true;
         if (!isRetry) setTimeout(() => speak(run, true), 500);
         else { A.progress.textContent = "အသံမရပါ"; setTimeout(() => advance(run), 700); }
       };
@@ -2150,40 +2219,80 @@ const APP = {
       cur.onerror = fail;
       if (cur.src !== url) cur.src = url;
       cur.preservesPitch = true; cur.webkitPreservesPitch = true;
-      cur.playbackRate = parseFloat(A.speedEl.value);
+      cur.playbackRate = A.speed;
       const pr = cur.play();
       if (pr && pr.catch) pr.catch(fail);
     };
-    openBtn.addEventListener("click", () => {
-      el.style.display = "flex"; document.body.classList.add("has-vocab-audio");
-      openBtn.style.display = "none";
-      if (!A.playing) A.playBtn.click();
-    });
-    A.playBtn.addEventListener("click", () => {
-      if (A.playing && !A.paused) {
-        A.paused = true; A.audio.pause();
-        A.playBtn.textContent = "▶"; return;
+    const startOrResume = () => {
+      if (A.playing && A.paused) {
+        A.paused = false; setPlayingUI();
+        A.audio.play().catch(() => {}); return;
       }
-      if (A.paused) {
-        A.paused = false; A.audio.play().catch(() => {});
-        A.playBtn.textContent = "❚❚"; return;
-      }
+      if (A.playing) return;
       if (A.idx >= words.length) { A.idx = 0; A.step = 0; }
       A.playing = true; A.paused = false; A.runId++;
-      A.playBtn.textContent = "❚❚";
-      speak(A.runId);
-    });
-    el.querySelector(".vap-stop").addEventListener("click", () => {
-      A.playing = false; A.paused = false; A.idx = 0; A.step = 0; A.runId++;
-      A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load();
-      A.playBtn.textContent = "▶";
+      setPlayingUI(); speak(A.runId);
+    };
+    const pause = () => {
+      if (!A.playing || A.paused) return;
+      A.paused = true; try { A.audio.pause(); } catch (e) {}
+      setPlayingUI();
+    };
+    const setFull = f => {
+      A.full = f; el.classList.toggle("is-full", f);
+      document.body.style.overflow = f ? "hidden" : "";
+      const b = el.querySelector(".vap-expand");
+      b.setAttribute("aria-expanded", String(f));
+      b.setAttribute("aria-label", f ? "Minimize" : "Expand");
+    };
+    const closePlayer = () => {
+      pause(); setFull(false); A.open = false;
+      el.classList.remove("is-open"); el.setAttribute("aria-hidden", "true");
+      el.style.transform = "";
+      openBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("has-vocab-audio");
       rows.forEach(r => r.classList.remove("vap-current"));
-      A.progress.textContent = "0 / " + words.length;
-      A.fill.style.width = "0";
+    };
+    A.closePlayer = closePlayer; A.setFull = setFull;
+    openBtn.addEventListener("click", () => {
+      if (A.open) { closePlayer(); return; }
+      A.open = true; setFull(false);
+      el.classList.add("is-open"); el.setAttribute("aria-hidden", "false");
+      openBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("has-vocab-audio");
+      showWord(Math.min(A.idx, words.length - 1));
+      startOrResume();
     });
-    A.speedEl.addEventListener("change", () => {
-      A.audio.playbackRate = parseFloat(A.speedEl.value);
+    A.playBtn.addEventListener("click", () => {
+      if (A.playing && !A.paused) pause(); else startOrResume();
     });
+    el.querySelector(".vap-close").addEventListener("click", e => { e.stopPropagation(); closePlayer(); });
+    el.querySelector(".vap-expand").addEventListener("click", e => { e.stopPropagation(); setFull(!A.full); });
+    el.querySelectorAll(".vap-speed").forEach(btn => btn.addEventListener("click", () => {
+      A.speed = parseFloat(btn.dataset.speed);
+      el.querySelectorAll(".vap-speed").forEach(x => x.classList.toggle("on", x === btn));
+      try { A.audio.playbackRate = A.speed; } catch (e) {}
+    }));
+    A.keyHandler = e => {
+      if (e.key !== "Escape" || !A.open) return;
+      if (A.full) setFull(false); else closePlayer();
+    };
+    document.addEventListener("keydown", A.keyHandler);
+    let touchY = null;
+    el.addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchmove", e => {
+      if (touchY === null) return;
+      const dy = e.touches[0].clientY - touchY;
+      if (dy > 0 && !A.full) el.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (touchY === null) return;
+      const dy = e.changedTouches[0].clientY - touchY; touchY = null; el.style.transform = "";
+      if (dy < -70 && !A.full) setFull(true);
+      else if (dy > 70) { if (A.full) setFull(false); else closePlayer(); }
+    });
+    showWord(0);
+    A.progress.textContent = "1 / " + words.length;
   },
   stopVocabAudio(remove) {
     const A = this.vocabAudio;
@@ -2192,6 +2301,8 @@ const APP = {
     try { A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load(); } catch (e) {}
     A.rows.forEach(r => r.classList.remove("vap-current"));
     if (remove) {
+      if (A.keyHandler) document.removeEventListener("keydown", A.keyHandler);
+      document.body.style.overflow = "";
       A.el.remove(); if (A.openBtn) A.openBtn.remove();
       document.body.classList.remove("has-vocab-audio");
       this.vocabAudio = null;
