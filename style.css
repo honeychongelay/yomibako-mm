@@ -1494,7 +1494,7 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   color:#4c7a3f;margin-top:10px}
 .vocab-audio-player.is-full .vap-now-meaning{font-size:clamp(19px,5.5vw,27px);
   line-height:1.55;color:#33482e;margin-top:12px;white-space:normal;overflow:visible}
-.vocab-audio-player.is-full .vap-progress-wrap{position:static;width:100%;max-width:420px;margin-top:22px}
+.vocab-audio-player.is-full .vap-progress-wrap{position:static;align-self:center;width:100%;max-width:420px;margin-top:22px}
 .vocab-audio-player.is-full .vap-pos-row{display:flex}
 .vocab-audio-player.is-full .vap-controls{align-self:center;margin-top:18px;padding:9px 14px 9px 10px;
   border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
@@ -1594,11 +1594,20 @@ body.is-vocab .sec-tag{min-width:92px}
 .vocab-audio-player.is-full .vap-pause-badge svg{width:13px;height:13px}
 .vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px;flex:0 0 42px}
 .vocab-audio-player.is-full .vap-icon-btn svg{width:22px;height:22px}
-/* fullscreen: min + close grouped top-right side by side (like mini/preview);
-   title centered absolutely so it never pushes them apart */
-.vocab-audio-player.is-full .vap-bar-top{justify-content:flex-end;gap:8px}
-.vocab-audio-player.is-full .vap-title{position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);flex:none;pointer-events:none;white-space:nowrap}
+/* fullscreen: min + close grouped at the TOP-RIGHT corner (like mini/preview).
+   Root cause of centering: player is flex-column with align-items:center
+   (inherited from the base rule), so the relative .vap-bar-top shrink-wrapped
+   to its content and sat centered. Stretch the bar full width and push the
+   buttons to the end; hide the title so nothing sits faint behind them. */
+.vocab-audio-player.is-full{align-items:stretch}
+.vocab-audio-player.is-full .vap-bar-top{position:relative;top:auto;right:auto;
+  align-self:stretch;width:100%;box-sizing:border-box;
+  display:flex;justify-content:flex-end;align-items:center;gap:8px;
+  padding:2px 0 6px;z-index:30}
+.vocab-audio-player.is-full .vap-title{display:none!important}
+/* fullscreen pos row: count left, total right, ends aligned with progress bar */
+.vocab-audio-player.is-full .vap-pos-row{display:flex;justify-content:space-between;width:100%}
+.vocab-audio-player.is-full .vap-pos-row .vap-progress{flex:none;text-align:left}
 
 
 /* Prettier gentle animations (layout unchanged, no status text) */
@@ -1641,3 +1650,44 @@ body.is-vocab .sec-tag{min-width:92px}
 .vap-icon-btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s}
 .vap-icon-btn:hover{transform:scale(1.1) rotate(-4deg)}
 @media(prefers-reduced-motion:reduce){.vocab-audio-player,.vocab-audio-player.is-open,.vocab-audio-player.is-full,.vocab-audio-player.is-playing .vap-play-img,.vocab-audio-player.is-playing .vap-play::before,.vocab-audio-player.is-playing .vap-play::after,.vocab-audio-player.is-playing .vap-fill,.vocab-audio-player.is-full .vap-now,.vocab-audio-player.is-full .vap-controls,.vocab-audio-player.is-full .vap-progress-wrap{animation:none!important;transition:none!important}}
+
+/* Fullscreen = preview exact (Honey screenshot 2026-12-30):
+   min+close top-right; word/hira/meaning centered upper-middle;
+   mascot-play BELOW meaning, ABOVE progress; progress full width;
+   count centered under progress (no "N words"); speed pill below.
+   DOM order is now/progress/controls(play+speeds), so in fullscreen
+   .vap-controls becomes display:contents and flex order re-sequences:
+   now(1) -> play(2) -> progress(3) -> speeds(4). Mini untouched. */
+.vocab-audio-player.is-full{justify-content:center;align-items:center;
+  padding:24px;text-align:center}
+.vocab-audio-player.is-full .vap-bar-top{position:absolute;
+  top:calc(14px + env(safe-area-inset-top));right:16px;left:auto;width:auto;
+  align-self:auto;display:flex;justify-content:flex-end;gap:6px;padding:0;z-index:30}
+.vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px;flex:0 0 42px}
+.vocab-audio-player.is-full .vap-icon-btn svg{width:20px;height:20px}
+.vocab-audio-player.is-full .vap-body{position:relative;inset:auto;flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;padding:0;gap:0;text-align:center}
+.vocab-audio-player.is-full .vap-now{order:1;position:static;width:100%;max-width:none}
+.vocab-audio-player.is-full .vap-now-word{font-size:64px;line-height:1.18}
+.vocab-audio-player.is-full .vap-now-hira{font-size:24px;margin-top:8px;color:#4c7a3f}
+.vocab-audio-player.is-full .vap-now-meaning{font-size:23px;margin-top:10px;
+  line-height:1.45;color:#33482e}
+.vocab-audio-player.is-full .vap-controls{display:contents}
+.vocab-audio-player.is-full .vap-play{order:2;width:104px;height:122px;
+  min-width:104px;min-height:122px;max-width:104px;max-height:122px;
+  margin-top:22px;flex:0 0 auto}
+.vocab-audio-player.is-full .vap-play-img{width:104px;height:122px}
+.vocab-audio-player.is-full .vap-progress-wrap{order:3;position:static;
+  width:100%;max-width:420px;margin-top:22px;align-self:center}
+.vocab-audio-player.is-full .vap-track{height:4px;background:#dceccb}
+.vocab-audio-player.is-full .vap-pos-row{display:flex;justify-content:center;
+  width:100%;margin-top:7px;font-size:12px;font-weight:650;color:#7a8a6a}
+.vocab-audio-player.is-full .vap-pos-row .vap-progress{flex:none;text-align:center}
+.vocab-audio-player.is-full .vap-pos-row span:last-child{display:none}
+.vocab-audio-player.is-full .vap-speeds{order:4;display:flex;margin-top:16px}
+
+/* Playing line clearly visible (Honey 2026-12-30): thicker, stronger */
+.vap-track{height:7px;background:#ffffff;border:1px solid rgba(47,90,35,.35);box-shadow:inset 0 1px 3px rgba(47,90,35,.25)}
+.vap-fill{background:linear-gradient(90deg,#2f7d24,#1e6b1a,#3f9e2f,#1e6b1a);background-size:200% 100%}
+.vocab-audio-player.is-full .vap-track{height:8px;background:#ffffff;border:1px solid rgba(47,90,35,.4)}
