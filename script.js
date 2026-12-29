@@ -2084,29 +2084,26 @@ const APP = {
     this.stopVocabAudio(true);
     const words = list.map(v => ({
       jp: v.hiragana || v.kanji || "", word: v.kanji || v.hiragana || "",
-      mm: (v.meaning_burmese || "").replace(/\(.*?\)/g, "").trim()
+      mm: (v.meaning_burmese || "").replace(/\(.*?\)/g, "").replace(/[A-Za-z0-9]/g, " ").replace(/[၊။;\/\\|]+/g, " ").replace(/\s+/g, " ").trim()
     })).filter(w => w.jp && w.mm);
     if (!words.length) return;
     const rows = Array.from(this.dom.tableBody.children);
     const el = document.createElement("div");
     el.className = "vocab-audio-player";
-    el.innerHTML = `<div class="vap-controls">
-      <button type="button" class="vap-play">▶&nbsp; Play</button>
+    el.innerHTML = `<button type="button" class="vap-play" aria-label="Play">▶</button>
       <button type="button" class="vap-stop" aria-label="Stop">■</button>
+      <span class="vap-progress">0 / ${words.length}</span>
       <select class="vap-speed" aria-label="Speed">
-        <option value="1">1x</option><option value="1.25">1.25x</option>
-        <option value="1.5" selected>1.5x</option><option value="1.75">1.75x</option>
-        <option value="2">2x</option></select></div>
-      <div class="vap-bar"><div class="vap-fill"></div></div>
-      <div class="vap-meta"><span class="vap-progress">0 / ${words.length}</span><span class="vap-now"></span></div>`;
+        <option value="0.75">0.75x</option><option value="1" selected>1x</option>
+        <option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+      <div class="vap-bar"><div class="vap-fill"></div></div>`;
     document.body.appendChild(el);
     document.body.classList.add("has-vocab-audio");
     const audio = new Audio(); audio.preload = "auto";
     const A = this.vocabAudio = { el, audio, words, rows, idx: 0, step: 0,
-      playing: false, paused: false, runId: 0,
+      playing: false, paused: false, runId: 0, retries: 0,
       playBtn: el.querySelector(".vap-play"), speedEl: el.querySelector(".vap-speed"),
-      fill: el.querySelector(".vap-fill"), progress: el.querySelector(".vap-progress"),
-      now: el.querySelector(".vap-now") };
+      fill: el.querySelector(".vap-fill"), progress: el.querySelector(".vap-progress") };
     const tts = (lang, text) => "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" +
       lang + "&q=" + encodeURIComponent(text);
     const seq = i => [["ja", words[i].jp], ["my", words[i].mm], ["ja", words[i].jp], ["my", words[i].mm]];
@@ -2118,71 +2115,96 @@ const APP = {
       }
       A.progress.textContent = Math.min(i + 1, words.length) + " / " + words.length;
       A.fill.style.width = (Math.min(i, words.length) / words.length * 100) + "%";
-      A.now.textContent = i < words.length ? words[i].word + " · " + words[i].mm : "ပြီးပါပြီ ✓";
+      if (i >= words.length) A.progress.textContent = words.length + " / " + words.length;
     };
     const advance = run => {
       if (run !== A.runId || !A.playing) return;
-      A.step++; if (A.step > 3) { A.step = 0; A.idx++; }
+      A.retries = 0; A.step++; if (A.step > 3) { A.step = 0; A.idx++; }
       setTimeout(() => speak(run), 80);
     };
     const fallback = (lang, text, run) => {
-      if (!("speechSynthesis" in window)) { advance(run); return; }
+      // No Burmese device voice on iPhone: never silently skip MM.
+      const voices = ("speechSynthesis" in window) ? speechSynthesis.getVoices() : [];
+      const v = voices.find(v => v.lang.toLowerCase().startsWith(lang === "ja" ? "ja" : "my"));
+      if (!v) {
+        if (A.retries < 3) {
+          A.retries++;
+          A.progress.textContent = "အသံပြန်ကြိုးစားနေသည်…";
+          setTimeout(() => { if (run === A.runId && A.playing && !A.paused) speak(run, true); }, 700);
+        } else {
+          A.progress.textContent = "အသံမရပါ၊ နောက်တစ်ခုဆက်မယ်";
+          setTimeout(() => advance(run), 900);
+        }
+        return;
+      }
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "ja" ? "ja-JP" : "my-MM";
+      u.lang = lang === "ja" ? "ja-JP" : "my-MM"; u.voice = v;
       u.rate = parseFloat(A.speedEl.value);
-      const v = speechSynthesis.getVoices().find(v =>
-        v.lang.toLowerCase().startsWith(lang === "ja" ? "ja" : "my"));
-      if (v) u.voice = v;
       u.onend = () => advance(run); u.onerror = () => advance(run);
       speechSynthesis.speak(u);
     };
-    const speak = run => {
+    let preloaded = null;
+    const speak = (run, isRetry) => {
       if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
       if (A.idx >= words.length) {
-        A.playing = false; A.playBtn.innerHTML = "▶&nbsp; Play";
+        A.playing = false; A.playBtn.textContent = "▶";
         setRow(words.length); A.fill.style.width = "100%"; return;
       }
       const [lang, text] = seq(A.idx)[A.step];
       setRow(A.idx);
+      const url = tts(lang, text);
+      // Reuse the preloaded element for this exact utterance when possible.
+      if (preloaded && preloaded.dataset.url === url) { A.audio = preloaded; }
+      else { A.audio = new Audio(); A.audio.preload = "auto"; }
+      const cur = A.audio; preloaded = null;
+      // Preload next utterance only (one ahead, not a burst).
       const nStep = A.step + 1, nIdx = nStep > 3 ? A.idx + 1 : A.idx;
       if (nIdx < words.length) {
         const [nl, nt] = seq(nIdx)[nStep > 3 ? 0 : nStep];
-        const pre = new Audio(tts(nl, nt)); pre.preload = "auto";
+        preloaded = new Audio(tts(nl, nt)); preloaded.preload = "auto";
+        preloaded.dataset.url = tts(nl, nt);
       }
-      audio.onended = () => advance(run);
-      audio.onerror = () => fallback(lang, text, run);
-      audio.src = tts(lang, text);
-      audio.preservesPitch = true; audio.webkitPreservesPitch = true;
-      audio.playbackRate = parseFloat(A.speedEl.value);
-      audio.play().catch(() => fallback(lang, text, run));
+      let settled = false;
+      const fail = () => {
+        if (settled || run !== A.runId || !A.playing) return; settled = true;
+        if (!isRetry) setTimeout(() => speak(run, true), 500);
+        else fallback(lang, text, run);
+      };
+      cur.onended = () => { if (!settled) { settled = true; advance(run); } };
+      cur.onerror = fail;
+      if (cur.src !== url) cur.src = url;
+      cur.preservesPitch = true; cur.webkitPreservesPitch = true;
+      cur.playbackRate = parseFloat(A.speedEl.value);
+      const pr = cur.play();
+      if (pr && pr.catch) pr.catch(fail);
     };
     A.playBtn.addEventListener("click", () => {
       if (A.playing && !A.paused) {
-        A.paused = true; audio.pause();
+        A.paused = true; A.audio.pause();
         if ("speechSynthesis" in window) speechSynthesis.pause();
-        A.playBtn.innerHTML = "▶&nbsp; Resume"; return;
+        A.playBtn.textContent = "▶"; return;
       }
       if (A.paused) {
-        A.paused = false; audio.play().catch(() => {});
+        A.paused = false; A.audio.play().catch(() => {});
         if ("speechSynthesis" in window) speechSynthesis.resume();
-        A.playBtn.innerHTML = "❚❚&nbsp; Pause"; return;
+        A.playBtn.textContent = "❚❚"; return;
       }
       if (A.idx >= words.length) { A.idx = 0; A.step = 0; }
       A.playing = true; A.paused = false; A.runId++;
-      A.playBtn.innerHTML = "❚❚&nbsp; Pause";
+      A.playBtn.textContent = "❚❚";
       speak(A.runId);
     });
     el.querySelector(".vap-stop").addEventListener("click", () => {
       A.playing = false; A.paused = false; A.idx = 0; A.step = 0; A.runId++;
-      audio.pause(); audio.removeAttribute("src"); audio.load();
+      A.audio.pause(); A.audio.removeAttribute("src"); A.audio.load();
       if ("speechSynthesis" in window) speechSynthesis.cancel();
-      A.playBtn.innerHTML = "▶&nbsp; Play";
+      A.playBtn.textContent = "▶";
       rows.forEach(r => r.classList.remove("vap-current"));
       A.progress.textContent = "0 / " + words.length;
-      A.fill.style.width = "0"; A.now.textContent = "";
+      A.fill.style.width = "0";
     });
     A.speedEl.addEventListener("change", () => {
-      audio.playbackRate = parseFloat(A.speedEl.value);
+      A.audio.playbackRate = parseFloat(A.speedEl.value);
     });
   },
   stopVocabAudio(remove) {
