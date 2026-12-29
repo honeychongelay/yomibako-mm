@@ -2113,8 +2113,8 @@ const APP = {
     el.innerHTML = `<div class="vap-grab" aria-hidden="true"></div>
       <div class="vap-bar-top">
         <button type="button" class="vap-icon-btn vap-expand" aria-label="Expand" aria-expanded="false">
-          <svg class="vap-icon-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-          <svg class="vap-icon-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+          <svg class="vap-icon-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <svg class="vap-icon-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
         </button>
         <div class="vap-title">UNIT 1 · 1 家族</div>
         <button type="button" class="vap-icon-btn vap-close" aria-label="Close">
@@ -2122,7 +2122,6 @@ const APP = {
         </button>
       </div>
       <div class="vap-body">
-        <img class="vap-mascot" src="mascot-wave.png" alt="">
         <div class="vap-now"><div class="vap-now-inner">
           <div class="vap-now-word"></div>
           <div class="vap-now-hira"></div>
@@ -2131,14 +2130,10 @@ const APP = {
         <div class="vap-progress-wrap"><div class="vap-track"><div class="vap-fill"></div></div>
           <div class="vap-pos-row"><span class="vap-progress">1 / ${words.length}</span><span>${words.length} words</span></div></div>
         <div class="vap-controls">
-          <div class="vap-ring-wrap">
-            <svg class="vap-ring" viewBox="0 0 112 112" aria-hidden="true"><circle class="vap-ring-track" cx="56" cy="56" r="50"/><circle class="vap-ring-prog" cx="56" cy="56" r="50"/></svg>
             <button type="button" class="vap-play" aria-label="Play">
-              <span class="vap-play-sprout">${sprout}</span>
-              <svg class="vap-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="vap-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+              <img class="vap-play-img" src="mascot-play.png" alt="" aria-hidden="true">
+              <span class="vap-pause-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></span>
             </button>
-          </div>
           <div class="vap-speeds" role="group" aria-label="Speed">${[0.75,1,1.25,1.5].map(v =>
             `<button type="button" class="vap-speed${v === 1 ? " on" : ""}" data-speed="${v}">${v}×</button>`).join("")}</div>
         </div>
@@ -2150,9 +2145,7 @@ const APP = {
       playBtn: el.querySelector(".vap-play"), fill: el.querySelector(".vap-fill"),
       progress: el.querySelector(".vap-progress"), nowInner: el.querySelector(".vap-now-inner"),
       nowWord: el.querySelector(".vap-now-word"), nowHira: el.querySelector(".vap-now-hira"),
-      nowMeaning: el.querySelector(".vap-now-meaning"), ring: el.querySelector(".vap-ring-prog") };
-    const CIRC = 2 * Math.PI * 50;
-    A.ring.style.strokeDasharray = CIRC; A.ring.style.strokeDashoffset = CIRC;
+      nowMeaning: el.querySelector(".vap-now-meaning") };
     const src = (i, step) => "audio/n2-vocab-u1s1/" + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
     const setPlayingUI = () => {
       const on = A.playing && !A.paused;
@@ -2184,7 +2177,6 @@ const APP = {
       const done = Math.min(i + 1, words.length);
       A.progress.textContent = done + " / " + words.length;
       A.fill.style.width = (done / words.length * 100) + "%";
-      A.ring.style.strokeDashoffset = CIRC * (1 - done / words.length);
     };
     const advance = run => {
       if (run !== A.runId || !A.playing) return;
@@ -2196,8 +2188,7 @@ const APP = {
       if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
       if (A.idx >= words.length) {
         A.playing = false; A.paused = false; setPlayingUI();
-        setRow(words.length - 1); A.fill.style.width = "100%";
-        A.ring.style.strokeDashoffset = 0; return;
+        setRow(words.length - 1); A.fill.style.width = "100%"; return;
       }
       setRow(A.idx);
       const url = src(A.idx, A.step);

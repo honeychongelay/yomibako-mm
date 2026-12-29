@@ -1388,7 +1388,7 @@ body.is-vocab .hiragana-text{display:inline-block;min-height:1.45em;line-height:
 
 /* Player sheet: bottom mini -> fullscreen pastel green.
    Expand/close live in .vap-bar-top with the highest z-index inside the
-   sheet; mascot + sprout are pointer-events:none and kept clear of it. */
+   sheet; kept clear of the play button. */
 .vocab-audio-player{position:fixed;left:14px;right:14px;
   bottom:calc(82px + env(safe-area-inset-bottom));top:auto;
   width:auto;max-width:480px;margin:0 auto;height:112px;z-index:70;
@@ -1418,17 +1418,12 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   transition:transform .25s cubic-bezier(.32,1.25,.42,1),background .25s}
 .vap-icon-btn:hover{background:#fff;transform:scale(1.07)}
 .vap-icon-btn:active{transform:scale(.92)}
-.vap-icon-btn svg{width:13px;height:13px;display:block;pointer-events:none}
+.vap-icon-btn svg{width:16px;height:16px;display:block;pointer-events:none}
 .vap-icon-min{display:none}
 .vocab-audio-player.is-full .vap-icon-max{display:none}
 .vocab-audio-player.is-full .vap-icon-min{display:block}
 .vap-body{flex:1;display:flex;flex-direction:row;align-items:center;gap:12px;
-  padding:8px 64px 14px 2px;min-height:0;position:relative;z-index:2}
-.vap-mascot{width:46px;height:46px;flex:0 0 auto;object-fit:contain;pointer-events:none;
-  filter:drop-shadow(0 6px 8px rgba(70,110,50,.25));transform-origin:50% 88%;
-  transition:width .6s cubic-bezier(.32,1.25,.42,1),height .6s cubic-bezier(.32,1.25,.42,1)}
-.vocab-audio-player.is-playing .vap-mascot{animation:vapMascotGentle 3.4s ease-in-out infinite}
-@keyframes vapMascotGentle{0%,100%{transform:translateY(0) rotate(-1.6deg) scale(1)}
+  padding:8px 2px 14px 2px;min-height:0;position:relative;z-index:2}
   50%{transform:translateY(-4px) rotate(1.6deg) scale(1.015)}}
 .vap-now{flex:1;min-width:0;perspective:800px}
 .vap-now-inner{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s}
@@ -1446,30 +1441,13 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   background:linear-gradient(90deg,#6db653,#a8dc8a);transition:width .55s cubic-bezier(.22,1,.36,1)}
 .vap-pos-row{display:none;justify-content:space-between;margin-top:7px;
   font-size:12px;font-weight:650;color:#7a8a6a;font-variant-numeric:tabular-nums}
-.vap-controls{display:flex;align-items:center;justify-content:center;gap:14px;flex:0 0 auto}
-.vap-ring-wrap{position:relative;width:52px;height:52px;margin-top:0;flex:0 0 auto;
-  transition:width .6s cubic-bezier(.32,1.25,.42,1),height .6s cubic-bezier(.32,1.25,.42,1)}
-.vap-ring-wrap::before{content:'';position:absolute;inset:-10px;border-radius:50%;
-  background:radial-gradient(circle,rgba(140,210,110,.45),transparent 68%);
-  opacity:0;transition:opacity .5s;pointer-events:none}
-.vocab-audio-player.is-playing .vap-ring-wrap::before{opacity:1;
-  animation:vapBreathe 3s ease-in-out infinite alternate}
-@keyframes vapBreathe{from{transform:scale(.92);opacity:.55}to{transform:scale(1.1);opacity:1}}
-.vap-ring{transform:rotate(-90deg);width:100%;height:100%;display:block}
-.vap-ring circle{fill:none;stroke-width:3.5}
-.vap-ring-track{stroke:rgba(70,110,50,.14)}
-.vap-ring-prog{stroke:#6db653;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1)}
-.vap-play{position:absolute;inset:7px;border:0;border-radius:50%;cursor:pointer;color:#fff;
-  background:linear-gradient(160deg,#a8dc8a,#5da244);display:grid;place-items:center;
-  box-shadow:0 10px 22px rgba(90,160,70,.38),inset 0 1px 0 rgba(255,255,255,.55);
-  transition:transform .22s cubic-bezier(.32,1.25,.42,1),inset .6s cubic-bezier(.32,1.25,.42,1)}
+.vap-controls{display:flex;align-items:center;justify-content:center;gap:14px;flex:0 0 auto;align-self:flex-end}
+.vap-play{width:48px;height:48px;flex:0 0 auto;border:0;border-radius:50%;cursor:pointer;color:#fff;
+  background:linear-gradient(160deg,#8fd16f,#57a03f);display:grid;place-items:center;padding:0;
+  box-shadow:0 8px 18px rgba(90,160,70,.35);
+  transition:transform .22s cubic-bezier(.32,1.25,.42,1),width .6s,height .6s}
 .vap-play:hover{transform:scale(1.05)}.vap-play:active{transform:scale(.93)}
-.vap-play>svg{width:17px;height:17px;fill:#fff;pointer-events:none}
-/* small sprout icon badge on the play button only — never over expand/close */
-.vap-play-sprout{display:none;position:absolute;top:-7px;right:-7px;width:19px;height:19px;z-index:3;
-  border-radius:50%;place-items:center;color:#4c8a38;pointer-events:none;
-  background:#fff;border:1px solid #cfe6ba;box-shadow:0 3px 8px rgba(70,130,50,.28)}
-.vap-play-sprout .vap-sprout{width:12px;height:12px;display:block}
+.vap-play>svg{width:18px;height:18px;fill:#fff;pointer-events:none}
 .vap-icon-pause{display:none}
 .vocab-audio-player.is-playing .vap-icon-play{display:none}
 .vocab-audio-player.is-playing .vap-icon-pause{display:block}
@@ -1504,15 +1482,12 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   justify-content:space-between;z-index:20;padding:2px 0 6px}
 .vocab-audio-player.is-full .vap-title{display:block;text-align:center;flex:1}
 .vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px}
-.vocab-audio-player.is-full .vap-icon-btn svg{width:17px;height:17px}
+.vocab-audio-player.is-full .vap-icon-btn svg{width:20px;height:20px}
 .vocab-audio-player.is-full .vap-body{flex-direction:column;justify-content:center;
   text-align:center;gap:8px;padding:6px 0 2px;z-index:2}
-.vocab-audio-player.is-full .vap-mascot{width:104px;height:104px;
-  filter:drop-shadow(0 18px 16px rgba(46,80,40,.32))}
 .vocab-audio-player.is-full .vap-now{flex:0 0 auto;width:100%}
 .vocab-audio-player.is-full .vap-now-inner{display:block}
 .vocab-audio-player.is-full .vap-now-hira.is-empty{display:block;visibility:hidden}
-.vocab-audio-player.is-full .vap-ring-wrap{margin-top:0}
 .vocab-audio-player.is-full .vap-now-word{font-size:clamp(52px,13vw,88px);line-height:1.18;
   white-space:normal;overflow:visible}
 .vocab-audio-player.is-full .vap-now-hira{display:block;font-size:clamp(20px,5vw,28px);
@@ -1521,16 +1496,143 @@ body.has-vocab-audio .main-col{padding-bottom:150px}
   line-height:1.55;color:#33482e;margin-top:12px;white-space:normal;overflow:visible}
 .vocab-audio-player.is-full .vap-progress-wrap{position:static;width:100%;max-width:420px;margin-top:22px}
 .vocab-audio-player.is-full .vap-pos-row{display:flex}
-.vocab-audio-player.is-full .vap-controls{margin-top:18px;padding:9px 14px 9px 10px;
+.vocab-audio-player.is-full .vap-controls{align-self:center;margin-top:18px;padding:9px 14px 9px 10px;
   border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
   box-shadow:0 18px 40px rgba(46,80,40,.20);backdrop-filter:blur(14px)}
-.vocab-audio-player.is-full .vap-ring-wrap{width:72px;height:72px}
-.vocab-audio-player.is-full .vap-play{inset:10px}
+.vocab-audio-player.is-full .vap-play{width:60px;height:60px}
 .vocab-audio-player.is-full .vap-play>svg{width:24px;height:24px}
-.vocab-audio-player.is-full .vap-play-sprout{display:grid;width:23px;height:23px;top:-8px;right:-8px}
-.vocab-audio-player.is-full .vap-play-sprout .vap-sprout{width:15px;height:15px}
 .vocab-audio-player.is-full .vap-speeds{display:flex}
 @media(prefers-reduced-motion:reduce){
-  .vocab-audio-player,.vap-mascot,.vap-eq i,.vocab-audio-player.is-full::before,
+  .vocab-audio-player,.vap-eq i,.vocab-audio-player.is-full::before,
   .vocab-audio-player.is-full::after,body.is-vocab .units-strip,body.is-vocab .sections-strip{
     animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Stable button sizes: text length / playing state must not shift layout */
+.vap-open{width:176px;min-width:176px;max-width:176px;height:42px;min-height:42px;
+  justify-content:center;flex:0 0 176px;white-space:nowrap;overflow:hidden}
+.vap-open .vap-eq{width:14px;flex:0 0 14px;visibility:hidden}
+.vap-open.is-playing .vap-eq{display:inline-flex;visibility:visible}
+body.is-vocab .unit-tag,body.is-vocab .sec-tag{height:36px;min-height:36px;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center}
+body.is-vocab .unit-tag{min-width:78px}
+body.is-vocab .sec-tag{min-width:92px}
+.vap-play{width:48px;height:48px;min-width:48px;min-height:48px;max-width:48px;max-height:48px;
+  flex:0 0 48px;aspect-ratio:1}
+.vocab-audio-player.is-full .vap-play{width:60px;height:60px;min-width:60px;min-height:60px;
+  max-width:60px;max-height:60px;flex:0 0 60px}
+.vap-icon-btn{flex:0 0 28px}
+.vocab-audio-player.is-full .vap-icon-btn{flex:0 0 42px}
+
+/* Design 3: mascot peeking behind play, right side, small.
+   No listening/paused status text anywhere in the player. */
+.vocab-audio-player{height:124px;padding:10px 14px 18px}
+.vap-body{padding:18px 0 0;gap:10px}
+.vap-controls{align-self:flex-end;margin-left:auto}
+.vap-play{position:relative;width:43px;height:64px;min-width:43px;min-height:64px;
+  max-width:43px;max-height:64px;flex:0 0 43px;aspect-ratio:auto;
+  background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:0}
+.vap-play:hover{transform:scale(1.04)}
+.vap-play:active{transform:scale(.94)}
+.vap-play-img{display:block;width:43px;height:64px;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(80,140,60,.28))}
+.vocab-audio-player.is-playing .vap-play-img{animation:vapBob 1.6s ease-in-out infinite}
+@keyframes vapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.vap-pause-badge{display:none;position:absolute;left:50%;bottom:9px;transform:translateX(-50%);
+  width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);
+  box-shadow:0 3px 9px rgba(46,80,40,.28);place-items:center;pointer-events:none}
+.vap-pause-badge svg{width:12px;height:12px;fill:#3f7d2c;display:block}
+.vocab-audio-player.is-playing .vap-pause-badge{display:grid}
+/* progress line inside card */
+.vap-progress-wrap{left:16px;right:16px;bottom:8px}
+/* chevron + close clear at top-right, above the mascot image */
+.vap-bar-top{top:10px;right:12px;z-index:30}
+/* fullscreen: bigger mascot-play, speeds below, no pill box around it */
+.vocab-audio-player.is-full .vap-body{padding-top:6px}
+.vocab-audio-player.is-full .vap-controls{flex-direction:column;align-self:center;
+  margin-left:0;gap:14px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.vocab-audio-player.is-full .vap-play{width:104px;height:154px;min-width:104px;min-height:154px;
+  max-width:104px;max-height:154px;flex:0 0 auto}
+.vocab-audio-player.is-full .vap-play-img{width:104px;height:154px}
+.vocab-audio-player.is-full .vap-pause-badge{width:44px;height:44px;bottom:26px}
+.vocab-audio-player.is-full .vap-pause-badge svg{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.vocab-audio-player.is-playing .vap-play-img{animation:none}}
+/* EXACT sample match (play-button-mascot-options.html design 3):
+   card 108px, mascot-btn 62x72 right:58 bottom:15, text left:18 top:16,
+   word 25 / hira 14 / meaning 13, icons 26px top:8 right:10 gap:6,
+   progress left/right:16 bottom:8 height:4. No status text. */
+.vocab-audio-player{height:108px;padding:0;border-radius:22px;
+  background:linear-gradient(120deg,#ffffff,#eef7e2);border:1px solid #dceccb;
+  box-shadow:0 8px 22px rgba(70,120,50,.12);color:#23401c}
+.vap-grab{display:none}
+.vap-body{position:absolute;inset:0;padding:0;gap:0}
+.vap-now{position:absolute;left:18px;top:16px;max-width:55%;flex:none}
+.vap-now-inner{column-gap:6px}
+.vap-now-word{font-size:25px;font-weight:800;line-height:1.15}
+.vap-now-hira{font-size:14px;color:#63ab47;font-weight:600}
+.vap-now-meaning{font-size:13px;color:#52664b;margin-top:3px;padding-bottom:0;line-height:1.4}
+.vap-controls{position:absolute;right:58px;bottom:15px;margin:0;align-self:auto}
+.vap-play{width:62px;height:72px;min-width:62px;min-height:72px;max-width:62px;max-height:72px;flex:0 0 62px}
+.vap-play-img{width:62px;height:72px;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(70,120,50,.25))}
+.vocab-audio-player.is-playing .vap-play-img{animation:vapBob 1.6s ease-in-out infinite}
+@keyframes vapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.vap-pause-badge{left:-2px;bottom:2px;transform:none;width:20px;height:20px;background:#2f6b2a}
+.vap-pause-badge svg{width:8px;height:8px;fill:#fff}
+.vap-bar-top{top:8px;right:10px;gap:6px;z-index:30}
+.vap-icon-btn{width:26px;height:26px;flex:0 0 26px;border:1px solid #dceccb;background:rgba(255,255,255,.92);color:#3d612f;box-shadow:none}
+.vap-icon-btn svg{width:15px;height:15px}
+.vap-progress-wrap{left:16px;right:16px;bottom:8px}
+.vap-track{height:4px;background:#dceccb}
+.vap-fill{background:linear-gradient(90deg,#9ad977,#63ab47)}
+/* fullscreen: sample expanded mascot 104x122, standard minimize icon */
+.vocab-audio-player.is-full{height:auto;padding:calc(18px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom))}
+.vocab-audio-player.is-full .vap-body{position:relative;inset:auto;padding:6px 0 2px}
+.vocab-audio-player.is-full .vap-now{position:static;max-width:none;width:100%}
+.vocab-audio-player.is-full .vap-controls{position:static;right:auto;bottom:auto;flex-direction:column;align-self:center;margin:18px 0 0;gap:14px}
+.vocab-audio-player.is-full .vap-play{width:104px;height:122px;min-width:104px;min-height:122px;max-width:104px;max-height:122px;flex:0 0 auto}
+.vocab-audio-player.is-full .vap-play-img{width:104px;height:122px}
+.vocab-audio-player.is-full .vap-pause-badge{width:32px;height:32px;left:-4px;bottom:4px}
+.vocab-audio-player.is-full .vap-pause-badge svg{width:13px;height:13px}
+.vocab-audio-player.is-full .vap-icon-btn{width:42px;height:42px;flex:0 0 42px}
+.vocab-audio-player.is-full .vap-icon-btn svg{width:20px;height:20px}
+
+
+/* Prettier gentle animations (layout unchanged, no status text) */
+.vocab-audio-player{transition:height .45s cubic-bezier(.22,1,.36,1),border-radius .45s,background .45s,box-shadow .45s,opacity .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+.vocab-audio-player.is-open{animation:vapSlideUp .5s cubic-bezier(.22,1,.36,1)}
+@keyframes vapSlideUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.vocab-audio-player.is-full{animation:vapMorph .5s cubic-bezier(.22,1,.36,1)}
+@keyframes vapMorph{from{opacity:.4;transform:scale(.96);border-radius:28px}to{opacity:1;transform:none;border-radius:0}}
+.vocab-audio-player.is-full .vap-now,.vocab-audio-player.is-full .vap-controls,.vocab-audio-player.is-full .vap-progress-wrap{animation:vapFadeUp .55s cubic-bezier(.22,1,.36,1) both}
+.vocab-audio-player.is-full .vap-controls{animation-delay:.08s}
+.vocab-audio-player.is-full .vap-progress-wrap{animation-delay:.16s}
+@keyframes vapFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* mascot gentle sway + bob while playing */
+.vap-play-img{transform-origin:50% 92%}
+.vocab-audio-player.is-playing .vap-play-img{animation:vapSway 2.4s ease-in-out infinite}
+@keyframes vapSway{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-3.5px) rotate(1.6deg)}}
+/* sprout wiggle leaf above mascot */
+.vap-play::after{content:"";position:absolute;top:-3px;left:50%;width:16px;height:16px;margin-left:-8px;pointer-events:none;opacity:0;transform-origin:50% 100%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21v-8' stroke='%234c8a38' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M12 13C12 8 8 5 3 5c0 5 3 8 9 8z' fill='%237ac74f'/%3E%3Cpath d='M12 11c0-5 4-8 9-8 0 5-3 8-9 8z' fill='%239ad977'/%3E%3C/svg%3E") center/contain no-repeat}
+.vocab-audio-player.is-playing .vap-play::after{opacity:1;animation:vapWiggle 1.2s ease-in-out infinite}
+@keyframes vapWiggle{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.vocab-audio-player.is-full .vap-play::after{width:26px;height:26px;margin-left:-13px;top:-6px}
+/* play disc pulse ring */
+.vap-play::before{content:"";position:absolute;left:50%;bottom:2px;width:44px;height:44px;margin-left:-22px;border-radius:50%;
+  border:2px solid rgba(99,171,71,.55);pointer-events:none;opacity:0}
+.vocab-audio-player.is-playing .vap-play::before{animation:vapPulse 1.8s ease-out infinite}
+@keyframes vapPulse{0%{transform:scale(.72);opacity:.75}70%{opacity:.18}100%{transform:scale(1.28);opacity:0}}
+.vocab-audio-player.is-full .vap-play::before{width:76px;height:76px;margin-left:-38px;bottom:4px}
+/* pause badge pop */
+.vocab-audio-player.is-playing .vap-pause-badge{animation:vapPop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vapPop{from{transform:scale(.4)}to{transform:scale(1)}}
+/* word flip softer */
+.vap-now-inner{transition:transform .42s cubic-bezier(.34,1.3,.64,1),opacity .32s}
+.vap-now-inner.flip{transform:rotateX(78deg) translateY(10px) scale(.97);opacity:0}
+/* progress shimmer */
+.vap-fill{position:relative;background:linear-gradient(90deg,#9ad977,#63ab47,#b7e69a,#63ab47);background-size:200% 100%}
+.vocab-audio-player.is-playing .vap-fill{animation:vapShimmer 1.6s linear infinite}
+@keyframes vapShimmer{from{background-position:0 0}to{background-position:-200% 0}}
+/* icon micro-interaction */
+.vap-icon-btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s}
+.vap-icon-btn:hover{transform:scale(1.1) rotate(-4deg)}
+@media(prefers-reduced-motion:reduce){.vocab-audio-player,.vocab-audio-player.is-open,.vocab-audio-player.is-full,.vocab-audio-player.is-playing .vap-play-img,.vocab-audio-player.is-playing .vap-play::before,.vocab-audio-player.is-playing .vap-play::after,.vocab-audio-player.is-playing .vap-fill,.vocab-audio-player.is-full .vap-now,.vocab-audio-player.is-full .vap-controls,.vocab-audio-player.is-full .vap-progress-wrap{animation:none!important;transition:none!important}}
