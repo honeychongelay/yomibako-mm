@@ -2082,12 +2082,11 @@ const APP = {
     this.syncVocabAudioPlayer(list);
   },
 
-  // Vocab audio trial: ONLY N2 Vocabulary, first book (Tango 2500),
-  // Unit 1, Section 1. Every other page is untouched.
+  // Vocab audio: N2 Vocabulary, Tango 2500 book, every Unit/Section.
+  // Audio: audio/n2-tango/u<unit>s<section>/{jp,mm}-<nn>.mp3 (Edge Nanami/Nilar)
   isVocabAudioPage() {
     return this.state.level === "n2" && this.state.skill === "vocab" &&
       this.state.currentBook && this.state.currentBook.id === "tango2500" &&
-      this.state.unitIndex === 0 && this.state.sectionIndex === 0 &&
       this.state.activeMode !== "flashcard" && !this.state.searchQuery;
   },
   vocabAudio: null,
@@ -2108,6 +2107,10 @@ const APP = {
     openBtn.setAttribute("aria-label", label);
     openBtn.setAttribute("aria-expanded", "false");
     this.dom.countTag.appendChild(openBtn);
+    const audioDir = "audio/n2-tango/u" + String(this.state.unitIndex + 1).padStart(2, "0") +
+      "s" + String(this.state.sectionIndex + 1).padStart(2, "0") + "/";
+    const secData = (this.state.cache["n2_vocab_" + this.state.unitIndex] || {}).sections;
+    const secTitle = secData && secData[this.state.sectionIndex] ? (secData[this.state.sectionIndex].title || "") : "";
     const el = document.createElement("div");
     el.className = "vocab-audio-player"; el.setAttribute("aria-hidden", "true");
     el.innerHTML = `<div class="vap-grab" aria-hidden="true"></div>
@@ -2116,7 +2119,7 @@ const APP = {
           <svg class="vap-icon-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
           <svg class="vap-icon-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg>
         </button>
-        <div class="vap-title">UNIT 1 · 1 家族</div>
+        <div class="vap-title">UNIT ${this.state.unitIndex + 1} · ${this.state.sectionIndex + 1} ${this.esc(secTitle)}</div>
         <button type="button" class="vap-icon-btn vap-close" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -2146,7 +2149,7 @@ const APP = {
       progress: el.querySelector(".vap-progress"), nowInner: el.querySelector(".vap-now-inner"),
       nowWord: el.querySelector(".vap-now-word"), nowHira: el.querySelector(".vap-now-hira"),
       nowMeaning: el.querySelector(".vap-now-meaning") };
-    const src = (i, step) => "audio/n2-vocab-u1s1/" + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
+    const src = (i, step) => audioDir + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
     const setPlayingUI = () => {
       const on = A.playing && !A.paused;
       el.classList.toggle("is-playing", on);
