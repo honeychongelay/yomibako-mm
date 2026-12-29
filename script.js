@@ -2083,7 +2083,8 @@ const APP = {
   },
 
   // Vocab audio: N2 Vocabulary, Tango 2500 book, every Unit/Section.
-  // Audio: audio/n2-tango/u<unit>s<section>/{jp,mm}-<nn>.mp3 (Edge Nanami/Nilar)
+  // Audio: one MP3 per section, audio/n2-tango-full/u<unit>s<section>.mp3
+  // (JP->MM->JP->MM per word, Edge Nanami/Nilar) + timing.json word start/end.
   isVocabAudioPage() {
     return this.state.level === "n2" && this.state.skill === "vocab" &&
       this.state.currentBook && this.state.currentBook.id === "tango2500" &&
@@ -2107,8 +2108,9 @@ const APP = {
     openBtn.setAttribute("aria-label", label);
     openBtn.setAttribute("aria-expanded", "false");
     this.dom.countTag.appendChild(openBtn);
-    const audioDir = "audio/n2-tango/u" + String(this.state.unitIndex + 1).padStart(2, "0") +
-      "s" + String(this.state.sectionIndex + 1).padStart(2, "0") + "/";
+    const secKey = "u" + String(this.state.unitIndex + 1).padStart(2, "0") +
+      "s" + String(this.state.sectionIndex + 1).padStart(2, "0");
+    const audioSrc = "audio/n2-tango-full/" + secKey + ".mp3";
     const secData = (this.state.cache["n2_vocab_" + this.state.unitIndex] || {}).sections;
     const secTitle = secData && secData[this.state.sectionIndex] ? (secData[this.state.sectionIndex].title || "") : "";
     const el = document.createElement("div");
@@ -2142,14 +2144,21 @@ const APP = {
         </div>
       </div>`;
     document.body.appendChild(el);
-    const audio = new Audio(); audio.preload = "auto";
-    const A = this.vocabAudio = { el, openBtn, audio, words, rows, idx: 0, step: 0, speed: 1,
-      playing: false, paused: false, open: false, full: false, runId: 0, retries: 0, shownIdx: -1,
+    const audio = new Audio(audioSrc); audio.preload = "auto";
+    audio.preservesPitch = true; audio.webkitPreservesPitch = true;
+    const A = this.vocabAudio = { el, openBtn, audio, words, rows, idx: 0, speed: 1,
+      playing: false, paused: false, open: false, full: false, runId: 0, shownIdx: -1,
+      timing: null, raf: 0, finished: false,
       playBtn: el.querySelector(".vap-play"), fill: el.querySelector(".vap-fill"),
       progress: el.querySelector(".vap-progress"), nowInner: el.querySelector(".vap-now-inner"),
       nowWord: el.querySelector(".vap-now-word"), nowHira: el.querySelector(".vap-now-hira"),
       nowMeaning: el.querySelector(".vap-now-meaning") };
-    const src = (i, step) => audioDir + (step % 2 === 0 ? "jp-" : "mm-") + String(words[i].n).padStart(2,"0") + ".mp3"; // JP MM JP MM
+    if (!this._vapTimingPromise) {
+      this._vapTimingPromise = fetch("audio/n2-tango-full/timing.json")
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(() => null);
+    }
+    this._vapTimingPromise.then(t => { if (t && t[secKey]) A.timing = t[secKey]; });
     const setPlayingUI = () => {
       const on = A.playing && !A.paused;
       el.classList.toggle("is-playing", on);
@@ -2181,57 +2190,49 @@ const APP = {
       A.progress.textContent = done + " / " + words.length;
       A.fill.style.width = (done / words.length * 100) + "%";
     };
-    const advance = run => {
-      if (run !== A.runId || !A.playing) return;
-      A.retries = 0; A.step++; if (A.step > 3) { A.step = 0; A.idx++; }
-      setTimeout(() => speak(run), 80);
-    };
-    let preloaded = null;
-    const speak = (run, isRetry) => {
-      if (run !== A.runId || !A.playing || A.paused || this.vocabAudio !== A) return;
-      if (A.idx >= words.length) {
-        A.playing = false; A.paused = false; setPlayingUI();
-        setRow(words.length - 1); A.fill.style.width = "100%"; return;
+    const tick = () => {
+      if (!A.playing || A.paused || this.vocabAudio !== A) return;
+      const t = A.audio.currentTime, dur = (A.timing && A.timing.duration) || A.audio.duration;
+      if (dur) A.fill.style.width = Math.min(100, t / dur * 100) + "%";
+      if (A.timing) {
+        const ws = A.timing.words;
+        let i = A.idx;
+        while (i < ws.length - 1 && t >= ws[i + 1][0]) i++;
+        while (i > 0 && t < ws[i][0]) i--;
+        if (i !== A.idx) { A.idx = i; setRow(i); }
       }
-      setRow(A.idx);
-      const url = src(A.idx, A.step);
-      if (preloaded && preloaded.dataset.url === url) { A.audio = preloaded; }
-      else { A.audio = new Audio(); A.audio.preload = "auto"; }
-      const cur = A.audio; preloaded = null;
-      const nStep2 = A.step + 1, nIdx2 = nStep2 > 3 ? A.idx + 1 : A.idx;
-      if (nIdx2 < words.length) {
-        const nUrl = src(nIdx2, nStep2 > 3 ? 0 : nStep2);
-        preloaded = new Audio(nUrl); preloaded.preload = "auto"; preloaded.dataset.url = nUrl;
-      }
-      let settled = false;
-      const fail = () => {
-        if (settled || run !== A.runId || !A.playing || A.paused) return; settled = true;
-        if (!isRetry) setTimeout(() => speak(run, true), 500);
-        else { A.progress.textContent = "အသံမရပါ"; setTimeout(() => advance(run), 700); }
-      };
-      cur.onended = () => { if (!settled) { settled = true; advance(run); } };
-      cur.onerror = fail;
-      if (cur.src !== url) cur.src = url;
-      cur.preservesPitch = true; cur.webkitPreservesPitch = true;
-      cur.playbackRate = A.speed;
-      const pr = cur.play();
-      if (pr && pr.catch) pr.catch(fail);
+      A.raf = requestAnimationFrame(tick);
     };
     const startOrResume = () => {
-      if (A.playing && A.paused) {
-        A.paused = false; setPlayingUI();
-        A.audio.play().catch(() => {}); return;
-      }
-      if (A.playing) return;
-      if (A.idx >= words.length) { A.idx = 0; A.step = 0; }
+      if (A.playing && !A.paused) return;
+      if (A.finished) { A.finished = false; A.idx = 0; try { A.audio.currentTime = 0; } catch (e) {} setRow(0); }
       A.playing = true; A.paused = false; A.runId++;
-      setPlayingUI(); speak(A.runId);
+      A.audio.playbackRate = A.speed;
+      setPlayingUI(); setRow(A.idx);
+      const pr = A.audio.play();
+      if (pr && pr.catch) pr.catch(() => {
+        A.playing = false; A.paused = false; setPlayingUI();
+        A.progress.textContent = "အသံမရပါ";
+      });
+      cancelAnimationFrame(A.raf); A.raf = requestAnimationFrame(tick);
     };
     const pause = () => {
       if (!A.playing || A.paused) return;
-      A.paused = true; try { A.audio.pause(); } catch (e) {}
+      A.paused = true; cancelAnimationFrame(A.raf);
+      try { A.audio.pause(); } catch (e) {}
       setPlayingUI();
     };
+    A.audio.addEventListener("ended", () => {
+      if (this.vocabAudio !== A) return;
+      A.playing = false; A.paused = false; A.finished = true;
+      cancelAnimationFrame(A.raf); setPlayingUI();
+      A.idx = words.length - 1; setRow(A.idx); A.fill.style.width = "100%";
+    });
+    A.audio.addEventListener("error", () => {
+      if (this.vocabAudio !== A || !A.playing) return;
+      A.playing = false; A.paused = false; cancelAnimationFrame(A.raf);
+      setPlayingUI(); A.progress.textContent = "အသံမရပါ";
+    });
     const setFull = f => {
       A.full = f; el.classList.toggle("is-full", f);
       document.body.style.overflow = f ? "hidden" : "";
