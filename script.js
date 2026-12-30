@@ -2753,8 +2753,23 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "tVNF4gWoDHU", title: "友達って必要？Japanese Listening Practice N3・N2レベル【中級】Ep.754", thumb: "https://i.ytimg.com/vi/tVNF4gWoDHU/hqdefault.jpg" },
+    { id: "noeWBLBSp-U", title: "クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753", thumb: "https://i.ytimg.com/vi/noeWBLBSp-U/hqdefault.jpg" },
+    { id: "jaN4cpFYHWo", title: "夢や目標について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.752", thumb: "https://i.ytimg.com/vi/jaN4cpFYHWo/hqdefault.jpg" },
+    { id: "bbV9AnA6muA", title: "食べることについて話そう😋Japanese Listening Practice N3・N2レベル【中級】Ep.751", thumb: "https://i.ytimg.com/vi/bbV9AnA6muA/hqdefault.jpg" },
+    { id: "BuUoRUQZn2g", title: "日本人はなぜ本音を言わない？ Japanese Listening Practice N3・N2レベル【中級】Ep.750", thumb: "https://i.ytimg.com/vi/BuUoRUQZn2g/hqdefault.jpg" },
+    { id: "qybUttdE1qo", title: "日本の12月ってこんな感じ❄️ Japanese Listening Practice N3・N2レベル【中級】Ep.749", thumb: "https://i.ytimg.com/vi/qybUttdE1qo/hqdefault.jpg" },
+    { id: "GcG2m6duubg", title: "外国にあこがれる理由Japanese Listening Practice N3・N2レベル【中級】Ep.748", thumb: "https://i.ytimg.com/vi/GcG2m6duubg/hqdefault.jpg" },
+    { id: "8cl_QtWEeb4", title: "日本語で1時間、日常についておしゃべりしよう！ Japanese Listening Practice N3・N2レベル【中級】Ep.747", thumb: "https://i.ytimg.com/vi/8cl_QtWEeb4/hqdefault.jpg" },
+    { id: "mEXFG-imvOw", title: "仕事がある日の朝のルーティーン Japanese Listening Practice N3・N2レベル【中級】Ep.746", thumb: "https://i.ytimg.com/vi/mEXFG-imvOw/hqdefault.jpg" },
+    { id: "JO90VpiBcbo", title: "日本語学習で大切な考え方5つ📚 Japanese Listening Practice N3・N2レベル【中級】Ep.745", thumb: "https://i.ytimg.com/vi/JO90VpiBcbo/hqdefault.jpg" },
+    { id: "2xLImLhGzv0", title: "ふるさと・家について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.744", thumb: "https://i.ytimg.com/vi/2xLImLhGzv0/hqdefault.jpg" },
+    { id: "zqgTMeR46Ck", title: "週末、何した？日本語で話そう😊 Japanese Listening Practice N3・N2レベル【中級】Ep.743", thumb: "https://i.ytimg.com/vi/zqgTMeR46Ck/hqdefault.jpg" },
+    { id: "EC-rIOJmkqE", title: "友達について話そう！大人になると友達も変わる？Japanese Listening Practice N3・N2レベル【中級】Ep.742", thumb: "https://i.ytimg.com/vi/EC-rIOJmkqE/hqdefault.jpg" },
+    { id: "u063lo9BRjM", title: "日本の11月ってこんな感じ！秋の果物、動物、自然 Japanese Listening Practice N3・N2レベル【中級】Ep.741", thumb: "https://i.ytimg.com/vi/u063lo9BRjM/hqdefault.jpg" },
+    { id: "3auz1PtBQ1g", title: "会話が上手な人の特徴５つ Japanese Listening Practice N3・N2レベル【中級】Ep.740", thumb: "https://i.ytimg.com/vi/3auz1PtBQ1g/hqdefault.jpg" },
     { id: "ISzQgEqcJwI", title: "日本人の話し方４つの特徴 Japanese Listening Practice N3・N2レベル【中級】Ep.680", thumb: "https://i.ytimg.com/vi/ISzQgEqcJwI/hqdefault.jpg" },
-    { id: "_JM8kVLWDLA", title: "Bite Size Japanese", thumb: "https://i.ytimg.com/vi/_JM8kVLWDLA/hqdefault.jpg" }
+    { id: "_JM8kVLWDLA", title: "朝のルーティーンについて- Japanese Listening Practice【中級】", thumb: "https://i.ytimg.com/vi/_JM8kVLWDLA/hqdefault.jpg" }
   ],
 
   parseYouTubeId(input) {
