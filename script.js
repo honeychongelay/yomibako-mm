@@ -639,7 +639,7 @@ const APP = {
         " · Skill: " + (this.state.skill || "-") + " · Language: " + this.state.lang,
       _url: "https://yomibako-mm.vercel.app/",
       _captcha: "false",
-      _template: "table"
+      _template: "box"
     };
     if (data.name) payload.name = data.name;
     const btn = document.getElementById("fbSendBtn");
