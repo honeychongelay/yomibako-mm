@@ -4,13 +4,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;800&family=Noto+Sans+Myanmar:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#fdf8ef,#fdf3e3);color:#1c2733;font-family:"Plus Jakarta Sans","Noto Sans Myanmar","Noto Sans JP",system-ui,sans-serif}
+body{background:linear-gradient(180deg,#fbf7ee 0,#f7efdd 100%);color:#17222d;font-family:"Plus Jakarta Sans","Noto Sans Myanmar","Noto Sans JP",system-ui,sans-serif}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.wrap{max-width:1400px;margin:0 auto;padding:16px 22px 28px}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 28px 36px}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .rise{animation:rise .6s ease both}.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
 /* nav */
-nav{display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #f0e2cd;border-radius:20px;padding:10px 18px;box-shadow:0 8px 24px rgba(150,110,50,.10);position:sticky;top:12px;z-index:5}
+nav{display:flex;align-items:center;gap:28px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid #eadfc8;border-radius:18px;padding:10px 20px;box-shadow:0 1px 2px rgba(80,60,20,.05),0 10px 28px rgba(80,60,20,.08);position:sticky;top:14px;z-index:5}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-mark{width:44px;height:44px;border-radius:14px;background:#eef7df;overflow:hidden;display:grid;place-items:end center}
 .brand-mark img{width:40px;height:44px;object-fit:contain;object-position:bottom}
@@ -18,38 +18,39 @@ nav{display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #f
 .wm-yomi{color:#3f7a1e}.wm-bako{color:#7fb539}
 .wm-mm{margin-left:7px;background:#e9f5d8;color:#4d7c1e;border-radius:999px;padding:2px 9px;font-size:13px;vertical-align:3px}
 .links{display:flex;gap:6px;margin-left:auto}
-.links button{padding:9px 16px;border-radius:999px;font-weight:700;color:#5d6d7d;transition:.2s}
+.links button{padding:9px 16px;border-radius:999px;font-weight:700;font-size:14.5px;letter-spacing:.01em;color:#55636f;transition:.2s}
 .links button:hover{background:#f3ead9;color:#1c2733}
 .links button.on{background:#e9f5d8;color:#4d7c1e}
 .lang{display:flex;background:#f3ead9;border-radius:999px;padding:3px}
 .lang button{padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;color:#5d6d7d}
 .lang button.on{background:#fff;color:#1c2733;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 /* hero */
-.hero{margin-top:16px;background:linear-gradient(120deg,#e7f4d8,#fdf3d7);border:1px solid #e6ecc9;border-radius:26px;padding:30px 38px;display:flex;align-items:center;gap:30px;overflow:hidden}
-.hero h1{font-size:38px;line-height:1.2;letter-spacing:-.01em}
+.hero{margin-top:18px;background:linear-gradient(115deg,#e2f0cd 0,#f3f0d2 55%,#fdf0cd 100%);border:1px solid #dde5bd;border-radius:24px;padding:22px 34px;display:flex;align-items:center;gap:28px;overflow:hidden;box-shadow:0 1px 2px rgba(80,90,30,.05),0 16px 36px rgba(100,120,40,.12);position:relative}
+.hero h1{font-size:32px;line-height:1.16;letter-spacing:-.02em;font-weight:800}
 .hero h1 em{font-style:normal;color:#4d7c1e}
-.hero p{color:#5d6b4a;margin:10px 0 18px;font-size:16px;font-weight:600}
+.hero p{color:#5d6b4a;margin:6px 0 12px;font-size:14.5px;font-weight:600}
 .cta{display:flex;gap:12px}
-.btn{padding:13px 24px;border-radius:999px;font-weight:800;transition:.2s}
-.btn-p{background:#7fb539;color:#fff;box-shadow:0 6px 16px rgba(127,181,57,.35)}
+.btn{padding:11px 22px;border-radius:999px;font-weight:800;font-size:14.5px;letter-spacing:.01em;transition:.2s}
+.btn-p{background:linear-gradient(180deg,#8bc34a,#74a92f);color:#fff;box-shadow:0 1px 2px rgba(60,90,20,.2),0 8px 18px rgba(127,181,57,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-p:hover{transform:translateY(-2px);background:#6fa32f}
-.btn-s{background:#fff;color:#4d7c1e;border:1.5px solid #cfe3ae}
+.btn-s{background:rgba(255,255,255,.9);color:#43701a;border:1px solid #c4da9e;box-shadow:0 1px 2px rgba(80,90,30,.06)}
 .btn-s:hover{transform:translateY(-2px)}
-.stats{display:flex;gap:34px;margin-top:24px}
-.stats b{font-size:24px;display:block}
-.stats span{font-size:12.5px;color:#7a8a5f;font-weight:700}
+.stats{display:flex;gap:30px;margin-top:14px}
+.stats b{font-size:21px;display:block;letter-spacing:-.01em}
+.stats span{font-size:11px;color:#71835a;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
-.hero img.mascot{width:210px;margin-left:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 14px rgba(90,120,40,.25))}
+.hero img.mascot{width:128px;margin-left:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 14px rgba(90,120,40,.25))}
 /* sections */
-h2.sec{font-size:22px;margin:26px 2px 14px;display:flex;align-items:center}
-h2.sec .see{margin-left:auto;font-size:14px;font-weight:800;color:#4d7c1e;padding:8px 16px;border-radius:999px;background:#fff;border:1.5px solid #e6ecc9;transition:.2s}
+h2.sec{font-size:21px;font-weight:800;letter-spacing:-.015em;margin:34px 2px 16px;display:flex;align-items:center;gap:12px}
+h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,#8bc34a,#5d8f24)}
+h2.sec .see{margin-left:auto;font-size:13.5px;font-weight:800;color:#43701a;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #e2d5ba;box-shadow:0 1px 2px rgba(80,60,20,.05);transition:.2s}
 h2.sec .see:hover{background:#e9f5d8}
 /* levels */
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.level{border-radius:22px;padding:15px 16px 14px;text-align:left;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(150,110,50,.10),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s,box-shadow .25s}
+.level{border-radius:20px;padding:16px 18px 15px;text-align:left;position:relative;overflow:hidden;border:1px solid rgba(120,100,50,.10);box-shadow:0 1px 2px rgba(80,60,20,.05),0 8px 20px rgba(80,60,20,.07),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .25s,box-shadow .25s}
 .level::before{content:"";position:absolute;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.45);right:-34px;top:-44px}
 .level::after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);right:26px;bottom:-24px}
-.level:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(150,110,50,.16),inset 0 1px 0 rgba(255,255,255,.7)}
+.level:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(80,60,20,.06),0 16px 32px rgba(80,60,20,.13),inset 0 1px 0 rgba(255,255,255,.75)}
 .level.sel{outline:3px solid #7fb539;outline-offset:2px}
 .level .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
 .level .pill{background:rgba(255,255,255,.88);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;color:#5d6d7d}
@@ -65,44 +66,36 @@ h2.sec .see:hover{background:#e9f5d8}
 .n3{background:linear-gradient(135deg,#e9e4fb,#d3c6f7)}.n3 strong{color:#5b3ea8}
 .n2{background:linear-gradient(135deg,#fde7e2,#fbc9bd)}.n2 strong{color:#b3402f}
 .n1{background:linear-gradient(135deg,#e6f2fb,#bcdcf7)}.n1 strong{color:#1d5f9e}
-.skills{display:none;margin-top:14px;background:#fff;border:1px solid #f0e2cd;border-radius:20px;padding:16px 20px;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(150,110,50,.08)}
+.skills{display:none;margin-top:14px;background:#fff;border:1px solid #eadfc8;border-radius:18px;padding:16px 20px;align-items:center;gap:12px;box-shadow:0 1px 2px rgba(80,60,20,.05),0 10px 26px rgba(80,60,20,.08)}
 .skills.open{display:flex;animation:rise .35s ease both}
 .skills b{font-size:16px}
 .chip{padding:10px 20px;border-radius:999px;background:#e9f5d8;color:#4d7c1e;font-weight:800;transition:.2s}
 .chip:hover{background:#7fb539;color:#fff;transform:translateY(-2px)}
-/* features */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feat{background:#fff;border:1px solid #f0e2cd;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(150,110,50,.08);transition:transform .25s}
-.feat:hover{transform:translateY(-4px)}
-.feat h3{font-size:18px;margin-bottom:6px}
-.feat p{color:#5d6d7d;font-size:14px;font-weight:600;line-height:1.55}
-.feat .act{margin-top:16px}
-.play{width:52px;height:52px;border-radius:50%;background:#7fb539;color:#fff;font-size:19px;box-shadow:0 6px 16px rgba(127,181,57,.35);transition:.2s}
-.play:hover{transform:scale(1.08)}
-.demo{display:flex;align-items:center;gap:16px;margin-top:16px}
-.word{font-size:22px;font-weight:800;font-family:"Noto Sans JP",sans-serif}
-.word small{display:block;font-size:13px;color:#5d6d7d;font-family:"Noto Sans Myanmar",sans-serif}
-.eq{display:flex;gap:3px;align-items:flex-end;height:26px;margin-left:auto}
-.eq i{width:5px;background:#a8d47a;border-radius:3px;height:6px}
-.eq.on i{animation:eq .7s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}.eq i:nth-child(4){animation-delay:.36s}.eq i:nth-child(5){animation-delay:.48s}
-@keyframes eq{from{height:6px}to{height:26px}}
-.subline{margin-top:14px;background:#fdf6ec;border-radius:14px;padding:12px 16px;font-family:"Noto Sans JP",sans-serif;font-weight:700;transition:.3s}
-.subline small{display:block;color:#8aa0b4;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;margin-top:3px}
-.subline.hl{background:#e9f5d8}
+/* stories */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 18px;border-radius:999px;background:#fff;border:1px solid #e2d5ba;font-weight:800;font-size:14px;color:#55636f;box-shadow:0 1px 2px rgba(80,60,20,.04);transition:.2s}
+.tab:hover{background:#f3ead9}
+.tab.on{background:linear-gradient(180deg,#8bc34a,#74a92f);border-color:#74a92f;color:#fff;box-shadow:0 6px 16px rgba(127,181,57,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.tab.novel.on{background:#4d7c1e;border-color:#4d7c1e}
+.storygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.story{background:#fff;border:1px solid #eadfc8;border-radius:18px;padding:18px;text-align:left;box-shadow:0 1px 2px rgba(80,60,20,.04),0 8px 20px rgba(80,60,20,.06);transition:transform .25s,box-shadow .25s;min-height:118px;display:flex;flex-direction:column}
+.story:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(80,60,20,.05),0 16px 32px rgba(80,60,20,.11)}
+.story .pill{align-self:flex-start;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;margin-bottom:10px}
+.story b{font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.4}
+.story span{font-size:12.5px;color:#8aa0b4;font-weight:700;margin-top:4px}
 /* series */
 .series{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .book{text-align:left;transition:transform .25s}
 .book:hover{transform:translateY(-5px)}
-.book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;box-shadow:0 10px 22px rgba(60,50,30,.22);display:block}
+.book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:1px solid rgba(60,50,30,.12);box-shadow:0 2px 4px rgba(60,50,30,.10),0 14px 28px rgba(60,50,30,.20);display:block}
 .book b{display:block;margin-top:10px;font-size:14.5px;font-family:"Noto Sans JP",sans-serif;line-height:1.35}
 .book span{font-size:12.5px;color:#8aa0b4;font-weight:700}
-footer{margin-top:34px;padding:20px 4px 6px;border-top:1px solid #f0e2cd;color:#8aa0b4;font-weight:600;font-size:13.5px;display:flex;gap:20px}
+footer{margin-top:40px;padding:22px 4px 8px;border-top:1px solid #eadfc8;color:#8aa0b4;font-weight:600;font-size:13.5px;display:flex;gap:20px}
 footer .r{margin-left:auto}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#1c2733;color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;transition:.35s;opacity:0;z-index:9;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:1080px){.levels{grid-template-columns:repeat(3,1fr)}.series{grid-template-columns:repeat(3,1fr)}.feats{grid-template-columns:1fr}.hero img.mascot{width:150px}.links{display:none}}
-@media(max-width:640px){.levels{grid-template-columns:repeat(2,1fr)}.series{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;text-align:center;padding:24px}.hero img.mascot{margin:0}.cta,.stats{justify-content:center}}
+@media(max-width:1080px){.levels{grid-template-columns:repeat(3,1fr)}.series{grid-template-columns:repeat(3,1fr)}.storygrid{grid-template-columns:repeat(3,1fr)}.hero img.mascot{width:110px}.links{display:none}}
+@media(max-width:640px){.levels{grid-template-columns:repeat(2,1fr)}.series{grid-template-columns:repeat(2,1fr)}.storygrid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;text-align:center;padding:24px}.hero img.mascot{margin:0}.cta,.stats{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
 <nav class="rise">
@@ -110,8 +103,8 @@ footer .r{margin-left:auto}
   <span class="wordmark"><span class="wm-yomi">Yomi</span><span class="wm-bako">Bako</span><span class="wm-mm">MM</span></span></button>
   <div class="links">
     <button class="on" onclick="go('levels')">Study</button>
-    <button onclick="go('series')">Stories</button>
-    <button onclick="go('features')">Shadowing</button>
+    <button onclick="go('stories')">Stories</button>
+    <button onclick="toast('Shadowing — 17 videos')">Shadowing</button>
     <button onclick="toast('Settings — language & feedback')">Settings</button>
   </div>
   <div class="lang"><button id="langMy" onclick="setLang('my')">မြန်မာ</button><button id="langEn" class="on" onclick="setLang('en')">EN</button></div>
@@ -123,7 +116,7 @@ footer .r{margin-left:auto}
     <p id="heroSub">JLPT N5 to N1 — with audio for every word, stories and shadowing.</p>
     <div class="cta">
       <button class="btn btn-p" onclick="go('levels')">Start studying</button>
-      <button class="btn btn-s" onclick="go('series')">Read stories</button>
+      <button class="btn btn-s" onclick="go('stories')">Read stories</button>
     </div>
     <div class="stats">
       <div><b>130+</b><span>Stories</span></div>
@@ -138,22 +131,10 @@ footer .r{margin-left:auto}
 <div class="levels rise d2" id="levelGrid"></div>
 <div class="skills" id="skillPanel"><b id="skillTitle"></b><span id="skillChips" style="display:flex;gap:10px;flex-wrap:wrap"></span></div>
 
-<h2 class="sec rise d3" id="features">Practice</h2>
-<div class="feats rise d3">
-  <div class="feat"><h3>Vocabulary audio</h3><p>Every word read aloud — Japanese, then Burmese. Press play to hear a sample.</p>
-    <div class="demo"><button class="play" id="audioBtn" onclick="toggleAudio()" aria-label="Play sample">▶</button>
-    <div class="word"><span id="wJp">図書館</span><small id="wMm">စာကြည့်တိုက် · toshokan</small></div>
-    <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-  <div class="feat"><h3>Stories &amp; novels</h3><p>Short stories for every level, plus novel series with Burmese translation.</p>
-    <div class="act"><button class="btn btn-s" onclick="go('series')">Browse series ↓</button></div></div>
-  <div class="feat"><h3>Shadowing</h3><p>Watch, listen and speak along with synced subtitles. Press play to try.</p>
-    <div class="demo"><button class="play" id="shadowBtn" onclick="toggleShadow()" aria-label="Play shadowing">▶</button>
-    <div class="word" style="font-size:16px">17 videos<small>with synced subtitles</small></div></div>
-    <div class="subline" id="subline">今日はいい天気ですね。<small>It's nice weather today, isn't it?</small></div></div>
-</div>
-
-<h2 class="sec rise d4" id="series">Novel series <button class="see" onclick="toast('See all — 6 series')">See all</button></h2>
-<div class="series rise d4" id="seriesGrid"></div>
+<h2 class="sec rise d3" id="stories">Stories <button class="see" id="seeAll" onclick="seeAll()">See all</button></h2>
+<div class="tabs rise d3" id="storyTabs"></div>
+<div class="storygrid rise d4" id="storyGrid"></div>
+<div class="series rise d4" id="seriesGrid" style="display:none"></div>
 
 <footer><span>YomiBako MM</span><span>Japanese, explained in Burmese</span><span class="r">Design preview v4</span></footer>
 </div><div id="toast"></div>
@@ -194,29 +175,38 @@ LEVELS.forEach(function(L){
  };
  lg.appendChild(b);
 });
+var STORIES={"N5": [["タカシのふしぎな昼ごはん", "Takashi's Strange Lunch"], ["アオイの新しい電話", "Aoi's New Phone"], ["ケンジのなくなった傘", "Kenji's Lost Umbrella"], ["コンビニのアルバイト", "Convenience Store Part-time Job"], ["夏祭りの帰り道", "The Way Home from the Summer Festival"]], "N4": [["ナツキのまちがえた荷物", "Natsuki's Wrong Parcel"], ["ユイのふしぎなメモ", "Yui's Strange Memo"], ["シェアハウスの台所", "The Share House Kitchen"], ["古本屋の隅で", "In the Corner of a Used Bookstore"], ["給料日の夕ごはん", "Payday Dinner"]], "N3": [["コンビニ人間", "Convenience Store Woman"], ["コーヒーが冷めないうちに", "Before the Coffee Gets Cold"], ["キッチン", "Kitchen"], ["深夜食堂", "Midnight Diner"], ["ツバキ文具店", "The Stationery Shop Tsubaki"]], "N2": [["舟を編む", "The Great Passage"], ["火花", "Spark"], ["容疑者Xの献身", "The Devotion of Suspect X"], ["蜜蜂と遠雷", "Honeybees and Distant Thunder"], ["流浪の月", "Wandering Moon"]], "N1": [["嫌われる勇気", "The Courage to Be Disliked"], ["人間失格", "No Longer Human"], ["メモの魔力", "The Magic of Memos"], ["雨上がりの駅前書店", "The Bookshop After the Rain"], ["記憶を売る店", "The Shop That Sells Memories"]]};
+var PILL={"N5": "background:#fdf0d5;color:#9a6a12", "N4": "background:#e2f0e4;color:#2e7d4f", "N3": "background:#e9e4fb;color:#5b3ea8", "N2": "background:#fde7e2;color:#b3402f", "N1": "background:#e6f2fb;color:#1d5f9e"};
+
+var TABS=['N5','N4','N3','N2','N1','Novel Series'];
+var curTab='N1';
+function renderTabs(){
+ var w=document.getElementById('storyTabs');w.innerHTML='';
+ TABS.forEach(function(name){
+  var b=document.createElement('button');
+  b.className='tab'+(name==='Novel Series'?' novel':'')+(name===curTab?' on':'');
+  b.textContent=name;
+  b.onclick=function(){curTab=name;renderTabs();renderStories()};
+  w.appendChild(b);
+ });
+}
+function renderStories(){
+ var grid=document.getElementById('storyGrid'),sg=document.getElementById('seriesGrid');
+ if(curTab==='Novel Series'){grid.style.display='none';sg.style.display='grid';return}
+ sg.style.display='none';grid.style.display='grid';grid.innerHTML='';
+ STORIES[curTab].forEach(function(s){
+  var b=document.createElement('button');b.className='story';
+  b.innerHTML='<span class="pill" style="'+PILL[curTab]+'">'+curTab+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span>';
+  b.onclick=function(){toast(curTab+' · '+s[0]+' — opening…')};
+  grid.appendChild(b);
+ });
+}
+function seeAll(){toast(curTab==='Novel Series'?'See all — 6 series':'See all — 20 '+curTab+' stories')}
 var sg=document.getElementById('seriesGrid');
 SERIES.forEach(function(s){
  var b=document.createElement('button');b.className='book';
  b.innerHTML='<img src="'+s[0]+'" alt=""><b>'+s[1]+'</b><span>'+s[2]+'</span>';
  b.onclick=function(){toast(s[1]+' — chapter 1')};sg.appendChild(b);
 });
-var WORDS=[['図書館','စာကြည့်တိုက် · toshokan'],['勉強','လေ့လာခြင်း · benkyō'],['友達','သူငယ်ချင်း · tomodachi'],['約束','ကတိ · yakusoku'],['未来','အနာဂတ် · mirai']];
-var wi=0,audioTimer=null;
-function toggleAudio(){
- var btn=document.getElementById('audioBtn'),eq=document.getElementById('eq');
- if(audioTimer){clearInterval(audioTimer);audioTimer=null;btn.textContent='▶';eq.classList.remove('on');return}
- btn.textContent='❚❚';eq.classList.add('on');
- audioTimer=setInterval(function(){wi=(wi+1)%WORDS.length;
-   document.getElementById('wJp').textContent=WORDS[wi][0];
-   document.getElementById('wMm').textContent=WORDS[wi][1]},1600);
-}
-var LINES=[['今日はいい天気ですね。',"It's nice weather today, isn't it?"],['散歩に行きませんか。','Shall we go for a walk?'],['いいですね、行きましょう。',"Sounds good, let's go."]];
-var li=0,shadowTimer=null;
-function toggleShadow(){
- var btn=document.getElementById('shadowBtn'),sub=document.getElementById('subline');
- if(shadowTimer){clearInterval(shadowTimer);shadowTimer=null;btn.textContent='▶';sub.classList.remove('hl');return}
- btn.textContent='❚❚';sub.classList.add('hl');
- shadowTimer=setInterval(function(){li=(li+1)%LINES.length;
-   sub.innerHTML=LINES[li][0]+'<small>'+LINES[li][1]+'</small>'},2000);
-}
+renderTabs();renderStories();
 </script></body></html>
