@@ -1542,6 +1542,10 @@ const APP = {
   // ==========================================
   async loadData() {
     const { level, skill, unitIndex } = this.state;
+    // Guard against stale renders: if the user navigates elsewhere while
+    // a fetch is in flight, the older load must not overwrite the new page.
+    const loadSeq = (this._loadSeq = (this._loadSeq || 0) + 1);
+    const stale = () => loadSeq !== this._loadSeq;
     this.showNotice(this.t("loading"));
 
     // 1. GRAMMAR (N2 / N3)
@@ -1567,6 +1571,7 @@ const APP = {
         }
       }
 
+      if (stale()) return;
       if (loadedGrammar) {
         this.state.cache[cacheKey] = loadedGrammar;
         this.hideNotice();
@@ -1610,6 +1615,7 @@ const APP = {
           } catch (e) {}
         }
 
+        if (stale()) return;
         if (n3KanjiFull && n3KanjiFull.weeks) {
           const currentWeek = n3KanjiFull.weeks.find(w => w.week === unitIndex + 1) || n3KanjiFull.weeks[unitIndex];
           if (currentWeek) {
@@ -1654,6 +1660,7 @@ const APP = {
         }
       }
 
+      if (stale()) return;
       if (loadedKanji) {
         this.state.cache[cacheKey] = loadedKanji;
         this.hideNotice();
@@ -1722,6 +1729,7 @@ const APP = {
       }
     }
 
+    if (stale()) return;
     if (loadedChapter) {
       this.state.cache[cacheKey] = loadedChapter;
       this.hideNotice();
@@ -2082,12 +2090,39 @@ const APP = {
     this.syncVocabAudioPlayer(list);
   },
 
-  // Vocab audio: N2 Vocabulary, Tango 2500 book, every Unit/Section.
-  // Audio: one MP3 per section, audio/n2-tango-full/u<unit>s<section>.mp3
+  // Vocab audio: every vocab book, one MP3 per section/page
   // (JP->MM->JP->MM per word, Edge Nanami/Nilar) + timing.json word start/end.
+  // Returns { dir, key, title } for the current page, or null if no audio.
+  vocabAudioConfig() {
+    const { level, skill, currentBook, unitIndex, sectionIndex } = this.state;
+    if (skill !== "vocab" || !currentBook) return null;
+    const pad = n => String(n).padStart(2, "0");
+    const secData = (this.state.cache[level + "_vocab_" +
+      (this.isMimikara() ? "mimikara_" : "") + unitIndex] || {}).sections;
+    const secTitle = secData && secData[sectionIndex] ? (secData[sectionIndex].title || "") : "";
+    if (level === "n2" && currentBook.id === "tango2500") {
+      return { dir: "audio/n2-tango-full",
+        key: "u" + pad(unitIndex + 1) + "s" + pad(sectionIndex + 1),
+        title: `UNIT ${unitIndex + 1} · ${sectionIndex + 1} ${secTitle}` };
+    }
+    if (this.isMimikara()) {
+      return { dir: "audio/n2-mimikara-full", key: "c" + pad(unitIndex + 1),
+        title: secTitle || this.MIMIKARA_RANGES[unitIndex] || "" };
+    }
+    if (level === "n3") {
+      return { dir: "audio/n3-vocab-full",
+        key: "w" + pad(unitIndex + 1) + "d" + pad(sectionIndex + 1),
+        title: `WEEK ${unitIndex + 1} · ${sectionIndex + 1} ${secTitle}` };
+    }
+    if (level === "n4" || level === "n5") {
+      const lesson = this.lessonNo(level, unitIndex);
+      return { dir: `audio/${level}-vocab-full`, key: "l" + pad(lesson),
+        title: `LESSON ${lesson} ${secTitle}` };
+    }
+    return null;
+  },
   isVocabAudioPage() {
-    return this.state.level === "n2" && this.state.skill === "vocab" &&
-      this.state.currentBook && this.state.currentBook.id === "tango2500" &&
+    return !!this.vocabAudioConfig() &&
       this.state.activeMode !== "flashcard" && !this.state.searchQuery;
   },
   vocabAudio: null,
@@ -2108,11 +2143,9 @@ const APP = {
     openBtn.setAttribute("aria-label", label);
     openBtn.setAttribute("aria-expanded", "false");
     this.dom.countTag.appendChild(openBtn);
-    const secKey = "u" + String(this.state.unitIndex + 1).padStart(2, "0") +
-      "s" + String(this.state.sectionIndex + 1).padStart(2, "0");
-    const audioSrc = "audio/n2-tango-full/" + secKey + ".mp3";
-    const secData = (this.state.cache["n2_vocab_" + this.state.unitIndex] || {}).sections;
-    const secTitle = secData && secData[this.state.sectionIndex] ? (secData[this.state.sectionIndex].title || "") : "";
+    const cfg = this.vocabAudioConfig();
+    const secKey = cfg.key;
+    const audioSrc = cfg.dir + "/" + secKey + ".mp3";
     const el = document.createElement("div");
     el.className = "vocab-audio-player"; el.setAttribute("aria-hidden", "true");
     el.innerHTML = `<div class="vap-grab" aria-hidden="true"></div>
@@ -2121,7 +2154,7 @@ const APP = {
           <svg class="vap-icon-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
           <svg class="vap-icon-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg>
         </button>
-        <div class="vap-title">UNIT ${this.state.unitIndex + 1} · ${this.state.sectionIndex + 1} ${this.esc(secTitle)}</div>
+        <div class="vap-title">${this.esc(cfg.title)}</div>
         <button type="button" class="vap-icon-btn vap-close" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -2153,12 +2186,13 @@ const APP = {
       progress: el.querySelector(".vap-progress"), nowInner: el.querySelector(".vap-now-inner"),
       nowWord: el.querySelector(".vap-now-word"), nowHira: el.querySelector(".vap-now-hira"),
       nowMeaning: el.querySelector(".vap-now-meaning") };
-    if (!this._vapTimingPromise) {
-      this._vapTimingPromise = fetch("audio/n2-tango-full/timing.json")
+    if (!this._vapTimingPromises) this._vapTimingPromises = {};
+    if (!this._vapTimingPromises[cfg.dir]) {
+      this._vapTimingPromises[cfg.dir] = fetch(cfg.dir + "/timing.json")
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .catch(() => null);
     }
-    this._vapTimingPromise.then(t => { if (t && t[secKey]) A.timing = t[secKey]; });
+    this._vapTimingPromises[cfg.dir].then(t => { if (t && t[secKey]) A.timing = t[secKey]; });
     const setPlayingUI = () => {
       const on = A.playing && !A.paused;
       el.classList.toggle("is-playing", on);
