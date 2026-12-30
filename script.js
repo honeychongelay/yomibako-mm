@@ -159,7 +159,10 @@ const APP = {
       fbImageRemove: "ဖျက်ရန်",
       fbImageTooBig: "ပုံက 5 MB ထက် ကြီးနေပါတယ်။ ပုံအသေးလေး ရွေးပေးပါ။",
       fbImageWrongType: "Image file ပဲ ထည့်လို့ ရပါတယ်။",
-      fbHistory: "ပို့ခဲ့ဖူးသော message များ"
+      fbHistory: "ပို့ခဲ့ဖူးသော message များ",
+      fbHistoryDelete: "ဒီ message ကို ဖျက်ရန်",
+      fbHistoryClearAll: "အကုန် ဖျက်ရန်",
+      fbHistoryNote: "ဒီ history က ဒီ device မှာပဲ သိမ်းထားတာ၊ တခြားသူ မမြင်ရဘူး"
     },
     en: {
       home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Stories", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
@@ -224,7 +227,10 @@ const APP = {
       fbImageRemove: "Remove",
       fbImageTooBig: "That image is over 5 MB. Please choose a smaller one.",
       fbImageWrongType: "Only image files can be attached.",
-      fbHistory: "Messages you sent before"
+      fbHistory: "Messages you sent before",
+      fbHistoryDelete: "Delete this message",
+      fbHistoryClearAll: "Clear all",
+      fbHistoryNote: "This history is saved only on this device. Nobody else can see it."
     }
   },
 
@@ -503,6 +509,8 @@ const APP = {
     const imageRemove = document.getElementById("fbImageRemove");
     if (imageRemove) imageRemove.addEventListener("click", () => this.clearFeedbackImage());
     document.getElementById("fbSendBtn").addEventListener("click", () => this.sendFeedback());
+    const fbClear = document.getElementById("fbHistoryClear");
+    if (fbClear) fbClear.addEventListener("click", () => this.clearFeedbackHistory());
     document.getElementById("fbCopyBtn").addEventListener("click", () => this.copyFeedback());
     this.updateFeedbackCount();
     this.renderFeedbackHistory();
@@ -607,6 +615,20 @@ const APP = {
     this.renderFeedbackHistory();
   },
 
+  deleteFeedbackHistory(index) {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("yb_feedback_history") || "[]"); } catch (e) {}
+    if (index < 0 || index >= list.length) return;
+    list.splice(index, 1);
+    try { localStorage.setItem("yb_feedback_history", JSON.stringify(list)); } catch (e) {}
+    this.renderFeedbackHistory();
+  },
+
+  clearFeedbackHistory() {
+    try { localStorage.removeItem("yb_feedback_history"); } catch (e) {}
+    this.renderFeedbackHistory();
+  },
+
   renderFeedbackHistory() {
     const wrap = document.getElementById("fbHistoryWrap");
     const listEl = document.getElementById("fbHistoryList");
@@ -615,14 +637,26 @@ const APP = {
     try { list = JSON.parse(localStorage.getItem("yb_feedback_history") || "[]"); } catch (e) {}
     if (!list.length) { wrap.style.display = "none"; return; }
     wrap.style.display = "";
-    listEl.innerHTML = list.map(item => {
+    const clearBtn = document.getElementById("fbHistoryClear");
+    if (clearBtn) {
+      clearBtn.style.display = list.length > 1 ? "" : "none";
+      clearBtn.textContent = this.t("fbHistoryClearAll");
+    }
+    const trash = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+    listEl.innerHTML = list.map((item, index) => {
       const date = new Date(item.at);
       const when = isNaN(date) ? "" : date.toLocaleDateString() + " " +
         date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       const typeKey = { request: "fbTypeRequest", bug: "fbTypeBug", other: "fbTypeOther" }[item.type] || "fbTypeOther";
-      return "<li><span class=\"fb-hist-meta\">" + this.esc(this.t(typeKey)) +
-        (when ? " · " + this.esc(when) : "") + "</span>" + this.esc(item.message) + "</li>";
+      return "<li><div class=\"fb-hist-text\"><span class=\"fb-hist-meta\">" + this.esc(this.t(typeKey)) +
+        (when ? " · " + this.esc(when) : "") + "</span>" + this.esc(item.message) + "</div>" +
+        '<button class="fb-hist-delete" type="button" data-fb-hist-delete="' + index +
+        '" aria-label="' + this.esc(this.t("fbHistoryDelete")) + '" title="' +
+        this.esc(this.t("fbHistoryDelete")) + '">' + trash + "</button></li>";
     }).join("");
+    listEl.querySelectorAll("[data-fb-hist-delete]").forEach(btn => {
+      btn.addEventListener("click", () => this.deleteFeedbackHistory(Number(btn.dataset.fbHistDelete)));
+    });
   },
 
   async sendFeedback() {
