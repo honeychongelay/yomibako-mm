@@ -648,30 +648,31 @@ const APP = {
     if (btn) btn.textContent = this.t("fbSending");
     this.feedbackStatus("fbSending", "");
     try {
-      let request;
       if (this.feedbackImage) {
-        // Multipart so the image arrives as an email attachment.
-        // No Content-Type header: the browser sets the boundary itself.
+        // Attachments only work on FormSubmit's non-AJAX endpoint (the AJAX
+        // endpoint drops the file). That endpoint returns an HTML page with
+        // no CORS headers, so use no-cors: the response is opaque and a
+        // resolved fetch is treated as success, a network error as failure.
+        // No Content-Type header: the browser sets the multipart boundary.
         const form = new FormData();
         Object.keys(payload).forEach(key => form.append(key, payload[key]));
         form.append("attachment", this.feedbackImage, this.feedbackImage.name);
-        request = {
+        await fetch("https://formsubmit.co/e35b9e5b4c5cd70945bcbda4c1a2b294", {
           method: "POST",
-          headers: { "Accept": "application/json" },
+          mode: "no-cors",
           body: form
-        };
+        });
       } else {
-        request = {
+        const res = await fetch("https://formsubmit.co/ajax/e35b9e5b4c5cd70945bcbda4c1a2b294", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
-        };
-      }
-      const res = await fetch("https://formsubmit.co/ajax/e35b9e5b4c5cd70945bcbda4c1a2b294", request);
-      let result = null;
-      try { result = await res.json(); } catch (e) {}
-      if (!res.ok || (result && (result.success === false || result.success === "false"))) {
-        throw new Error("send failed");
+        });
+        let result = null;
+        try { result = await res.json(); } catch (e) {}
+        if (!res.ok || (result && (result.success === false || result.success === "false"))) {
+          throw new Error("send failed");
+        }
       }
       document.getElementById("fbMessage").value = "";
       this.clearFeedbackImage();
