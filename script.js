@@ -138,7 +138,20 @@ const APP = {
       shadowNoCaptions: "ဒီ video မှာ Japanese subtitle မရှိပါ။",
       shadowBlocked: "Subtitle ဖွင့်လို့မရသေးပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။",
       shadowTrLoading: "ဘာသာပြန်နေပါတယ်…",
-      shadowTrFailed: "ဘာသာပြန် မရပါ။ Japanese ပဲ ပြထားပါတယ်။"
+      shadowTrFailed: "ဘာသာပြန် မရပါ။ Japanese ပဲ ပြထားပါတယ်။",
+      fbTitle: "Developer ကို message ပို့ရန်",
+      fbDesc: "အသစ်ထည့်စေချင်တာ၊ ပြင်စေချင်တာ ရှိရင် ဒီကနေ တိုက်ရိုက် ပြောနိုင်ပါတယ်။",
+      fbTypeRequest: "တောင်းဆိုချက်", fbTypeBug: "အမှားအယွင်း", fbTypeOther: "အခြား",
+      fbNameLabel: "နာမည် (မထည့်လည်း ရပါတယ်)", fbNamePlaceholder: "ဥပမာ - Honey",
+      fbMessageLabel: "Message",
+      fbMessagePlaceholder: "ဘာထည့်စေချင်လဲ၊ ဘာအဆင်မပြေဘူးလဲ ရေးပေးပါ…",
+      fbSend: "GitHub ဖြင့် ပို့ရန်", fbCopy: "Message ကူးယူရန်",
+      fbHelp: "“GitHub ဖြင့် ပို့ရန်” ကို နှိပ်ရင် GitHub စာမျက်နှာ ပွင့်လာပြီး Submit နှိပ်ရုံပါပဲ (GitHub account လိုပါတယ်)။ Account မရှိရင် Message ကို ကူးယူပြီး တခြားနည်းနဲ့ ပို့ပေးပါ။",
+      fbEmpty: "Message အရင် ရေးပေးပါ။",
+      fbOpened: "GitHub စာမျက်နှာ ပွင့်လာပါပြီ — Submit နှိပ်ပြီး ပို့ပေးပါ။",
+      fbCopied: "Message ကူးယူပြီးပါပြီ။ ကြိုက်တဲ့နေရာမှာ paste လုပ်ပြီး ပို့နိုင်ပါတယ်။",
+      fbCopyFail: "ကူးယူလို့ မရပါ။ Message ကို ကိုယ်တိုင် select လုပ်ပြီး ကူးပေးပါ။",
+      fbHistory: "ပို့ခဲ့ဖူးသော message များ"
     },
     en: {
       home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Stories", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
@@ -182,7 +195,20 @@ const APP = {
       shadowNoCaptions: "This video has no Japanese subtitles.",
       shadowBlocked: "Subtitles could not be loaded. Please try again later.",
       shadowTrLoading: "Translating…",
-      shadowTrFailed: "Translation unavailable. Showing Japanese only."
+      shadowTrFailed: "Translation unavailable. Showing Japanese only.",
+      fbTitle: "Send a message to the developer",
+      fbDesc: "Want a new feature, or something fixed? Tell the developer directly from here.",
+      fbTypeRequest: "Request", fbTypeBug: "Bug report", fbTypeOther: "Other",
+      fbNameLabel: "Name (optional)", fbNamePlaceholder: "e.g. Honey",
+      fbMessageLabel: "Message",
+      fbMessagePlaceholder: "What would you like added, or what is not working?",
+      fbSend: "Send via GitHub", fbCopy: "Copy message",
+      fbHelp: "“Send via GitHub” opens GitHub with your message filled in — just press Submit (a GitHub account is needed). No account? Copy the message and send it another way.",
+      fbEmpty: "Please write a message first.",
+      fbOpened: "GitHub opened in a new tab — press Submit there to send.",
+      fbCopied: "Message copied. Paste it wherever you like to send it.",
+      fbCopyFail: "Copy failed. Please select the message text and copy it manually.",
+      fbHistory: "Messages you sent before"
     }
   },
 
@@ -415,6 +441,7 @@ const APP = {
 
   init() {
     this.bindEvents();
+    this.initFeedback();
     this.initLanguage();
     this.loadSidePanel();
     this.showHomeView();
@@ -433,6 +460,125 @@ const APP = {
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => this.applyLanguage(btn.dataset.lang));
     });
+  },
+
+  // ---- Developer feedback (Settings) ----
+  // No email backend: sending opens a prefilled GitHub issue; copying is
+  // the fallback for users without a GitHub account.
+  feedbackType: "request",
+
+  initFeedback() {
+    const msg = document.getElementById("fbMessage");
+    if (!msg) return;
+    document.querySelectorAll("[data-fb-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.feedbackType = btn.dataset.fbType;
+        document.querySelectorAll("[data-fb-type]").forEach(b =>
+          b.classList.toggle("active", b === btn));
+      });
+    });
+    msg.addEventListener("input", () => this.updateFeedbackCount());
+    document.getElementById("fbSendBtn").addEventListener("click", () => this.sendFeedback());
+    document.getElementById("fbCopyBtn").addEventListener("click", () => this.copyFeedback());
+    this.updateFeedbackCount();
+    this.renderFeedbackHistory();
+  },
+
+  updateFeedbackCount() {
+    const msg = document.getElementById("fbMessage");
+    const count = document.getElementById("fbCount");
+    if (msg && count) count.textContent = msg.value.length + " / 2000";
+  },
+
+  feedbackStatus(key, kind) {
+    const el = document.getElementById("fbStatus");
+    if (!el) return;
+    el.textContent = key ? this.t(key) : "";
+    el.className = "fb-status" + (kind ? " " + kind : "");
+  },
+
+  // Returns {name, message} or null (with inline warning) if invalid.
+  readFeedback() {
+    const message = document.getElementById("fbMessage").value.trim();
+    if (!message) {
+      this.feedbackStatus("fbEmpty", "error");
+      document.getElementById("fbMessage").focus();
+      return null;
+    }
+    const name = document.getElementById("fbName").value.trim();
+    return { name, message: message.slice(0, 2000) };
+  },
+
+  feedbackText({ name, message }) {
+    const typeLabel = { request: "Request", bug: "Bug", other: "Other" }[this.feedbackType] || "Other";
+    const lines = ["[" + typeLabel + "] " + message];
+    if (name) lines.push("", "— " + name);
+    lines.push("", "---",
+      "Sent from YomiBako Settings · Level: " + String(this.state.level || "").toUpperCase() +
+      " · Skill: " + (this.state.skill || "-") + " · Language: " + this.state.lang);
+    return lines.join("\n");
+  },
+
+  saveFeedbackHistory(entry) {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("yb_feedback_history") || "[]"); } catch (e) {}
+    list.unshift(entry);
+    list = list.slice(0, 5);
+    try { localStorage.setItem("yb_feedback_history", JSON.stringify(list)); } catch (e) {}
+    this.renderFeedbackHistory();
+  },
+
+  renderFeedbackHistory() {
+    const wrap = document.getElementById("fbHistoryWrap");
+    const listEl = document.getElementById("fbHistoryList");
+    if (!wrap || !listEl) return;
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("yb_feedback_history") || "[]"); } catch (e) {}
+    if (!list.length) { wrap.style.display = "none"; return; }
+    wrap.style.display = "";
+    listEl.innerHTML = list.map(item => {
+      const date = new Date(item.at);
+      const when = isNaN(date) ? "" : date.toLocaleDateString() + " " +
+        date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const typeKey = { request: "fbTypeRequest", bug: "fbTypeBug", other: "fbTypeOther" }[item.type] || "fbTypeOther";
+      return "<li><span class=\"fb-hist-meta\">" + this.esc(this.t(typeKey)) +
+        (when ? " · " + this.esc(when) : "") + "</span>" + this.esc(item.message) + "</li>";
+    }).join("");
+  },
+
+  sendFeedback() {
+    const data = this.readFeedback();
+    if (!data) return;
+    const typeLabel = { request: "Request", bug: "Bug", other: "Other" }[this.feedbackType] || "Other";
+    const firstLine = data.message.split("\n")[0].slice(0, 60);
+    const title = "[" + typeLabel + "] " + firstLine;
+    const url = "https://github.com/honeychongelay/yomibako-mm/issues/new" +
+      "?title=" + encodeURIComponent(title) +
+      "&body=" + encodeURIComponent(this.feedbackText(data));
+    window.open(url, "_blank", "noopener");
+    this.feedbackStatus("fbOpened", "ok");
+    this.saveFeedbackHistory({ type: this.feedbackType, message: data.message, at: Date.now() });
+  },
+
+  async copyFeedback() {
+    const data = this.readFeedback();
+    if (!data) return;
+    const text = this.feedbackText(data);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      ta.remove();
+      if (!ok) { this.feedbackStatus("fbCopyFail", "error"); return; }
+    }
+    this.feedbackStatus("fbCopied", "ok");
+    this.saveFeedbackHistory({ type: this.feedbackType, message: data.message, at: Date.now() });
   },
 
   applyLanguage(lang) {
@@ -456,6 +602,7 @@ const APP = {
     const shadowNextBtn = document.getElementById("shadowNextBtn");
     if (shadowPrevBtn) shadowPrevBtn.setAttribute("aria-label", this.t("shadowPrev"));
     if (shadowNextBtn) shadowNextBtn.setAttribute("aria-label", this.t("shadowNext"));
+    this.renderFeedbackHistory();
     this.updateSkillBadges();
     this.updateBackLabels();
     this.updateSearchPlaceholder();

@@ -277,6 +277,37 @@
             </div>
           </div>
         </div>
+
+        <div class="settings-card feedback-card">
+          <div class="settings-mascot"><img src="mascot-write.png" alt="Sprout mascot writing" loading="lazy" /></div>
+          <div class="feedback-body">
+            <h4 data-i18n="fbTitle">Developer ကို message ပို့ရန်</h4>
+            <p data-i18n="fbDesc">အသစ်ထည့်စေချင်တာ၊ ပြင်စေချင်တာ ရှိရင် ဒီကနေ တိုက်ရိုက် ပြောနိုင်ပါတယ်။</p>
+            <div class="fb-types" role="group" aria-label="Message type">
+              <button class="fb-type active" data-fb-type="request" type="button" data-i18n="fbTypeRequest">တောင်းဆိုချက်</button>
+              <button class="fb-type" data-fb-type="bug" type="button" data-i18n="fbTypeBug">အမှားအယွင်း</button>
+              <button class="fb-type" data-fb-type="other" type="button" data-i18n="fbTypeOther">အခြား</button>
+            </div>
+            <label class="fb-label" for="fbName" data-i18n="fbNameLabel">နာမည် (မထည့်လည်း ရပါတယ်)</label>
+            <input class="fb-input" id="fbName" type="text" maxlength="60" autocomplete="name"
+                   data-i18n-placeholder="fbNamePlaceholder" placeholder="ဥပမာ - Honey" />
+            <label class="fb-label" for="fbMessage" data-i18n="fbMessageLabel">Message</label>
+            <textarea class="fb-input fb-textarea" id="fbMessage" rows="5" maxlength="2000"
+                      data-i18n-placeholder="fbMessagePlaceholder"
+                      placeholder="ဘာထည့်စေချင်လဲ၊ ဘာအဆင်မပြေဘူးလဲ ရေးပေးပါ…"></textarea>
+            <div class="fb-count" id="fbCount">0 / 2000</div>
+            <p class="fb-status" id="fbStatus" role="status" aria-live="polite"></p>
+            <div class="fb-actions">
+              <button class="fb-send" id="fbSendBtn" type="button" data-i18n="fbSend">GitHub ဖြင့် ပို့ရန်</button>
+              <button class="fb-copy" id="fbCopyBtn" type="button" data-i18n="fbCopy">Message ကူးယူရန်</button>
+            </div>
+            <p class="fb-help" data-i18n="fbHelp">“GitHub ဖြင့် ပို့ရန်” ကို နှိပ်ရင် GitHub စာမျက်နှာ ပွင့်လာပြီး Submit နှိပ်ရုံပါပဲ (GitHub account လိုပါတယ်)။ Account မရှိရင် Message ကို ကူးယူပြီး တခြားနည်းနဲ့ ပို့ပေးပါ။</p>
+            <div class="fb-history" id="fbHistoryWrap" style="display:none;">
+              <h5 data-i18n="fbHistory">ပို့ခဲ့ဖူးသော message များ</h5>
+              <ul id="fbHistoryList"></ul>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
