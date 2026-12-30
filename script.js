@@ -145,10 +145,12 @@ const APP = {
       fbNameLabel: "နာမည် (မထည့်လည်း ရပါတယ်)", fbNamePlaceholder: "ဥပမာ - Honey",
       fbMessageLabel: "Message",
       fbMessagePlaceholder: "ဘာထည့်စေချင်လဲ၊ ဘာအဆင်မပြေဘူးလဲ ရေးပေးပါ…",
-      fbSend: "GitHub ဖြင့် ပို့ရန်", fbCopy: "Message ကူးယူရန်",
-      fbHelp: "“GitHub ဖြင့် ပို့ရန်” ကို နှိပ်ရင် GitHub စာမျက်နှာ ပွင့်လာပြီး Submit နှိပ်ရုံပါပဲ (GitHub account လိုပါတယ်)။ Account မရှိရင် Message ကို ကူးယူပြီး တခြားနည်းနဲ့ ပို့ပေးပါ။",
+      fbSend: "Message ပို့ရန်", fbCopy: "Message ကူးယူရန်",
+      fbHelp: "Message က developer ဆီ email နဲ့ တိုက်ရိုက် ရောက်သွားပါမယ်။ Account ဖွင့်စရာ မလိုပါဘူး။",
       fbEmpty: "Message အရင် ရေးပေးပါ။",
-      fbOpened: "GitHub စာမျက်နှာ ပွင့်လာပါပြီ — Submit နှိပ်ပြီး ပို့ပေးပါ။",
+      fbSending: "ပို့နေပါတယ်…",
+      fbSent: "ပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါတယ်!",
+      fbSendFail: "ပို့လို့ မရပါ။ Internet စစ်ပြီး ထပ်ကြိုးစားပါ၊ ဒါမှမဟုတ် Message ကူးယူရန် ကို သုံးပေးပါ။",
       fbCopied: "Message ကူးယူပြီးပါပြီ။ ကြိုက်တဲ့နေရာမှာ paste လုပ်ပြီး ပို့နိုင်ပါတယ်။",
       fbCopyFail: "ကူးယူလို့ မရပါ။ Message ကို ကိုယ်တိုင် select လုပ်ပြီး ကူးပေးပါ။",
       fbHistory: "ပို့ခဲ့ဖူးသော message များ"
@@ -202,10 +204,12 @@ const APP = {
       fbNameLabel: "Name (optional)", fbNamePlaceholder: "e.g. Honey",
       fbMessageLabel: "Message",
       fbMessagePlaceholder: "What would you like added, or what is not working?",
-      fbSend: "Send via GitHub", fbCopy: "Copy message",
-      fbHelp: "“Send via GitHub” opens GitHub with your message filled in — just press Submit (a GitHub account is needed). No account? Copy the message and send it another way.",
+      fbSend: "Send message", fbCopy: "Copy message",
+      fbHelp: "Your message goes directly to the developer by email. No account needed.",
       fbEmpty: "Please write a message first.",
-      fbOpened: "GitHub opened in a new tab — press Submit there to send.",
+      fbSending: "Sending…",
+      fbSent: "Message sent. Thank you!",
+      fbSendFail: "Could not send. Check your connection and try again, or use Copy message instead.",
       fbCopied: "Message copied. Paste it wherever you like to send it.",
       fbCopyFail: "Copy failed. Please select the message text and copy it manually.",
       fbHistory: "Messages you sent before"
@@ -463,9 +467,11 @@ const APP = {
   },
 
   // ---- Developer feedback (Settings) ----
-  // No email backend: sending opens a prefilled GitHub issue; copying is
-  // the fallback for users without a GitHub account.
+  // Sends by email via FormSubmit's AJAX endpoint. The endpoint uses a
+  // random alias, so the destination address never appears in site code.
+  // Copying stays as a fallback if sending fails.
   feedbackType: "request",
+  feedbackSending: false,
 
   initFeedback() {
     const msg = document.getElementById("fbMessage");
@@ -546,18 +552,48 @@ const APP = {
     }).join("");
   },
 
-  sendFeedback() {
+  async sendFeedback() {
+    if (this.feedbackSending) return;
     const data = this.readFeedback();
     if (!data) return;
     const typeLabel = { request: "Request", bug: "Bug", other: "Other" }[this.feedbackType] || "Other";
     const firstLine = data.message.split("\n")[0].slice(0, 60);
-    const title = "[" + typeLabel + "] " + firstLine;
-    const url = "https://github.com/honeychongelay/yomibako-mm/issues/new" +
-      "?title=" + encodeURIComponent(title) +
-      "&body=" + encodeURIComponent(this.feedbackText(data));
-    window.open(url, "_blank", "noopener");
-    this.feedbackStatus("fbOpened", "ok");
-    this.saveFeedbackHistory({ type: this.feedbackType, message: data.message, at: Date.now() });
+    const payload = {
+      _subject: "[YomiBako " + typeLabel + "] " + firstLine,
+      type: typeLabel,
+      message: data.message,
+      context: "Level: " + String(this.state.level || "").toUpperCase() +
+        " · Skill: " + (this.state.skill || "-") + " · Language: " + this.state.lang,
+      _url: "https://yomibako-mm.vercel.app/",
+      _captcha: "false",
+      _template: "table"
+    };
+    if (data.name) payload.name = data.name;
+    const btn = document.getElementById("fbSendBtn");
+    this.feedbackSending = true;
+    if (btn) { btn.disabled = true; btn.textContent = this.t("fbSending"); }
+    this.feedbackStatus("fbSending", "");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/e35b9e5b4c5cd70945bcbda4c1a2b294", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      let result = null;
+      try { result = await res.json(); } catch (e) {}
+      if (!res.ok || (result && (result.success === false || result.success === "false"))) {
+        throw new Error("send failed");
+      }
+      document.getElementById("fbMessage").value = "";
+      this.updateFeedbackCount();
+      this.feedbackStatus("fbSent", "ok");
+      this.saveFeedbackHistory({ type: this.feedbackType, message: data.message, at: Date.now() });
+    } catch (e) {
+      this.feedbackStatus("fbSendFail", "error");
+    } finally {
+      this.feedbackSending = false;
+      if (btn) { btn.disabled = false; btn.textContent = this.t("fbSend"); }
+    }
   },
 
   async copyFeedback() {
