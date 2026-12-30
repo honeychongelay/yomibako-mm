@@ -33,7 +33,7 @@ const APP = {
       grammar: [{ title: "N5 Grammar Note", subtitle: "MAY", cover: "cover-grammar-n5.jpg", count: 94 }]
     },
     n4: {
-      kanji: [{ title: "にほんごチャレンジ N4・N5 かんじ", subtitle: "Kanji · N4", cover: "cover-nihongo-challenge-n4-kanji.jpg", count: 200 }],
+      kanji: [{ title: "にほんごチャレンジ N4・N5 かんじ", subtitle: "Kanji · N4", cover: "cover-nihongo-challenge-n4-kanji.jpg", count: 208 }],
       vocab: [{ title: "みんなの日本語 初級II", subtitle: "Vocabulary · N4", cover: "cover-minna-n4.jpg" }],
       grammar: [{ title: "N4 Grammar Note", subtitle: "CIC", cover: "cover-grammar-n4.jpg", count: 91 }]
     },
