@@ -153,6 +153,12 @@ const APP = {
       fbSendFail: "ပို့လို့ မရပါ။ Internet စစ်ပြီး ထပ်ကြိုးစားပါ၊ ဒါမှမဟုတ် Message ကူးယူရန် ကို သုံးပေးပါ။",
       fbCopied: "Message ကူးယူပြီးပါပြီ။ ကြိုက်တဲ့နေရာမှာ paste လုပ်ပြီး ပို့နိုင်ပါတယ်။",
       fbCopyFail: "ကူးယူလို့ မရပါ။ Message ကို ကိုယ်တိုင် select လုပ်ပြီး ကူးပေးပါ။",
+      fbImageLabel: "ပုံ ထည့်ရန် (မထည့်လည်း ရပါတယ်)",
+      fbImageChoose: "ပုံ ရွေးရန်",
+      fbImageHint: "Image file · အများဆုံး 5 MB",
+      fbImageRemove: "ဖျက်ရန်",
+      fbImageTooBig: "ပုံက 5 MB ထက် ကြီးနေပါတယ်။ ပုံအသေးလေး ရွေးပေးပါ။",
+      fbImageWrongType: "Image file ပဲ ထည့်လို့ ရပါတယ်။",
       fbHistory: "ပို့ခဲ့ဖူးသော message များ"
     },
     en: {
@@ -212,6 +218,12 @@ const APP = {
       fbSendFail: "Could not send. Check your connection and try again, or use Copy message instead.",
       fbCopied: "Message copied. Paste it wherever you like to send it.",
       fbCopyFail: "Copy failed. Please select the message text and copy it manually.",
+      fbImageLabel: "Attach an image (optional)",
+      fbImageChoose: "Choose image",
+      fbImageHint: "Image file · max 5 MB",
+      fbImageRemove: "Remove",
+      fbImageTooBig: "That image is over 5 MB. Please choose a smaller one.",
+      fbImageWrongType: "Only image files can be attached.",
       fbHistory: "Messages you sent before"
     }
   },
@@ -472,6 +484,8 @@ const APP = {
   // Copying stays as a fallback if sending fails.
   feedbackType: "request",
   feedbackSending: false,
+  feedbackImage: null,
+  feedbackImageUrl: null,
 
   initFeedback() {
     const msg = document.getElementById("fbMessage");
@@ -484,6 +498,10 @@ const APP = {
       });
     });
     msg.addEventListener("input", () => this.updateFeedbackCount());
+    const imageInput = document.getElementById("fbImage");
+    if (imageInput) imageInput.addEventListener("change", () => this.onFeedbackImage(imageInput));
+    const imageRemove = document.getElementById("fbImageRemove");
+    if (imageRemove) imageRemove.addEventListener("click", () => this.clearFeedbackImage());
     document.getElementById("fbSendBtn").addEventListener("click", () => this.sendFeedback());
     document.getElementById("fbCopyBtn").addEventListener("click", () => this.copyFeedback());
     this.updateFeedbackCount();
@@ -501,6 +519,61 @@ const APP = {
     if (!el) return;
     el.textContent = key ? this.t(key) : "";
     el.className = "fb-status" + (kind ? " " + kind : "");
+  },
+
+  formatFeedbackImageSize(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  },
+
+  onFeedbackImage(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type || "")) {
+      input.value = "";
+      this.feedbackStatus("fbImageWrongType", "error");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      input.value = "";
+      this.feedbackStatus("fbImageTooBig", "error");
+      return;
+    }
+    if (this.feedbackImageUrl) URL.revokeObjectURL(this.feedbackImageUrl);
+    this.feedbackImage = file;
+    this.feedbackImageUrl = URL.createObjectURL(file);
+    const preview = document.getElementById("fbImagePreview");
+    const thumb = document.getElementById("fbImageThumb");
+    const meta = document.getElementById("fbImageMeta");
+    if (thumb) thumb.src = this.feedbackImageUrl;
+    if (meta) meta.textContent = file.name + " · " + this.formatFeedbackImageSize(file.size);
+    if (preview) preview.style.display = "";
+    this.feedbackStatus("", "");
+  },
+
+  clearFeedbackImage() {
+    this.feedbackImage = null;
+    if (this.feedbackImageUrl) URL.revokeObjectURL(this.feedbackImageUrl);
+    this.feedbackImageUrl = null;
+    const input = document.getElementById("fbImage");
+    if (input) input.value = "";
+    const preview = document.getElementById("fbImagePreview");
+    if (preview) preview.style.display = "none";
+    const thumb = document.getElementById("fbImageThumb");
+    if (thumb) thumb.removeAttribute("src");
+    const meta = document.getElementById("fbImageMeta");
+    if (meta) meta.textContent = "";
+  },
+
+  setFeedbackControlsDisabled(disabled) {
+    ["fbSendBtn", "fbCopyBtn", "fbName", "fbMessage", "fbImage", "fbImageRemove"]
+      .forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    document.querySelectorAll("[data-fb-type]").forEach(btn => { btn.disabled = disabled; });
+    const imageBtn = document.getElementById("fbImageBtn");
+    if (imageBtn) imageBtn.classList.toggle("disabled", disabled);
   },
 
   // Returns {name, message} or null (with inline warning) if invalid.
@@ -571,20 +644,37 @@ const APP = {
     if (data.name) payload.name = data.name;
     const btn = document.getElementById("fbSendBtn");
     this.feedbackSending = true;
-    if (btn) { btn.disabled = true; btn.textContent = this.t("fbSending"); }
+    this.setFeedbackControlsDisabled(true);
+    if (btn) btn.textContent = this.t("fbSending");
     this.feedbackStatus("fbSending", "");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/e35b9e5b4c5cd70945bcbda4c1a2b294", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      let request;
+      if (this.feedbackImage) {
+        // Multipart so the image arrives as an email attachment.
+        // No Content-Type header: the browser sets the boundary itself.
+        const form = new FormData();
+        Object.keys(payload).forEach(key => form.append(key, payload[key]));
+        form.append("attachment", this.feedbackImage, this.feedbackImage.name);
+        request = {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: form
+        };
+      } else {
+        request = {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        };
+      }
+      const res = await fetch("https://formsubmit.co/ajax/e35b9e5b4c5cd70945bcbda4c1a2b294", request);
       let result = null;
       try { result = await res.json(); } catch (e) {}
       if (!res.ok || (result && (result.success === false || result.success === "false"))) {
         throw new Error("send failed");
       }
       document.getElementById("fbMessage").value = "";
+      this.clearFeedbackImage();
       this.updateFeedbackCount();
       this.feedbackStatus("fbSent", "ok");
       this.saveFeedbackHistory({ type: this.feedbackType, message: data.message, at: Date.now() });
@@ -592,7 +682,8 @@ const APP = {
       this.feedbackStatus("fbSendFail", "error");
     } finally {
       this.feedbackSending = false;
-      if (btn) { btn.disabled = false; btn.textContent = this.t("fbSend"); }
+      this.setFeedbackControlsDisabled(false);
+      if (btn) btn.textContent = this.t("fbSend");
     }
   },
 

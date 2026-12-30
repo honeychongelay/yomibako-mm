@@ -130,24 +130,40 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(29,111,209,.45);
 .mini{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:#e6f2fb;
   font-weight:800;font-size:13.5px;color:var(--blue-dark)}
 .mini.disabled{background:#edf1f4;color:#b3c0cb}
-.settings-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
-  padding:24px;display:flex;gap:22px;align-items:center}
-.settings-mascot{flex:0 0 128px}
-.settings-mascot img{width:128px;height:auto;display:block}
-.settings-card h4{margin:0 0 6px;font-size:17px}
-.settings-card p{margin:0 0 15px;color:var(--muted);font-size:13.5px;line-height:1.7}
-@media(max-width:560px){.settings-card{flex-direction:column;text-align:center}.settings-card .lang-toggle{justify-content:center}}
+/* Settings: clean, professional cards (no mascot/cartoon elements) */
+#viewSettings .settings-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 2px 10px rgba(30,60,90,.05);padding:26px 28px;display:block;max-width:760px}
+#viewSettings .settings-card h4{margin:0 0 6px;font-size:16px;font-weight:700;letter-spacing:.01em}
+#viewSettings .settings-card p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.7}
+#viewSettings .lang-toggle{margin-left:0;width:fit-content}
+@media(max-width:560px){#viewSettings .settings-card{padding:20px}}
 
 /* ---------- developer feedback (settings) ---------- */
-.feedback-card{align-items:flex-start;margin-top:16px;text-align:left}
-.feedback-body{flex:1;min-width:0;width:100%}
-.fb-types{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.fb-type{padding:10px 16px;border-radius:999px;background:#e6f2fb;color:var(--blue-dark);
-  font-weight:800;font-size:13px;min-height:44px;border:2px solid transparent}
-.fb-type.active{background:var(--blue);color:#fff;border-color:var(--blue-dark)}
-.fb-label{display:block;font-size:13px;font-weight:800;margin:0 0 6px}
+.feedback-card{margin-top:16px;text-align:left}
+.feedback-body{min-width:0;width:100%}
+.fb-types{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.fb-type{padding:9px 16px;border-radius:10px;background:#eef4fa;color:var(--blue-dark);
+  font-weight:700;font-size:13px;min-height:42px;border:1px solid var(--line)}
+.fb-type.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fb-type:disabled{opacity:.55}
+.fb-label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
 .fb-input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;color:var(--ink);
-  background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 14px}
+.fb-input:disabled{background:#f4f7fa;color:var(--muted)}
+.fb-image-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.fb-image-btn{display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:10px;
+  background:#fff;color:var(--blue-dark);font-weight:700;font-size:13px;border:1px solid var(--blue);cursor:pointer}
+.fb-image-btn:hover{background:#eef4fa}
+.fb-image-btn.disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
+.fb-image-hint{font-size:12.5px;color:var(--faint);font-weight:600}
+.fb-image-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fb-image-preview{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;
+  background:#f7fafc;border:1px solid var(--line);border-radius:10px}
+.fb-image-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:0 0 auto}
+.fb-image-meta{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.fb-image-remove{padding:8px 14px;border-radius:8px;background:#fff;color:#c0392b;
+  font-weight:700;font-size:13px;border:1px solid #e5b8b3;min-height:40px;flex:0 0 auto}
+.fb-image-remove:disabled{opacity:.55}
 .fb-input:focus{outline:3px solid rgba(29,111,209,.45);outline-offset:1px;background:#fff}
 .fb-textarea{resize:vertical;min-height:110px;line-height:1.7;margin-bottom:4px}
 .fb-count{text-align:right;font-size:11.5px;color:var(--faint);font-weight:700}
@@ -155,11 +171,12 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(29,111,209,.45);
 .fb-status.error{color:#c0392b}
 .fb-status.ok{color:var(--green-dark)}
 .fb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.fb-send{background:var(--blue);color:#fff;font-weight:800;font-size:13.5px;
-  padding:12px 20px;border-radius:999px;min-height:46px}
+.fb-send{background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;
+  padding:11px 22px;border-radius:10px;min-height:44px}
 .fb-send:disabled{opacity:.55;cursor:wait}
-.fb-copy{background:#fff;color:var(--blue-dark);font-weight:800;font-size:13.5px;
-  padding:12px 20px;border-radius:999px;min-height:46px;border:2px solid var(--blue)}
+.fb-copy{background:#fff;color:var(--blue-dark);font-weight:700;font-size:13.5px;
+  padding:11px 22px;border-radius:10px;min-height:44px;border:1px solid var(--blue)}
+.fb-copy:disabled{opacity:.55}
 .settings-card p.fb-help{margin:12px 0 0;font-size:12.5px}
 .fb-history{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .fb-history h5{margin:0 0 8px;font-size:13.5px}

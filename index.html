@@ -267,7 +267,6 @@
       <section class="step-view" id="viewSettings" style="display:none;">
         <div class="step-header"><div class="step-heading"><div><h3 data-i18n="settings">ဆက်တင်</h3></div></div></div>
         <div class="settings-card">
-          <div class="settings-mascot"><img src="mascot-think.png" alt="Sprout mascot thinking" loading="lazy" /></div>
           <div>
             <h4 data-i18n="language">ဘာသာစကား</h4>
             <p data-i18n="languageDesc">UI စာသားတွေကို မြန်မာ / English ပြောင်းနိုင်ပါတယ်။</p>
@@ -279,7 +278,6 @@
         </div>
 
         <div class="settings-card feedback-card">
-          <div class="settings-mascot"><img src="mascot-write.png" alt="Sprout mascot writing" loading="lazy" /></div>
           <div class="feedback-body">
             <h4 data-i18n="fbTitle">Developer ကို message ပို့ရန်</h4>
             <p data-i18n="fbDesc">အသစ်ထည့်စေချင်တာ၊ ပြင်စေချင်တာ ရှိရင် ဒီကနေ တိုက်ရိုက် ပြောနိုင်ပါတယ်။</p>
@@ -296,6 +294,17 @@
                       data-i18n-placeholder="fbMessagePlaceholder"
                       placeholder="ဘာထည့်စေချင်လဲ၊ ဘာအဆင်မပြေဘူးလဲ ရေးပေးပါ…"></textarea>
             <div class="fb-count" id="fbCount">0 / 2000</div>
+            <label class="fb-label" for="fbImage" data-i18n="fbImageLabel">ပုံ ထည့်ရန် (မထည့်လည်း ရပါတယ်)</label>
+            <div class="fb-image-row">
+              <label class="fb-image-btn" id="fbImageBtn" for="fbImage" data-i18n="fbImageChoose">ပုံ ရွေးရန်</label>
+              <span class="fb-image-hint" data-i18n="fbImageHint">Image file · အများဆုံး 5 MB</span>
+              <input class="fb-image-input" id="fbImage" type="file" accept="image/*" />
+            </div>
+            <div class="fb-image-preview" id="fbImagePreview" style="display:none;">
+              <img class="fb-image-thumb" id="fbImageThumb" alt="" />
+              <span class="fb-image-meta" id="fbImageMeta"></span>
+              <button class="fb-image-remove" id="fbImageRemove" type="button" data-i18n="fbImageRemove">ဖျက်ရန်</button>
+            </div>
             <p class="fb-status" id="fbStatus" role="status" aria-live="polite"></p>
             <div class="fb-actions">
               <button class="fb-send" id="fbSendBtn" type="button" data-i18n="fbSend">Message ပို့ရန်</button>
