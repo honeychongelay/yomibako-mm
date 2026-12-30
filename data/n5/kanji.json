@@ -1,0 +1,3216 @@
+{
+  "level": "n5",
+  "title": "Kanji Master N5",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "第1週",
+      "cards": [
+        {
+          "id": 1,
+          "kanji": "一",
+          "meaning": "တစ်",
+          "readings": {
+            "on": "イチ、イツ",
+            "kun": "ひと・つ"
+          },
+          "mnemonic": "မျဉ်းတစ်ကြောင်းတည်းက နံပါတ်တစ်။",
+          "vocab": [
+            {
+              "kanji": "一人",
+              "hiragana": "ひとり",
+              "meaning": "တစ်ယောက်တည်း"
+            },
+            {
+              "kanji": "一月",
+              "hiragana": "いちがつ",
+              "meaning": "ဇန်နဝါရီလ"
+            },
+            {
+              "kanji": "一日",
+              "hiragana": "ついたち",
+              "meaning": "လ၏ ပထမနေ့"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "kanji": "二",
+          "meaning": "နှစ်",
+          "readings": {
+            "on": "ニ",
+            "kun": "ふた・つ"
+          },
+          "mnemonic": "မျဉ်းနှစ်ကြောင်းက နံပါတ်နှစ်။",
+          "vocab": [
+            {
+              "kanji": "二人",
+              "hiragana": "ふたり",
+              "meaning": "နှစ်ယောက်"
+            },
+            {
+              "kanji": "二月",
+              "hiragana": "にがつ",
+              "meaning": "ဖေဖော်ဝါရီလ"
+            },
+            {
+              "kanji": "二日",
+              "hiragana": "ふつか",
+              "meaning": "နှစ်ရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "kanji": "三",
+          "meaning": "သုံး",
+          "readings": {
+            "on": "サン",
+            "kun": "みっ・つ"
+          },
+          "mnemonic": "မျဉ်းသုံးကြောင်းက နံပါတ်သုံး။",
+          "vocab": [
+            {
+              "kanji": "三人",
+              "hiragana": "さんにん",
+              "meaning": "သုံးယောက်"
+            },
+            {
+              "kanji": "三月",
+              "hiragana": "さんがつ",
+              "meaning": "မတ်လ"
+            },
+            {
+              "kanji": "三日",
+              "hiragana": "みっか",
+              "meaning": "သုံးရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "kanji": "四",
+          "meaning": "လေး",
+          "readings": {
+            "on": "シ",
+            "kun": "よん、よっ・つ"
+          },
+          "mnemonic": "ပြတင်းပေါက်လေးထောင့်ထဲမှာ လေးခု ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "四人",
+              "hiragana": "よにん",
+              "meaning": "လေးယောက်"
+            },
+            {
+              "kanji": "四月",
+              "hiragana": "しがつ",
+              "meaning": "ဧပြီလ"
+            },
+            {
+              "kanji": "四日",
+              "hiragana": "よっか",
+              "meaning": "လေးရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "kanji": "五",
+          "meaning": "ငါး",
+          "readings": {
+            "on": "ゴ",
+            "kun": "いつ・つ"
+          },
+          "mnemonic": "လက်ငါးချောင်း ဖြန့်ထားသလို မှတ်ပါ။",
+          "vocab": [
+            {
+              "kanji": "五人",
+              "hiragana": "ごにん",
+              "meaning": "ငါးယောက်"
+            },
+            {
+              "kanji": "五月",
+              "hiragana": "ごがつ",
+              "meaning": "မေလ"
+            },
+            {
+              "kanji": "五日",
+              "hiragana": "いつか",
+              "meaning": "ငါးရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "kanji": "六",
+          "meaning": "ခြောက်",
+          "readings": {
+            "on": "ロク",
+            "kun": "むっ・つ"
+          },
+          "mnemonic": "အမိုးအောက်မှာ ခြောက်ခု ဝှက်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "六人",
+              "hiragana": "ろくにん",
+              "meaning": "ခြောက်ယောက်"
+            },
+            {
+              "kanji": "六月",
+              "hiragana": "ろくがつ",
+              "meaning": "ဇွန်လ"
+            },
+            {
+              "kanji": "六日",
+              "hiragana": "むいか",
+              "meaning": "ခြောက်ရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "kanji": "七",
+          "meaning": "ခုနစ်",
+          "readings": {
+            "on": "シチ",
+            "kun": "なな・つ"
+          },
+          "mnemonic": "ခုနစ်ဂဏန်းကို ပြောင်းပြန်လှန်ထားသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "七人",
+              "hiragana": "しちにん",
+              "meaning": "ခုနစ်ယောက်"
+            },
+            {
+              "kanji": "七月",
+              "hiragana": "しちがつ",
+              "meaning": "ဇူလိုင်လ"
+            },
+            {
+              "kanji": "七日",
+              "hiragana": "なのか",
+              "meaning": "ခုနစ်ရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "kanji": "八",
+          "meaning": "ရှစ်",
+          "readings": {
+            "on": "ハチ",
+            "kun": "やっ・つ"
+          },
+          "mnemonic": "အောက်ကို ပြန့်ကားသွားတဲ့ မျဉ်းနှစ်ကြောင်းက ရှစ်။",
+          "vocab": [
+            {
+              "kanji": "八人",
+              "hiragana": "はちにん",
+              "meaning": "ရှစ်ယောက်"
+            },
+            {
+              "kanji": "八月",
+              "hiragana": "はちがつ",
+              "meaning": "ဩဂုတ်လ"
+            },
+            {
+              "kanji": "八日",
+              "hiragana": "ようか",
+              "meaning": "ရှစ်ရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "kanji": "九",
+          "meaning": "ကိုး",
+          "readings": {
+            "on": "キュウ、ク",
+            "kun": "ここの・つ"
+          },
+          "mnemonic": "ကွေးနေတဲ့ အမြီးလေးက နံပါတ်ကိုး။",
+          "vocab": [
+            {
+              "kanji": "九人",
+              "hiragana": "きゅうにん",
+              "meaning": "ကိုးယောက်"
+            },
+            {
+              "kanji": "九月",
+              "hiragana": "くがつ",
+              "meaning": "စက်တင်ဘာလ"
+            },
+            {
+              "kanji": "九日",
+              "hiragana": "ここのか",
+              "meaning": "ကိုးရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "kanji": "十",
+          "meaning": "ဆယ်",
+          "readings": {
+            "on": "ジュウ",
+            "kun": "とお"
+          },
+          "mnemonic": "လက်နှစ်ဖက် ဆယ်ချောင်း ပြည့်သွားပြီ။",
+          "vocab": [
+            {
+              "kanji": "十人",
+              "hiragana": "じゅうにん",
+              "meaning": "ဆယ်ယောက်"
+            },
+            {
+              "kanji": "十月",
+              "hiragana": "じゅうがつ",
+              "meaning": "အောက်တိုဘာလ"
+            },
+            {
+              "kanji": "十日",
+              "hiragana": "とおか",
+              "meaning": "ဆယ်ရက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "kanji": "百",
+          "meaning": "ရာ",
+          "readings": {
+            "on": "ヒャク",
+            "kun": "—"
+          },
+          "mnemonic": "တစ်ရဲ့ အောက်မှာ နေ့ရက်တွေ အများကြီး စုရင် တစ်ရာ။",
+          "vocab": [
+            {
+              "kanji": "百円",
+              "hiragana": "ひゃくえん",
+              "meaning": "ယန်တစ်ရာ"
+            },
+            {
+              "kanji": "三百",
+              "hiragana": "さんびゃく",
+              "meaning": "သုံးရာ"
+            },
+            {
+              "kanji": "百人",
+              "hiragana": "ひゃくにん",
+              "meaning": "လူတစ်ရာ"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "kanji": "千",
+          "meaning": "ထောင်",
+          "readings": {
+            "on": "セン",
+            "kun": "ち"
+          },
+          "mnemonic": "တစ်ရာထက် တစ်ဆင့် ပိုများတာ တစ်ထောင်။",
+          "vocab": [
+            {
+              "kanji": "千円",
+              "hiragana": "せんえん",
+              "meaning": "ယန်တစ်ထောင်"
+            },
+            {
+              "kanji": "三千",
+              "hiragana": "さんぜん",
+              "meaning": "သုံးထောင်"
+            },
+            {
+              "kanji": "千人",
+              "hiragana": "せんにん",
+              "meaning": "လူတစ်ထောင်"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "kanji": "万",
+          "meaning": "သောင်း",
+          "readings": {
+            "on": "マン、バン",
+            "kun": "—"
+          },
+          "mnemonic": "တစ်ထောင်ထက် ပိုများတဲ့ တစ်သောင်း။",
+          "vocab": [
+            {
+              "kanji": "一万円",
+              "hiragana": "いちまんえん",
+              "meaning": "ယန်တစ်သောင်း"
+            },
+            {
+              "kanji": "三万円",
+              "hiragana": "さんまんえん",
+              "meaning": "ယန်သုံးသောင်း"
+            },
+            {
+              "kanji": "万人",
+              "hiragana": "ばんにん",
+              "meaning": "လူအများ"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "kanji": "円",
+          "meaning": "ယန်း၊ အဝိုင်း",
+          "readings": {
+            "on": "エン",
+            "kun": "まる・い"
+          },
+          "mnemonic": "ဝိုင်းဝိုင်းလေးမို့ ယန်းအကြွေစေ့ကို မှတ်ပါ။",
+          "vocab": [
+            {
+              "kanji": "百円",
+              "hiragana": "ひゃくえん",
+              "meaning": "ယန်တစ်ရာ"
+            },
+            {
+              "kanji": "千円",
+              "hiragana": "せんえん",
+              "meaning": "ယန်တစ်ထောင်"
+            },
+            {
+              "kanji": "円い",
+              "hiragana": "まるい",
+              "meaning": "ဝိုင်းသော"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "kanji": "月",
+          "meaning": "လ၊ လ (လမင်း)",
+          "readings": {
+            "on": "ゲツ、ガツ",
+            "kun": "つき"
+          },
+          "mnemonic": "လခြမ်းလေးက ကောင်းကင်မှာ ထွန်းနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "月曜日",
+              "hiragana": "げつようび",
+              "meaning": "တနင်္လာနေ့"
+            },
+            {
+              "kanji": "一月",
+              "hiragana": "いちがつ",
+              "meaning": "ဇန်နဝါရီလ"
+            },
+            {
+              "kanji": "毎月",
+              "hiragana": "まいつき",
+              "meaning": "လတိုင်း"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "kanji": "火",
+          "meaning": "မီး",
+          "readings": {
+            "on": "カ",
+            "kun": "ひ"
+          },
+          "mnemonic": "မီးတောက်လေးတွေ တက်နေသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "火曜日",
+              "hiragana": "かようび",
+              "meaning": "အင်္ဂါနေ့"
+            },
+            {
+              "kanji": "火事",
+              "hiragana": "かじ",
+              "meaning": "မီးလောင်မှု"
+            },
+            {
+              "kanji": "花火",
+              "hiragana": "はなび",
+              "meaning": "မီးရှူးမီးပန်း"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "kanji": "水",
+          "meaning": "ရေ",
+          "readings": {
+            "on": "スイ",
+            "kun": "みず"
+          },
+          "mnemonic": "ရေစီးကြောင်းလေးက အလယ်က စီးဆင်းနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "水曜日",
+              "hiragana": "すいようび",
+              "meaning": "ဗုဒ္ဓဟူးနေ့"
+            },
+            {
+              "kanji": "水",
+              "hiragana": "みず",
+              "meaning": "ရေ"
+            },
+            {
+              "kanji": "水道",
+              "hiragana": "すいどう",
+              "meaning": "ရေပိုက်"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "kanji": "木",
+          "meaning": "သစ်ပင်၊ သစ်သား",
+          "readings": {
+            "on": "モク、ボク",
+            "kun": "き"
+          },
+          "mnemonic": "ပင်စည်နဲ့ အကိုင်းအခက်တွေက သစ်ပင်။",
+          "vocab": [
+            {
+              "kanji": "木曜日",
+              "hiragana": "もくようび",
+              "meaning": "ကြာသပတေးနေ့"
+            },
+            {
+              "kanji": "木",
+              "hiragana": "き",
+              "meaning": "သစ်ပင်"
+            },
+            {
+              "kanji": "木村",
+              "hiragana": "きむら",
+              "meaning": "ကီမူရာ (နာမည်)"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "kanji": "金",
+          "meaning": "ရွှေ၊ ပိုက်ဆံ",
+          "readings": {
+            "on": "キン、コン",
+            "kun": "かね"
+          },
+          "mnemonic": "အမိုးအောက်မှာ ရွှေတုံးတွေ ဝှက်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "金曜日",
+              "hiragana": "きんようび",
+              "meaning": "သောကြာနေ့"
+            },
+            {
+              "kanji": "お金",
+              "hiragana": "おかね",
+              "meaning": "ပိုက်ဆံ"
+            },
+            {
+              "kanji": "金持ち",
+              "hiragana": "かねもち",
+              "meaning": "ချမ်းသာသူ"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "kanji": "土",
+          "meaning": "မြေကြီး",
+          "readings": {
+            "on": "ド、ト",
+            "kun": "つち"
+          },
+          "mnemonic": "မြေကြီးပေါ်မှာ အပင်လေး ပေါက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "土曜日",
+              "hiragana": "どようび",
+              "meaning": "စနေနေ့"
+            },
+            {
+              "kanji": "土",
+              "hiragana": "つち",
+              "meaning": "မြေကြီး"
+            },
+            {
+              "kanji": "土地",
+              "hiragana": "とち",
+              "meaning": "မြေကွက်"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "kanji": "日",
+          "meaning": "နေ၊ ရက်",
+          "readings": {
+            "on": "ニチ、ジツ",
+            "kun": "ひ、か"
+          },
+          "mnemonic": "နေမင်းကြီးက လေးထောင့်ကွက်ထဲမှာ ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "日曜日",
+              "hiragana": "にちようび",
+              "meaning": "တနင်္ဂနွေနေ့"
+            },
+            {
+              "kanji": "毎日",
+              "hiragana": "まいにち",
+              "meaning": "နေ့တိုင်း"
+            },
+            {
+              "kanji": "今日",
+              "hiragana": "きょう",
+              "meaning": "ဒီနေ့"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "kanji": "年",
+          "meaning": "နှစ်",
+          "readings": {
+            "on": "ネン",
+            "kun": "とし"
+          },
+          "mnemonic": "နှစ်တစ်နှစ် ကုန်သွားတိုင်း အသက်တစ်နှစ် ကြီးလာတယ်။",
+          "vocab": [
+            {
+              "kanji": "今年",
+              "hiragana": "ことし",
+              "meaning": "ဒီနှစ်"
+            },
+            {
+              "kanji": "来年",
+              "hiragana": "らいねん",
+              "meaning": "နောက်နှစ်"
+            },
+            {
+              "kanji": "去年",
+              "hiragana": "きょねん",
+              "meaning": "မနှစ်က"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "kanji": "人",
+          "meaning": "လူ",
+          "readings": {
+            "on": "ジン、ニン",
+            "kun": "ひと"
+          },
+          "mnemonic": "ခြေနှစ်ချောင်းနဲ့ ရပ်နေတဲ့ လူတစ်ယောက်။",
+          "vocab": [
+            {
+              "kanji": "日本人",
+              "hiragana": "にほんじん",
+              "meaning": "ဂျပန်လူမျိုး"
+            },
+            {
+              "kanji": "一人",
+              "hiragana": "ひとり",
+              "meaning": "တစ်ယောက်တည်း"
+            },
+            {
+              "kanji": "大人",
+              "hiragana": "おとな",
+              "meaning": "လူကြီး"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "kanji": "口",
+          "meaning": "ပါးစပ်၊ အပေါက်",
+          "readings": {
+            "on": "コウ、ク",
+            "kun": "くち"
+          },
+          "mnemonic": "ပါးစပ်ကို ဖွင့်ထားသလို လေးထောင့်ပုံ။",
+          "vocab": [
+            {
+              "kanji": "口",
+              "hiragana": "くち",
+              "meaning": "ပါးစပ်"
+            },
+            {
+              "kanji": "入口",
+              "hiragana": "いりぐち",
+              "meaning": "အဝင်ပေါက်"
+            },
+            {
+              "kanji": "出口",
+              "hiragana": "でぐち",
+              "meaning": "အထွက်ပေါက်"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "kanji": "目",
+          "meaning": "မျက်လုံး",
+          "readings": {
+            "on": "モク",
+            "kun": "め"
+          },
+          "mnemonic": "မျက်လုံးကို ဘေးတိုက် ကြည့်ရသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "目",
+              "hiragana": "め",
+              "meaning": "မျက်လုံး"
+            },
+            {
+              "kanji": "目薬",
+              "hiragana": "めぐすり",
+              "meaning": "မျက်စဉ်းဆေး"
+            },
+            {
+              "kanji": "三日目",
+              "hiragana": "みっかめ",
+              "meaning": "သုံးရက်မြောက်နေ့"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "kanji": "耳",
+          "meaning": "နား",
+          "readings": {
+            "on": "ジ",
+            "kun": "みみ"
+          },
+          "mnemonic": "နားရွက်ပုံလေးနဲ့ တူတယ်။",
+          "vocab": [
+            {
+              "kanji": "耳",
+              "hiragana": "みみ",
+              "meaning": "နား"
+            },
+            {
+              "kanji": "耳鼻科",
+              "hiragana": "じびか",
+              "meaning": "နားနှာခေါင်းဌာန"
+            },
+            {
+              "kanji": "耳が痛い",
+              "hiragana": "みみがいたい",
+              "meaning": "နားနာသည်"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "kanji": "手",
+          "meaning": "လက်",
+          "readings": {
+            "on": "シュ",
+            "kun": "て"
+          },
+          "mnemonic": "လက်ချောင်းလေးတွေ ဖြန့်ထားတဲ့ လက်။",
+          "vocab": [
+            {
+              "kanji": "手",
+              "hiragana": "て",
+              "meaning": "လက်"
+            },
+            {
+              "kanji": "手紙",
+              "hiragana": "てがみ",
+              "meaning": "စာ"
+            },
+            {
+              "kanji": "上手",
+              "hiragana": "じょうず",
+              "meaning": "ကျွမ်းကျင်သော"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "kanji": "足",
+          "meaning": "ခြေထောက်၊ လုံလောက်သည်",
+          "readings": {
+            "on": "ソク",
+            "kun": "あし、た・りる"
+          },
+          "mnemonic": "ခြေထောက်နဲ့ လမ်းလျှောက်သွားတယ်။",
+          "vocab": [
+            {
+              "kanji": "足",
+              "hiragana": "あし",
+              "meaning": "ခြေထောက်"
+            },
+            {
+              "kanji": "足りる",
+              "hiragana": "たりる",
+              "meaning": "လုံလောက်သည်"
+            },
+            {
+              "kanji": "遠足",
+              "hiragana": "えんそく",
+              "meaning": "လေ့လာရေးခရီး"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "kanji": "力",
+          "meaning": "အား၊ အင်အား",
+          "readings": {
+            "on": "リョク、リキ",
+            "kun": "ちから"
+          },
+          "mnemonic": "လက်မောင်းကြွက်သား တောင့်ထားသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "力",
+              "hiragana": "ちから",
+              "meaning": "အား"
+            },
+            {
+              "kanji": "体力",
+              "hiragana": "たいりょく",
+              "meaning": "ကိုယ်ခံအား"
+            },
+            {
+              "kanji": "力持ち",
+              "hiragana": "ちからもち",
+              "meaning": "အားကြီးသူ"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "kanji": "山",
+          "meaning": "တောင်",
+          "readings": {
+            "on": "サン",
+            "kun": "やま"
+          },
+          "mnemonic": "တောင်ထိပ်သုံးခု ပေါ်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "山",
+              "hiragana": "やま",
+              "meaning": "တောင်"
+            },
+            {
+              "kanji": "富士山",
+              "hiragana": "ふじさん",
+              "meaning": "ဖူဂျီတောင်"
+            },
+            {
+              "kanji": "山田",
+              "hiragana": "やまだ",
+              "meaning": "ယာမာဒါ (နာမည်)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "第2週",
+      "cards": [
+        {
+          "id": 31,
+          "kanji": "川",
+          "meaning": "မြစ်",
+          "readings": {
+            "on": "セン",
+            "kun": "かわ"
+          },
+          "mnemonic": "မြစ်ရေစီးကြောင်း သုံးကြောင်း စီးနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "川",
+              "hiragana": "かわ",
+              "meaning": "မြစ်"
+            },
+            {
+              "kanji": "川口",
+              "hiragana": "かわぐち",
+              "meaning": "မြစ်ဝ"
+            },
+            {
+              "kanji": "小川",
+              "hiragana": "おがわ",
+              "meaning": "ချောင်းငယ်"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "kanji": "田",
+          "meaning": "လယ်ကွင်း",
+          "readings": {
+            "on": "デン",
+            "kun": "た"
+          },
+          "mnemonic": "လယ်ကွင်းကို အကွက်တွေ ခွဲထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "田んぼ",
+              "hiragana": "たんぼ",
+              "meaning": "လယ်ကွင်း"
+            },
+            {
+              "kanji": "山田",
+              "hiragana": "やまだ",
+              "meaning": "ယာမာဒါ (နာမည်)"
+            },
+            {
+              "kanji": "田中",
+              "hiragana": "たなか",
+              "meaning": "တာနာကာ (နာမည်)"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "kanji": "石",
+          "meaning": "ကျောက်",
+          "readings": {
+            "on": "セキ",
+            "kun": "いし"
+          },
+          "mnemonic": "တောင်ခြေမှာ ကျောက်တုံးကြီး ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "石",
+              "hiragana": "いし",
+              "meaning": "ကျောက်"
+            },
+            {
+              "kanji": "石けん",
+              "hiragana": "せっけん",
+              "meaning": "ဆပ်ပြာ"
+            },
+            {
+              "kanji": "宝石",
+              "hiragana": "ほうせき",
+              "meaning": "ကျောက်မျက်ရတနာ"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "kanji": "花",
+          "meaning": "ပန်း",
+          "readings": {
+            "on": "カ",
+            "kun": "はな"
+          },
+          "mnemonic": "အပင်ပေါ်မှာ ပန်းလေး ပွင့်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "花",
+              "hiragana": "はな",
+              "meaning": "ပန်း"
+            },
+            {
+              "kanji": "花火",
+              "hiragana": "はなび",
+              "meaning": "မီးရှူးမီးပန်း"
+            },
+            {
+              "kanji": "花見",
+              "hiragana": "はなみ",
+              "meaning": "ပန်းကြည့်ပွဲ"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "kanji": "竹",
+          "meaning": "ဝါး",
+          "readings": {
+            "on": "チク",
+            "kun": "たけ"
+          },
+          "mnemonic": "ဝါးရွက်လေးတွေ နှစ်ဖက် ထွက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "竹",
+              "hiragana": "たけ",
+              "meaning": "ဝါး"
+            },
+            {
+              "kanji": "竹林",
+              "hiragana": "ちくりん",
+              "meaning": "ဝါးတော"
+            },
+            {
+              "kanji": "竹下",
+              "hiragana": "たけした",
+              "meaning": "တာကဲရှိတာ (နာမည်)"
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "kanji": "雨",
+          "meaning": "မိုး",
+          "readings": {
+            "on": "ウ",
+            "kun": "あめ"
+          },
+          "mnemonic": "မိုးတိမ်အောက်က မိုးစက်တွေ ကျနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "雨",
+              "hiragana": "あめ",
+              "meaning": "မိုး"
+            },
+            {
+              "kanji": "大雨",
+              "hiragana": "おおあめ",
+              "meaning": "မိုးသည်းထန်စွာ"
+            },
+            {
+              "kanji": "雨天",
+              "hiragana": "うてん",
+              "meaning": "မိုးရွာသောနေ့"
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "kanji": "上",
+          "meaning": "အပေါ်",
+          "readings": {
+            "on": "ジョウ",
+            "kun": "うえ、あ・がる"
+          },
+          "mnemonic": "မျဉ်းအပေါ်ဘက်မှာ အမှတ်လေး ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "上",
+              "hiragana": "うえ",
+              "meaning": "အပေါ်"
+            },
+            {
+              "kanji": "上手",
+              "hiragana": "じょうず",
+              "meaning": "ကျွမ်းကျင်သော"
+            },
+            {
+              "kanji": "上がる",
+              "hiragana": "あがる",
+              "meaning": "တက်သည်"
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "kanji": "下",
+          "meaning": "အောက်",
+          "readings": {
+            "on": "カ、ゲ",
+            "kun": "した、さ・がる"
+          },
+          "mnemonic": "မျဉ်းအောက်ဘက်မှာ အမှတ်လေး ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "下",
+              "hiragana": "した",
+              "meaning": "အောက်"
+            },
+            {
+              "kanji": "下手",
+              "hiragana": "へた",
+              "meaning": "မကျွမ်းကျင်သော"
+            },
+            {
+              "kanji": "下がる",
+              "hiragana": "さがる",
+              "meaning": "ကျဆင်းသည်"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "kanji": "左",
+          "meaning": "ဘယ်",
+          "readings": {
+            "on": "サ",
+            "kun": "ひだり"
+          },
+          "mnemonic": "ဘယ်ဘက်လက်နဲ့ အလုပ်လုပ်တယ်။",
+          "vocab": [
+            {
+              "kanji": "左",
+              "hiragana": "ひだり",
+              "meaning": "ဘယ်ဘက်"
+            },
+            {
+              "kanji": "左手",
+              "hiragana": "ひだりて",
+              "meaning": "ဘယ်လက်"
+            },
+            {
+              "kanji": "左右",
+              "hiragana": "さゆう",
+              "meaning": "ဘယ်ညာ"
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "kanji": "右",
+          "meaning": "ညာ",
+          "readings": {
+            "on": "ウ、ユウ",
+            "kun": "みぎ"
+          },
+          "mnemonic": "ညာဘက်လက်နဲ့ စာရေးတယ်။",
+          "vocab": [
+            {
+              "kanji": "右",
+              "hiragana": "みぎ",
+              "meaning": "ညာဘက်"
+            },
+            {
+              "kanji": "右手",
+              "hiragana": "みぎて",
+              "meaning": "ညာလက်"
+            },
+            {
+              "kanji": "右側",
+              "hiragana": "みぎがわ",
+              "meaning": "ညာဘက်ခြမ်း"
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "kanji": "外",
+          "meaning": "အပြင်",
+          "readings": {
+            "on": "ガイ、ゲ",
+            "kun": "そと、ほか"
+          },
+          "mnemonic": "အပြင်ဘက်ကို ထွက်သွားတယ်။",
+          "vocab": [
+            {
+              "kanji": "外",
+              "hiragana": "そと",
+              "meaning": "အပြင်"
+            },
+            {
+              "kanji": "外国",
+              "hiragana": "がいこく",
+              "meaning": "နိုင်ငံခြား"
+            },
+            {
+              "kanji": "外国人",
+              "hiragana": "がいこくじん",
+              "meaning": "နိုင်ငံခြားသား"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "kanji": "内",
+          "meaning": "အတွင်း",
+          "readings": {
+            "on": "ナイ",
+            "kun": "うち"
+          },
+          "mnemonic": "အိမ်အတွင်းထဲမှာ ဝင်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "内側",
+              "hiragana": "うちがわ",
+              "meaning": "အတွင်းဘက်"
+            },
+            {
+              "kanji": "車内",
+              "hiragana": "しゃない",
+              "meaning": "ကားအတွင်း"
+            },
+            {
+              "kanji": "案内",
+              "hiragana": "あんない",
+              "meaning": "လမ်းညွှန်"
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "kanji": "中",
+          "meaning": "အလယ်၊ အတွင်း",
+          "readings": {
+            "on": "チュウ",
+            "kun": "なか"
+          },
+          "mnemonic": "လေးထောင့်ကွက်အလယ်ကို မျဉ်းဖြတ်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "中",
+              "hiragana": "なか",
+              "meaning": "အလယ်"
+            },
+            {
+              "kanji": "中国",
+              "hiragana": "ちゅうごく",
+              "meaning": "တရုတ်နိုင်ငံ"
+            },
+            {
+              "kanji": "中学校",
+              "hiragana": "ちゅうがっこう",
+              "meaning": "အလယ်တန်းကျောင်း"
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "kanji": "学",
+          "meaning": "သင်ယူသည်",
+          "readings": {
+            "on": "ガク",
+            "kun": "まな・ぶ"
+          },
+          "mnemonic": "ကလေးက စာသင်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "学生",
+              "hiragana": "がくせい",
+              "meaning": "ကျောင်းသား"
+            },
+            {
+              "kanji": "学校",
+              "hiragana": "がっこう",
+              "meaning": "ကျောင်း"
+            },
+            {
+              "kanji": "大学",
+              "hiragana": "だいがく",
+              "meaning": "တက္ကသိုလ်"
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "kanji": "校",
+          "meaning": "ကျောင်း",
+          "readings": {
+            "on": "コウ",
+            "kun": "—"
+          },
+          "mnemonic": "သစ်ပင်တွေကြားက ကျောင်းအဆောက်အအုံ။",
+          "vocab": [
+            {
+              "kanji": "学校",
+              "hiragana": "がっこう",
+              "meaning": "ကျောင်း"
+            },
+            {
+              "kanji": "小学校",
+              "hiragana": "しょうがっこう",
+              "meaning": "မူလတန်းကျောင်း"
+            },
+            {
+              "kanji": "高校",
+              "hiragana": "こうこう",
+              "meaning": "အထက်တန်းကျောင်း"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "kanji": "先",
+          "meaning": "အရင်၊ ရှေ့",
+          "readings": {
+            "on": "セン",
+            "kun": "さき"
+          },
+          "mnemonic": "ရှေ့ကနေ အရင် သွားနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "先生",
+              "hiragana": "せんせい",
+              "meaning": "ဆရာ"
+            },
+            {
+              "kanji": "先月",
+              "hiragana": "せんげつ",
+              "meaning": "ပြီးခဲ့သောလ"
+            },
+            {
+              "kanji": "先週",
+              "hiragana": "せんしゅう",
+              "meaning": "ပြီးခဲ့သောအပတ်"
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "kanji": "生",
+          "meaning": "ဘဝ၊ မွေးဖွားသည်",
+          "readings": {
+            "on": "セイ、ショウ",
+            "kun": "い・きる、う・まれる"
+          },
+          "mnemonic": "မြေကြီးထဲက အပင်လေး အသက်ဝင်လာတယ်။",
+          "vocab": [
+            {
+              "kanji": "先生",
+              "hiragana": "せんせい",
+              "meaning": "ဆရာ"
+            },
+            {
+              "kanji": "学生",
+              "hiragana": "がくせい",
+              "meaning": "ကျောင်းသား"
+            },
+            {
+              "kanji": "生きる",
+              "hiragana": "いきる",
+              "meaning": "အသက်ရှင်သည်"
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "kanji": "名",
+          "meaning": "နာမည်",
+          "readings": {
+            "on": "メイ、ミョウ",
+            "kun": "な"
+          },
+          "mnemonic": "ညနေခင်းမှာ နာမည်ခေါ်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "名前",
+              "hiragana": "なまえ",
+              "meaning": "နာမည်"
+            },
+            {
+              "kanji": "有名",
+              "hiragana": "ゆうめい",
+              "meaning": "နာမည်ကြီးသော"
+            },
+            {
+              "kanji": "名古屋",
+              "hiragana": "なごや",
+              "meaning": "နာဂိုယာ"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "kanji": "字",
+          "meaning": "စာလုံး",
+          "readings": {
+            "on": "ジ",
+            "kun": "—"
+          },
+          "mnemonic": "အိမ်ထဲမှာ ကလေးက စာလုံး ရေးနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "字",
+              "hiragana": "じ",
+              "meaning": "စာလုံး"
+            },
+            {
+              "kanji": "漢字",
+              "hiragana": "かんじ",
+              "meaning": "ကန်ဂျီ"
+            },
+            {
+              "kanji": "名字",
+              "hiragana": "みょうじ",
+              "meaning": "မျိုးရိုးနာမည်"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "kanji": "本",
+          "meaning": "စာအုပ်၊ မူလ",
+          "readings": {
+            "on": "ホン",
+            "kun": "もと"
+          },
+          "mnemonic": "သစ်ပင်ရဲ့ အရင်းမှာ အမှတ်လေး ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "本",
+              "hiragana": "ほん",
+              "meaning": "စာအုပ်"
+            },
+            {
+              "kanji": "日本",
+              "hiragana": "にほん",
+              "meaning": "ဂျပန်နိုင်ငံ"
+            },
+            {
+              "kanji": "本当",
+              "hiragana": "ほんとう",
+              "meaning": "အမှန်တကယ်"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "kanji": "体",
+          "meaning": "ခန္ဓာကိုယ်",
+          "readings": {
+            "on": "タイ、テイ",
+            "kun": "からだ"
+          },
+          "mnemonic": "လူရဲ့ ခန္ဓာကိုယ်တစ်ခုလုံး။",
+          "vocab": [
+            {
+              "kanji": "体",
+              "hiragana": "からだ",
+              "meaning": "ခန္ဓာကိုယ်"
+            },
+            {
+              "kanji": "体力",
+              "hiragana": "たいりょく",
+              "meaning": "ကိုယ်ခံအား"
+            },
+            {
+              "kanji": "体重",
+              "hiragana": "たいじゅう",
+              "meaning": "ကိုယ်အလေးချိန်"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "kanji": "大",
+          "meaning": "ကြီးသော",
+          "readings": {
+            "on": "ダイ、タイ",
+            "kun": "おお・きい"
+          },
+          "mnemonic": "လက်နှစ်ဖက် ဖြန့်ပြီး ကြီးကြောင်း ပြတယ်။",
+          "vocab": [
+            {
+              "kanji": "大きい",
+              "hiragana": "おおきい",
+              "meaning": "ကြီးသော"
+            },
+            {
+              "kanji": "大学",
+              "hiragana": "だいがく",
+              "meaning": "တက္ကသိုလ်"
+            },
+            {
+              "kanji": "大人",
+              "hiragana": "おとな",
+              "meaning": "လူကြီး"
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "kanji": "小",
+          "meaning": "သေးငယ်သော",
+          "readings": {
+            "on": "ショウ",
+            "kun": "ちい・さい"
+          },
+          "mnemonic": "အလယ်မျဉ်းဘေးမှာ အစက်သေးလေးတွေ ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "小さい",
+              "hiragana": "ちいさい",
+              "meaning": "သေးငယ်သော"
+            },
+            {
+              "kanji": "小学校",
+              "hiragana": "しょうがっこう",
+              "meaning": "မူလတန်းကျောင်း"
+            },
+            {
+              "kanji": "小鳥",
+              "hiragana": "ことり",
+              "meaning": "ငှက်ငယ်"
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "kanji": "高",
+          "meaning": "မြင့်သော၊ ဈေးကြီးသော",
+          "readings": {
+            "on": "コウ",
+            "kun": "たか・い"
+          },
+          "mnemonic": "မြင့်တဲ့ အဆောက်အအုံကြီး။",
+          "vocab": [
+            {
+              "kanji": "高い",
+              "hiragana": "たかい",
+              "meaning": "မြင့်သော၊ ဈေးကြီးသော"
+            },
+            {
+              "kanji": "高校",
+              "hiragana": "こうこう",
+              "meaning": "အထက်တန်းကျောင်း"
+            },
+            {
+              "kanji": "高さ",
+              "hiragana": "たかさ",
+              "meaning": "အမြင့်"
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "kanji": "友",
+          "meaning": "သူငယ်ချင်း",
+          "readings": {
+            "on": "ユウ",
+            "kun": "とも"
+          },
+          "mnemonic": "လက်နှစ်ဖက် တွဲထားတဲ့ သူငယ်ချင်းတွေ။",
+          "vocab": [
+            {
+              "kanji": "友だち",
+              "hiragana": "ともだち",
+              "meaning": "သူငယ်ချင်း"
+            },
+            {
+              "kanji": "友人",
+              "hiragana": "ゆうじん",
+              "meaning": "မိတ်ဆွေ"
+            },
+            {
+              "kanji": "親友",
+              "hiragana": "しんゆう",
+              "meaning": "အချစ်ဆုံးသူငယ်ချင်း"
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "kanji": "入",
+          "meaning": "ဝင်သည်",
+          "readings": {
+            "on": "ニュウ",
+            "kun": "はい・る、い・れる"
+          },
+          "mnemonic": "အထဲကို ဝင်သွားတဲ့ မြှားပုံ။",
+          "vocab": [
+            {
+              "kanji": "入る",
+              "hiragana": "はいる",
+              "meaning": "ဝင်သည်"
+            },
+            {
+              "kanji": "入口",
+              "hiragana": "いりぐち",
+              "meaning": "အဝင်ပေါက်"
+            },
+            {
+              "kanji": "入れる",
+              "hiragana": "いれる",
+              "meaning": "ထည့်သည်"
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "kanji": "出",
+          "meaning": "ထွက်သည်",
+          "readings": {
+            "on": "シュツ",
+            "kun": "で・る、だ・す"
+          },
+          "mnemonic": "တောင်နှစ်လုံး ထွက်ပေါ်လာသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "出る",
+              "hiragana": "でる",
+              "meaning": "ထွက်သည်"
+            },
+            {
+              "kanji": "出口",
+              "hiragana": "でぐち",
+              "meaning": "အထွက်ပေါက်"
+            },
+            {
+              "kanji": "出す",
+              "hiragana": "だす",
+              "meaning": "ထုတ်သည်"
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "kanji": "門",
+          "meaning": "ဂိတ်၊ တံခါး",
+          "readings": {
+            "on": "モン",
+            "kun": "かど"
+          },
+          "mnemonic": "တံခါးနှစ်ချပ် ပိတ်ထားတဲ့ ဂိတ်။",
+          "vocab": [
+            {
+              "kanji": "門",
+              "hiragana": "もん",
+              "meaning": "ဂိတ်"
+            },
+            {
+              "kanji": "専門",
+              "hiragana": "せんもん",
+              "meaning": "အထူးပြု"
+            },
+            {
+              "kanji": "門前",
+              "hiragana": "もんぜん",
+              "meaning": "ဂိတ်ရှေ့"
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "kanji": "父",
+          "meaning": "အဖေ",
+          "readings": {
+            "on": "フ",
+            "kun": "ちち"
+          },
+          "mnemonic": "အဖေက လက်ထဲမှာ ပုဆိန်ကိုင်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "父",
+              "hiragana": "ちち",
+              "meaning": "အဖေ (ကိုယ့်အဖေ)"
+            },
+            {
+              "kanji": "お父さん",
+              "hiragana": "おとうさん",
+              "meaning": "အဖေ"
+            },
+            {
+              "kanji": "祖父",
+              "hiragana": "そふ",
+              "meaning": "အဖိုး"
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "kanji": "母",
+          "meaning": "အမေ",
+          "readings": {
+            "on": "ボ",
+            "kun": "はは"
+          },
+          "mnemonic": "အမေက ကလေးကို ပွေ့ထားသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "母",
+              "hiragana": "はは",
+              "meaning": "အမေ (ကိုယ့်အမေ)"
+            },
+            {
+              "kanji": "お母さん",
+              "hiragana": "おかあさん",
+              "meaning": "အမေ"
+            },
+            {
+              "kanji": "祖母",
+              "hiragana": "そぼ",
+              "meaning": "အဖွား"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "第3週",
+      "cards": [
+        {
+          "id": 61,
+          "kanji": "子",
+          "meaning": "ကလေး",
+          "readings": {
+            "on": "シ、ス",
+            "kun": "こ"
+          },
+          "mnemonic": "ကလေးငယ်လေး လက်ဖြန့်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "子ども",
+              "hiragana": "こども",
+              "meaning": "ကလေး"
+            },
+            {
+              "kanji": "女の子",
+              "hiragana": "おんなのこ",
+              "meaning": "မိန်းကလေး"
+            },
+            {
+              "kanji": "男の子",
+              "hiragana": "おとこのこ",
+              "meaning": "ယောက်ျားလေး"
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "kanji": "男",
+          "meaning": "ယောက်ျား",
+          "readings": {
+            "on": "ダン、ナン",
+            "kun": "おとこ"
+          },
+          "mnemonic": "လယ်ကွင်းထဲမှာ အားနဲ့ အလုပ်လုပ်တဲ့ ယောက်ျား။",
+          "vocab": [
+            {
+              "kanji": "男",
+              "hiragana": "おとこ",
+              "meaning": "ယောက်ျား"
+            },
+            {
+              "kanji": "男の人",
+              "hiragana": "おとこのひと",
+              "meaning": "ယောက်ျားတစ်ယောက်"
+            },
+            {
+              "kanji": "男性",
+              "hiragana": "だんせい",
+              "meaning": "အမျိုးသား"
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "kanji": "女",
+          "meaning": "မိန်းမ",
+          "readings": {
+            "on": "ジョ、ニョ",
+            "kun": "おんな"
+          },
+          "mnemonic": "မိန်းမတစ်ယောက် ထိုင်နေသလိုပဲ။",
+          "vocab": [
+            {
+              "kanji": "女",
+              "hiragana": "おんな",
+              "meaning": "မိန်းမ"
+            },
+            {
+              "kanji": "女の人",
+              "hiragana": "おんなのひと",
+              "meaning": "မိန်းမတစ်ယောက်"
+            },
+            {
+              "kanji": "女性",
+              "hiragana": "じょせい",
+              "meaning": "အမျိုးသမီး"
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "kanji": "犬",
+          "meaning": "ခွေး",
+          "readings": {
+            "on": "ケン",
+            "kun": "いぬ"
+          },
+          "mnemonic": "ကြီးတဲ့ ပုံပေါ်မှာ နားရွက်အစက်လေးနဲ့ ခွေး။",
+          "vocab": [
+            {
+              "kanji": "犬",
+              "hiragana": "いぬ",
+              "meaning": "ခွေး"
+            },
+            {
+              "kanji": "子犬",
+              "hiragana": "こいぬ",
+              "meaning": "ခွေးပေါက်"
+            },
+            {
+              "kanji": "日本犬",
+              "hiragana": "にほんけん",
+              "meaning": "ဂျပန်ခွေး"
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "kanji": "鳥",
+          "meaning": "ငှက်",
+          "readings": {
+            "on": "チョウ",
+            "kun": "とり"
+          },
+          "mnemonic": "ငှက်ရဲ့ မျက်လုံး၊ အတောင်နဲ့ အမြီး။",
+          "vocab": [
+            {
+              "kanji": "鳥",
+              "hiragana": "とり",
+              "meaning": "ငှက်"
+            },
+            {
+              "kanji": "小鳥",
+              "hiragana": "ことり",
+              "meaning": "ငှက်ငယ်"
+            },
+            {
+              "kanji": "白鳥",
+              "hiragana": "はくちょう",
+              "meaning": "ငန်းဖြူ"
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "kanji": "立",
+          "meaning": "ရပ်သည်",
+          "readings": {
+            "on": "リツ",
+            "kun": "た・つ"
+          },
+          "mnemonic": "မြေကြီးပေါ်မှာ မတ်မတ် ရပ်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "立つ",
+              "hiragana": "たつ",
+              "meaning": "ရပ်သည်"
+            },
+            {
+              "kanji": "立てる",
+              "hiragana": "たてる",
+              "meaning": "ထောင်သည်"
+            },
+            {
+              "kanji": "国立",
+              "hiragana": "こくりつ",
+              "meaning": "နိုင်ငံတော်ပိုင်"
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "kanji": "休",
+          "meaning": "နားသည်",
+          "readings": {
+            "on": "キュウ",
+            "kun": "やす・む"
+          },
+          "mnemonic": "လူက သစ်ပင်အောက်မှာ နားနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "休む",
+              "hiragana": "やすむ",
+              "meaning": "နားသည်"
+            },
+            {
+              "kanji": "休み",
+              "hiragana": "やすみ",
+              "meaning": "အားလပ်ရက်"
+            },
+            {
+              "kanji": "休日",
+              "hiragana": "きゅうじつ",
+              "meaning": "ရုံးပိတ်ရက်"
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "kanji": "見",
+          "meaning": "မြင်သည်၊ ကြည့်သည်",
+          "readings": {
+            "on": "ケン",
+            "kun": "み・る"
+          },
+          "mnemonic": "မျက်လုံးကြီးနဲ့ ကြည့်နေတဲ့ လူ။",
+          "vocab": [
+            {
+              "kanji": "見る",
+              "hiragana": "みる",
+              "meaning": "ကြည့်သည်"
+            },
+            {
+              "kanji": "見える",
+              "hiragana": "みえる",
+              "meaning": "မြင်ရသည်"
+            },
+            {
+              "kanji": "花見",
+              "hiragana": "はなみ",
+              "meaning": "ပန်းကြည့်ပွဲ"
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "kanji": "聞",
+          "meaning": "ကြားသည်၊ မေးသည်",
+          "readings": {
+            "on": "ブン、モン",
+            "kun": "き・く"
+          },
+          "mnemonic": "တံခါးနားမှာ နားထောင်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "聞く",
+              "hiragana": "きく",
+              "meaning": "ကြားသည်၊ မေးသည်"
+            },
+            {
+              "kanji": "新聞",
+              "hiragana": "しんぶん",
+              "meaning": "သတင်းစာ"
+            },
+            {
+              "kanji": "聞こえる",
+              "hiragana": "きこえる",
+              "meaning": "ကြားရသည်"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "kanji": "行",
+          "meaning": "သွားသည်",
+          "readings": {
+            "on": "コウ、ギョウ",
+            "kun": "い・く"
+          },
+          "mnemonic": "လမ်းဆုံမှာ လမ်းလျှောက်သွားနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "行く",
+              "hiragana": "いく",
+              "meaning": "သွားသည်"
+            },
+            {
+              "kanji": "銀行",
+              "hiragana": "ぎんこう",
+              "meaning": "ဘဏ်"
+            },
+            {
+              "kanji": "旅行",
+              "hiragana": "りょこう",
+              "meaning": "ခရီး"
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "kanji": "来",
+          "meaning": "လာသည်",
+          "readings": {
+            "on": "ライ",
+            "kun": "く・る"
+          },
+          "mnemonic": "သစ်ပင်ပေါ်ကနေ လာနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "来る",
+              "hiragana": "くる",
+              "meaning": "လာသည်"
+            },
+            {
+              "kanji": "来年",
+              "hiragana": "らいねん",
+              "meaning": "နောက်နှစ်"
+            },
+            {
+              "kanji": "来月",
+              "hiragana": "らいげつ",
+              "meaning": "နောက်လ"
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "kanji": "帰",
+          "meaning": "ပြန်သည်",
+          "readings": {
+            "on": "キ",
+            "kun": "かえ・る"
+          },
+          "mnemonic": "အိမ်ကို ပြန်သွားနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "帰る",
+              "hiragana": "かえる",
+              "meaning": "အိမ်ပြန်သည်"
+            },
+            {
+              "kanji": "帰国",
+              "hiragana": "きこく",
+              "meaning": "တိုင်းပြည်ပြန်ခြင်း"
+            },
+            {
+              "kanji": "お帰りなさい",
+              "hiragana": "おかえりなさい",
+              "meaning": "ပြန်လာတာ ကြိုဆိုပါတယ်"
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "kanji": "米",
+          "meaning": "ဆန်",
+          "readings": {
+            "on": "マイ、ベイ",
+            "kun": "こめ"
+          },
+          "mnemonic": "ဆန်စေ့တွေ ပြန့်ကျဲနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "米",
+              "hiragana": "こめ",
+              "meaning": "ဆန်"
+            },
+            {
+              "kanji": "米国",
+              "hiragana": "べいこく",
+              "meaning": "အမေရိက"
+            },
+            {
+              "kanji": "白米",
+              "hiragana": "はくまい",
+              "meaning": "ဆန်ဖြူ"
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "kanji": "茶",
+          "meaning": "လက်ဖက်ရည်",
+          "readings": {
+            "on": "チャ、サ",
+            "kun": "—"
+          },
+          "mnemonic": "အပင်ရွက်တွေနဲ့ လက်ဖက်ရည် ဖျော်တယ်။",
+          "vocab": [
+            {
+              "kanji": "お茶",
+              "hiragana": "おちゃ",
+              "meaning": "ရေနွေးကြမ်း"
+            },
+            {
+              "kanji": "茶色",
+              "hiragana": "ちゃいろ",
+              "meaning": "အညိုရောင်"
+            },
+            {
+              "kanji": "紅茶",
+              "hiragana": "こうちゃ",
+              "meaning": "လက်ဖက်ရည်"
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "kanji": "牛",
+          "meaning": "နွား",
+          "readings": {
+            "on": "ギュウ",
+            "kun": "うし"
+          },
+          "mnemonic": "နွားရဲ့ ချိုနှစ်ဖက် ပေါ်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "牛",
+              "hiragana": "うし",
+              "meaning": "နွား"
+            },
+            {
+              "kanji": "牛肉",
+              "hiragana": "ぎゅうにく",
+              "meaning": "အမဲသား"
+            },
+            {
+              "kanji": "牛乳",
+              "hiragana": "ぎゅうにゅう",
+              "meaning": "နွားနို့"
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "kanji": "肉",
+          "meaning": "အသား",
+          "readings": {
+            "on": "ニク",
+            "kun": "—"
+          },
+          "mnemonic": "အသားတုံးထဲမှာ အဆီတွေ ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "肉",
+              "hiragana": "にく",
+              "meaning": "အသား"
+            },
+            {
+              "kanji": "牛肉",
+              "hiragana": "ぎゅうにく",
+              "meaning": "အမဲသား"
+            },
+            {
+              "kanji": "肉屋",
+              "hiragana": "にくや",
+              "meaning": "အသားဆိုင်"
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "kanji": "魚",
+          "meaning": "ငါး",
+          "readings": {
+            "on": "ギョ",
+            "kun": "さかな"
+          },
+          "mnemonic": "ငါးရဲ့ ခေါင်း၊ ကိုယ်နဲ့ အမြီး။",
+          "vocab": [
+            {
+              "kanji": "魚",
+              "hiragana": "さかな",
+              "meaning": "ငါး"
+            },
+            {
+              "kanji": "金魚",
+              "hiragana": "きんぎょ",
+              "meaning": "ရွှေငါး"
+            },
+            {
+              "kanji": "魚屋",
+              "hiragana": "さかなや",
+              "meaning": "ငါးဆိုင်"
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "kanji": "貝",
+          "meaning": "ခရုခွံ၊ ပင်လယ်စာ",
+          "readings": {
+            "on": "バイ",
+            "kun": "かい"
+          },
+          "mnemonic": "ခရုခွံလေးကို ဖွင့်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "貝",
+              "hiragana": "かい",
+              "meaning": "ခရု"
+            },
+            {
+              "kanji": "貝がら",
+              "hiragana": "かいがら",
+              "meaning": "ခရုခွံ"
+            },
+            {
+              "kanji": "赤貝",
+              "hiragana": "あかがい",
+              "meaning": "ခရုနီ"
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "kanji": "好",
+          "meaning": "ကြိုက်သော",
+          "readings": {
+            "on": "コウ",
+            "kun": "す・き"
+          },
+          "mnemonic": "မိန်းမနဲ့ ကလေးက ချစ်ခင်ကြတယ်။",
+          "vocab": [
+            {
+              "kanji": "好き",
+              "hiragana": "すき",
+              "meaning": "ကြိုက်သော"
+            },
+            {
+              "kanji": "好物",
+              "hiragana": "こうぶつ",
+              "meaning": "အကြိုက်ဆုံးအစားအစာ"
+            },
+            {
+              "kanji": "好意",
+              "hiragana": "こうい",
+              "meaning": "စေတနာ"
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "kanji": "物",
+          "meaning": "ပစ္စည်း",
+          "readings": {
+            "on": "ブツ、モツ",
+            "kun": "もの"
+          },
+          "mnemonic": "နွားဘေးမှာ ပစ္စည်းတွေ ရှိတယ်။",
+          "vocab": [
+            {
+              "kanji": "物",
+              "hiragana": "もの",
+              "meaning": "ပစ္စည်း"
+            },
+            {
+              "kanji": "買い物",
+              "hiragana": "かいもの",
+              "meaning": "ဈေးဝယ်ခြင်း"
+            },
+            {
+              "kanji": "動物",
+              "hiragana": "どうぶつ",
+              "meaning": "တိရစ္ဆာန်"
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "kanji": "林",
+          "meaning": "တော",
+          "readings": {
+            "on": "リン",
+            "kun": "はやし"
+          },
+          "mnemonic": "သစ်ပင်နှစ်ပင် ဘေးချင်းယှဉ်ရင် တောငယ်။",
+          "vocab": [
+            {
+              "kanji": "林",
+              "hiragana": "はやし",
+              "meaning": "တော"
+            },
+            {
+              "kanji": "小林",
+              "hiragana": "こばやし",
+              "meaning": "ကိုဘာယာရှိ (နာမည်)"
+            },
+            {
+              "kanji": "竹林",
+              "hiragana": "ちくりん",
+              "meaning": "ဝါးတော"
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "kanji": "森",
+          "meaning": "တောအုပ်",
+          "readings": {
+            "on": "シン",
+            "kun": "もり"
+          },
+          "mnemonic": "သစ်ပင်သုံးပင် စုရင် တောအုပ်ကြီး။",
+          "vocab": [
+            {
+              "kanji": "森",
+              "hiragana": "もり",
+              "meaning": "တောအုပ်"
+            },
+            {
+              "kanji": "森林",
+              "hiragana": "しんりん",
+              "meaning": "သစ်တော"
+            },
+            {
+              "kanji": "森田",
+              "hiragana": "もりた",
+              "meaning": "မိုရီတာ (နာမည်)"
+            }
+          ]
+        },
+        {
+          "id": 83,
+          "kanji": "畑",
+          "meaning": "ယာခင်း",
+          "readings": {
+            "on": "—",
+            "kun": "はたけ"
+          },
+          "mnemonic": "မီးနဲ့ လယ်ကွင်း ပေါင်းရင် ယာခင်း။",
+          "vocab": [
+            {
+              "kanji": "畑",
+              "hiragana": "はたけ",
+              "meaning": "ယာခင်း"
+            },
+            {
+              "kanji": "花畑",
+              "hiragana": "はなばたけ",
+              "meaning": "ပန်းခင်း"
+            },
+            {
+              "kanji": "麦畑",
+              "hiragana": "むぎばたけ",
+              "meaning": "ဂျုံခင်း"
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "kanji": "石",
+          "meaning": "ကျောက်",
+          "readings": {
+            "on": "セキ",
+            "kun": "いし"
+          },
+          "mnemonic": "တောင်ခြေမှာ ကျောက်တုံးကြီး ရှိတယ်။ (ထပ်ပါတဲ့ စာလုံး)",
+          "vocab": [
+            {
+              "kanji": "石",
+              "hiragana": "いし",
+              "meaning": "ကျောက်"
+            },
+            {
+              "kanji": "石けん",
+              "hiragana": "せっけん",
+              "meaning": "ဆပ်ပြာ"
+            },
+            {
+              "kanji": "宝石",
+              "hiragana": "ほうせき",
+              "meaning": "ကျောက်မျက်ရတနာ"
+            }
+          ]
+        },
+        {
+          "id": 85,
+          "kanji": "音",
+          "meaning": "အသံ",
+          "readings": {
+            "on": "オン、イン",
+            "kun": "おと"
+          },
+          "mnemonic": "ရပ်ပြီး ပါးစပ်က အသံထွက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "音",
+              "hiragana": "おと",
+              "meaning": "အသံ"
+            },
+            {
+              "kanji": "音楽",
+              "hiragana": "おんがく",
+              "meaning": "ဂီတ"
+            },
+            {
+              "kanji": "発音",
+              "hiragana": "はつおん",
+              "meaning": "အသံထွက်"
+            }
+          ]
+        },
+        {
+          "id": 86,
+          "kanji": "明",
+          "meaning": "လင်းသော",
+          "readings": {
+            "on": "メイ、ミョウ",
+            "kun": "あか・るい"
+          },
+          "mnemonic": "နေနဲ့ လ နှစ်ခုလုံး လင်းနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "明るい",
+              "hiragana": "あかるい",
+              "meaning": "လင်းသော"
+            },
+            {
+              "kanji": "明日",
+              "hiragana": "あした",
+              "meaning": "မနက်ဖြန်"
+            },
+            {
+              "kanji": "説明",
+              "hiragana": "せつめい",
+              "meaning": "ရှင်းလင်းချက်"
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "kanji": "暗",
+          "meaning": "မှောင်သော",
+          "readings": {
+            "on": "アン",
+            "kun": "くら・い"
+          },
+          "mnemonic": "နေကို အသံက ဖုံးသွားလို့ မှောင်သွားတယ်။",
+          "vocab": [
+            {
+              "kanji": "暗い",
+              "hiragana": "くらい",
+              "meaning": "မှောင်သော"
+            },
+            {
+              "kanji": "真っ暗",
+              "hiragana": "まっくら",
+              "meaning": "မှောင်မည်းနေသော"
+            },
+            {
+              "kanji": "暗記",
+              "hiragana": "あんき",
+              "meaning": "အလွတ်ကျက်မှတ်ခြင်း"
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "kanji": "言",
+          "meaning": "ပြောသည်၊ စကား",
+          "readings": {
+            "on": "ゲン、ゴン",
+            "kun": "い・う、こと"
+          },
+          "mnemonic": "ပါးစပ်က စကားတွေ ထွက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "言う",
+              "hiragana": "いう",
+              "meaning": "ပြောသည်"
+            },
+            {
+              "kanji": "言葉",
+              "hiragana": "ことば",
+              "meaning": "စကားလုံး"
+            },
+            {
+              "kanji": "言語",
+              "hiragana": "げんご",
+              "meaning": "ဘာသာစကား"
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "kanji": "書",
+          "meaning": "ရေးသည်",
+          "readings": {
+            "on": "ショ",
+            "kun": "か・く"
+          },
+          "mnemonic": "စုတ်တံနဲ့ စာရေးနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "書く",
+              "hiragana": "かく",
+              "meaning": "ရေးသည်"
+            },
+            {
+              "kanji": "辞書",
+              "hiragana": "じしょ",
+              "meaning": "အဘိဓာန်"
+            },
+            {
+              "kanji": "図書館",
+              "hiragana": "としょかん",
+              "meaning": "စာကြည့်တိုက်"
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "kanji": "読",
+          "meaning": "ဖတ်သည်",
+          "readings": {
+            "on": "ドク",
+            "kun": "よ・む"
+          },
+          "mnemonic": "စကားလုံးတွေကို ရောင်းသလို အသံထွက် ဖတ်တယ်။",
+          "vocab": [
+            {
+              "kanji": "読む",
+              "hiragana": "よむ",
+              "meaning": "ဖတ်သည်"
+            },
+            {
+              "kanji": "読書",
+              "hiragana": "どくしょ",
+              "meaning": "စာဖတ်ခြင်း"
+            },
+            {
+              "kanji": "読み方",
+              "hiragana": "よみかた",
+              "meaning": "ဖတ်ပုံ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "第4週",
+      "cards": [
+        {
+          "id": 91,
+          "kanji": "話",
+          "meaning": "စကားပြောသည်",
+          "readings": {
+            "on": "ワ",
+            "kun": "はな・す、はなし"
+          },
+          "mnemonic": "ပါးစပ်နဲ့ လျှာနဲ့ စကားပြောနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "話す",
+              "hiragana": "はなす",
+              "meaning": "စကားပြောသည်"
+            },
+            {
+              "kanji": "話",
+              "hiragana": "はなし",
+              "meaning": "စကား၊ ပုံပြင်"
+            },
+            {
+              "kanji": "電話",
+              "hiragana": "でんわ",
+              "meaning": "ဖုန်း"
+            }
+          ]
+        },
+        {
+          "id": 92,
+          "kanji": "食",
+          "meaning": "စားသည်",
+          "readings": {
+            "on": "ショク",
+            "kun": "た・べる"
+          },
+          "mnemonic": "လူက အစားအစာ စားနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "食べる",
+              "hiragana": "たべる",
+              "meaning": "စားသည်"
+            },
+            {
+              "kanji": "食事",
+              "hiragana": "しょくじ",
+              "meaning": "အစားအစာ"
+            },
+            {
+              "kanji": "朝食",
+              "hiragana": "ちょうしょく",
+              "meaning": "မနက်စာ"
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "kanji": "飲",
+          "meaning": "သောက်သည်",
+          "readings": {
+            "on": "イン",
+            "kun": "の・む"
+          },
+          "mnemonic": "ပါးစပ်နဲ့ ရေသောက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "飲む",
+              "hiragana": "のむ",
+              "meaning": "သောက်သည်"
+            },
+            {
+              "kanji": "飲み物",
+              "hiragana": "のみもの",
+              "meaning": "အဖျော်ယမကာ"
+            },
+            {
+              "kanji": "飲食",
+              "hiragana": "いんしょく",
+              "meaning": "အစားအသောက်"
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "kanji": "買",
+          "meaning": "ဝယ်သည်",
+          "readings": {
+            "on": "バイ",
+            "kun": "か・う"
+          },
+          "mnemonic": "ခရုခွံ (ပိုက်ဆံ) နဲ့ ပစ္စည်း ဝယ်တယ်။",
+          "vocab": [
+            {
+              "kanji": "買う",
+              "hiragana": "かう",
+              "meaning": "ဝယ်သည်"
+            },
+            {
+              "kanji": "買い物",
+              "hiragana": "かいもの",
+              "meaning": "ဈေးဝယ်ခြင်း"
+            },
+            {
+              "kanji": "買物客",
+              "hiragana": "かいものきゃく",
+              "meaning": "ဈေးဝယ်သူ"
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "kanji": "町",
+          "meaning": "မြို့",
+          "readings": {
+            "on": "チョウ",
+            "kun": "まち"
+          },
+          "mnemonic": "လယ်ကွင်းဘေးက လမ်းတွေက မြို့။",
+          "vocab": [
+            {
+              "kanji": "町",
+              "hiragana": "まち",
+              "meaning": "မြို့"
+            },
+            {
+              "kanji": "下町",
+              "hiragana": "したまち",
+              "meaning": "မြို့ဟောင်းရပ်ကွက်"
+            },
+            {
+              "kanji": "町長",
+              "hiragana": "ちょうちょう",
+              "meaning": "မြို့တော်ဝန်"
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "kanji": "寺",
+          "meaning": "ဘုန်းကြီးကျောင်း",
+          "readings": {
+            "on": "ジ",
+            "kun": "てら"
+          },
+          "mnemonic": "မြေကြီးပေါ်မှာ ကျောင်းတော် တည်ထားတယ်။",
+          "vocab": [
+            {
+              "kanji": "お寺",
+              "hiragana": "おてら",
+              "meaning": "ဘုန်းကြီးကျောင်း"
+            },
+            {
+              "kanji": "寺院",
+              "hiragana": "じいん",
+              "meaning": "ဘုရားကျောင်း"
+            },
+            {
+              "kanji": "東大寺",
+              "hiragana": "とうだいじ",
+              "meaning": "တိုဒိုင်းဂျိကျောင်း"
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "kanji": "電",
+          "meaning": "လျှပ်စစ်",
+          "readings": {
+            "on": "デン",
+            "kun": "—"
+          },
+          "mnemonic": "မိုးကြိုးကနေ လျှပ်စစ် ဖြစ်လာတယ်။",
+          "vocab": [
+            {
+              "kanji": "電車",
+              "hiragana": "でんしゃ",
+              "meaning": "လျှပ်စစ်ရထား"
+            },
+            {
+              "kanji": "電話",
+              "hiragana": "でんわ",
+              "meaning": "ဖုန်း"
+            },
+            {
+              "kanji": "電気",
+              "hiragana": "でんき",
+              "meaning": "လျှပ်စစ်မီး"
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "kanji": "車",
+          "meaning": "ကား၊ ယာဉ်",
+          "readings": {
+            "on": "シャ",
+            "kun": "くるま"
+          },
+          "mnemonic": "ဘီးနှစ်ဖက်ပါတဲ့ လှည်း။",
+          "vocab": [
+            {
+              "kanji": "車",
+              "hiragana": "くるま",
+              "meaning": "ကား"
+            },
+            {
+              "kanji": "電車",
+              "hiragana": "でんしゃ",
+              "meaning": "လျှပ်စစ်ရထား"
+            },
+            {
+              "kanji": "自転車",
+              "hiragana": "じてんしゃ",
+              "meaning": "စက်ဘီး"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "kanji": "東",
+          "meaning": "အရှေ့",
+          "readings": {
+            "on": "トウ",
+            "kun": "ひがし"
+          },
+          "mnemonic": "သစ်ပင်ကြားက နေထွက်လာတာ အရှေ့။",
+          "vocab": [
+            {
+              "kanji": "東",
+              "hiragana": "ひがし",
+              "meaning": "အရှေ့"
+            },
+            {
+              "kanji": "東京",
+              "hiragana": "とうきょう",
+              "meaning": "တိုကျို"
+            },
+            {
+              "kanji": "東口",
+              "hiragana": "ひがしぐち",
+              "meaning": "အရှေ့အပေါက်"
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "kanji": "西",
+          "meaning": "အနောက်",
+          "readings": {
+            "on": "セイ、サイ",
+            "kun": "にし"
+          },
+          "mnemonic": "ငှက်က အသိုက်ထဲ ပြန်ဝင်ချိန် အနောက်။",
+          "vocab": [
+            {
+              "kanji": "西",
+              "hiragana": "にし",
+              "meaning": "အနောက်"
+            },
+            {
+              "kanji": "西口",
+              "hiragana": "にしぐち",
+              "meaning": "အနောက်အပေါက်"
+            },
+            {
+              "kanji": "関西",
+              "hiragana": "かんさい",
+              "meaning": "ကန်ဆိုင်းဒေသ"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "kanji": "南",
+          "meaning": "တောင်",
+          "readings": {
+            "on": "ナン",
+            "kun": "みなみ"
+          },
+          "mnemonic": "တောင်အရပ်မှာ နွေးထွေးတယ်။",
+          "vocab": [
+            {
+              "kanji": "南",
+              "hiragana": "みなみ",
+              "meaning": "တောင်"
+            },
+            {
+              "kanji": "南口",
+              "hiragana": "みなみぐち",
+              "meaning": "တောင်အပေါက်"
+            },
+            {
+              "kanji": "南米",
+              "hiragana": "なんべい",
+              "meaning": "တောင်အမေရိက"
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "kanji": "北",
+          "meaning": "မြောက်",
+          "readings": {
+            "on": "ホク",
+            "kun": "きた"
+          },
+          "mnemonic": "လူနှစ်ယောက် ကျောခိုင်းထားတာ မြောက်။",
+          "vocab": [
+            {
+              "kanji": "北",
+              "hiragana": "きた",
+              "meaning": "မြောက်"
+            },
+            {
+              "kanji": "北口",
+              "hiragana": "きたぐち",
+              "meaning": "မြောက်အပေါက်"
+            },
+            {
+              "kanji": "北海道",
+              "hiragana": "ほっかいどう",
+              "meaning": "ဟော့ကိုင်းဒိုး"
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "kanji": "時",
+          "meaning": "အချိန်၊ နာရီ",
+          "readings": {
+            "on": "ジ",
+            "kun": "とき"
+          },
+          "mnemonic": "နေက လက်နဲ့ အချိန်ကို ပြနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "時間",
+              "hiragana": "じかん",
+              "meaning": "အချိန်"
+            },
+            {
+              "kanji": "時計",
+              "hiragana": "とけい",
+              "meaning": "နာရီ"
+            },
+            {
+              "kanji": "何時",
+              "hiragana": "なんじ",
+              "meaning": "ဘယ်နှစ်နာရီ"
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "kanji": "間",
+          "meaning": "ကြား",
+          "readings": {
+            "on": "カン、ケン",
+            "kun": "あいだ、ま"
+          },
+          "mnemonic": "တံခါးကြားက နေရောင် ဝင်လာတယ်။",
+          "vocab": [
+            {
+              "kanji": "間",
+              "hiragana": "あいだ",
+              "meaning": "ကြား"
+            },
+            {
+              "kanji": "時間",
+              "hiragana": "じかん",
+              "meaning": "အချိန်"
+            },
+            {
+              "kanji": "週間",
+              "hiragana": "しゅうかん",
+              "meaning": "သီတင်းပတ်"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "kanji": "半",
+          "meaning": "တစ်ဝက်",
+          "readings": {
+            "on": "ハン",
+            "kun": "なか・ば"
+          },
+          "mnemonic": "တစ်ခုကို တစ်ဝက် ခွဲလိုက်တယ်။",
+          "vocab": [
+            {
+              "kanji": "半分",
+              "hiragana": "はんぶん",
+              "meaning": "တစ်ဝက်"
+            },
+            {
+              "kanji": "半年",
+              "hiragana": "はんとし",
+              "meaning": "ခြောက်လ"
+            },
+            {
+              "kanji": "三時半",
+              "hiragana": "さんじはん",
+              "meaning": "သုံးနာရီခွဲ"
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "kanji": "分",
+          "meaning": "မိနစ်၊ ခွဲသည်",
+          "readings": {
+            "on": "ブン、フン",
+            "kun": "わ・かる"
+          },
+          "mnemonic": "ဓားနဲ့ ခွဲလိုက်တယ်။",
+          "vocab": [
+            {
+              "kanji": "分かる",
+              "hiragana": "わかる",
+              "meaning": "နားလည်သည်"
+            },
+            {
+              "kanji": "五分",
+              "hiragana": "ごふん",
+              "meaning": "ငါးမိနစ်"
+            },
+            {
+              "kanji": "自分",
+              "hiragana": "じぶん",
+              "meaning": "ကိုယ်တိုင်"
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "kanji": "今",
+          "meaning": "အခု",
+          "readings": {
+            "on": "コン、キン",
+            "kun": "いま"
+          },
+          "mnemonic": "အခုပဲ အိမ်ထဲ ဝင်လာတယ်။",
+          "vocab": [
+            {
+              "kanji": "今",
+              "hiragana": "いま",
+              "meaning": "အခု"
+            },
+            {
+              "kanji": "今日",
+              "hiragana": "きょう",
+              "meaning": "ဒီနေ့"
+            },
+            {
+              "kanji": "今週",
+              "hiragana": "こんしゅう",
+              "meaning": "ဒီအပတ်"
+            }
+          ]
+        },
+        {
+          "id": 108,
+          "kanji": "何",
+          "meaning": "ဘာ",
+          "readings": {
+            "on": "カ",
+            "kun": "なに、なん"
+          },
+          "mnemonic": "လူက ဘာလဲလို့ မေးနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "何",
+              "hiragana": "なに",
+              "meaning": "ဘာ"
+            },
+            {
+              "kanji": "何時",
+              "hiragana": "なんじ",
+              "meaning": "ဘယ်နှစ်နာရီ"
+            },
+            {
+              "kanji": "何人",
+              "hiragana": "なんにん",
+              "meaning": "ဘယ်နှစ်ယောက်"
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "kanji": "夕",
+          "meaning": "ညနေ",
+          "readings": {
+            "on": "セキ",
+            "kun": "ゆう"
+          },
+          "mnemonic": "ညနေခင်း လခြမ်းလေး ပေါ်လာတယ်။",
+          "vocab": [
+            {
+              "kanji": "夕方",
+              "hiragana": "ゆうがた",
+              "meaning": "ညနေစောင်း"
+            },
+            {
+              "kanji": "夕食",
+              "hiragana": "ゆうしょく",
+              "meaning": "ညစာ"
+            },
+            {
+              "kanji": "夕日",
+              "hiragana": "ゆうひ",
+              "meaning": "နေဝင်ဆည်းဆာ"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "kanji": "方",
+          "meaning": "ဘက်၊ နည်း",
+          "readings": {
+            "on": "ホウ",
+            "kun": "かた"
+          },
+          "mnemonic": "လူက ဘက်တစ်ဖက်ကို ညွှန်ပြနေတယ်။",
+          "vocab": [
+            {
+              "kanji": "方",
+              "hiragana": "かた",
+              "meaning": "လူ (ယဉ်ကျေးသော)"
+            },
+            {
+              "kanji": "読み方",
+              "hiragana": "よみかた",
+              "meaning": "ဖတ်ပုံ"
+            },
+            {
+              "kanji": "方法",
+              "hiragana": "ほうほう",
+              "meaning": "နည်းလမ်း"
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "kanji": "新",
+          "meaning": "အသစ်",
+          "readings": {
+            "on": "シン",
+            "kun": "あたら・しい"
+          },
+          "mnemonic": "ပုဆိန်နဲ့ သစ်ပင် ခုတ်ပြီး အသစ် လုပ်တယ်။",
+          "vocab": [
+            {
+              "kanji": "新しい",
+              "hiragana": "あたらしい",
+              "meaning": "အသစ်"
+            },
+            {
+              "kanji": "新聞",
+              "hiragana": "しんぶん",
+              "meaning": "သတင်းစာ"
+            },
+            {
+              "kanji": "新年",
+              "hiragana": "しんねん",
+              "meaning": "နှစ်သစ်"
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "kanji": "古",
+          "meaning": "ဟောင်းသော",
+          "readings": {
+            "on": "コ",
+            "kun": "ふる・い"
+          },
+          "mnemonic": "ဆယ်နှစ်ကြာတဲ့ ပါးစပ်က အဟောင်း။",
+          "vocab": [
+            {
+              "kanji": "古い",
+              "hiragana": "ふるい",
+              "meaning": "ဟောင်းသော"
+            },
+            {
+              "kanji": "中古",
+              "hiragana": "ちゅうこ",
+              "meaning": "အသုံးပြုပြီးသား"
+            },
+            {
+              "kanji": "古本",
+              "hiragana": "ふるほん",
+              "meaning": "စာအုပ်ဟောင်း"
+            }
+          ]
+        },
+        {
+          "id": 113,
+          "kanji": "長",
+          "meaning": "ရှည်သော၊ အကြီးအကဲ",
+          "readings": {
+            "on": "チョウ",
+            "kun": "なが・い"
+          },
+          "mnemonic": "ဆံပင်ရှည်တဲ့ အကြီးအကဲ။",
+          "vocab": [
+            {
+              "kanji": "長い",
+              "hiragana": "ながい",
+              "meaning": "ရှည်သော"
+            },
+            {
+              "kanji": "社長",
+              "hiragana": "しゃちょう",
+              "meaning": "ကုမ္ပဏီဥက္ကဋ္ဌ"
+            },
+            {
+              "kanji": "校長",
+              "hiragana": "こうちょう",
+              "meaning": "ကျောင်းအုပ်"
+            }
+          ]
+        },
+        {
+          "id": 114,
+          "kanji": "安",
+          "meaning": "ဈေးချိုသော၊ လုံခြုံသော",
+          "readings": {
+            "on": "アン",
+            "kun": "やす・い"
+          },
+          "mnemonic": "အိမ်ထဲမှာ မိန်းမ လုံခြုံစွာ နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "安い",
+              "hiragana": "やすい",
+              "meaning": "ဈေးချိုသော"
+            },
+            {
+              "kanji": "安全",
+              "hiragana": "あんぜん",
+              "meaning": "လုံခြုံမှု"
+            },
+            {
+              "kanji": "安心",
+              "hiragana": "あんしん",
+              "meaning": "စိတ်အေးခြင်း"
+            }
+          ]
+        },
+        {
+          "id": 115,
+          "kanji": "多",
+          "meaning": "များသော",
+          "readings": {
+            "on": "タ",
+            "kun": "おお・い"
+          },
+          "mnemonic": "ညနေခင်း နှစ်ခု စုရင် များလာတယ်။",
+          "vocab": [
+            {
+              "kanji": "多い",
+              "hiragana": "おおい",
+              "meaning": "များသော"
+            },
+            {
+              "kanji": "多少",
+              "hiragana": "たしょう",
+              "meaning": "အနည်းအများ"
+            },
+            {
+              "kanji": "多分",
+              "hiragana": "たぶん",
+              "meaning": "ဖြစ်နိုင်ခြေများသည်"
+            }
+          ]
+        },
+        {
+          "id": 116,
+          "kanji": "少",
+          "meaning": "နည်းသော",
+          "readings": {
+            "on": "ショウ",
+            "kun": "すく・ない、すこ・し"
+          },
+          "mnemonic": "သေးငယ်တာထက် ပိုနည်းတယ်။",
+          "vocab": [
+            {
+              "kanji": "少ない",
+              "hiragana": "すくない",
+              "meaning": "နည်းသော"
+            },
+            {
+              "kanji": "少し",
+              "hiragana": "すこし",
+              "meaning": "အနည်းငယ်"
+            },
+            {
+              "kanji": "少年",
+              "hiragana": "しょうねん",
+              "meaning": "လူငယ်"
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "kanji": "元",
+          "meaning": "အစ၊ မူလ",
+          "readings": {
+            "on": "ゲン、ガン",
+            "kun": "もと"
+          },
+          "mnemonic": "လူရဲ့ ခေါင်းအထက်မှာ အစကို ပြတယ်။",
+          "vocab": [
+            {
+              "kanji": "元気",
+              "hiragana": "げんき",
+              "meaning": "ကျန်းမာတက်ကြွသော"
+            },
+            {
+              "kanji": "元日",
+              "hiragana": "がんじつ",
+              "meaning": "နှစ်ဆန်းတစ်ရက်"
+            },
+            {
+              "kanji": "元々",
+              "hiragana": "もともと",
+              "meaning": "မူလအစက"
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "kanji": "気",
+          "meaning": "စိတ်၊ လေ၊ ခံစားချက်",
+          "readings": {
+            "on": "キ、ケ",
+            "kun": "—"
+          },
+          "mnemonic": "လေထုထဲမှာ ဆန်ပြုတ်အငွေ့ တက်နေတယ်။",
+          "vocab": [
+            {
+              "kanji": "天気",
+              "hiragana": "てんき",
+              "meaning": "ရာသီဥတု"
+            },
+            {
+              "kanji": "元気",
+              "hiragana": "げんき",
+              "meaning": "ကျန်းမာတက်ကြွသော"
+            },
+            {
+              "kanji": "気持ち",
+              "hiragana": "きもち",
+              "meaning": "ခံစားချက်"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

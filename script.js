@@ -5,7 +5,7 @@
 
 const APP = {
   AVAILABLE_SKILLS: {
-    n5: ["vocab", "grammar"], n4: ["kanji", "vocab", "grammar"],
+    n5: ["kanji", "vocab", "grammar"], n4: ["kanji", "vocab", "grammar"],
     n3: ["kanji", "vocab", "grammar"],
     n2: ["vocab", "kanji", "grammar"],
     n1: ["grammar"]
@@ -28,6 +28,7 @@ const APP = {
       grammar: [{ title: "N1 Grammar List", subtitle: "Thet Zin Aung Sensei", cover: "cover-grammar-n1.jpg" }]
     },
     n5: {
+      kanji: [{ id: "kanji-master-n5", title: "漢字マスター N5", subtitle: "Kanji · N5", cover: "cover-kanji-master-n5.jpg", count: 118 }],
       vocab: [{ title: "みんなの日本語 初級I", subtitle: "Vocabulary · N5", cover: "cover-minna-n5.jpg" }],
       grammar: [{ title: "N5 Grammar Note", subtitle: "MAY", cover: "cover-grammar-n5.jpg", count: 94 }]
     },
@@ -206,16 +207,18 @@ const APP = {
 
   // Kanji books organised by Week (Soumatome) vs Unit (Kanji Master).
   kanjiIsWeek() {
-    return this.state.level === "n3" || this.state.level === "n4" ||
+    return this.state.level === "n5" || this.state.level === "n3" || this.state.level === "n4" ||
       (this.state.level === "n2" && this.state.currentBook && this.state.currentBook.id === "soumatome");
   },
   kanjiTotal() {
+    if (this.state.level === "n5") return 4;
     if (this.state.level === "n3") return 6;
     if (this.state.level === "n4") return this.N4_KANJI_GROUPS;
     if (this.kanjiIsWeek()) return 8;
     return this.state.level === "n2" ? 18 : 10;
   },
   kanjiWeekFile() {
+    if (this.state.level === "n5") return "data/n5/kanji.json";
     if (this.state.level === "n3") return "data/n3/kanji.json";
     if (this.state.level === "n4") return "data/n4/kanji.json";
     return "data/n2/kanji-soumatome.json";
@@ -519,7 +522,9 @@ const APP = {
       if (!readySkills.includes(skillName)) {
         badge.textContent = this.t("notYet");
       } else if (skillName === "kanji") {
-        badge.textContent = (this.state.level === "n4")
+        badge.textContent = (this.state.level === "n5")
+          ? this.t("week") + " 1–4 · " + this.t("cards")
+          : (this.state.level === "n4")
           ? this.t("week") + " 1–" + this.N4_KANJI_GROUPS + " · " + this.t("cards")
           : (this.state.level === "n3")
           ? this.t("week") + " 1–6 · " + this.t("cards")
