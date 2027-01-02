@@ -2076,3 +2076,5 @@ body{background:#f7f3e8}
 @media(max-width:640px){.hero-copy{max-width:100%!important;width:100%!important}.hero-copy h1{max-width:62%!important;font-size:17px!important}.hero-ctas{width:100%!important;max-width:100%!important}.hero-btn{font-size:12px!important;padding:9px 14px!important}}
 @media(max-width:640px){.hero-banner{background-position:88% center!important;height:225px!important;min-height:225px!important}.hero-copy h1{max-width:54%!important;font-size:15.5px!important}.hero-ctas{margin-top:10px!important}.hero-btn{font-size:11px!important;padding:8px 11px!important}}
 @media(min-width:641px) and (max-width:1100px){.hero-banner{min-height:300px!important;height:300px!important}.level-grid{grid-template-columns:1fr 1fr!important}.level-card{min-height:170px!important}.level-card.n1{grid-column:1/-1!important;min-height:170px!important}}
+@media(max-width:640px){.hero-banner{background-size:auto 100%!important;background-position:right center!important}}
+@media(min-width:1101px){.hero-banner{min-height:340px!important;height:340px!important}}
