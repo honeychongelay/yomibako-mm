@@ -10,9 +10,16 @@ const CHANNELS = [
   { id: "UCc8QJqwkWe9RcKYZTY2Ezuw", name: "Bite Size Japanese" },
   { id: "UCL2NYF_7eCmGqR1EGtWkfBw", name: "NihongoDekita Podcast",
     keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i },
-  { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" }
+  { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" },
+  { id: "UCYplMQuf0KfXROLzagRadDA", name: "FujiのJapanese Podcast" }
 ];
 const FALLBACK = [
+  {
+    id: "bwqnsi4vglA",
+    title: "日本人は年末どう過ごす？ / How Japanese people sepend the year-end【日本語聴解】",
+    thumb: "https://i.ytimg.com/vi/bwqnsi4vglA/hqdefault.jpg",
+    published: "", channel: "FujiのJapanese Podcast"
+  },
   {
     id: "s-2MbSApaOY",
     title: "2026年はどんな一年だった？仕事や生活を振り返る｜日本語ポッドキャスト、N2～N1聴解【中級、上級】",
