@@ -88,7 +88,7 @@ const APP = {
 
     todayGrammarDayIndex: null,
     shadow: {
-      videosLoaded: false, videos: [], videoId: "", title: "", lines: [],
+      videosLoaded: false, videos: [], channelFilter: "", videoId: "", title: "", lines: [],
       translations: {}, trLang: "my", activeIndex: -1,
       loop: false, speed: 1, player: null, playerReady: false,
       pollTimer: null, userScrollUntil: 0, openToken: 0, trToken: 0
@@ -131,7 +131,7 @@ const APP = {
       all: "အားလုံး",
       shadowPaste: "YouTube link ထည့်ရန်", shadowOpen: "ဖွင့်ရန်",
       shadowLoop: "ဒီစာကြောင်း ထပ်ခါ", shadowOff: "ပိတ်",
-      shadowVideoCount: "video {n} ခု", shadowOtherChannel: "အခြား Channel",
+      shadowVideoCount: "video {n} ခု", shadowOtherChannel: "အခြား Channel", shadowAll: "အားလုံး",
       shadowExplain: "Japanese subtitle နဲ့ လေ့ကျင့်ရန် · စာကြောင်းကို နှိပ်ပြီး နားထောင်၊ လိုက်ဆိုရန်",
       shadowPrev: "အရင်စာကြောင်း", shadowNext: "နောက်စာကြောင်း",
       shadowLoading: "ဖွင့်နေပါတယ်…",
@@ -200,7 +200,7 @@ const APP = {
       all: "All",
       shadowPaste: "Paste a YouTube link", shadowOpen: "Open",
       shadowLoop: "Loop line", shadowOff: "Off",
-      shadowVideoCount: "{n} videos", shadowOtherChannel: "Other channel",
+      shadowVideoCount: "{n} videos", shadowOtherChannel: "Other channel", shadowAll: "All",
       shadowExplain: "Practise with Japanese subtitles · tap a line to listen and repeat",
       shadowPrev: "Previous line", shadowNext: "Next line",
       shadowLoading: "Loading…",
@@ -2799,6 +2799,7 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "DZkbryle0Eg", title: "If you're going through a long, dark night | Japanese Podcast", thumb: "https://i.ytimg.com/vi/DZkbryle0Eg/hqdefault.jpg", channel: "Emma:)Japanese" },
     { id: "lANzLg-WyDA", title: "日本の年末｜日本人は何をする？🎍🍜｜Japanese Podcast", thumb: "https://i.ytimg.com/vi/lANzLg-WyDA/hqdefault.jpg", channel: "ほのぼの Honobono Japanese Podcast" },
     { id: "bwqnsi4vglA", title: "日本人は年末どう過ごす？ / How Japanese people sepend the year-end【日本語聴解】", thumb: "https://i.ytimg.com/vi/bwqnsi4vglA/hqdefault.jpg", channel: "FujiのJapanese Podcast" },
     { id: "s-2MbSApaOY", title: "2026年はどんな一年だった？仕事や生活を振り返る｜日本語ポッドキャスト、N2～N1聴解【中級、上級】", thumb: "https://i.ytimg.com/vi/s-2MbSApaOY/hqdefault.jpg", channel: "Haru no Nihongo" },
@@ -2884,38 +2885,106 @@ const APP = {
     const grid = document.getElementById("shadowVideoGrid");
     if (!grid) return;
     grid.innerHTML = "";
+    const sh = this.state.shadow;
+    const all = sh.videos || [];
     const groups = new Map();
-    (this.state.shadow.videos || []).forEach(video => {
+    all.forEach(video => {
       const channel = video.channel || this.t("shadowOtherChannel");
       if (!groups.has(channel)) groups.set(channel, []);
       groups.get(channel).push(video);
     });
-    groups.forEach((videos, channel) => {
-      const section = document.createElement("section");
-      section.className = "shadow-channel";
+    if (sh.channelFilter && !groups.has(sh.channelFilter)) sh.channelFilter = "";
+    const filter = sh.channelFilter || "";
+
+    // Channel chips (YouTube-style): All + each channel
+    const chips = document.createElement("div");
+    chips.className = "shadow-chips";
+    const mkChip = (label, value, count) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "shadow-chip" + (filter === value ? " active" : "");
+      chip.setAttribute("aria-pressed", String(filter === value));
+      chip.textContent = count != null ? label + " · " + count : label;
+      chip.addEventListener("click", () => {
+        sh.channelFilter = value;
+        this.renderShadowVideos();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      chips.appendChild(chip);
+    };
+    mkChip(this.t("shadowAll"), "", all.length);
+    groups.forEach((videos, channel) => mkChip(channel, channel, videos.length));
+    grid.appendChild(chips);
+
+    // Channel header when inside one channel
+    if (filter) {
       const head = document.createElement("div");
       head.className = "shadow-channel-head";
-      head.innerHTML = '<span class="shadow-channel-bar" aria-hidden="true"></span>' +
-        '<h3 class="shadow-channel-name">' + this.esc(channel) + "</h3>" +
-        '<span class="shadow-channel-count">' +
-        this.esc(this.t("shadowVideoCount").replace("{n}", videos.length)) + "</span>";
-      const list = document.createElement("div");
-      list.className = "shadow-channel-grid";
-      videos.forEach(video => {
-        const btn = document.createElement("button");
-        btn.className = "shadow-video-card";
-        btn.type = "button";
-        btn.innerHTML =
-          '<span class="shadow-thumb"><img src="' + this.esc(video.thumb) +
-          '" alt="" loading="lazy" /></span>' +
-          '<span class="shadow-video-title">' + this.esc(video.title) + "</span>";
-        btn.addEventListener("click", () => this.openShadowVideo(video.id, video.title));
-        list.appendChild(btn);
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "shadow-channel-back";
+      back.textContent = "‹ " + this.t("shadowAll");
+      back.addEventListener("click", () => {
+        sh.channelFilter = "";
+        this.renderShadowVideos();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      section.appendChild(head);
-      section.appendChild(list);
-      grid.appendChild(section);
+      const name = document.createElement("h3");
+      name.className = "shadow-channel-name";
+      name.textContent = filter;
+      const count = document.createElement("span");
+      count.className = "shadow-channel-count";
+      count.textContent = this.t("shadowVideoCount").replace("{n}", groups.get(filter).length);
+      head.appendChild(back);
+      head.appendChild(name);
+      head.appendChild(count);
+      grid.appendChild(head);
+    }
+
+    // Mixed feed (round-robin across channels) or single-channel list
+    let list;
+    if (filter) {
+      list = groups.get(filter).slice();
+    } else {
+      list = [];
+      const queues = Array.from(groups.values()).map(v => v.slice());
+      let added = true;
+      while (added) {
+        added = false;
+        queues.forEach(q => { if (q.length) { list.push(q.shift()); added = true; } });
+      }
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "shadow-channel-grid";
+    list.forEach(video => {
+      const channel = video.channel || this.t("shadowOtherChannel");
+      const card = document.createElement("article");
+      card.className = "shadow-video-card";
+      const main = document.createElement("button");
+      main.type = "button";
+      main.className = "shadow-video-main";
+      main.innerHTML =
+        '<span class="shadow-thumb"><img src="' + this.esc(video.thumb) +
+        '" alt="" loading="lazy" /></span>' +
+        '<span class="shadow-video-title">' + this.esc(video.title) + "</span>";
+      main.addEventListener("click", () => this.openShadowVideo(video.id, video.title));
+      card.appendChild(main);
+      if (!filter) {
+        const chBtn = document.createElement("button");
+        chBtn.type = "button";
+        chBtn.className = "shadow-video-channel";
+        chBtn.textContent = channel;
+        chBtn.addEventListener("click", () => {
+          sh.channelFilter = channel;
+          this.renderShadowVideos();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        card.appendChild(chBtn);
+      }
+      wrap.appendChild(card);
     });
+    grid.appendChild(wrap);
   },
 
   openShadowFromInput() {

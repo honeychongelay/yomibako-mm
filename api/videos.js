@@ -12,9 +12,16 @@ const CHANNELS = [
     keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i },
   { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" },
   { id: "UCYplMQuf0KfXROLzagRadDA", name: "FujiのJapanese Podcast" },
-  { id: "UC2FXl-ZsuWkuCrapSziP21Q", name: "ほのぼの Honobono Japanese Podcast" }
+  { id: "UC2FXl-ZsuWkuCrapSziP21Q", name: "ほのぼの Honobono Japanese Podcast" },
+  { id: "UClnn3a7Uc2tmJtqsILGDwEw", name: "Emma:)Japanese" }
 ];
 const FALLBACK = [
+  {
+    id: "DZkbryle0Eg",
+    title: "If you're going through a long, dark night | Japanese Podcast",
+    thumb: "https://i.ytimg.com/vi/DZkbryle0Eg/hqdefault.jpg",
+    published: "2026-12-31T12:11:47+00:00", channel: "Emma:)Japanese"
+  },
   {
     id: "lANzLg-WyDA",
     title: "日本の年末｜日本人は何をする？🎍🍜｜Japanese Podcast",
