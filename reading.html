@@ -11594,15 +11594,27 @@ const SERIES_COVER_BG = { mystery: '#232946', romance: '#FDE7EF', life: '#FFF3DC
 function chapterBadgeHtml(story, extraClass = '') {
   return story.chapter ? `<span class="chapter-badge ${extraClass}">第${CHAPTER_KANJI[story.chapter] || story.chapter}章</span>` : '';
 }
+function storyCoverSrc(story) {
+  if (story.cover) return story.cover;
+  if (/^n[1-5]-\d{2}$/.test(story.id)) return 'cover-story-' + story.id + '.jpg';
+  return '';
+}
+function coverImgError(img) {
+  const id = img.getAttribute('data-story-id');
+  const story = STORIES.find(s => s.id === id);
+  if (story && img.parentElement) img.parentElement.innerHTML = coverSvg(story);
+}
 function coverHtml(story, hideTitle = false, showChapter = true) {
-  if (story.cover) {
-    return `<div class="cover-art"><img class="cover-img" src="${story.cover}" alt="${story.series_ja || story.title_ja}" loading="lazy">${showChapter ? chapterBadgeHtml(story) : ''}</div>`;
+  const src = storyCoverSrc(story);
+  if (src) {
+    return `<div class="cover-art"><img class="cover-img" src="${src}" data-story-id="${story.id}" onerror="coverImgError(this)" alt="${story.series_ja || story.title_ja}" loading="lazy">${showChapter ? chapterBadgeHtml(story) : ''}</div>`;
   }
   return `<div class="cover-art">${coverSvg(story, hideTitle)}</div>`;
 }
 function bannerArtHtml(story) {
-  if (story.cover) {
-    return { svg: `<img class="banner-cover-img" src="${story.cover}" alt="">${chapterBadgeHtml(story)}`,
+  const src = storyCoverSrc(story);
+  if (src) {
+    return { svg: `<img class="banner-cover-img" src="${src}" data-story-id="${story.id}" onerror="coverImgError(this)" alt="">${chapterBadgeHtml(story)}`,
              bg: SERIES_COVER_BG[story.series] || '#FFF6E8', textBg: '#FFF6E8' };
   }
   let svg = coverSvg(story, true);
