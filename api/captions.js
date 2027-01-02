@@ -187,10 +187,12 @@ module.exports = async function handler(req, res) {
       player.captions.playerCaptionsTracklistRenderer.captionTracks;
     const track = pickJapaneseTrack(tracks);
     if (!track) {
+      if (status && status !== "OK") {
+        return sendError(res, 502, "youtube_blocked",
+          "Subtitles could not be loaded right now. Please try again later.");
+      }
       return sendError(res, 404, "no_captions",
-        status && status !== "OK"
-          ? "This video cannot be opened right now."
-          : "This video has no Japanese subtitles.");
+        "This video has no Japanese subtitles.");
     }
     let captionUrl = track.baseUrl;
     if (!/[?&]fmt=/.test(captionUrl)) {
@@ -209,13 +211,33 @@ module.exports = async function handler(req, res) {
     }
     const title = player.videoDetails && player.videoDetails.title
       ? String(player.videoDetails.title) : "";
-    return sendJson(res, 200, {
+    // YouTube auto-translated Myanmar track, aligned by start time.
+    let my = null;
+    try {
+      const myRes = await fetchWithTimeout(captionUrl + "&tlang=my", {
+        headers: { "User-Agent": DESKTOP_UA }
+      });
+      if (myRes.ok) {
+        const myLines = parseCaptionXml(await myRes.text());
+        if (myLines.length) {
+          const byStart = new Map(myLines.map(l => [Math.round(l.start * 10), l.text]));
+          my = lines.map((l, i) =>
+            byStart.get(Math.round(l.start * 10)) ||
+            (myLines[i] && Math.abs(myLines[i].start - l.start) < 1.5 ? myLines[i].text : ""));
+          if (!my.some(t => t)) my = null;
+        }
+      }
+    } catch (e) { my = null; }
+    const payload = {
       videoId,
       title,
       lang: track.languageCode,
       auto: track.kind === "asr",
       lines
-    }, "public, s-maxage=86400, stale-while-revalidate=604800");
+    };
+    if (my) payload.my = my;
+    return sendJson(res, 200, payload,
+      "public, s-maxage=86400, stale-while-revalidate=604800");
   } catch (e) {
     if (e && e.code === "youtube_blocked") {
       return sendError(res, 502, "youtube_blocked",
