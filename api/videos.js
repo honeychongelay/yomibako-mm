@@ -15,9 +15,16 @@ const CHANNELS = [
   { id: "UC2FXl-ZsuWkuCrapSziP21Q", name: "ほのぼの Honobono Japanese Podcast" },
   { id: "UClnn3a7Uc2tmJtqsILGDwEw", name: "Emma:)Japanese" },
   { id: "UCOmG4qAPlxdRRqg2HAij8-Q", name: "TAKI Talks Japanese" },
-  { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" }
+  { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" },
+  { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" }
 ];
 const FALLBACK = [
+  {
+    id: "5g6NvfVGH70",
+    title: "The Emotional Ups and Downs 😺😿My Recent Story【Japanese comprehensible input】",
+    thumb: "https://i.ytimg.com/vi/5g6NvfVGH70/hqdefault.jpg",
+    published: "", channel: "Daily Japanese with Naoko"
+  },
   {
     id: "yf4pyowtqq4",
     title: "日本人の使う「じゃん」って何？教科書では学べない8つの使い方 / Why Do Japanese People Say “JAN”? 8 Ways to Use It Naturally",
