@@ -3170,10 +3170,11 @@ const APP = {
     });
     if (autoScroll && activeEl && Date.now() > sh.userScrollUntil &&
         this.state.view === "shadowing") {
-      activeEl.scrollIntoView({
-        block: "center",
-        behavior: this.reducedMotion() ? "auto" : "smooth"
-      });
+      const sticky = document.querySelector(".shadow-player-sticky");
+      const offset = (sticky ? sticky.getBoundingClientRect().height : 0) + 24;
+      const y = activeEl.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, y),
+        behavior: this.reducedMotion() ? "auto" : "smooth" });
     }
   },
 
