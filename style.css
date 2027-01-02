@@ -2102,3 +2102,4 @@ html,body{overflow-x:clip!important}
 .lang-toggle{display:flex!important;align-items:center!important;gap:2px!important;border-radius:999px!important;padding:4px!important}
 .lang-btn{border-radius:999px!important;padding:8px 14px!important;line-height:1!important;white-space:nowrap!important}
 .lang-btn.active{background:linear-gradient(180deg,#a8dd7a,#79bd4e)!important;color:#fff!important}
+@media(max-width:640px){.hero-banner{background-size:auto 100%!important;background-position:right center!important}.hero-copy{background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.45) 70%,transparent)!important;border-radius:18px!important;padding:10px!important;max-width:72%!important}}
