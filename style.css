@@ -1868,11 +1868,14 @@ body{background:#f7f3e8}
  .rot-card{left:28px}
 }
 @media(max-width:820px){
- .hero-banner{min-height:500px;padding:22px 18px;border-radius:28px;
-  background:linear-gradient(180deg,rgba(255,252,240,.92) 0%,rgba(255,252,240,.5) 42%,rgba(255,252,240,0) 72%),url("banner-hero.jpg") 76% center/cover no-repeat #fdf6e3}
- .hero-copy h1{font-size:24px;max-width:72%}
- .hero-copy p{font-size:13px;max-width:72%}
- .rot-card{left:16px;bottom:16px;width:min(225px,66%)}
+ .hero-banner{min-height:268px;padding:18px 16px;border-radius:28px;
+  background:linear-gradient(90deg,rgba(255,252,240,.88) 0%,rgba(255,252,240,.45) 46%,rgba(255,252,240,0) 70%),url("banner-hero.jpg") 82% 32%/cover no-repeat #fdf6e3}
+ .hero-copy h1{font-size:21px;max-width:64%}
+ .hero-copy p{display:none}
+ .hero-ctas{gap:8px;margin-top:12px}
+ .hero-btn{padding:9px 15px;font-size:13px}
+ .rot-card{left:12px;bottom:10px;width:min(196px,58%);padding:8px 12px;border-radius:18px}
+ .rot-card b{font-size:15px}.rot-card .rot-fade>span{font-size:11px}.rot-dots{margin-top:5px}
  .level-grid{grid-template-columns:1fr 1fr!important;gap:12px}
  .n1-card{grid-column:1/-1}
  .home-story-grid{display:flex;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
