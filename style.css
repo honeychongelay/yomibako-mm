@@ -2064,3 +2064,4 @@ body{background:#f7f3e8}
 .home-story-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:820px){.home-story-grid{gap:10px}.home-story b{font-size:12px}.hs-en{font-size:10px}}
 @media(max-width:640px){.hero-ctas,.banner-ctas{max-width:58%!important;flex-wrap:wrap!important}.hero-ctas a,.hero-ctas button,.banner-ctas a{font-size:12px!important;padding:8px 12px!important}}
+.home-story-grid{align-items:start!important}.home-story{display:flex!important;flex-direction:column!important}.home-story .cover-art,.home-story .story-cover,.home-story img,.home-story svg{width:100%!important;aspect-ratio:3/4!important;height:auto!important;object-fit:cover!important}
