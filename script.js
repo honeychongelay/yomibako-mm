@@ -3215,7 +3215,7 @@ Object.assign(APP, {
 
   initHomeDesign(){
     if(!document.getElementById("homeStoryGrid")) return;
-    this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);
+    this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,4);
     const study=document.getElementById("heroStudyBtn"), stories=document.getElementById("heroStoriesBtn");
     if(study) study.addEventListener("click",()=>{ const g=document.querySelector(".level-grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"center"}); });
     if(stories) stories.addEventListener("click",()=>this.showReadingView());
@@ -3261,7 +3261,7 @@ Object.assign(APP, {
 
   renderHomeDesign(){
     if(!document.getElementById("homeStoryGrid")) return;
-    if(!this.homeRandom) this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);
+    if(!this.homeRandom) this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,4);
     this.renderRotCard();
     const tabs=document.getElementById("homeStoryTabs");
     const names=["Random","N5","N4","N3","N2","N1","Novel Series"];
@@ -3275,7 +3275,7 @@ Object.assign(APP, {
     });
     const sh=document.createElement("button"); sh.type="button"; sh.className="story-tab shuffle";
     sh.textContent="⟳ "+this.t("shuffleStories");
-    sh.addEventListener("click",()=>{this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);this.homeTab="Random";this.renderHomeDesign();});
+    sh.addEventListener("click",()=>{this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,4);this.homeTab="Random";this.renderHomeDesign();});
     tabs.appendChild(sh);
 
     const grid=document.getElementById("homeStoryGrid"); grid.innerHTML="";
@@ -3293,7 +3293,7 @@ Object.assign(APP, {
       this.HOME_NOVELS.forEach(n=>addCard("cover-series-"+n[0]+".jpg","N1",n[1],n[2]+" · "+this.t("chapters5"),
         ()=>this.openReadingTarget(w=>w.openSeries(n[0]))));
     } else {
-      this.HOME_STORIES[this.homeTab].forEach(s=>addCard(svgCover(s[0]),this.homeTab,s[1],s[2],
+      this.HOME_STORIES[this.homeTab].slice(0,4).forEach(s=>addCard(svgCover(s[0]),this.homeTab,s[1],s[2],
         ()=>this.openReadingTarget(w=>w.openStory(s[0],"home"))));
     }
     const list=document.getElementById("homeShadowList"); list.innerHTML="";

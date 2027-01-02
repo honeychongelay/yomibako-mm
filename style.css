@@ -2059,3 +2059,7 @@ body{background:#f7f3e8}
 .n3-card{background-image:url(card-n3.jpg)!important}.n2-card{background-image:url(card-n2.jpg)!important}
 .n1-card{background-image:url(card-n1.jpg)!important}
 @media(max-width:640px){.level-card{min-height:150px!important}.n1-card{min-height:112px!important}}
+
+/* landing Stories: 4 bigger books (Honey) */
+.home-story-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:820px){.home-story-grid{gap:10px}.home-story b{font-size:12px}.hs-en{font-size:10px}}
