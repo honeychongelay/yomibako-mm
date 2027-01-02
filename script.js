@@ -753,6 +753,8 @@ const APP = {
     this.state.lang = (lang === "en") ? "en" : "my";
     document.documentElement.lang = this.state.lang;
     try { localStorage.setItem("nihon-master-lang", this.state.lang); } catch (e) {}
+    const n2Frame = document.getElementById("n2ReadingFrame");
+    if (n2Frame && n2Frame.contentWindow) n2Frame.contentWindow.postMessage({ type: "yb-lang", lang: this.state.lang }, "*");
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.lang === this.state.lang);
     });
@@ -1053,7 +1055,8 @@ const APP = {
     if (this.dom.viewReading) this.dom.viewReading.style.display = "block";
     // Lazy-load the 2.3MB reading file only on first open.
     const frame = this.dom.readingFrame;
-    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src + "?lang=" + this.state.lang);
+    else if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: "yb-lang", lang: this.state.lang }, "*");
     this.dom.breadcrumbTrail.style.display = "flex";
     this.dom.trailLevel.textContent = this.t("reading");
     this.dom.trailSkillSep.style.display = "none";
