@@ -2130,3 +2130,4 @@ html,body{overflow-x:clip!important}
 .shadow-channel-back{flex:0 0 auto;background:#f3ead9;color:#7a6a4f;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;min-height:40px}
 .shadow-channel-back:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.shadow-chip,.shadow-video-channel{transition:none}}
+.shadow-chips{display:none!important}

@@ -2900,26 +2900,6 @@ const APP = {
     if (sh.channelFilter && !groups.has(sh.channelFilter)) sh.channelFilter = "";
     const filter = sh.channelFilter || "";
 
-    // Channel chips (YouTube-style): All + each channel
-    const chips = document.createElement("div");
-    chips.className = "shadow-chips";
-    const mkChip = (label, value, count) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "shadow-chip" + (filter === value ? " active" : "");
-      chip.setAttribute("aria-pressed", String(filter === value));
-      chip.textContent = count != null ? label + " · " + count : label;
-      chip.addEventListener("click", () => {
-        sh.channelFilter = value;
-        this.renderShadowVideos();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      chips.appendChild(chip);
-    };
-    mkChip(this.t("shadowAll"), "", all.length);
-    groups.forEach((videos, channel) => mkChip(channel, channel, videos.length));
-    grid.appendChild(chips);
-
     // Channel header when inside one channel
     if (filter) {
       const head = document.createElement("div");
