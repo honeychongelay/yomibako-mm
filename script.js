@@ -7,7 +7,7 @@ const APP = {
   AVAILABLE_SKILLS: {
     n5: ["kanji", "vocab", "grammar"], n4: ["kanji", "vocab", "grammar"],
     n3: ["kanji", "vocab", "grammar"],
-    n2: ["vocab", "kanji", "grammar"],
+    n2: ["vocab", "kanji", "grammar", "reading"],
     n1: ["grammar"]
   },
 
@@ -19,6 +19,7 @@ const APP = {
         { id: "kanji-master", title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 },
         { id: "soumatome", title: "日本語総まとめ N2 漢字", subtitle: "Kanji · N2", cover: "cover-soumatome-n2-kanji.jpg", count: 664 }
       ],
+      reading: [{ id: "shinkansen-n2", title: "N2 Reading", subtitle: "Passages · 10", cover: "obj-reading.png", count: 10, href: "n2-reading.html" }],
       vocab: [
         { id: "tango2500", title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 },
         { id: "mimikara", title: "耳から覚える 語彙 N2", subtitle: "Vocabulary · N2", cover: "cover-mimikara-n2-vocab.jpg", count: 1160 }
@@ -1326,7 +1327,7 @@ const APP = {
         btn.setAttribute("aria-disabled", "true");
         btn.addEventListener("click", () => this.showComingSoon());
       } else {
-        btn.addEventListener("click", () => this.openContentView(this.state.skill, { book: books[i] }));
+        btn.addEventListener("click", () => { if (books[i].href) { location.href = books[i].href; return; } this.openContentView(this.state.skill, { book: books[i] }); });
       }
       this.dom.shelfGrid.appendChild(btn);
     });
