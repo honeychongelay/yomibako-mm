@@ -3189,19 +3189,19 @@ const APP = {
     await this.loadYouTubeApi();
     if (sh.videoId !== videoId) return;
     if (sh.player && sh.playerReady) {
-      sh.player.loadVideoById(videoId);
+      sh.player.cueVideoById(videoId);
       sh.player.setPlaybackRate(sh.speed);
       return;
     }
     if (sh.player) return; // still initialising; onReady loads current video
     sh.player = new window.YT.Player("shadowPlayerMount", {
       videoId,
-      playerVars: { rel: 0, playsinline: 1, cc_load_policy: 0 },
+      playerVars: { rel: 0, playsinline: 1, cc_load_policy: 0, autoplay: 0 },
       events: {
         onReady: (e) => {
           sh.playerReady = true;
           e.target.setPlaybackRate(sh.speed);
-          if (sh.videoId && sh.videoId !== videoId) e.target.loadVideoById(sh.videoId);
+          if (sh.videoId && sh.videoId !== videoId) e.target.cueVideoById(sh.videoId);
         }
       }
     });
