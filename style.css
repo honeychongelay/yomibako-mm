@@ -2131,3 +2131,4 @@ html,body{overflow-x:clip!important}
 .shadow-channel-back:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.shadow-chip,.shadow-video-channel{transition:none}}
 .shadow-chips{display:none!important}
+.home-story-shuffle,#homeShuffleBtn,[data-action="shuffle"]{display:none!important}
