@@ -752,7 +752,13 @@ const APP = {
       btn.classList.toggle("active", btn.dataset.lang === this.state.lang);
     });
     document.querySelectorAll("[data-i18n]").forEach(el => {
-      el.textContent = this.t(el.dataset.i18n);
+      if (el.dataset.i18n === "heroTitle") {
+        el.innerHTML = this.t("heroTitle")
+          .replace("Burmese", '<span class="hero-accent">Burmese</span>')
+          .replace("မြန်မာလို", '<span class="hero-accent">မြန်မာလို</span>');
+      } else {
+        el.textContent = this.t(el.dataset.i18n);
+      }
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
       el.placeholder = this.t(el.dataset.i18nPlaceholder);

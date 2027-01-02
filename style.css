@@ -2020,3 +2020,24 @@ body{background:#f7f3e8}
 @media(max-width:640px){.booktile{width:50px;height:62px;right:13px;bottom:11px;font-size:27px}
  .n1-card .booktile{width:54px;height:64px}}
 @media(prefers-reduced-motion:reduce){.level-card:hover .booktile{transform:perspective(500px) rotateY(-17deg) rotateX(4deg) rotate(-5deg)}}
+
+/* mobile banner like Honey reference: wide short, no rotating card */
+.hero-accent{color:#4d9a2a;position:relative;white-space:nowrap}
+.hero-accent:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:99px;background:linear-gradient(90deg,#a8dd7a,#6db356);transform:rotate(-1.2deg)}
+@media(max-width:640px){
+ .hero-banner{min-height:200px;padding:18px 16px;border-radius:28px;
+  background:linear-gradient(90deg,rgba(255,252,240,.82) 0%,rgba(255,252,240,.38) 46%,rgba(255,252,240,0) 68%),url("banner-hero.jpg") 86% 38%/cover no-repeat #eef7e8}
+ .hero-copy{max-width:62%}
+ .hero-copy h1{font-size:20px;line-height:1.32;max-width:100%}
+ .hero-copy p{display:none}
+ .hero-ctas{flex-wrap:nowrap;gap:8px;margin-top:14px}
+ .hero-btn{padding:10px 14px;font-size:12.5px;white-space:nowrap;border-radius:999px}
+ .hero-btn.primary{background:linear-gradient(180deg,#8fce55,#5da244);color:#fff}
+ .hero-btn.ghost{background:rgba(255,255,255,.95);color:#3c7a1e}
+ .rot-card{display:none!important}
+}
+@media(max-width:640px){
+ .hero-copy{max-width:100%}
+ .hero-copy h1{max-width:64%}
+ .hero-btn{padding:9px 11px;font-size:11.5px}
+}
