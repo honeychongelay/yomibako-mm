@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" font-family="'Noto Sans JP','Noto Sans Myanmar',sans-serif">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57a83c"/><stop offset="1" stop-color="#2e6b1c"/></linearGradient>
+<pattern id="mesh" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26 L26 0 M-6 6 L6 -6 M20 32 L32 20" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/><path d="M0 0 L26 26 M-6 20 L6 32 M20 -6 L32 6" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/></pattern>
+</defs>
+<rect width="600" height="840" fill="url(#g)"/>
+<rect x="34" y="300" width="532" height="330" fill="url(#mesh)"/>
+<text x="36" y="92" font-size="48" font-weight="900" fill="#ffffff">新完全マスター</text>
+<text x="352" y="208" font-size="118" font-weight="900" fill="#ffffff">読解</text>
+<line x1="36" y1="238" x2="564" y2="238" stroke="#ffffff" stroke-width="3"/>
+<text x="36" y="288" font-size="40" font-weight="700" fill="#ffffff">日本語能力試験</text>
+<text x="412" y="296" font-size="84" font-weight="900" fill="#14240d">N2</text>
+<rect y="660" width="600" height="180" fill="#fdf6ec"/>
+<text x="36" y="712" font-size="25" fill="#2d3a22">● Passage · ဘာသာပြန် · မေးခွန်း</text>
+<text x="36" y="756" font-size="25" fill="#2d3a22">● ရှင်းပြချက်နှင့် စကားလုံးများ</text>
+<text x="36" y="812" font-size="24" font-weight="700" fill="#3f7a1e">YomiBako MM</text>
+</svg>
