@@ -2957,11 +2957,21 @@ const APP = {
       }
     } catch (e) {}
     if (!data) {
-      try {
-        const res = await fetch("/api/captions?v=" + encodeURIComponent(videoId));
-        data = await res.json().catch(() => null);
-        if (!res.ok) errorCode = (data && data.error && data.error.code) || "upstream";
-      } catch (e) { errorCode = "upstream"; }
+      // Live captions can fail transiently; retry before giving up.
+      for (let attempt = 0; attempt < 3 && !data; attempt++) {
+        if (attempt) await new Promise(r => setTimeout(r, 1200 * attempt));
+        if (token !== sh.openToken) return;
+        try {
+          const res = await fetch("/api/captions?v=" + encodeURIComponent(videoId));
+          const json = await res.json().catch(() => null);
+          if (res.ok && json && Array.isArray(json.lines) && json.lines.length) {
+            data = json; errorCode = "";
+          } else {
+            errorCode = (json && json.error && json.error.code) || "upstream";
+            if (errorCode === "no_captions" || errorCode === "invalid_id") break;
+          }
+        } catch (e) { errorCode = "upstream"; }
+      }
     }
     if (token !== sh.openToken) return;
     if (errorCode || !data || !Array.isArray(data.lines) || !data.lines.length) {
