@@ -2799,6 +2799,7 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "s-2MbSApaOY", title: "2026年はどんな一年だった？仕事や生活を振り返る｜日本語ポッドキャスト、N2～N1聴解【中級、上級】", thumb: "https://i.ytimg.com/vi/s-2MbSApaOY/hqdefault.jpg", channel: "Haru no Nihongo" },
     { id: "-rQ8XNrD7r8", title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Ep.33 [Japanese Listening N3]", thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg", channel: "NihongoDekita Podcast" },
     { id: "_PidWJCha9k", title: "日本の年末年始とお正月の過ごし方 Ep.31 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/_PidWJCha9k/hqdefault.jpg", channel: "NihongoDekita Podcast" },
     { id: "KxSv1Qj1jUE", title: "勉強せずに日本語が上手になる方法5選 Ep.30 [日本語ポッドキャスト N4-N3]", thumb: "https://i.ytimg.com/vi/KxSv1Qj1jUE/hqdefault.jpg", channel: "NihongoDekita Podcast" },

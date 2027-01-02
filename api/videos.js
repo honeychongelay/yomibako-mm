@@ -9,9 +9,16 @@
 const CHANNELS = [
   { id: "UCc8QJqwkWe9RcKYZTY2Ezuw", name: "Bite Size Japanese" },
   { id: "UCL2NYF_7eCmGqR1EGtWkfBw", name: "NihongoDekita Podcast",
-    keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i }
+    keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i },
+  { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" }
 ];
 const FALLBACK = [
+  {
+    id: "s-2MbSApaOY",
+    title: "2026年はどんな一年だった？仕事や生活を振り返る｜日本語ポッドキャスト、N2～N1聴解【中級、上級】",
+    thumb: "https://i.ytimg.com/vi/s-2MbSApaOY/hqdefault.jpg",
+    published: "2026-12-30T10:00:24+00:00", channel: "Haru no Nihongo"
+  },
   {
     id: "-rQ8XNrD7r8",
     title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Zodiac & Honest 2026 Recap Ep.33 [Japanese Listening N3]",
@@ -213,7 +220,7 @@ module.exports = async function handler(req, res) {
     const videos = lists.flat()
       .filter(v => !seen.has(v.id) && seen.add(v.id))
       .sort((a, b) => String(b.published).localeCompare(String(a.published)))
-      .slice(0, 30);
+      .slice(0, 45);
     if (!videos.length) throw new Error("rss empty");
     return sendJson(res, 200, { videos },
       "public, s-maxage=3600, stale-while-revalidate=86400");
