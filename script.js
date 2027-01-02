@@ -2799,6 +2799,7 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "lANzLg-WyDA", title: "日本の年末｜日本人は何をする？🎍🍜｜Japanese Podcast", thumb: "https://i.ytimg.com/vi/lANzLg-WyDA/hqdefault.jpg", channel: "ほのぼの Honobono Japanese Podcast" },
     { id: "bwqnsi4vglA", title: "日本人は年末どう過ごす？ / How Japanese people sepend the year-end【日本語聴解】", thumb: "https://i.ytimg.com/vi/bwqnsi4vglA/hqdefault.jpg", channel: "FujiのJapanese Podcast" },
     { id: "s-2MbSApaOY", title: "2026年はどんな一年だった？仕事や生活を振り返る｜日本語ポッドキャスト、N2～N1聴解【中級、上級】", thumb: "https://i.ytimg.com/vi/s-2MbSApaOY/hqdefault.jpg", channel: "Haru no Nihongo" },
     { id: "-rQ8XNrD7r8", title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Ep.33 [Japanese Listening N3]", thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg", channel: "NihongoDekita Podcast" },

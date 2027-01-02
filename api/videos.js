@@ -11,9 +11,16 @@ const CHANNELS = [
   { id: "UCL2NYF_7eCmGqR1EGtWkfBw", name: "NihongoDekita Podcast",
     keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i },
   { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" },
-  { id: "UCYplMQuf0KfXROLzagRadDA", name: "FujiのJapanese Podcast" }
+  { id: "UCYplMQuf0KfXROLzagRadDA", name: "FujiのJapanese Podcast" },
+  { id: "UC2FXl-ZsuWkuCrapSziP21Q", name: "ほのぼの Honobono Japanese Podcast" }
 ];
 const FALLBACK = [
+  {
+    id: "lANzLg-WyDA",
+    title: "日本の年末｜日本人は何をする？🎍🍜｜Japanese Podcast",
+    thumb: "https://i.ytimg.com/vi/lANzLg-WyDA/hqdefault.jpg",
+    published: "", channel: "ほのぼの Honobono Japanese Podcast"
+  },
   {
     id: "bwqnsi4vglA",
     title: "日本人は年末どう過ごす？ / How Japanese people sepend the year-end【日本語聴解】",
