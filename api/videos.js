@@ -19,8 +19,7 @@ const CHANNELS = [
   { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" },
   { id: "UCLTnevjNtp2u7K_qZQLAoyQ", name: "Bloomy Talk" },
   { id: "UC4DEFeTCWPYgdoEax9r4lMA", name: "RIRI Japanese Podcast" },
-  { id: "UCcXRoIFst_pk5bcvT0ejQ2A", name: "Urara's Japanese Podcast" }
-,
+  { id: "UCcXRoIFst_pk5bcvT0ejQ2A", name: "Urara's Japanese Podcast" },
   { id: "UC_NROu3WWx1KZ7tNl275F7A", name: "Speak Japanese Naturally PODCAST" }
 ];
 const FALLBACK = [
