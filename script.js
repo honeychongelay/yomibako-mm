@@ -2799,6 +2799,8 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "o_9dWkRPYC0", title: "年末年始とお正月にすること　#52 | 日本語ポッドキャスト", thumb: "https://i.ytimg.com/vi/o_9dWkRPYC0/hqdefault.jpg", channel: "Speak Japanese Naturally PODCAST" },
+    { id: "UFFOjORhNao", title: "日本人がよく使う「適当」ってどんな意味？🇯🇵｜Urara's Japanese Podcast　＃8", thumb: "https://i.ytimg.com/vi/UFFOjORhNao/hqdefault.jpg", channel: "Urara's Japanese Podcast" },
     { id: "tzhKbAjU9Fg", title: "今年はこんな年でした🔥日本の年末年始について話そう！日本語Podcast #73", thumb: "https://i.ytimg.com/vi/tzhKbAjU9Fg/hqdefault.jpg", channel: "RIRI Japanese Podcast" },
     { id: "52nDCYXXsiY", title: "【Ep.39】日本の職場で信頼をつくる７つの行動", thumb: "https://i.ytimg.com/vi/52nDCYXXsiY/hqdefault.jpg", channel: "Bloomy Talk" },
     { id: "5g6NvfVGH70", title: "The Emotional Ups and Downs 😺😿My Recent Story【Japanese comprehensible input】", thumb: "https://i.ytimg.com/vi/5g6NvfVGH70/hqdefault.jpg", channel: "Daily Japanese with Naoko" },
@@ -3039,6 +3041,16 @@ const APP = {
       document.getElementById("shadowTitle").textContent = sh.title;
     }
     sh.lines = data.lines;
+    // Preloaded Myanmar/English translations shipped with the caption
+    // file (data/shadowing/<id>.json) show instantly, no API needed.
+    ["my", "en"].forEach(lang => {
+      if (Array.isArray(data[lang]) && data[lang].length === sh.lines.length) {
+        sh.translations[lang] = data[lang];
+      }
+    });
+    if (!sh.translations.my && sh.lines.some(l => l && l.my)) {
+      sh.translations.my = sh.lines.map(l => (l && l.my) || "");
+    }
     status.textContent = "";
     this.renderShadowLines();
     this.startShadowPolling();
@@ -3086,6 +3098,12 @@ const APP = {
 
   async loadShadowTranslation(lang) {
     const sh = this.state.shadow;
+    if (Array.isArray(sh.translations[lang]) &&
+        sh.translations[lang].length === sh.lines.length &&
+        sh.translations[lang].some(t => t)) {
+      if (sh.trLang === lang) this.updateShadowTranslationText();
+      return;
+    }
     const token = ++sh.trToken;
     const cacheKey = "ybmm-shadow-tr-" + sh.videoId + "-" + lang;
     try {
@@ -3101,7 +3119,7 @@ const APP = {
     const out = new Array(sh.lines.length).fill("");
     sh.translations[lang] = out;
     let failed = false;
-    const CHUNK = 20;
+    const CHUNK = 40;
     for (let start = 0; start < sh.lines.length; start += CHUNK) {
       if (token !== sh.trToken) return;
       const slice = sh.lines.slice(start, start + CHUNK);
@@ -3130,6 +3148,21 @@ const APP = {
   // newlines. If the reply does not split back into the same number of
   // lines, fall back to translating that chunk line by line.
   async translateShadowChunk(texts, lang) {
+    // Server proxy first (Microsoft Edge translate, aligned array);
+    // direct Google GTX is rate-limited (429) for many users.
+    try {
+      const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, texts })
+      });
+      if (res.ok) {
+        const json = await res.json().catch(() => null);
+        if (json && Array.isArray(json.texts) && json.texts.length === texts.length) {
+          return json.texts;
+        }
+      }
+    } catch (e) {}
     const joined = await this.gtxTranslate(texts.join("\n"), lang);
     const parts = joined.split("\n");
     if (parts.length === texts.length) return parts.map(p => p.trim());

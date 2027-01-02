@@ -18,9 +18,24 @@ const CHANNELS = [
   { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" },
   { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" },
   { id: "UCLTnevjNtp2u7K_qZQLAoyQ", name: "Bloomy Talk" },
-  { id: "UC4DEFeTCWPYgdoEax9r4lMA", name: "RIRI Japanese Podcast" }
+  { id: "UC4DEFeTCWPYgdoEax9r4lMA", name: "RIRI Japanese Podcast" },
+  { id: "UCcXRoIFst_pk5bcvT0ejQ2A", name: "Urara's Japanese Podcast" }
+,
+  { id: "UC_NROu3WWx1KZ7tNl275F7A", name: "Speak Japanese Naturally PODCAST" }
 ];
 const FALLBACK = [
+  {
+    id: "o_9dWkRPYC0",
+    title: "年末年始とお正月にすること　#52 | 日本語ポッドキャスト",
+    thumb: "https://i.ytimg.com/vi/o_9dWkRPYC0/hqdefault.jpg",
+    published: "", channel: "Speak Japanese Naturally PODCAST"
+  },
+  {
+    id: "UFFOjORhNao",
+    title: "日本人がよく使う「適当」ってどんな意味？🇯🇵｜Urara's Japanese Podcast　＃8",
+    thumb: "https://i.ytimg.com/vi/UFFOjORhNao/hqdefault.jpg",
+    published: "2026-12-07T07:48:19+00:00", channel: "Urara's Japanese Podcast"
+  },
   {
     id: "tzhKbAjU9Fg",
     title: "今年はこんな年でした🔥日本の年末年始について話そう！日本語Podcast #73",
