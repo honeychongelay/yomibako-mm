@@ -2068,3 +2068,4 @@ body{background:#f7f3e8}
 .level-card{position:relative}.level-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,250,.55),rgba(255,255,250,.08) 55%,rgba(255,255,250,.18));pointer-events:none;border-radius:inherit}.level-card>*{position:relative;z-index:1}
 @media(max-width:640px){.hero,.home-hero{background-image:url(banner-mobile.jpg)!important;background-size:cover!important;background-position:center!important;min-height:170px!important}.hero h1,.hero p,.hero-ctas,.rot-card{display:none!important}}
 @media(max-width:640px){.hero-banner{background-image:url(banner-mobile.jpg)!important;background-size:cover!important;background-position:center!important;min-height:170px!important}.hero-copy{display:none!important}}
+@media(max-width:640px){.hero-banner{background-size:100% 100%!important;aspect-ratio:1169/475!important;min-height:0!important;height:auto!important}}
