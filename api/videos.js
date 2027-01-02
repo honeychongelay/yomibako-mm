@@ -13,9 +13,23 @@ const CHANNELS = [
   { id: "UCauyM-A8JIJ9NQcw5_jF00Q", name: "Haru no Nihongo" },
   { id: "UCYplMQuf0KfXROLzagRadDA", name: "FujiのJapanese Podcast" },
   { id: "UC2FXl-ZsuWkuCrapSziP21Q", name: "ほのぼの Honobono Japanese Podcast" },
-  { id: "UClnn3a7Uc2tmJtqsILGDwEw", name: "Emma:)Japanese" }
+  { id: "UClnn3a7Uc2tmJtqsILGDwEw", name: "Emma:)Japanese" },
+  { id: "UCOmG4qAPlxdRRqg2HAij8-Q", name: "TAKI Talks Japanese" },
+  { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" }
 ];
 const FALLBACK = [
+  {
+    id: "yf4pyowtqq4",
+    title: "日本人の使う「じゃん」って何？教科書では学べない8つの使い方 / Why Do Japanese People Say “JAN”? 8 Ways to Use It Naturally",
+    thumb: "https://i.ytimg.com/vi/yf4pyowtqq4/hqdefault.jpg",
+    published: "", channel: "YUYUの日本語Podcast"
+  },
+  {
+    id: "lmAjNPEKAPE",
+    title: "日本語が上手になる人の3つの特徴 | 3 Things Successful Japanese Learners Do | Japanese Listening",
+    thumb: "https://i.ytimg.com/vi/lmAjNPEKAPE/hqdefault.jpg",
+    published: "2026-10-17T10:30:15+00:00", channel: "TAKI Talks Japanese"
+  },
   {
     id: "DZkbryle0Eg",
     title: "If you're going through a long, dark night | Japanese Podcast",
@@ -241,7 +255,7 @@ module.exports = async function handler(req, res) {
     const videos = lists.flat()
       .filter(v => !seen.has(v.id) && seen.add(v.id))
       .sort((a, b) => String(b.published).localeCompare(String(a.published)))
-      .slice(0, 45);
+      .slice(0, 120);
     if (!videos.length) throw new Error("rss empty");
     return sendJson(res, 200, { videos },
       "public, s-maxage=3600, stale-while-revalidate=86400");

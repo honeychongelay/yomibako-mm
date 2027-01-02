@@ -2799,6 +2799,8 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "yf4pyowtqq4", title: "日本人の使う「じゃん」って何？教科書では学べない8つの使い方 / Why Do Japanese People Say “JAN”? 8 Ways to Use It Naturally", thumb: "https://i.ytimg.com/vi/yf4pyowtqq4/hqdefault.jpg", channel: "YUYUの日本語Podcast" },
+    { id: "lmAjNPEKAPE", title: "日本語が上手になる人の3つの特徴 | 3 Things Successful Japanese Learners Do | Japanese Listening", thumb: "https://i.ytimg.com/vi/lmAjNPEKAPE/hqdefault.jpg", channel: "TAKI Talks Japanese" },
     { id: "DZkbryle0Eg", title: "If you're going through a long, dark night | Japanese Podcast", thumb: "https://i.ytimg.com/vi/DZkbryle0Eg/hqdefault.jpg", channel: "Emma:)Japanese" },
     { id: "lANzLg-WyDA", title: "日本の年末｜日本人は何をする？🎍🍜｜Japanese Podcast", thumb: "https://i.ytimg.com/vi/lANzLg-WyDA/hqdefault.jpg", channel: "ほのぼの Honobono Japanese Podcast" },
     { id: "bwqnsi4vglA", title: "日本人は年末どう過ごす？ / How Japanese people sepend the year-end【日本語聴解】", thumb: "https://i.ytimg.com/vi/bwqnsi4vglA/hqdefault.jpg", channel: "FujiのJapanese Podcast" },
