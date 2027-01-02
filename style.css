@@ -2052,3 +2052,10 @@ body{background:#f7f3e8}
  .home-story b{font-size:11px}
  .hs-en{font-size:9.5px}
 }
+/* generated card backgrounds */
+.level-card .card-bg,.level-card .waves,.level-card .booktile{display:none!important}
+.level-card{background-size:cover!important;background-position:center!important}
+.n5-card{background-image:url(card-n5.jpg)!important}.n4-card{background-image:url(card-n4.jpg)!important}
+.n3-card{background-image:url(card-n3.jpg)!important}.n2-card{background-image:url(card-n2.jpg)!important}
+.n1-card{background-image:url(card-n1.jpg)!important}
+@media(max-width:640px){.level-card{min-height:150px!important}.n1-card{min-height:112px!important}}
