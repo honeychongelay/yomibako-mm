@@ -16,9 +16,16 @@ const CHANNELS = [
   { id: "UClnn3a7Uc2tmJtqsILGDwEw", name: "Emma:)Japanese" },
   { id: "UCOmG4qAPlxdRRqg2HAij8-Q", name: "TAKI Talks Japanese" },
   { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" },
-  { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" }
+  { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" },
+  { id: "UCLTnevjNtp2u7K_qZQLAoyQ", name: "Bloomy Talk" }
 ];
 const FALLBACK = [
+  {
+    id: "52nDCYXXsiY",
+    title: "【Ep.39】日本の職場で信頼をつくる７つの行動",
+    thumb: "https://i.ytimg.com/vi/52nDCYXXsiY/hqdefault.jpg",
+    published: "2026-12-13T10:00:35+00:00", channel: "Bloomy Talk"
+  },
   {
     id: "5g6NvfVGH70",
     title: "The Emotional Ups and Downs 😺😿My Recent Story【Japanese comprehensible input】",
@@ -262,7 +269,7 @@ module.exports = async function handler(req, res) {
     const videos = lists.flat()
       .filter(v => !seen.has(v.id) && seen.add(v.id))
       .sort((a, b) => String(b.published).localeCompare(String(a.published)))
-      .slice(0, 120);
+      .slice(0, 240);
     if (!videos.length) throw new Error("rss empty");
     return sendJson(res, 200, { videos },
       "public, s-maxage=3600, stale-while-revalidate=86400");
