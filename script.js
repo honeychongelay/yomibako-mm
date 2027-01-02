@@ -19,7 +19,7 @@ const APP = {
         { id: "kanji-master", title: "新完全マスター 漢字", subtitle: "Kanji · N2", cover: "cover-kanji-master-n2.jpg", count: 504 },
         { id: "soumatome", title: "日本語総まとめ N2 漢字", subtitle: "Kanji · N2", cover: "cover-soumatome-n2-kanji.jpg", count: 664 }
       ],
-      reading: [{ id: "shinkansen-n2", title: "新完全マスター 読解", subtitle: "Reading · N2", cover: "cover-shinkansen-n2-reading.svg", count: 10, href: "n2-reading.html" }],
+      reading: [{ id: "shinkansen-n2", title: "新完全マスター 読解", subtitle: "Reading · N2", cover: "cover-shinkansen-n2-reading.svg", count: 15, href: "n2-reading.html" }],
       vocab: [
         { id: "tango2500", title: "N2単語 2500", subtitle: "Vocabulary · N2", cover: "cover-tango2500-n2.jpg", count: 1546 },
         { id: "mimikara", title: "耳から覚える 語彙 N2", subtitle: "Vocabulary · N2", cover: "cover-mimikara-n2-vocab.jpg", count: 1160 }
