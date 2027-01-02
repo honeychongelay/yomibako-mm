@@ -2089,3 +2089,5 @@ body{background:#f7f3e8}
 html,body{overflow-x:clip!important}
 .shadow-player-sticky{position:sticky!important;top:8px!important;z-index:40!important;background:var(--bg);padding-bottom:6px}
 @media(min-width:821px){.shadow-player-sticky{top:14px!important}}
+.rot-card{width:min(430px,92%)!important;max-width:430px!important}
+@media(max-width:640px){.rot-card{display:none!important}}
