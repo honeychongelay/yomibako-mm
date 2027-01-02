@@ -3242,7 +3242,7 @@ Object.assign(APP, {
   ROT_CARDS: [
     {label:{my:"နေ့စဉ်စကားလုံး",en:"Word of the day"},title:"図書館（としょかん）",sub:{my:"library · စာကြည့်တိုက်",en:"library"}},
     {label:{my:"Grammar အချက်",en:"Grammar point"},title:"〜てしまう",sub:{my:"宿題を忘れてしまった。· မေ့သွားမိတယ်",en:"宿題を忘れてしまった。· I ended up forgetting"}},
-    {label:{my:"Kanji မှတ်နည်း",en:"Kanji mnemonic"},title:"休 = 人 + 木",sub:{my:"လူ သစ်ပင်အောက် နားနေတာ = အနားယူတယ်",en:"A person resting by a tree = to rest"}}
+    {label:{my:"Kanji မှတ်နည်း",en:"Kanji မှတ်နည်း"},title:"休 = 人 + 木",sub:{my:"လူ သစ်ပင်အောက် နားနေတာ = အနားယူတယ်",en:"လူ သစ်ပင်အောက် နားနေတာ = အနားယူတယ်"}}
   ],
   homeTab: "Random", homeRandom: null, rotIndex: 0, rotTimer: null,
 
@@ -3264,9 +3264,55 @@ Object.assign(APP, {
     if(rot){ rot.addEventListener("click",()=>this.nextRotCard(true));
       rot.addEventListener("mouseenter",()=>this.stopRotTimer());
       rot.addEventListener("mouseleave",()=>this.startRotTimer()); }
-    this.renderHomeDesign(); this.startRotTimer(); this.initReveal();
+    this.renderHomeDesign(); this.startRotTimer(); this.initReveal(); this.loadRandomRotCards();
   },
 
+
+  pickRandom(arr, avoidKey){
+    if(!arr || !arr.length) return null;
+    let last=""; try{ last=localStorage.getItem(avoidKey)||""; }catch(e){}
+    let item=arr[Math.floor(Math.random()*arr.length)];
+    for(let i=0;i<8 && arr.length>1;i++){
+      const key=String(item.title||item.kanji||item.Grammar||JSON.stringify(item));
+      if(key!==last) break;
+      item=arr[Math.floor(Math.random()*arr.length)];
+    }
+    try{ localStorage.setItem(avoidKey,String(item.title||item.kanji||item.Grammar||"")); }catch(e){}
+    return item;
+  },
+  async loadRandomRotCards(){
+    const get=async u=>{ const r=await fetch(u); if(!r.ok) throw 0; return r.json(); };
+    const ri=n=>Math.floor(Math.random()*n);
+    try{ // Word: random N5/N4 lesson
+      const lv=Math.random()<0.5?["n5",25]:["n4",25];
+      const num=lv[0]==="n5"?ri(25)+1:ri(25)+26;
+      const d=await get(`data/${lv[0]}/vocab/lesson${String(num).padStart(2,"0")}.json`);
+      const words=(d.sections||[]).flatMap(x=>x.vocab||[]).filter(v=>v.kanji&&v.meaning_burmese);
+      const v=this.pickRandom(words.map(w=>({title:w.kanji,...w})),"rotWord");
+      if(v) this.ROT_CARDS[0]={label:{my:"နေ့စဉ်စကားလုံး",en:"Word of the day"},
+        title:v.hiragana&&v.hiragana!==v.kanji?`${v.kanji}（${v.hiragana}）`:v.kanji,
+        sub:{my:v.meaning_burmese,en:v.meaning_burmese}};
+    }catch(e){}
+    try{ // Grammar: random level
+      const files=["data/n5/grammar.json","data/n4/grammar.json","data/n3/grammar.json","data/n2/grammar.json","data/n1/grammar/grammar.json"];
+      const d=await get(files[ri(files.length)]);
+      const items=(Array.isArray(d)?d:[]).filter(g=>g.Grammar);
+      const g=this.pickRandom(items.map(x=>({title:x.Grammar,...x})),"rotGrammar");
+      if(g){ const mm=g["မြန်မာဘာသာပြန်"]||"", ex=g["Example Sentence (Japanese)"]||"";
+        this.ROT_CARDS[1]={label:{my:"Grammar အချက်",en:"Grammar point"},title:g.Grammar,
+          sub:{my:[ex,mm].filter(Boolean).join(" · "),en:[ex,mm].filter(Boolean).join(" · ")}}; }
+    }catch(e){}
+    try{ // Kanji: random level, mnemonic always Burmese
+      const files=["data/n5/kanji.json","data/n4/kanji.json","data/n3/kanji.json"];
+      const d=await get(files[ri(files.length)]);
+      const cards=(d.weeks||[]).flatMap(w=>w.cards||[]).filter(k=>k.kanji&&k.mnemonic);
+      const k=this.pickRandom(cards.map(x=>({title:x.kanji,...x})),"rotKanji");
+      if(k) this.ROT_CARDS[2]={label:{my:"Kanji မှတ်နည်း",en:"Kanji မှတ်နည်း"},
+        title:k.meaning?`${k.kanji} · ${k.meaning}`:k.kanji,
+        sub:{my:k.mnemonic,en:k.mnemonic}};
+    }catch(e){}
+    this.renderRotCard();
+  },
   startRotTimer(){ this.stopRotTimer(); if(this.reducedMotion()) return;
     this.rotTimer=setInterval(()=>this.nextRotCard(false),3500); },
   stopRotTimer(){ if(this.rotTimer){clearInterval(this.rotTimer);this.rotTimer=null;} },
@@ -3280,7 +3326,7 @@ Object.assign(APP, {
     const c=this.ROT_CARDS[this.rotIndex], lang=this.state.lang;
     const l=document.getElementById("rotLabel"),t=document.getElementById("rotTitle"),s=document.getElementById("rotSub"),d=document.getElementById("rotDots");
     if(!l) return;
-    l.textContent=c.label[lang]; t.textContent=c.title; s.textContent=c.sub[lang];
+    const useLang=this.rotIndex===2?"my":lang; l.textContent=c.label[useLang]; t.textContent=c.title; s.textContent=c.sub[useLang];
     d.innerHTML=this.ROT_CARDS.map((_,i)=>'<i class="'+(i===this.rotIndex?"on":"")+'"></i>').join("");
   },
 
