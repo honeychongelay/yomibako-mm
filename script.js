@@ -1,5 +1,5 @@
 /**
- * JLPT Learning Master
+ * YomiBako MM
  * Supports: N2 & N3 (Vocab, Kanji from single/multi JSONs, and Day-segmented Grammar)
  */
 
@@ -98,7 +98,7 @@ const APP = {
   STRINGS: {
     my: {
       home: "ပင်မ", readingHome: "ပင်မ", saved: "သိမ်းထားတာ", study: "လေ့လာရန်", reading: "ပုံပြင်", shadowing: "Shadowing", shadowingSub: "အသံထွက်လေ့ကျင့်ရန်", flashcards: "ကတ်", settings: "ဆက်တင်",
-      homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်",
+      homeLine: "Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်", heroTitle: "Kanji · Vocabulary · Grammar ကို မြန်မာလို ရှင်းပြထားတယ်", heroSub: "N5 ကနေ N1 အထိ — စကားလုံးတိုင်း အသံပါတယ်၊ ဝတ္ထုနဲ့ shadowing လည်း ရှိတယ်။", startStudying: "လေ့လာမယ်", readStories: "ဝတ္ထု ဖတ်မယ်", chooseLevel: "Level ရွေးပါ", seeAll: "အားလုံးကြည့်ရန်", novelSeries: "ဝတ္ထု Series", random: "Random", shuffleStories: "Shuffle", chapters5: "အခန်း ၅ ခန်း",
       books: "စာအုပ်စင်", notYet: "မရှိသေးပါ", ready: "ရပြီ",
       studyAction: "လေ့လာရန်", levels: "Level များ",
       kanjiDesc: "အပတ် / ယူနစ် အလိုက် · မှတ်နည်းနဲ့ ဥပမာစကားလုံး",
@@ -166,7 +166,7 @@ const APP = {
     },
     en: {
       home: "Home", readingHome: "Home", saved: "Saved", study: "Study", reading: "Stories", shadowing: "Shadowing", shadowingSub: "Speaking practice", flashcards: "Flashcards", settings: "Settings",
-      homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese",
+      homeLine: "Kanji · Vocabulary · Grammar, explained in Burmese", heroTitle: "Kanji · Vocabulary · Grammar, explained in Burmese", heroSub: "N5 to N1 — with audio for every word, stories and shadowing.", startStudying: "Start studying", readStories: "Read stories", chooseLevel: "Choose your level", seeAll: "See all", novelSeries: "Novel Series", random: "Random", shuffleStories: "Shuffle", chapters5: "5 chapters",
       books: "Books", notYet: "Coming soon", ready: "Ready",
       studyAction: "Study", levels: "Levels",
       kanjiDesc: "By Week / Unit · mnemonics and example words",
@@ -466,6 +466,7 @@ const APP = {
     this.initFeedback();
     this.initLanguage();
     this.loadSidePanel();
+    this.initHomeDesign();
     this.showHomeView();
   },
 
@@ -765,6 +766,7 @@ const APP = {
     if (shadowPrevBtn) shadowPrevBtn.setAttribute("aria-label", this.t("shadowPrev"));
     if (shadowNextBtn) shadowNextBtn.setAttribute("aria-label", this.t("shadowNext"));
     this.renderFeedbackHistory();
+    if (this.renderHomeDesign) this.renderHomeDesign();
     this.updateSkillBadges();
     this.updateBackLabels();
     this.updateSearchPlaceholder();
@@ -3168,5 +3170,144 @@ const APP = {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
 };
+
+/* ---------- Home design (banner / stories / shadowing / animation) ---------- */
+Object.assign(APP, {
+  HOME_STORY_POOL: [
+    ["n5-01","N5","タカシのふしぎな昼ごはん","Takashi's Strange Lunch"],["n5-02","N5","アオイの新しい電話","Aoi's New Phone"],
+    ["n5-04","N5","ケンジのなくなった傘","Kenji's Lost Umbrella"],["n5-09","N5","コンビニのアルバイト","Convenience Store Part-time Job"],
+    ["n4-01","N4","ナツキのまちがえた荷物","Natsuki's Wrong Parcel"],["n4-03","N4","ユイのふしぎなメモ","Yui's Strange Memo"],
+    ["n4-06","N4","シェアハウスの台所","The Share House Kitchen"],["n4-19","N4","古本屋の隅で","In the Corner of a Used Bookstore"],
+    ["n3-01","N3","コンビニ人間","Convenience Store Woman"],["n3-02","N3","コーヒーが冷めないうちに","Before the Coffee Gets Cold"],
+    ["n3-10","N3","キッチン","Kitchen"],["n3-14","N3","深夜食堂","Midnight Diner"],
+    ["n2-01","N2","舟を編む","The Great Passage"],["n2-03","N2","火花","Spark"],
+    ["n2-10","N2","容疑者Xの献身","The Devotion of Suspect X"],["n2-13","N2","蜜蜂と遠雷","Honeybees and Distant Thunder"],
+    ["n1-01","N1","嫌われる勇気","The Courage to Be Disliked"],["n1-04","N1","人間失格","No Longer Human"],
+    ["n1-05","N1","メモの魔力","The Magic of Memos"],["n1-13","N1","雨上がりの駅前書店","The Bookshop After the Rain"]
+  ],
+  HOME_STORIES: {
+    N5:[["n5-01","タカシのふしぎな昼ごはん","Takashi's Strange Lunch"],["n5-02","アオイの新しい電話","Aoi's New Phone"],["n5-04","ケンジのなくなった傘","Kenji's Lost Umbrella"],["n5-09","コンビニのアルバイト","Convenience Store Part-time Job"],["n5-20","夏祭りの帰り道","The Way Home from the Summer Festival"]],
+    N4:[["n4-01","ナツキのまちがえた荷物","Natsuki's Wrong Parcel"],["n4-03","ユイのふしぎなメモ","Yui's Strange Memo"],["n4-06","シェアハウスの台所","The Share House Kitchen"],["n4-19","古本屋の隅で","In the Corner of a Used Bookstore"],["n4-20","給料日の夕ごはん","Payday Dinner"]],
+    N3:[["n3-01","コンビニ人間","Convenience Store Woman"],["n3-02","コーヒーが冷めないうちに","Before the Coffee Gets Cold"],["n3-10","キッチン","Kitchen"],["n3-14","深夜食堂","Midnight Diner"],["n3-19","ツバキ文具店","The Stationery Shop Tsubaki"]],
+    N2:[["n2-01","舟を編む","The Great Passage"],["n2-03","火花","Spark"],["n2-10","容疑者Xの献身","The Devotion of Suspect X"],["n2-13","蜜蜂と遠雷","Honeybees and Distant Thunder"],["n2-15","流浪の月","Wandering Moon"]],
+    N1:[["n1-01","嫌われる勇気","The Courage to Be Disliked"],["n1-04","人間失格","No Longer Human"],["n1-05","メモの魔力","The Magic of Memos"],["n1-13","雨上がりの駅前書店","The Bookshop After the Rain"],["n1-18","記憶を売る店","The Shop That Sells Memories"]]
+  },
+  HOME_NOVELS: [
+    ["mystery","霧の図書館と消えた鍵","Mystery"],["romance","四季を待つ手紙","Romance"],
+    ["life","母の手帳と焼きたての朝","Life"],["fantasy","空の地図と風の鍵","Fantasy"],
+    ["horror","存在しない四〇四号室","Horror"],["scifi","三十年後の周波数","Sci-fi"]
+  ],
+  ROT_CARDS: [
+    {label:{my:"နေ့စဉ်စကားလုံး",en:"Word of the day"},title:"図書館（としょかん）",sub:{my:"library · စာကြည့်တိုက်",en:"library"}},
+    {label:{my:"Grammar အချက်",en:"Grammar point"},title:"〜てしまう",sub:{my:"宿題を忘れてしまった。· မေ့သွားမိတယ်",en:"宿題を忘れてしまった。· I ended up forgetting"}},
+    {label:{my:"Kanji မှတ်နည်း",en:"Kanji mnemonic"},title:"休 = 人 + 木",sub:{my:"လူ သစ်ပင်အောက် နားနေတာ = အနားယူတယ်",en:"A person resting by a tree = to rest"}}
+  ],
+  homeTab: "Random", homeRandom: null, rotIndex: 0, rotTimer: null,
+
+  shuffledHome(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; },
+
+  initHomeDesign(){
+    if(!document.getElementById("homeStoryGrid")) return;
+    this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);
+    const study=document.getElementById("heroStudyBtn"), stories=document.getElementById("heroStoriesBtn");
+    if(study) study.addEventListener("click",()=>{ const g=document.querySelector(".level-grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"center"}); });
+    if(stories) stories.addEventListener("click",()=>this.showReadingView());
+    const see=document.getElementById("homeStoriesSeeAll");
+    if(see) see.addEventListener("click",()=>this.openReadingTarget(
+      this.homeTab==="Novel Series" ? w=>w.openSeriesAll() :
+      this.homeTab==="Random" ? w=>w.goHome() : w=>w.openAllLevel(this.homeTab.toLowerCase())));
+    const sh=document.getElementById("homeShadowSeeAll");
+    if(sh) sh.addEventListener("click",()=>this.showShadowingView());
+    const rot=document.getElementById("rotCard");
+    if(rot){ rot.addEventListener("click",()=>this.nextRotCard(true));
+      rot.addEventListener("mouseenter",()=>this.stopRotTimer());
+      rot.addEventListener("mouseleave",()=>this.startRotTimer()); }
+    this.renderHomeDesign(); this.startRotTimer(); this.initReveal();
+  },
+
+  startRotTimer(){ this.stopRotTimer(); if(this.reducedMotion()) return;
+    this.rotTimer=setInterval(()=>this.nextRotCard(false),3500); },
+  stopRotTimer(){ if(this.rotTimer){clearInterval(this.rotTimer);this.rotTimer=null;} },
+  nextRotCard(manual){
+    const fade=document.getElementById("rotFade"); if(!fade) return;
+    fade.classList.add("out");
+    setTimeout(()=>{ this.rotIndex=(this.rotIndex+1)%this.ROT_CARDS.length; this.renderRotCard(); fade.classList.remove("out"); }, manual?180:320);
+    if(manual) this.startRotTimer();
+  },
+  renderRotCard(){
+    const c=this.ROT_CARDS[this.rotIndex], lang=this.state.lang;
+    const l=document.getElementById("rotLabel"),t=document.getElementById("rotTitle"),s=document.getElementById("rotSub"),d=document.getElementById("rotDots");
+    if(!l) return;
+    l.textContent=c.label[lang]; t.textContent=c.title; s.textContent=c.sub[lang];
+    d.innerHTML=this.ROT_CARDS.map((_,i)=>'<i class="'+(i===this.rotIndex?"on":"")+'"></i>').join("");
+  },
+
+  openReadingTarget(fn){
+    this.showReadingView();
+    const frame=this.dom.readingFrame; let tries=0;
+    const attempt=()=>{ try{ const w=frame.contentWindow;
+      if(w && typeof w.openStory==="function" && typeof w.goHome==="function"){
+        fn(w); setTimeout(()=>{ try{fn(w);}catch(e){} },1800); return; } }catch(e){}
+      if(++tries<40) setTimeout(attempt,250); };
+    setTimeout(attempt,60);
+  },
+
+  renderHomeDesign(){
+    if(!document.getElementById("homeStoryGrid")) return;
+    if(!this.homeRandom) this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);
+    this.renderRotCard();
+    const tabs=document.getElementById("homeStoryTabs");
+    const names=["Random","N5","N4","N3","N2","N1","Novel Series"];
+    tabs.innerHTML="";
+    names.forEach(name=>{
+      const b=document.createElement("button"); b.type="button";
+      b.className="story-tab"+(name===this.homeTab?" on":"");
+      b.textContent=name==="Random"?this.t("random"):name==="Novel Series"?this.t("novelSeries"):name;
+      b.addEventListener("click",()=>{this.homeTab=name;this.renderHomeDesign();});
+      tabs.appendChild(b);
+    });
+    const sh=document.createElement("button"); sh.type="button"; sh.className="story-tab shuffle";
+    sh.textContent="⟳ "+this.t("shuffleStories");
+    sh.addEventListener("click",()=>{this.homeRandom=this.shuffledHome(this.HOME_STORY_POOL).slice(0,5);this.homeTab="Random";this.renderHomeDesign();});
+    tabs.appendChild(sh);
+
+    const grid=document.getElementById("homeStoryGrid"); grid.innerHTML="";
+    const addCard=(img,lv,ja,en,onclick)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="home-story reveal";
+      b.innerHTML='<span class="hs-cover"><img src="'+img+'" alt="" loading="lazy"><span class="hs-pill">'+lv+'</span></span><b>'+this.esc(ja)+'</b><span class="hs-en">'+this.esc(en)+'</span>';
+      b.addEventListener("click",onclick); grid.appendChild(b);
+    };
+    if(this.homeTab==="Random"){
+      this.homeRandom.forEach(s=>addCard("cover-story-"+s[0]+".jpg",s[1],s[2],s[3],
+        ()=>this.openReadingTarget(w=>w.openStory(s[0],"home"))));
+    } else if(this.homeTab==="Novel Series"){
+      this.HOME_NOVELS.forEach(n=>addCard("cover-series-"+n[0]+".jpg","N1",n[1],n[2]+" · "+this.t("chapters5"),
+        ()=>this.openReadingTarget(w=>w.openSeries(n[0]))));
+    } else {
+      this.HOME_STORIES[this.homeTab].forEach(s=>addCard("cover-story-"+s[0]+".jpg",this.homeTab,s[1],s[2],
+        ()=>this.openReadingTarget(w=>w.openStory(s[0],"home"))));
+    }
+    const list=document.getElementById("homeShadowList"); list.innerHTML="";
+    this.SHADOW_FALLBACK_VIDEOS.slice(0,4).forEach(v=>{
+      const m=v.title.match(/Ep\.(\d+)/), ep=m?("Ep."+m[1]+" · "):"";
+      const clean=v.title.replace(/Japanese Listening Practice.*$/,"").trim();
+      const b=document.createElement("button"); b.type="button"; b.className="home-shadow reveal";
+      b.innerHTML='<span class="hsh-thumb"><img src="'+this.esc(v.thumb)+'" alt="" loading="lazy"><span class="hsh-play">▶</span>'+(m?'<span class="hsh-ep">EP '+m[1]+'</span>':"")+'</span><span class="hsh-text"><b>'+this.esc(clean)+'</b><span>'+ep+'Listening N3–N2</span></span><span class="hsh-go">▶</span>';
+      b.addEventListener("click",()=>{ this.showShadowingView(); this.openShadowVideo(v.id,v.title); });
+      list.appendChild(b);
+    });
+    this.initReveal();
+  },
+
+  initReveal(){
+    const els=document.querySelectorAll("#viewHome .reveal:not(.in), #viewHome .level-card:not(.in), #viewHome .home-sec-head:not(.in)");
+    if(this.reducedMotion() || !("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("in")); return; }
+    if(!this._revealIO){ this._revealIO=new IntersectionObserver(es=>{
+      es.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.transitionDelay=(Math.min(i,6)*70)+"ms";
+        e.target.classList.add("in"); this._revealIO.unobserve(e.target); } });
+    },{threshold:.12}); }
+    els.forEach(e=>this._revealIO.observe(e));
+  }
+});
 
 document.addEventListener("DOMContentLoaded", () => APP.init());

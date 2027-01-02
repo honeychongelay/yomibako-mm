@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>YomiBako MM</title>
-<meta name="description" content="JLPT N5–N1 Kanji၊ Vocabulary၊ Grammar ကို မြန်မာလို လေ့လာရန်" />
+<meta name="description" content="N5–N1 Kanji၊ Vocabulary၊ Grammar ကို မြန်မာလို လေ့လာရန်" />
 <meta property="og:title" content="YomiBako MM" />
-<meta property="og:description" content="JLPT N5–N1 Kanji၊ Vocabulary၊ Grammar ကို မြန်မာလို လေ့လာရန်" />
+<meta property="og:description" content="N5–N1 Kanji၊ Vocabulary၊ Grammar ကို မြန်မာလို လေ့လာရန်" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://yomibako-mm.vercel.app/" />
 <meta property="og:image" content="https://yomibako-mm.vercel.app/logo.png" />
@@ -58,50 +58,58 @@
 
     <main class="app-main">
       <section class="step-view" id="viewHome">
-        <div class="home-top">
-          <span class="hero-deco hero-deco-a" aria-hidden="true"></span>
-          <span class="hero-deco hero-deco-b" aria-hidden="true"></span>
-          <span class="hero-spark hero-spark-a" aria-hidden="true"></span>
-          <span class="hero-spark hero-spark-b" aria-hidden="true"></span>
-          <img src="mascot-wave.png" alt="Sprout mascot waving" class="home-top-mascot" />
-          <div class="home-top-text">
-            <p data-i18n="homeLine">Kanji · Vocabulary · Grammar ကို မြန်မာလို လေ့လာရန်</p>
-          </div>
-        </div>
-        <div class="cards-grid level-grid">
-          <button class="level-card n5-card is-ready" data-level="n5" type="button">
-            <span class="level-top"><span class="level-pill" data-level-pill="n5">အစပျိုး</span></span>
-            <strong>N5</strong><span class="level-sub" data-level-sub>Vocabulary</span>
-            <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
-            <img src="plush-n5.png" alt="" aria-hidden="true" class="level-plush" />
-          </button>
-          <button class="level-card n4-card is-ready" data-level="n4" type="button">
-            <span class="level-top"><span class="level-pill" data-level-pill="n4">အခြေခံ</span></span>
-            <strong>N4</strong><span class="level-sub" data-level-sub>Vocabulary</span>
-            <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
-            <img src="plush-n4.png" alt="" aria-hidden="true" class="level-plush" />
-          </button>
-          <button class="level-card n3-card is-ready" data-level="n3" type="button">
-            <span class="level-top"><span class="level-pill" data-level-pill="n3">အလယ်အလတ်</span></span>
-            <strong>N3</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
-            <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
-            <img src="plush-n3.png" alt="" aria-hidden="true" class="level-plush" />
-          </button>
-          <button class="level-card n2-card is-ready" data-level="n2" type="button">
-            <span class="level-top"><span class="level-pill" data-level-pill="n2">အဆင့်မြင့်</span></span>
-            <strong>N2</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
-            <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
-            <img src="plush-n2.png" alt="" aria-hidden="true" class="level-plush" />
-          </button>
-          <button class="level-card n1-card is-ready" data-level="n1" type="button">
-            <span class="level-top"><span class="level-pill" data-level-pill="n1">အမြင့်ဆုံး</span></span>
-            <strong>N1</strong><span class="level-sub" data-level-sub>Grammar</span>
-            <span class="card-action"><span data-i18n="studyAction">လေ့လာရန်</span> <span aria-hidden="true">›</span></span>
-            <img src="plush-n1.png" alt="" aria-hidden="true" class="level-plush" />
-          </button>
-        </div>
-      </section>
-
+ <div class="hero-banner">
+  <div class="hero-copy">
+   <h1 data-i18n="heroTitle">Kanji · Vocabulary · Grammar, explained in Burmese</h1>
+   <p data-i18n="heroSub">N5 to N1 — with audio for every word, stories and shadowing.</p>
+   <div class="hero-ctas">
+    <button class="hero-btn primary" id="heroStudyBtn" type="button">▶ <span data-i18n="startStudying">Start studying</span> ›</button>
+    <button class="hero-btn ghost" id="heroStoriesBtn" type="button">▦ <span data-i18n="readStories">Read stories</span></button>
+   </div>
+  </div>
+  <button class="rot-card" id="rotCard" type="button" aria-label="Next tip">
+   <span class="rot-fade" id="rotFade"><small id="rotLabel"></small><b id="rotTitle"></b><span id="rotSub"></span></span>
+   <span class="rot-dots" id="rotDots"></span>
+  </button>
+ </div>
+ <div class="home-sec-head"><h2 data-i18n="chooseLevel">Choose your level</h2></div>
+ <div class="cards-grid level-grid"><button class="level-card n5-card is-ready" data-level="n5" type="button">
+ <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="petal p1" aria-hidden="true">✿</span><span class="petal p2" aria-hidden="true">✿</span>
+ <span class="level-top"><span class="level-pill" data-level-pill="n5">အစပျိုး</span></span>
+ <strong>N5</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
+ <span class="level-info">Kanji 118 · Minna I</span>
+ <span class="card-action" aria-hidden="true">›</span><span class="booktile" aria-hidden="true">あ</span></button>
+<button class="level-card n4-card is-ready" data-level="n4" type="button">
+ <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="petal p1" aria-hidden="true">✿</span><span class="petal p2" aria-hidden="true">✿</span>
+ <span class="level-top"><span class="level-pill" data-level-pill="n4">အခြေခံ</span></span>
+ <strong>N4</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
+ <span class="level-info">Kanji 208 · Minna II</span>
+ <span class="card-action" aria-hidden="true">›</span><span class="booktile" aria-hidden="true">あ</span></button>
+<button class="level-card n3-card is-ready" data-level="n3" type="button">
+ <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="petal p1" aria-hidden="true">✿</span><span class="petal p2" aria-hidden="true">✿</span>
+ <span class="level-top"><span class="level-pill" data-level-pill="n3">အလယ်အလတ်</span></span>
+ <strong>N3</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
+ <span class="level-info">Soumatome · Week 1–6</span>
+ <span class="card-action" aria-hidden="true">›</span><span class="booktile" aria-hidden="true">あ</span></button>
+<button class="level-card n2-card is-ready" data-level="n2" type="button">
+ <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="petal p1" aria-hidden="true">✿</span><span class="petal p2" aria-hidden="true">✿</span>
+ <span class="level-top"><span class="level-pill" data-level-pill="n2">အဆင့်မြင့်</span></span>
+ <strong>N2</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
+ <span class="level-info">Tango 2500 · Mimikara</span>
+ <span class="card-action" aria-hidden="true">›</span><span class="booktile" aria-hidden="true">あ</span></button>
+<button class="level-card n1-card is-ready" data-level="n1" type="button">
+ <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="petal p1" aria-hidden="true">✿</span><span class="petal p2" aria-hidden="true">✿</span>
+ <span class="level-top"><span class="level-pill" data-level-pill="n1">အမြင့်ဆုံး</span></span>
+ <strong>N1</strong><span class="level-sub" data-level-sub>Kanji · Vocabulary · Grammar</span>
+ <span class="level-info">Grammar 151 · Novels</span>
+ <span class="card-action" aria-hidden="true">›</span><span class="booktile" aria-hidden="true">文</span></button>
+</div>
+ <div class="home-sec-head"><h2 data-i18n="reading">Stories</h2><button class="see-all" id="homeStoriesSeeAll" type="button"><span data-i18n="seeAll">See all</span> →</button></div>
+ <div class="story-tabs" id="homeStoryTabs"></div>
+ <div class="home-story-grid" id="homeStoryGrid"></div>
+ <div class="home-sec-head"><h2>Shadowing</h2><button class="see-all" id="homeShadowSeeAll" type="button"><span data-i18n="seeAll">See all</span> →</button></div>
+ <div class="home-shadow-list" id="homeShadowList"></div>
+</section>
       <section class="step-view" id="viewSkills" style="display:none;">
         <div class="step-header skills-header">
           <button class="back-btn" id="backToHomeBtn" type="button">‹ <span data-i18n="levels">Level များ</span></button>
