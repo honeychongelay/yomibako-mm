@@ -88,7 +88,7 @@ const APP = {
 
     todayGrammarDayIndex: null,
     shadow: {
-      videosLoaded: false, videoId: "", title: "", lines: [],
+      videosLoaded: false, videos: [], videoId: "", title: "", lines: [],
       translations: {}, trLang: "my", activeIndex: -1,
       loop: false, speed: 1, player: null, playerReady: false,
       pollTimer: null, userScrollUntil: 0, openToken: 0, trToken: 0
@@ -131,6 +131,7 @@ const APP = {
       all: "အားလုံး",
       shadowPaste: "YouTube link ထည့်ရန်", shadowOpen: "ဖွင့်ရန်",
       shadowLoop: "ဒီစာကြောင်း ထပ်ခါ", shadowOff: "ပိတ်",
+      shadowVideoCount: "video {n} ခု", shadowOtherChannel: "အခြား Channel",
       shadowExplain: "Japanese subtitle နဲ့ လေ့ကျင့်ရန် · စာကြောင်းကို နှိပ်ပြီး နားထောင်၊ လိုက်ဆိုရန်",
       shadowPrev: "အရင်စာကြောင်း", shadowNext: "နောက်စာကြောင်း",
       shadowLoading: "ဖွင့်နေပါတယ်…",
@@ -199,6 +200,7 @@ const APP = {
       all: "All",
       shadowPaste: "Paste a YouTube link", shadowOpen: "Open",
       shadowLoop: "Loop line", shadowOff: "Off",
+      shadowVideoCount: "{n} videos", shadowOtherChannel: "Other channel",
       shadowExplain: "Practise with Japanese subtitles · tap a line to listen and repeat",
       shadowPrev: "Previous line", shadowNext: "Next line",
       shadowLoading: "Loading…",
@@ -772,6 +774,7 @@ const APP = {
     if (shadowPrevBtn) shadowPrevBtn.setAttribute("aria-label", this.t("shadowPrev"));
     if (shadowNextBtn) shadowNextBtn.setAttribute("aria-label", this.t("shadowNext"));
     this.renderFeedbackHistory();
+    if (this.state.shadow.videosLoaded) this.renderShadowVideos();
     if (this.renderHomeDesign) this.renderHomeDesign();
     this.updateSkillBadges();
     this.updateBackLabels();
@@ -2796,27 +2799,27 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
-    { id: "-rQ8XNrD7r8", title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Ep.33 [Japanese Listening N3]", thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg" },
-    { id: "_PidWJCha9k", title: "日本の年末年始とお正月の過ごし方 Ep.31 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/_PidWJCha9k/hqdefault.jpg" },
-    { id: "KxSv1Qj1jUE", title: "勉強せずに日本語が上手になる方法5選 Ep.30 [日本語ポッドキャスト N4-N3]", thumb: "https://i.ytimg.com/vi/KxSv1Qj1jUE/hqdefault.jpg" },
-    { id: "ONySQhlg4Tc", title: "日本のクリスマスはバレンタインみたい？ Ep.28 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/ONySQhlg4Tc/hqdefault.jpg" },
-    { id: "tVNF4gWoDHU", title: "友達って必要？Japanese Listening Practice N3・N2レベル【中級】Ep.754", thumb: "https://i.ytimg.com/vi/tVNF4gWoDHU/hqdefault.jpg" },
-    { id: "noeWBLBSp-U", title: "クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753", thumb: "https://i.ytimg.com/vi/noeWBLBSp-U/hqdefault.jpg" },
-    { id: "jaN4cpFYHWo", title: "夢や目標について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.752", thumb: "https://i.ytimg.com/vi/jaN4cpFYHWo/hqdefault.jpg" },
-    { id: "bbV9AnA6muA", title: "食べることについて話そう😋Japanese Listening Practice N3・N2レベル【中級】Ep.751", thumb: "https://i.ytimg.com/vi/bbV9AnA6muA/hqdefault.jpg" },
-    { id: "BuUoRUQZn2g", title: "日本人はなぜ本音を言わない？ Japanese Listening Practice N3・N2レベル【中級】Ep.750", thumb: "https://i.ytimg.com/vi/BuUoRUQZn2g/hqdefault.jpg" },
-    { id: "qybUttdE1qo", title: "日本の12月ってこんな感じ❄️ Japanese Listening Practice N3・N2レベル【中級】Ep.749", thumb: "https://i.ytimg.com/vi/qybUttdE1qo/hqdefault.jpg" },
-    { id: "GcG2m6duubg", title: "外国にあこがれる理由Japanese Listening Practice N3・N2レベル【中級】Ep.748", thumb: "https://i.ytimg.com/vi/GcG2m6duubg/hqdefault.jpg" },
-    { id: "8cl_QtWEeb4", title: "日本語で1時間、日常についておしゃべりしよう！ Japanese Listening Practice N3・N2レベル【中級】Ep.747", thumb: "https://i.ytimg.com/vi/8cl_QtWEeb4/hqdefault.jpg" },
-    { id: "mEXFG-imvOw", title: "仕事がある日の朝のルーティーン Japanese Listening Practice N3・N2レベル【中級】Ep.746", thumb: "https://i.ytimg.com/vi/mEXFG-imvOw/hqdefault.jpg" },
-    { id: "JO90VpiBcbo", title: "日本語学習で大切な考え方5つ📚 Japanese Listening Practice N3・N2レベル【中級】Ep.745", thumb: "https://i.ytimg.com/vi/JO90VpiBcbo/hqdefault.jpg" },
-    { id: "2xLImLhGzv0", title: "ふるさと・家について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.744", thumb: "https://i.ytimg.com/vi/2xLImLhGzv0/hqdefault.jpg" },
-    { id: "zqgTMeR46Ck", title: "週末、何した？日本語で話そう😊 Japanese Listening Practice N3・N2レベル【中級】Ep.743", thumb: "https://i.ytimg.com/vi/zqgTMeR46Ck/hqdefault.jpg" },
-    { id: "EC-rIOJmkqE", title: "友達について話そう！大人になると友達も変わる？Japanese Listening Practice N3・N2レベル【中級】Ep.742", thumb: "https://i.ytimg.com/vi/EC-rIOJmkqE/hqdefault.jpg" },
-    { id: "u063lo9BRjM", title: "日本の11月ってこんな感じ！秋の果物、動物、自然 Japanese Listening Practice N3・N2レベル【中級】Ep.741", thumb: "https://i.ytimg.com/vi/u063lo9BRjM/hqdefault.jpg" },
-    { id: "3auz1PtBQ1g", title: "会話が上手な人の特徴５つ Japanese Listening Practice N3・N2レベル【中級】Ep.740", thumb: "https://i.ytimg.com/vi/3auz1PtBQ1g/hqdefault.jpg" },
-    { id: "ISzQgEqcJwI", title: "日本人の話し方４つの特徴 Japanese Listening Practice N3・N2レベル【中級】Ep.680", thumb: "https://i.ytimg.com/vi/ISzQgEqcJwI/hqdefault.jpg" },
-    { id: "_JM8kVLWDLA", title: "朝のルーティーンについて- Japanese Listening Practice【中級】", thumb: "https://i.ytimg.com/vi/_JM8kVLWDLA/hqdefault.jpg" }
+    { id: "-rQ8XNrD7r8", title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Ep.33 [Japanese Listening N3]", thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg", channel: "NihongoDekita Podcast" },
+    { id: "_PidWJCha9k", title: "日本の年末年始とお正月の過ごし方 Ep.31 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/_PidWJCha9k/hqdefault.jpg", channel: "NihongoDekita Podcast" },
+    { id: "KxSv1Qj1jUE", title: "勉強せずに日本語が上手になる方法5選 Ep.30 [日本語ポッドキャスト N4-N3]", thumb: "https://i.ytimg.com/vi/KxSv1Qj1jUE/hqdefault.jpg", channel: "NihongoDekita Podcast" },
+    { id: "ONySQhlg4Tc", title: "日本のクリスマスはバレンタインみたい？ Ep.28 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/ONySQhlg4Tc/hqdefault.jpg", channel: "NihongoDekita Podcast" },
+    { id: "tVNF4gWoDHU", title: "友達って必要？Japanese Listening Practice N3・N2レベル【中級】Ep.754", thumb: "https://i.ytimg.com/vi/tVNF4gWoDHU/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "noeWBLBSp-U", title: "クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753", thumb: "https://i.ytimg.com/vi/noeWBLBSp-U/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "jaN4cpFYHWo", title: "夢や目標について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.752", thumb: "https://i.ytimg.com/vi/jaN4cpFYHWo/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "bbV9AnA6muA", title: "食べることについて話そう😋Japanese Listening Practice N3・N2レベル【中級】Ep.751", thumb: "https://i.ytimg.com/vi/bbV9AnA6muA/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "BuUoRUQZn2g", title: "日本人はなぜ本音を言わない？ Japanese Listening Practice N3・N2レベル【中級】Ep.750", thumb: "https://i.ytimg.com/vi/BuUoRUQZn2g/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "qybUttdE1qo", title: "日本の12月ってこんな感じ❄️ Japanese Listening Practice N3・N2レベル【中級】Ep.749", thumb: "https://i.ytimg.com/vi/qybUttdE1qo/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "GcG2m6duubg", title: "外国にあこがれる理由Japanese Listening Practice N3・N2レベル【中級】Ep.748", thumb: "https://i.ytimg.com/vi/GcG2m6duubg/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "8cl_QtWEeb4", title: "日本語で1時間、日常についておしゃべりしよう！ Japanese Listening Practice N3・N2レベル【中級】Ep.747", thumb: "https://i.ytimg.com/vi/8cl_QtWEeb4/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "mEXFG-imvOw", title: "仕事がある日の朝のルーティーン Japanese Listening Practice N3・N2レベル【中級】Ep.746", thumb: "https://i.ytimg.com/vi/mEXFG-imvOw/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "JO90VpiBcbo", title: "日本語学習で大切な考え方5つ📚 Japanese Listening Practice N3・N2レベル【中級】Ep.745", thumb: "https://i.ytimg.com/vi/JO90VpiBcbo/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "2xLImLhGzv0", title: "ふるさと・家について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.744", thumb: "https://i.ytimg.com/vi/2xLImLhGzv0/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "zqgTMeR46Ck", title: "週末、何した？日本語で話そう😊 Japanese Listening Practice N3・N2レベル【中級】Ep.743", thumb: "https://i.ytimg.com/vi/zqgTMeR46Ck/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "EC-rIOJmkqE", title: "友達について話そう！大人になると友達も変わる？Japanese Listening Practice N3・N2レベル【中級】Ep.742", thumb: "https://i.ytimg.com/vi/EC-rIOJmkqE/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "u063lo9BRjM", title: "日本の11月ってこんな感じ！秋の果物、動物、自然 Japanese Listening Practice N3・N2レベル【中級】Ep.741", thumb: "https://i.ytimg.com/vi/u063lo9BRjM/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "3auz1PtBQ1g", title: "会話が上手な人の特徴５つ Japanese Listening Practice N3・N2レベル【中級】Ep.740", thumb: "https://i.ytimg.com/vi/3auz1PtBQ1g/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "ISzQgEqcJwI", title: "日本人の話し方４つの特徴 Japanese Listening Practice N3・N2レベル【中級】Ep.680", thumb: "https://i.ytimg.com/vi/ISzQgEqcJwI/hqdefault.jpg", channel: "Bite Size Japanese" },
+    { id: "_JM8kVLWDLA", title: "朝のルーティーンについて- Japanese Listening Practice【中級】", thumb: "https://i.ytimg.com/vi/_JM8kVLWDLA/hqdefault.jpg", channel: "Bite Size Japanese" }
   ],
 
   parseYouTubeId(input) {
@@ -2868,20 +2871,47 @@ const APP = {
       }
     } catch (e) {}
     if (!videos) videos = this.SHADOW_FALLBACK_VIDEOS;
+    this.state.shadow.videos = videos;
     this.state.shadow.videosLoaded = true;
     status.textContent = "";
+    this.renderShadowVideos();
+  },
+
+  renderShadowVideos() {
     const grid = document.getElementById("shadowVideoGrid");
+    if (!grid) return;
     grid.innerHTML = "";
-    videos.forEach(video => {
-      const btn = document.createElement("button");
-      btn.className = "shadow-video-card";
-      btn.type = "button";
-      btn.innerHTML =
-        '<span class="shadow-thumb"><img src="' + this.esc(video.thumb) +
-        '" alt="" loading="lazy" /></span>' +
-        '<span class="shadow-video-title">' + this.esc(video.title) + "</span>";
-      btn.addEventListener("click", () => this.openShadowVideo(video.id, video.title));
-      grid.appendChild(btn);
+    const groups = new Map();
+    (this.state.shadow.videos || []).forEach(video => {
+      const channel = video.channel || this.t("shadowOtherChannel");
+      if (!groups.has(channel)) groups.set(channel, []);
+      groups.get(channel).push(video);
+    });
+    groups.forEach((videos, channel) => {
+      const section = document.createElement("section");
+      section.className = "shadow-channel";
+      const head = document.createElement("div");
+      head.className = "shadow-channel-head";
+      head.innerHTML = '<span class="shadow-channel-bar" aria-hidden="true"></span>' +
+        '<h3 class="shadow-channel-name">' + this.esc(channel) + "</h3>" +
+        '<span class="shadow-channel-count">' +
+        this.esc(this.t("shadowVideoCount").replace("{n}", videos.length)) + "</span>";
+      const list = document.createElement("div");
+      list.className = "shadow-channel-grid";
+      videos.forEach(video => {
+        const btn = document.createElement("button");
+        btn.className = "shadow-video-card";
+        btn.type = "button";
+        btn.innerHTML =
+          '<span class="shadow-thumb"><img src="' + this.esc(video.thumb) +
+          '" alt="" loading="lazy" /></span>' +
+          '<span class="shadow-video-title">' + this.esc(video.title) + "</span>";
+        btn.addEventListener("click", () => this.openShadowVideo(video.id, video.title));
+        list.appendChild(btn);
+      });
+      section.appendChild(head);
+      section.appendChild(list);
+      grid.appendChild(section);
     });
   },
 
