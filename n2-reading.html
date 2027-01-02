@@ -137,7 +137,7 @@ function openReal(){cur={type:'real'};
   +rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(REAL_VOCAB_EN[i]||r[3])+'</td></tr>').join('')+'</tbody></table>';
  app.innerHTML=h;bind();window.scrollTo(0,0)}
 function openS(i){openP(i,S)}
-function openP(i,arr){const kind=arr?'s':'p';cur={type:kind,i:i};const p=(arr||P)[i],v=lvocab(p,kind,i),av=p[3];
+function openP(i,arr){const kind=arr?'s':'p';cur={type:kind,i:i};const p=(arr||P)[i],v=kind==='s'?p[3]:lvocab(p,kind,i),av=p[3];
  const sentEn=kind==='s'?S_SENT_EN[i]:P_SENT_EN[i];
  let h=controls(true)+(arr
   ?'<div class="sechead">1. 文章のしくみを理解する — 文章全体の意味をとらえる練習<br>'+(i+1)+') '+esc(p[0])+'</div><h1 class="t">'+esc(S_TITLES[i][0])+'<br><span style="font-size:.72em">'+esc(L(S_TITLES[i][2],S_TITLES[i][1]))+'</span></h1><p class="page-number">☆ 例題1 · '+esc(p[6])+' · '+esc(L(p[1],S_SUB_EN[i]))+'</p>'
@@ -148,14 +148,14 @@ function openP(i,arr){const kind=arr?'s':'p';cur={type:kind,i:i};const p=(arr||P
  p[4].forEach((q,qi)=>{h+='<div class="sentence-card"><div class="jp-line"><strong>問い'+(qi+1)+'</strong>　'+anno(q[0],av)+'</div></div>';
   q[1].forEach((c,ci)=>{const ok=ci===q[2];
    h+='<div class="choice-card clickable" data-choice="'+(ci+1)+'" data-correct="'+(ok?1:0)+'"><div class="choice-no">'+(ci+1)+'</div><div class="jp-line">'+anno(c,av)+'</div>'
-   +'<div class="reason"><strong>'+(ok?L('✓ မှန်သည်','✓ Correct'):L('✗ မှားသည်','✗ Wrong'))+' — '+L('အကြောင်းပြချက်','Why')+':</strong> '
-   +(ok?L('စာပိုဒ်ထဲမှာ စာရေးသူ ပြောထားတာနဲ့ တိုက်ရိုက်ကိုက်ညီတယ်။ Passage ထဲက သက်ဆိုင်ရာ စာကြောင်းကို ပြန်ကြည့်ပါ။','This matches what the writer says in the passage. Look back at the relevant sentence.')
-        :L('စာပိုဒ်ထဲမှာ ဒီလိုမပြောထားဘူး။ စာရေးသူရဲ့ ဆိုလိုရင်းနဲ့ မကိုက်ညီလို့ မှားတယ်။','The passage does not say this, so it does not match the writer’s point.'))+'</div></div>'})});
- h+='<h2>4. Explain'+L(' · ရှင်းပြချက်','')+'</h2><div class="sentence-card"><div class="my-line" style="font-size:17px"><strong>'
-  +L('အဖြေမှန်မှာ '+p[4].map(q=>q[2]+1).join(' နှင့် ')+' ဖြစ်ပါသည်။','The correct answers are '+p[4].map(q=>q[2]+1).join(' and ')+'.')
+   +'<div class="reason"><strong>'+(kind==='s'?(ok?'✓ မှန်သည်':'✗ မှားသည်'):(ok?L('✓ မှန်သည်','✓ Correct'):L('✗ မှားသည်','✗ Wrong')))+' — '+(kind==='s'?'အကြောင်းပြချက်':L('အကြောင်းပြချက်','Why'))+':</strong> '
+   +(ok?(kind==='s'?'စာပိုဒ်ထဲမှာ စာရေးသူ ပြောထားတာနဲ့ တိုက်ရိုက်ကိုက်ညီတယ်။ Passage ထဲက သက်ဆိုင်ရာ စာကြောင်းကို ပြန်ကြည့်ပါ။':L('စာပိုဒ်ထဲမှာ စာရေးသူ ပြောထားတာနဲ့ တိုက်ရိုက်ကိုက်ညီတယ်။ Passage ထဲက သက်ဆိုင်ရာ စာကြောင်းကို ပြန်ကြည့်ပါ။','This matches what the writer says in the passage. Look back at the relevant sentence.'))
+        :(kind==='s'?'စာပိုဒ်ထဲမှာ ဒီလိုမပြောထားဘူး။ စာရေးသူရဲ့ ဆိုလိုရင်းနဲ့ မကိုက်ညီလို့ မှားတယ်။':L('စာပိုဒ်ထဲမှာ ဒီလိုမပြောထားဘူး။ စာရေးသူရဲ့ ဆိုလိုရင်းနဲ့ မကိုက်ညီလို့ မှားတယ်။','The passage does not say this, so it does not match the writer’s point.')))+'</div></div>'})});
+ h+='<h2>4. Explain'+(kind==='s'?' · ရှင်းပြချက်':L(' · ရှင်းပြချက်',''))+'</h2><div class="sentence-card"><div class="my-line" style="font-size:17px"><strong>'
+  +(kind==='s'?'အဖြေမှန်မှာ '+p[4].map(q=>q[2]+1).join(' နှင့် ')+' ဖြစ်ပါသည်။':L('အဖြေမှန်မှာ '+p[4].map(q=>q[2]+1).join(' နှင့် ')+' ဖြစ်ပါသည်။','The correct answers are '+p[4].map(q=>q[2]+1).join(' and ')+'.'))
   +'</strong></div><div class="tip-box"><strong>N2 Reading Tip:</strong><br>'
-  +(kind==='s'?(LANG==='en'?S_TIP_EN[i]:p[5]):(LANG==='en'?TIPS_EN[i%3]:TIPS[i%3]))+'</div></div>';
- h+='<h2>5. Vocabulary'+L(' · စကားလုံးများ','')+'</h2><table><thead><tr><th>No.</th><th>Kanji</th><th>Hiragana</th><th>'+L('Myanmar','English')+'</th></tr></thead><tbody>'
+  +(kind==='s'?p[5]:(LANG==='en'?TIPS_EN[i%3]:TIPS[i%3]))+'</div></div>';
+ h+='<h2>5. Vocabulary'+(kind==='s'?' · စကားလုံးများ':L(' · စကားလုံးများ',''))+'</h2><table><thead><tr><th>No.</th><th>Kanji</th><th>Hiragana</th><th>'+(kind==='s'?'Myanmar':L('Myanmar','English'))+'</th></tr></thead><tbody>'
   +v.map((w,wi)=>'<tr><td>'+(wi+1)+'</td><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td><td>'+esc(w[2])+'</td></tr>').join('')+'</tbody></table>';
  app.innerHTML=h;bind();window.scrollTo(0,0)}
 function setLang(l){const nl=l==='en'?'en':'my';if(nl===LANG)return;LANG=nl;const y=window.scrollY;
