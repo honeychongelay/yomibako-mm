@@ -2133,3 +2133,8 @@ html,body{overflow-x:clip!important}
 .shadow-chips{display:none!important}
 .home-story-shuffle,#homeShuffleBtn,[data-action="shuffle"]{display:none!important}
 .story-tab.shuffle{display:none!important}
+
+/* N2 reading inside main shell */
+#viewN2Reading .back-btn{margin:4px 0 10px}
+.n2r-frame{width:100%;height:calc(100dvh - 190px);min-height:560px;border:0;border-radius:20px;background:#fdf6ec;display:block}
+@media(max-width:640px){.n2r-frame{height:calc(100dvh - 210px);min-height:520px;border-radius:16px}}

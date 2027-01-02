@@ -392,6 +392,8 @@ const APP = {
     viewHome: document.getElementById("viewHome"),
     viewSettings: document.getElementById("viewSettings"),
     viewReading: document.getElementById("viewReading"),
+    viewN2Reading: document.getElementById("viewN2Reading"),
+    n2ReadingFrame: document.getElementById("n2ReadingFrame"),
     viewShadowing: document.getElementById("viewShadowing"),
     readingFrame: document.getElementById("readingFrame"),
     viewSkills: document.getElementById("viewSkills"),
@@ -942,7 +944,7 @@ const APP = {
     if (this.reducedMotion()) return;
     const el = {
       home: this.dom.viewHome, skills: this.dom.viewSkills, shelf: this.dom.viewShelf,
-      content: this.dom.viewContent, reading: this.dom.viewReading, shadowing: this.dom.viewShadowing, settings: this.dom.viewSettings
+      content: this.dom.viewContent, reading: this.dom.viewReading, n2reading: this.dom.viewN2Reading, shadowing: this.dom.viewShadowing, settings: this.dom.viewSettings
     }[view];
     if (!el) return;
     el.classList.remove("view-enter");
@@ -1034,6 +1036,7 @@ const APP = {
     this.dom.viewSkills.style.display = "none";
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "block";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("settings");
@@ -1062,7 +1065,34 @@ const APP = {
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
+  showN2ReadingView(book) {
+    this.state.level = "n2"; this.state.skill = "reading"; this.state.currentBook = book || null;
+    this.dom.viewHome.style.display = "none";
+    if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
+    this.dom.viewSkills.style.display = "none";
+    this.dom.viewContent.style.display = "none";
+    if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
+    if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewShadowing) this.dom.viewShadowing.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "block";
+    const frame = this.dom.n2ReadingFrame;
+    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+    this.dom.breadcrumbTrail.style.display = "flex";
+    this.dom.trailLevel.textContent = "N2";
+    this.dom.trailSkillSep.style.display = "inline";
+    this.dom.trailSkill.style.display = "inline";
+    this.dom.trailSkill.textContent = this.skillLabel("reading");
+    this.dom.trailBookSep.style.display = "inline";
+    this.dom.trailBook.style.display = "inline";
+    this.dom.trailBook.textContent = book ? book.title : "読解";
+    this.setNavActive("study");
+    this.setView("n2reading");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
   bindEvents() {
+    const n2Back = document.getElementById("n2ReadingBackBtn");
+    if (n2Back) n2Back.addEventListener("click", () => this.openShelfView("reading"));
     document.querySelectorAll(".level-card").forEach(card => {
       card.addEventListener("click", () => {
         if (card.disabled || card.classList.contains("is-disabled")) { this.showComingSoon(); return; }
@@ -1229,6 +1259,7 @@ const APP = {
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("study");
     this.setView("home");
@@ -1271,6 +1302,7 @@ const APP = {
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     this.setNavActive("study");
     
     this.dom.breadcrumbTrail.style.display = "flex";
@@ -1300,6 +1332,7 @@ const APP = {
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "block";
     this.setNavActive("study");
     this.setView("shelf");
@@ -1327,7 +1360,7 @@ const APP = {
         btn.setAttribute("aria-disabled", "true");
         btn.addEventListener("click", () => this.showComingSoon());
       } else {
-        btn.addEventListener("click", () => { if (books[i].href) { location.href = books[i].href; return; } this.openContentView(this.state.skill, { book: books[i] }); });
+        btn.addEventListener("click", () => { if (books[i].href) { this.showN2ReadingView(books[i]); return; } this.openContentView(this.state.skill, { book: books[i] }); });
       }
       this.dom.shelfGrid.appendChild(btn);
     });
@@ -1372,6 +1405,7 @@ const APP = {
     if (this.dom.viewShelf) this.dom.viewShelf.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     this.setNavActive("study");
     this.setView("content");
 
@@ -2856,6 +2890,7 @@ const APP = {
     this.dom.viewContent.style.display = "none";
     if (this.dom.viewSettings) this.dom.viewSettings.style.display = "none";
     if (this.dom.viewReading) this.dom.viewReading.style.display = "none";
+    if (this.dom.viewN2Reading) this.dom.viewN2Reading.style.display = "none";
     if (this.dom.viewShadowing) this.dom.viewShadowing.style.display = "block";
     this.dom.breadcrumbTrail.style.display = "none";
     this.setNavActive("shadowing");
