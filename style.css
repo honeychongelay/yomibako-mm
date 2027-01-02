@@ -2110,3 +2110,4 @@ html,body{overflow-x:clip!important}
 @media(max-width:640px){.hero-copy h1{max-width:78%!important;font-size:14.5px!important}}
 @media(max-width:640px){.hero-banner{padding:16px!important;background-position:92% 45%!important}.hero-copy{padding-left:2px!important}}
 @media(max-width:640px){.hero-banner{background-image:linear-gradient(90deg,rgba(248,251,240,.97) 0%,rgba(248,251,240,.92) 48%,rgba(248,251,240,.35) 72%,rgba(248,251,240,0) 88%),url(banner-mobile.jpg)!important;background-size:cover!important;background-position:82% center!important}}
+@media(max-width:640px){.hero-banner{background-image:linear-gradient(90deg,#f6f9ec 0%,#f6f9ec 52%,rgba(246,249,236,.65) 68%,rgba(246,249,236,0) 82%),url(banner-mobile.jpg)!important}}
