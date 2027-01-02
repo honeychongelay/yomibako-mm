@@ -2799,6 +2799,7 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "tzhKbAjU9Fg", title: "今年はこんな年でした🔥日本の年末年始について話そう！日本語Podcast #73", thumb: "https://i.ytimg.com/vi/tzhKbAjU9Fg/hqdefault.jpg", channel: "RIRI Japanese Podcast" },
     { id: "52nDCYXXsiY", title: "【Ep.39】日本の職場で信頼をつくる７つの行動", thumb: "https://i.ytimg.com/vi/52nDCYXXsiY/hqdefault.jpg", channel: "Bloomy Talk" },
     { id: "5g6NvfVGH70", title: "The Emotional Ups and Downs 😺😿My Recent Story【Japanese comprehensible input】", thumb: "https://i.ytimg.com/vi/5g6NvfVGH70/hqdefault.jpg", channel: "Daily Japanese with Naoko" },
     { id: "yf4pyowtqq4", title: "日本人の使う「じゃん」って何？教科書では学べない8つの使い方 / Why Do Japanese People Say “JAN”? 8 Ways to Use It Naturally", thumb: "https://i.ytimg.com/vi/yf4pyowtqq4/hqdefault.jpg", channel: "YUYUの日本語Podcast" },

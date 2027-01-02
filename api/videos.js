@@ -17,9 +17,16 @@ const CHANNELS = [
   { id: "UCOmG4qAPlxdRRqg2HAij8-Q", name: "TAKI Talks Japanese" },
   { id: "UC8dWfySP_cKDMFj6aFfQbFA", name: "YUYUの日本語Podcast" },
   { id: "UCMNVKIaw8hV8ln3dDE5z-hA", name: "Daily Japanese with Naoko" },
-  { id: "UCLTnevjNtp2u7K_qZQLAoyQ", name: "Bloomy Talk" }
+  { id: "UCLTnevjNtp2u7K_qZQLAoyQ", name: "Bloomy Talk" },
+  { id: "UC4DEFeTCWPYgdoEax9r4lMA", name: "RIRI Japanese Podcast" }
 ];
 const FALLBACK = [
+  {
+    id: "tzhKbAjU9Fg",
+    title: "今年はこんな年でした🔥日本の年末年始について話そう！日本語Podcast #73",
+    thumb: "https://i.ytimg.com/vi/tzhKbAjU9Fg/hqdefault.jpg",
+    published: "2026-12-30T14:06:10+00:00", channel: "RIRI Japanese Podcast"
+  },
   {
     id: "52nDCYXXsiY",
     title: "【Ep.39】日本の職場で信頼をつくる７つの行動",
