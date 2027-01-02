@@ -2097,3 +2097,4 @@ html,body{overflow-x:clip!important}
 @media(min-width:641px) and (max-width:1100px){.hero-banner{height:290px!important;min-height:290px!important;background-image:url(banner-hero.jpg)!important;background-position:80% center!important}.hero-copy h1{max-width:55%!important;font-size:26px!important}}
 /* Desktop banner only */
 @media(min-width:1101px){.hero-banner{height:330px!important;min-height:330px!important;background-image:url(banner-hero.jpg)!important;background-position:82% center!important}}
+@media(max-width:640px){.hero-banner{display:flex!important;align-items:flex-end!important}.hero-copy{padding-bottom:4px!important}.hero-ctas{margin-top:10px!important}}
