@@ -2796,6 +2796,10 @@ const APP = {
   /* ---------- Shadowing (YouTube + JP subtitles + translation) ---------- */
 
   SHADOW_FALLBACK_VIDEOS: [
+    { id: "-rQ8XNrD7r8", title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Ep.33 [Japanese Listening N3]", thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg" },
+    { id: "_PidWJCha9k", title: "日本の年末年始とお正月の過ごし方 Ep.31 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/_PidWJCha9k/hqdefault.jpg" },
+    { id: "KxSv1Qj1jUE", title: "勉強せずに日本語が上手になる方法5選 Ep.30 [日本語ポッドキャスト N4-N3]", thumb: "https://i.ytimg.com/vi/KxSv1Qj1jUE/hqdefault.jpg" },
+    { id: "ONySQhlg4Tc", title: "日本のクリスマスはバレンタインみたい？ Ep.28 [Japanese Listening N4-N3]", thumb: "https://i.ytimg.com/vi/ONySQhlg4Tc/hqdefault.jpg" },
     { id: "tVNF4gWoDHU", title: "友達って必要？Japanese Listening Practice N3・N2レベル【中級】Ep.754", thumb: "https://i.ytimg.com/vi/tVNF4gWoDHU/hqdefault.jpg" },
     { id: "noeWBLBSp-U", title: "クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753", thumb: "https://i.ytimg.com/vi/noeWBLBSp-U/hqdefault.jpg" },
     { id: "jaN4cpFYHWo", title: "夢や目標について話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.752", thumb: "https://i.ytimg.com/vi/jaN4cpFYHWo/hqdefault.jpg" },

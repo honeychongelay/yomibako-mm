@@ -1,15 +1,41 @@
 "use strict";
 
 // GET /api/videos
-// Latest Bite Size Japanese uploads for the Shadowing list, from the
+// Latest Bite Size Japanese + NihongoDekita Podcast uploads for the Shadowing list, from the
 // channel RSS feed (no API key needed). Falls back to two known videos
 // if the feed cannot be read.
 //   { videos: [{ id, title, thumb, published }] }
 
-const CHANNEL_ID = "UCc8QJqwkWe9RcKYZTY2Ezuw";
-const RSS_URL =
-  "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID;
+const CHANNELS = [
+  { id: "UCc8QJqwkWe9RcKYZTY2Ezuw", name: "Bite Size Japanese" },
+  { id: "UCL2NYF_7eCmGqR1EGtWkfBw", name: "NihongoDekita Podcast",
+    keep: /Ep\.|Japanese Listening|日本語リスニング|日本語ポッドキャスト|日本語Podcast/i }
+];
 const FALLBACK = [
+  {
+    id: "-rQ8XNrD7r8",
+    title: "2027年の干支と2026年の本音振り返り｜Happy New Year 2027! Zodiac & Honest 2026 Recap Ep.33 [Japanese Listening N3]",
+    thumb: "https://i.ytimg.com/vi/-rQ8XNrD7r8/hqdefault.jpg",
+    published: "2027-01-01T11:00:08+00:00", channel: "NihongoDekita Podcast"
+  },
+  {
+    id: "_PidWJCha9k",
+    title: "日本の年末年始とお正月の過ごし方｜How Japanese People Celebrate New Year's Ep.31 [Japanese Listening N4-N3]",
+    thumb: "https://i.ytimg.com/vi/_PidWJCha9k/hqdefault.jpg",
+    published: "2026-12-28T11:00:28+00:00", channel: "NihongoDekita Podcast"
+  },
+  {
+    id: "KxSv1Qj1jUE",
+    title: "勉強せずに日本語が上手になる方法5選｜How to Study Japanese Without Studying (Immersion Tips) Ep.30 [日本語ポッドキャスト N4-N3]",
+    thumb: "https://i.ytimg.com/vi/KxSv1Qj1jUE/hqdefault.jpg",
+    published: "2026-12-25T11:00:06+00:00", channel: "NihongoDekita Podcast"
+  },
+  {
+    id: "ONySQhlg4Tc",
+    title: "日本のクリスマスはバレンタインみたい？｜Christmas in Japan: KFC, Cake & Dating Culture Ep.28 [Japanese Listening N4-N3]",
+    thumb: "https://i.ytimg.com/vi/ONySQhlg4Tc/hqdefault.jpg",
+    published: "2026-12-21T11:00:26+00:00", channel: "NihongoDekita Podcast"
+  },
   {
     id: "tVNF4gWoDHU",
     title: "友達って必要？Japanese Listening Practice N3・N2レベル【中級】Ep.754",
@@ -168,20 +194,26 @@ module.exports = async function handler(req, res) {
       { error: { code: "method_not_allowed", message: "GET only." } }, "no-store");
   }
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
-    let xml = "";
-    try {
-      const feedRes = await fetch(RSS_URL, {
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; YomiBakoMM/1.0)" },
-        signal: controller.signal
-      });
-      if (!feedRes.ok) throw new Error("rss " + feedRes.status);
-      xml = await feedRes.text();
-    } finally {
-      clearTimeout(timer);
-    }
-    const videos = parseRss(xml, 15);
+    const lists = await Promise.all(CHANNELS.map(async (ch) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const feedRes = await fetch(
+          "https://www.youtube.com/feeds/videos.xml?channel_id=" + ch.id, {
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; YomiBakoMM/1.0)" },
+          signal: controller.signal
+        });
+        if (!feedRes.ok) throw new Error("rss " + feedRes.status);
+        return parseRss(await feedRes.text(), 15)
+          .filter(v => !ch.keep || ch.keep.test(v.title))
+          .map(v => ({ ...v, title: v.title.replace(new RegExp("J"+"LPT\\s*","gi"), ""), channel: ch.name }));
+      } catch (e) { return []; } finally { clearTimeout(timer); }
+    }));
+    const seen = new Set();
+    const videos = lists.flat()
+      .filter(v => !seen.has(v.id) && seen.add(v.id))
+      .sort((a, b) => String(b.published).localeCompare(String(a.published)))
+      .slice(0, 30);
     if (!videos.length) throw new Error("rss empty");
     return sendJson(res, 200, { videos },
       "public, s-maxage=3600, stale-while-revalidate=86400");
